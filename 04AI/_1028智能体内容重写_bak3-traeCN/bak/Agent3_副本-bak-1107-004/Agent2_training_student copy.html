@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>区域参训学员智能遴选与派训 - 优师汇智能体</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .navbar {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        .agent-header {
+            padding: 2rem 0;
+            color: white;
+        }
+        
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .stepper-wrapper {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .stepper-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .stepper-item::before {
+            position: absolute;
+            content: "";
+            border-bottom: 2px solid #ccc;
+            width: 100%;
+            top: 20px;
+            left: -50%;
+            z-index: 2;
+        }
+
+        .stepper-item::after {
+            position: absolute;
+            content: "";
+            border-bottom: 2px solid #ccc;
+            width: 100%;
+            top: 20px;
+            left: 50%;
+            z-index: 2;
+        }
+
+        .stepper-item .step-counter {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ccc;
+            margin-bottom: 6px;
+        }
+
+        .stepper-item.active .step-counter {
+            background-color: var(--primary-color);
+        }
+
+        .stepper-item.completed .step-counter {
+            background-color: var(--success-color);
+        }
+
+        .stepper-item:first-child::before {
+            content: none;
+        }
+
+        .stepper-item:last-child::after {
+            content: none;
+        }
+
+        .step-name {
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="navbar-brand">
+                <i class="fas fa-user-graduate me-2"></i> 区域参训学员智能遴选与派训
+            </a>
+            <a href="Agent2.html" class="back-btn"><i class="fas fa-arrow-left me-2"></i>返回</a>
+        </div>
+    </nav>
+
+    <header class="agent-header">
+        <div class="container">
+            <div class="stepper-wrapper">
+                <div class="stepper-item active" data-step="1">
+                    <div class="step-counter">1</div>
+                    <div class="step-name">设定遴选任务</div>
+                </div>
+                <div class="stepper-item" data-step="2">
+                    <div class="step-counter">2</div>
+                    <div class="step-name">生成并查看任务详情</div>
+                </div>
+                <div class="stepper-item" data-step="3">
+                    <div class="step-counter">3</div>
+                    <div class="step-name">导出结果和发布公示</div>
+                </div>
+                <div class="stepper-item" data-step="4">
+                    <div class="step-counter">4</div>
+                    <div class="step-name">精准培训支持</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div id="step-1" class="step-content glass">
+                <h3 class="text-white mb-4">第一步：设定遴选任务</h3>
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="taskName" class="form-label text-white">任务名称</label>
+                            <input type="text" class="form-control" id="taskName" placeholder="例如：2025年骨干教师培训遴选">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="trainingType" class="form-label text-white">选择培训类型</label>
+                            <select class="form-select" id="trainingType">
+                                <option selected>请选择...</option>
+                                <option>国培计划-骨干教师</option>
+                                <option>省培计划-青年教师</option>
+                                <option>市培计划-新教师</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="creditRequirement" class="form-label text-white">选择学分要求</label>
+                            <select class="form-select" id="creditRequirement">
+                                <option selected>请选择...</option>
+                                <option>近三年年均学分≥90</option>
+                                <option>近三年年均学分≥80</option>
+                                <option>近三年年均学分≥70</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="targetGroup" class="form-label text-white">选择目标群体</label>
+                            <select class="form-select" id="targetGroup">
+                                <option selected>请选择...</option>
+                                <option>骨干教师</option>
+                                <option>青年教师</option>
+                                <option>新教师</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="selectionCriteria" class="form-label text-white">输入遴选标准</label>
+                        <textarea class="form-control" id="selectionCriteria" rows="3" placeholder="请输入详细的遴选标准，支持多行输入。"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="targetNumber" class="form-label text-white">目标人数</label>
+                            <input type="number" class="form-control" id="targetNumber" placeholder="例如：150">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="deadline" class="form-label text-white">截止日期</label>
+                            <input type="date" class="form-control" id="deadline">
+                        </div>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="autoSelection" checked>
+                        <label class="form-check-label text-white" for="autoSelection">启用智能自动遴选</label>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100" onclick="goToStep(2)">AI分析遴选 <i class="fas fa-arrow-right ms-2"></i></button>
+                </form>
+            </div>
+            <div id="step-2" class="step-content glass" style="display: none;">
+                <h3 class="text-white mb-4">第二步：生成并查看任务详情</h3>
+                <div class="card bg-light mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="card-title">2025年骨干教师培训遴选</h4>
+                            <span class="badge bg-success">进行中</span>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h5>基本信息</h5>
+                                <p><strong>任务ID:</strong> SL20251015001</p>
+                                <p><strong>创建时间:</strong> 2025-10-15</p>
+                                <p><strong>创建人:</strong> 张主任</p>
+                                <p><strong>培训类型:</strong> 国培计划-骨干教师</p>
+                                <p><strong>培训地点:</strong> 深圳大学师范学院</p>
+                                <p><strong>目标人数:</strong> 150人</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h5>遴选标准</h5>
+                                <p><strong>目标群体:</strong> 骨干教师</p>
+                                <p><strong>学科要求:</strong> 全学科覆盖</p>
+                                <p><strong>教龄要求:</strong> 5年以上</p>
+                                <p><strong>职称要求:</strong> 中级及以上</p>
+                                <p><strong>学分要求:</strong> 近三年年均学分≥80</p>
+                                <p><strong>其他要求:</strong> 有课题研究经验优先</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h5>任务进度</h5>
+                                <p><strong>已遴选人数:</strong> 126人</p>
+                                <p><strong>待审核人数:</strong> 24人</p>
+                                <p><strong>已拒绝人数:</strong> 8人</p>
+                                <div class="progress mt-3">
+                                    <div class="progress-bar" role="progressbar" style="width: 84%;" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100">84%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title">教师名单</h5>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>学校</th>
+                                    <th>学科</th>
+                                    <th>教龄</th>
+                                    <th>职称</th>
+                                    <th>综合评分</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Table rows will be added here -->
+                                <tr>
+                                    <td>张三</td>
+                                    <td>第一中学</td>
+                                    <td>语文</td>
+                                    <td>10年</td>
+                                    <td>高级教师</td>
+                                    <td>92</td>
+                                    <td><span class="badge bg-success">已遴选</span></td>
+                                </tr>
+                                <tr>
+                                    <td>李四</td>
+                                    <td>第二小学</td>
+                                    <td>数学</td>
+                                    <td>8年</td>
+                                    <td>一级教师</td>
+                                    <td>88</td>
+                                    <td><span class="badge bg-warning">待审核</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="ai-report-edit.html" class="btn btn-secondary">编辑标准</a>
+                    <button type="button" class="btn btn-info">继续遴选</button>
+                    <a href="ai-report-linxuan.html" class="btn btn-success">预览并导出方案</a>
+                    <button type="button" class="btn btn-primary float-end" onclick="goToStep(3)">遴选完成，进入下一步 <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+            </div>
+            <div id="step-3" class="step-content glass" style="display: none;">
+                <h3 class="text-white mb-4">第三步：导出结果和发布公示</h3>
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="publish-tab" data-bs-toggle="tab" data-bs-target="#publish" type="button" role="tab" aria-controls="publish" aria-selected="true">发布公示</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="export-tab" data-bs-toggle="tab" data-bs-target="#export" type="button" role="tab" aria-controls="export" aria-selected="false">导出结果</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane fade show active" id="publish" role="tabpanel" aria-labelledby="publish-tab">
+                        <div class="bg-light p-4 rounded-bottom">
+                            <div class="text-center mb-4">
+                                <h3>2025年骨干教师培训遴选结果公示</h3>
+                                <p class="text-muted">公示时间：2025-11-01 至 2025-11-07 | 公示单位：XX市教育局</p>
+                            </div>
+                            <div class="mb-4">
+                                <h5>遴选任务信息</h5>
+                                <p>根据《关于开展2025年骨干教师培训的通知》要求，我市组织了骨干教师的遴选工作。本次遴选旨在选拔一批优秀骨干教师参加国家级培训，提升我市教师队伍的整体素质。</p>
+                            </div>
+                            <div class="mb-4">
+                                <h5>公示名单</h5>
+                                <table class="table table-bordered table-hover">
+                                    <thead class="table-light">
+                                        <tr><th>序号</th><th>姓名</th><th>单位</th><th>学科</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>刘老师</td><td>XX市第一中学</td><td>语文</td></tr>
+                                        <tr><td>2</td><td>王老师</td><td>XX市实验小学</td><td>数学</td></tr>
+                                        <tr><td>3</td><td>陈老师</td><td>XX市第二实验中学</td><td>英语</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mb-4">
+                                <h5>异议申诉说明</h5>
+                                <p>公示期内，任何单位或个人对公示名单有异议的，请以书面形式向市教育局人事科反映，并提供必要的证明材料。联系电话：0755-12345678。</p>
+                            </div>
+                            <div class="text-center">
+                                <button class="btn btn-outline-secondary"><i class="fas fa-print"></i> 打印公示</button>
+                                <button class="btn btn-outline-primary"><i class="fas fa-file-pdf"></i> 导出PDF</button>
+                                <button class="btn btn-primary"><i class="fas fa-bullhorn"></i> 发布公示</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="export" role="tabpanel" aria-labelledby="export-tab">
+                        <div class="bg-light p-4 rounded-bottom">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="taskSelection" class="form-label">选择任务</label>
+                                        <select class="form-select" id="taskSelection">
+                                            <option selected>2025年骨干教师培训遴选</option>
+                                            <option>2024年青年教师教学能力提升</option>
+                                            <option>2023年新教师入职培训</option>
+                                        </select>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">任务信息</h5>
+                                            <p><strong>任务名称:</strong> 2025年骨干教师培训遴选</p>
+                                            <p><strong>培训类型:</strong> 国家级培训</p>
+                                            <p><strong>创建时间:</strong> 2025-10-15</p>
+                                            <p><strong>完成时间:</strong> 2025-11-20</p>
+                                            <p><strong>目标人数:</strong> 150人</p>
+                                            <p><strong>实际遴选:</strong> 148人</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h5>导出字段选择</h5>
+                                    <div class="row">
+                                        <div class="col-md-4 form-check"><input type="checkbox" class="form-check-input" id="c1" checked><label for="c1">姓名</label></div>
+                                        <div class="col-md-4 form-check"><input type="checkbox" class="form-check-input" id="c2" checked><label for="c2">性别</label></div>
+                                        <div class="col-md-4 form-check"><input type="checkbox" class="form-check-input" id="c3" checked><label for="c3">学校</label></div>
+                                        <div class="col-md-4 form-check"><input type="checkbox" class="form-check-input" id="c4" checked><label for="c4">学科</label></div>
+                                        <div class="col-md-4 form-check"><input type="checkbox" class="form-check-input" id="c5" checked><label for="c5">职称</label></div>
+                                        <div class="col-md-4 form-check"><input type="checkbox" class="form-check-input" id="c6"><label for="c6">教龄</label></div>
+                                        <div class="col-md-4 form-check"><input type="checkbox" class="form-check-input" id="c7"><label for="c7">近三年学分</label></div>
+                                        <div class="col-md-4 form-check"><input type="checkbox" class="form-check-input" id="c8"><label for="c8">综合评分</label></div>
+                                        <div class="col-md-4 form-check"><input type="checkbox" class="form-check-input" id="c9"><label for="c9">联系方式</label></div>
+                                    </div>
+                                    <h5 class="mt-4">导出格式</h5>
+                                    <div class="d-flex justify-content-around">
+                                        <button class="btn btn-success"><i class="fas fa-file-excel"></i> 导出Excel</button>
+                                        <button class="btn btn-secondary"><i class="fas fa-file-csv"></i> 导出CSV</button>
+                                        <button class="btn btn-danger"><i class="fas fa-file-pdf"></i> 导出PDF</button>
+                                        <button class="btn btn-primary"><i class="fas fa-file-word"></i> 导出Word</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="my-4">
+                            <h5>导出历史</h5>
+                            <table class="table table-sm">
+                                <thead><tr><th>文件名</th><th>导出时间</th><th>操作人</th><th>下载</th></tr></thead>
+                                <tbody><tr><td>2025骨干教师名单.xlsx</td><td>2025-11-21 10:30</td><td>张主任</td><td><a href="#">下载</a></td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary" onclick="goToStep(2)"><i class="fas fa-arrow-left me-2"></i> 返回上一步</button>
+                    <button type="button" class="btn btn-primary" onclick="goToStep(4)">完成，进入下一步 <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+            </div>
+            <div id="step-4" class="step-content glass" style="display: none;">
+                <h3 class="text-white mb-4">第四步：精准培训支持</h3>
+                <div class="row">
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <div class="card bg-light h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">学员整体能力分析</h5>
+                                <canvas id="abilityRadarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-light h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">核心待提升能力</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item bg-transparent"><strong>教学评价能力:</strong> 68%的学员在此项得分较低，建议加强相关培训。</li>
+                                    <li class="list-group-item bg-transparent"><strong>数字化教学能力:</strong> 年轻教师与资深教师在该项能力上呈现两极分化，建议分组针对性指导。</li>
+                                    <li class="list-group-item bg-transparent"><strong>班级管理能力:</strong> 新入职教师普遍缺乏经验，建议开展工作坊。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card bg-light mt-4">
+                    <div class="card-body">
+                        <h5 class="card-title">智能匹配培训资源</h5>
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action">【课程】如何设计有效的教学评价 - 李教授</a>
+                            <a href="#" class="list-group-item list-group-item-action">【工作坊】中小学班级管理实战技巧</a>
+                            <a href="#" class="list-group-item list-group-item-action">【文章】教育数字化转型的五个关键步骤</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card bg-light mt-4">
+                    <div class="card-body">
+                        <h5 class="card-title">个性化培训方案建议</h5>
+                        <p>基于以上分析，建议将学员分为“新锐探索组”和“骨干引领组”，分别提供差异化的培训内容，并配备指导教师进行跟踪辅导。</p>
+                        <button class="btn btn-primary">生成详细培训方案</button>
+                    </div>
+                </div>
+                <div class="mt-4 d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary" onclick="goToStep(3)"><i class="fas fa-arrow-left me-2"></i> 返回上一步</button>
+                    <button type="button" class="btn btn-success" onclick="alert('培训任务已全部完成！')">完成任务 <i class="fas fa-check-circle ms-2"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Defer radar chart initialization until Step 4 becomes visible
+            let abilityRadarChart = null;
+            function initRadarChart() {
+                const canvas = document.getElementById('abilityRadarChart');
+                if (!canvas) return;
+                const radarCtx = canvas.getContext('2d');
+                abilityRadarChart = new Chart(radarCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['教学设计', '课堂教学', '教学评价', '班级管理', '教研科研', '数字化教学'],
+                        datasets: [{
+                            label: '学员平均能力',
+                            data: [85, 90, 68, 75, 82, 88],
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            r: {
+                                angleLines: {
+                                    display: false
+                                },
+                                suggestedMin: 50,
+                                suggestedMax: 100
+                            }
+                        }
+                    }
+                });
+            }
+
+            const stepperItems = document.querySelectorAll('.stepper-item');
+            const stepContents = document.querySelectorAll('.step-content');
+
+            function goToStep(step) {
+                stepperItems.forEach((item, index) => {
+                    item.classList.remove('active', 'completed');
+                    if (index < step - 1) {
+                        item.classList.add('completed');
+                    }
+                });
+
+                if (stepperItems[step - 1]) {
+                    stepperItems[step - 1].classList.add('active');
+                }
+
+                stepContents.forEach(content => {
+                    content.style.display = 'none';
+                });
+
+                const stepNum = parseInt(step, 10);
+                const target = document.getElementById('step-' + stepNum);
+                if (target) {
+                    target.style.display = 'block';
+                }
+
+                // Initialize/resize radar chart when entering Step 4
+                if (stepNum === 4) {
+                    if (!abilityRadarChart) {
+                        initRadarChart();
+                    } else {
+                        abilityRadarChart.resize();
+                    }
+                }
+            }
+
+            stepperItems.forEach(item => {
+                item.addEventListener('click', event => {
+                    let step = event.currentTarget.getAttribute('data-step');
+                    goToStep(step);
+                });
+            });
+
+            window.goToStep = goToStep;
+
+            // Initial call to set the first step
+            goToStep(1);
+        });
+    </script>
+</body>
+</html>

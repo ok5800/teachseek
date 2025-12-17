@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师专业发展评价 - TeachSeek</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3f87c7;
+            --primary-light: #a1c4fd;
+            --secondary: #34a853;
+            --accent: #ea4335;
+            --text: #333333;
+            --text-light: #666666;
+            --background: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+            --edu-blue: #1e88e5;
+            --edu-green: #43a047;
+            --edu-purple: #8e24aa;
+            --edu-orange: #fb8c00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', system-ui, sans-serif;
+            background-color: var(--background, #f0f2f5);
+            color: var(--text, #333333);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: url('https://img0.baidu.com/it/u=2141625701,3048234622&fm=253&fmt=auto&app=138&f=JPEG?w=1000&h=500');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(248, 249, 250, 0.85);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 0 100px;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 0rem 0rem;
+            height: 140px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .nav-container {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            padding: 1rem 0rem;
+            background: linear-gradient(to right, #378bc6ab, #f6f8f9);
+            border-radius: 10px 10px 10px 10px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-left: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 150px;
+            transition: max-width 0.3s ease;
+            overflow: hidden;
+        }
+
+        .nav-container:hover {
+            max-width: 220px;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            width: 100%;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            width: 100%;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-right: 0.8rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--secondary);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border-radius: 12px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .advantage-card {
+            background: var(--glass);
+            border-radius: 12px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .advantage-icon {
+            width: 32px;
+            height: 32px;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .advantage-content {
+            flex: 1;
+        }
+
+        .advantage-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .image-container {
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .image-container img {
+            width: 60%;
+            height: 300px;    
+            display: block;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+        }
+
+        .btn:hover {
+            background: #3367d6;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .floating-buttons {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .floating-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .floating-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 120px;
+            background-color: var(--glass);
+            color: var(--text);
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <header>
+            <h1>教师专业发展规划</h1>
+            <p class="subtitle">科学规划职业生涯，有效提升专业能力，促进教师可持续发展</p>
+        </header>
+
+        <!-- 侧边导航 -->
+        <div class="nav-container">
+            <div class="nav-menu">
+                <a href="#intro" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>规划概述</span>
+                </a>
+                <a href="#stages" class="nav-item">
+                    <i class="fas fa-road"></i>
+                    <span>发展阶段</span>
+                </a>
+                <a href="#domains" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>能力领域</span>
+                </a>
+                <a href="#tools" class="nav-item">
+                    <i class="fas fa-tools"></i>
+                    <span>规划工具</span>
+                </a>
+                <a href="#evaluation" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>评价机制</span>
+                </a>
+                <a href="../index1.html" class="nav-item">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>返回主页</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 悬浮按钮 -->
+        <div class="floating-buttons">
+            <div class="tooltip floating-btn">
+                <i class="fas fa-file-alt"></i>
+                <span class="tooltip-text">我的规划</span>
+            </div>
+            <div class="tooltip floating-btn">
+                <i class="fas fa-chart-pie"></i>
+                <span class="tooltip-text">评价报告</span>
+            </div>
+            <div class="tooltip floating-btn">
+                <i class="fas fa-lightbulb"></i>
+                <span class="tooltip-text">发展建议</span>
+            </div>
+        </div>
+
+        <main>
+            <!-- 规划概述部分 -->
+            <section id="intro" class="section glass-card">
+                <h2>教师专业发展规划概述</h2>
+                <p>教师专业发展规划是教师职业生涯中的重要指导性文件，它帮助教师明确自身职业发展方向，规划职业成长路径，持续提升专业能力，实现教育教学水平的不断提高。</p>
+                
+                <div class="image-container">
+                    <img src="https://img2.baidu.com/it/u=294067008,1539325221&fm=253&fmt=auto&app=138&f=JPEG?w=776&h=500" alt="教师专业发展规划概述">
+                </div>
+                
+                <h3>规划的意义</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="目标导向">
+                        <h4 class="feature-title">明确发展方向</h4>
+                        <p>帮助教师确立清晰的职业发展目标，避免职业发展的盲目性和随意性。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/activity.svg" alt="系统规划">
+                        <h4 class="feature-title">系统化成长</h4>
+                        <p>提供系统化的成长路径，确保教师专业发展的连续性和系统性。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/clipboard-check.svg" alt="自我评估">
+                        <h4 class="feature-title">促进自我反思</h4>
+                        <p>引导教师进行自我评估和反思，发现自身优势与不足，持续改进。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 发展阶段部分 -->
+            <section id="stages" class="section glass-card">
+                <h2>教师专业发展阶段</h2>
+                <p>教师专业发展是一个持续的过程，根据教师职业生涯特点，可将其划分为以下几个阶段：</p>
+                
+                <div class="advantage-card">
+                    <img class="advantage-icon" src="https://unpkg.com/lucide-static@latest/icons/baby.svg" alt="适应期">
+                    <div class="advantage-content">
+                        <h4 class="advantage-title">入职适应期（1-3年）</h4>
+                        <p>重点关注教学基本技能的掌握，课堂管理能力的提升，以及对学校文化的融入与适应。在这一阶段，新教师需要在导师指导下，逐步适应教师角色，建立教学常规。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card">
+                    <img class="advantage-icon" src="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" alt="成长期">
+                    <div class="advantage-content">
+                        <h4 class="advantage-title">专业成长期（4-10年）</h4>
+                        <p>重点关注教学方法的多样化，教学风格的形成，以及教育教学研究能力的发展。在这一阶段，教师需要不断拓展教育理论知识，深化对学科内容的理解，形成自己的教学特色。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card">
+                    <img class="advantage-icon" src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="成熟期">
+                    <div class="advantage-content">
+                        <h4 class="advantage-title">专业成熟期（11-20年）</h4>
+                        <p>重点关注教育智慧的积累，教学创新能力的提升，以及对教育本质的深入思考。在这一阶段，教师已具备较为成熟的教育理念和教学能力，能够进行教学创新和变革。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card">
+                    <img class="advantage-icon" src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="引领期">
+                    <div class="advantage-content">
+                        <h4 class="advantage-title">专业引领期（20年以上）</h4>
+                        <p>重点关注专业引领作用的发挥，对年轻教师的指导与培养，以及教育经验的总结与传承。在这一阶段，教师应成为学校教育教学的中坚力量，能够引领教育教学改革。</p>
+                    </div>
+                </div>
+                
+                <div class="image-container">
+                    <img src="https://img0.baidu.com/it/u=894599154,1361322006&fm=253&fmt=auto&app=138&f=PNG?w=846&h=500" alt="教师专业发展阶段">
+                </div>
+            </section>
+
+            <!-- 能力领域部分 -->
+            <section id="domains" class="section glass-card">
+                <h2>教师专业发展能力领域</h2>
+                <p>教师专业发展规划需要关注以下几个核心能力领域，全面提升教师的综合素质：</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="学科专业能力">
+                        <h4 class="feature-title">学科专业能力</h4>
+                        <p>包括学科知识的广度与深度、学科前沿发展趋势的把握、学科内容的结构化理解等方面的能力。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/clipboard-check.svg" alt="教学设计能力">
+                        <h4 class="feature-title">教学设计与实施能力</h4>
+                        <p>包括教学目标的设定、教学内容的选择与组织、教学策略的运用、课堂组织与管理等方面的能力。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/smile.svg" alt="师生关系">
+                        <h4 class="feature-title">师生关系建设能力</h4>
+                        <p>包括沟通交流、情感投入、激励引导、冲突处理等方面的能力，构建和谐融洽的师生关系。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/search.svg" alt="教育研究能力">
+                        <h4 class="feature-title">教育教学研究能力</h4>
+                        <p>包括问题识别、资料收集、数据分析、成果总结等方面的能力，提升教学的科学性与有效性。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="团队合作能力">
+                        <h4 class="feature-title">团队合作与领导力</h4>
+                        <p>包括协作共享、资源整合、团队建设、引领示范等方面的能力，促进集体智慧的发挥。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/refresh-cw.svg" alt="自我发展能力">
+                        <h4 class="feature-title">自我反思与发展能力</h4>
+                        <p>包括自我评估、反思改进、专业阅读、终身学习等方面的能力，持续提升专业水平。</p>
+                    </div>
+                </div>
+                
+                <div class="image-container">
+                    <img src="https://img0.baidu.com/it/u=2803714891,2974150525&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375" alt="教师专业能力领域">
+                </div>
+            </section>
+
+            <!-- 规划工具部分 -->
+            <section id="tools" class="section glass-card">
+                <h2>教师专业发展规划工具</h2>
+                <p>为帮助教师科学制定专业发展规划，我们提供以下规划工具：</p>
+                
+                <div class="advantage-card">
+                    <img class="advantage-icon" src="https://unpkg.com/lucide-static@latest/icons/clipboard.svg" alt="自诊断工具">
+                    <div class="advantage-content">
+                        <h4 class="advantage-title">专业能力自诊断工具</h4>
+                        <p>基于教师专业标准和能力指标体系，帮助教师全面评估自身专业能力现状，发现专业发展的优势与不足，为规划制定提供依据。</p>
+                        <a href="#" class="btn" style="margin-top: 10px;">开始诊断</a>
+                    </div>
+                </div>
+                
+                <div class="advantage-card">
+                    <img class="advantage-icon" src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="模板工具">
+                    <div class="advantage-content">
+                        <h4 class="advantage-title">发展规划模板工具</h4>
+                        <p>提供不同发展阶段的教师专业发展规划模板，包括目标设定、行动计划、资源支持、评价反馈等模块，帮助教师系统规划自身发展。</p>
+                        <a href="#" class="btn" style="margin-top: 10px;">获取模板</a>
+                    </div>
+                </div>
+                
+                <div class="advantage-card">
+                    <img class="advantage-icon" src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="行动计划工具">
+                    <div class="advantage-content">
+                        <h4 class="advantage-title">行动计划制定工具</h4>
+                        <p>帮助教师将发展目标转化为具体、可操作的行动计划，设定时间节点和成果标准，促进规划的落实与执行。</p>
+                        <a href="#" class="btn" style="margin-top: 10px;">制定计划</a>
+                    </div>
+                </div>
+                
+                <div class="advantage-card">
+                    <img class="advantage-icon" src="https://unpkg.com/lucide-static@latest/icons/chart-line.svg" alt="跟踪工具">
+                    <div class="advantage-content">
+                        <h4 class="advantage-title">成长记录与跟踪工具</h4>
+                        <p>提供专业成长记录模板和跟踪工具，帮助教师记录自身专业发展历程，积累成长证据，形成专业发展档案。</p>
+                        <a href="#" class="btn" style="margin-top: 10px;">记录成长</a>
+                    </div>
+                </div>
+                
+                <div class="image-container">
+                    <img src="https://pic1.zhimg.com/v2-670e51a63ed5e269f5824b40ff962ad4_r.jpg" alt="教师专业发展规划工具">
+                </div>
+            </section>
+
+            <!-- 评价机制部分 -->
+            <section id="evaluation" class="section glass-card">
+                <h2>教师专业发展评价机制</h2>
+                <p>科学的评价机制是促进教师专业发展的重要保障，我们建立了以下评价机制：</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="自评">
+                        <h4 class="feature-title">自我评价</h4>
+                        <p>教师基于专业标准和发展目标，对自身专业发展状况进行评估，形成自我反思报告，促进自我认识和改进。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="同行评价">
+                        <h4 class="feature-title">同行评价</h4>
+                        <p>通过同伴互评、教研组评价等形式，获取同行视角的专业反馈，促进专业对话和交流，形成互助共进的专业发展氛围。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="专家评价">
+                        <h4 class="feature-title">专家评价</h4>
+                        <p>由学科专家、教育专家等对教师的专业发展规划和实施情况进行评价，提供专业指导和建议，促进专业发展的科学性和有效性。</p>
+                    </div>
+                    <div class="feature-card">
+                        <img class="feature-icon" src="https://unpkg.com/lucide-static@latest/icons/file.svg" alt="档案评价">
+                        <h4 class="feature-title">成长档案评价</h4>
+                        <p>基于教师专业成长档案，对教师专业发展历程和成果进行综合评价，关注过程性评价和增值性评价，突出发展性评价导向。</p>
+                    </div>
+                </div>
+                
+                <h3>评价应用</h3>
+                <p>评价结果将用于以下方面：</p>
+                <ul style="margin-left: 20px; margin-bottom: 20px;">
+                    <li>教师个人专业发展规划的调整和改进</li>
+                    <li>学校教师培训和专业发展活动的设计</li>
+                    <li>教师专业发展资源的配置和支持</li>
+                    <li>教师专业发展激励机制的实施</li>
+                </ul>
+                
+                <div class="image-container">
+                    <img src="https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fimage109.360doc.com%2FDownloadImg%2F2024%2F04%2F1722%2F282531814_1_20240417105703148.png&refer=http%3A%2F%2Fimage109.360doc.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1752304271&t=65f3129ed6270183b3f8985d9a7cf5b8" alt="教师专业发展评价机制">
+                </div>
+                
+                <a href="advisor_fangan.html" class="btn" style="margin-top: 20px;">开始制定我的专业发展规划</a>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2024 教师专业发展评价系统 - TeachSeek. 保留所有权利。</p>
+        </footer>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数智化评价解决方案</title>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      /* background: url('https://img2.baidu.com/it/u=2777322612,3193252514&fm=253&fmt=auto&app=120&f=JPEG?w=875&h=500') no-repeat center center fixed; */
+      background: url('images/bg5.png') no-repeat center center fixed;
+
+      background-size: cover;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    /* 顶部导航栏样式 */
+    .navbar {
+      position: fixed;
+      top: 20px;
+      right: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 10px 20px;
+      width: 100%;
+      z-index: 1000;
+    }
+    
+    /* 登录按钮样式 */
+    .login-btn {
+      display: flex;
+      align-items: center;
+      background: rgba(35, 111, 217, 0.794);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    
+    .login-btn:hover {
+      background: rgba(82, 141, 237, 0.905);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .login-btn:hover span {
+      color: #020c1a;
+    }
+    
+    .login-btn:active {
+      transform: translateY(0);
+    }
+    
+    .login-btn img {
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+    }
+    
+    .login-btn span {
+      color: #fff;
+      font-weight: 500;
+    }
+    
+    /* 用户信息样式 */
+    .user-info {
+      display: none;
+      align-items: center;
+      background: rgba(117, 128, 208, 0.478);
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      position: relative;
+    }
+    
+    .user-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    .user-name {
+      color: #fff;
+      font-weight: 500;
+      margin-right: 8px;
+    }
+    
+    .dropdown-icon {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    /* 下拉菜单样式 */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 45px;
+      right: 0;
+      background: rgba(117, 128, 208, 0.706);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      min-width: 150px;
+      z-index: 1001;
+    }
+    
+
+    
+    .dropdown-menu.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+    
+    .dropdown-menu a {
+      display: block;
+      padding: 12px 16px;
+      color: #f9f5f5;
+      text-decoration: none;
+      transition: background 0.2s;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .dropdown-menu a:last-child {
+      border-bottom: none;
+    }
+    
+    .dropdown-menu a:hover {
+      background: rgba(209, 235, 147, 0.284);
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .glass-header {
+      margin-top: 40px;
+      margin-bottom: 32px;
+      padding: 24px 48px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.28);
+      text-align: center;
+    }
+    .glass-header h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #ebebfd;
+      margin: 0;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    
+    .entry-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  align-items: stretch;
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* 新增子元素样式 */
+.entry-row > * {
+  flex: 0 0 calc(33.333% - 32px * 2 / 3); /* 计算逻辑：每个元素占1/3宽度并扣除间隙 */
+  box-sizing: border-box;
+}
+
+    .entry-card {
+      flex: 0 1 calc(33.333% - 22px);
+      min-width: 240px;
+      max-width: none;
+      background: rgba(255, 255, 255, 0.246);
+      border-radius: 20px;
+      box-shadow: 0 6px 24px 0 rgba(31,38,135,0.12);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 2px dashed rgba(120,120,120,0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 18px 28px 18px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: visible;
+      margin-bottom: 32px;
+    }
+    .entry-card:hover {
+      box-shadow: 0 10px 32px 0 rgba(31,38,135,0.22);
+      transform: translateY(-6px) scale(1.03);
+      border-color: #b5b5b5;
+    }
+    .entry-icon {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 2px 6px rgba(219, 223, 229, 0.441));
+      
+    }
+
+    
+    .entry-title {
+      font-size: 1.23rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .entry-desc {
+      font-size: 1rem;
+      color: #dad5d5;
+      margin-bottom: 24px;
+      text-align: center;
+      min-height: 40px;
+    }
+    .entry-btn {
+      background: linear-gradient(90deg, #6ec1e4 0%, #bfe9ff 100%);
+      color: #222;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 34px;
+      font-size: 1rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+    }
+    .entry-btn:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+    }
+
+
+    entry-btn {
+      background: linear-gradient(90deg, #6ec1e4 0%, #bfe9ff 100%);
+      color: #222;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 34px;
+      font-size: 1rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+    }
+    .entry-btn:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+    }
+    
+    @media (max-width: 900px) {
+      .entry-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: center;
+      }
+      .entry-card {
+        flex: 0 1 calc(50% - 12px);
+        max-width: none;
+      }
+    }
+    @media (max-width: 600px) {
+      .entry-card {
+        flex: 0 1 100%;
+      }
+    }
+    /* 修改滚动条样式而不是禁用 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <!-- 添加登录导航栏 -->
+  <div class="navbar">
+    <div class="login-btn" id="loginBtn">
+      <img src="images/user2.svg" alt="登录">
+      <span>登录</span>
+    </div>
+    
+    <div class="user-info" id="userInfo">
+      <img src="https://img1.baidu.com/it/u=3177203332,1299138918&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500" alt="用户头像" class="user-avatar">
+      <span class="user-name">李明老师</span>
+      <img src="images/chevron-down.svg" alt="下拉菜单" class="dropdown-icon" id="dropdownIcon">
+      
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="MYSPACE/MYSPACE/index.html">修改个人资料</a>
+        <a href="MYSPACE/MYSPACE/index.html">我的评价报告</a>
+        <a href="#" id="logoutBtn">退出</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="glass-header">
+    <!-- <img src="images/teachseek.logo2.png" class="logo" alt="TeachSeek Logo"> -->
+    <a href="../TeachSeek_WEB/build/index.html">
+      <img src="images/logo_teachseek2.png" class="logo" alt="TeachSeek Logo">
+    </a>
+    <div class="subtitle">—— 小沃评测助手，赋能学校数智化专业发展</div>
+  </div>
+  
+  <style>
+  .glass-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-center; /* 保持容器居中对齐 */
+    gap: 10px;
+    padding: 22px 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 8px;
+  }
+  
+  .logo {
+    height: 52px;
+    width: auto;
+    margin-bottom: 0px;
+    margin-top: 0px;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.5px;
+    font-weight: 300;
+    line-height: 1.4;
+    width: 100%; /* 确保文字容器占满宽度 */
+    text-align: center; /* 修改为居中对齐 */
+  }
+  </style>
+  
+  
+  <div class="entry-row">
+  
+
+      <!-- 数字素养评价 -->
+      <div class="entry-card">
+        <img class="entry-icon" src="images/Indicator.svg" alt="学生能力图标" />
+        <div class="entry-title">教师数字素养测评</div> 
+        <div class="entry-desc">赋能教师数字素养提升的专业引擎</div>
+        <div style="display: flex; justify-content: center; gap: 10px;">
+          <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('03shuzi/index3-shuzisuyang_info.html', '_blank')">了解方案</button>
+          <button class="entry-btn" onclick="window.open('03shuzi/index3-shuzisuyang.html', '_blank')">开始使用</button>
+        </div>
+      </div>
+
+        <!-- 学生发展能力指导 -->
+        <div class="entry-card">
+          <img class="entry-icon" src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="学生发展能力指导图标" />
+          <div class="entry-title">学生发展规划（高中）</div> 
+          <div class="entry-desc">助力高中学生发展能力提升的数智系统</div>
+          <div style="display: flex; justify-content: center; gap: 10px;">
+            <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('05student/index1-student_info.html', '_blank')">了解方案</button>
+            <button class="entry-btn" onclick="window.open('05student/index1-student.html', '_blank')">开始使用</button>
+          </div>
+        </div>
+        
+
+    <!-- AI课堂观察 -->
+    <div class="entry-card">
+      <img class="entry-icon" src="https://unpkg.com/lucide-static@latest/icons/sparkles.svg" alt="AI课堂图标" />
+      <div class="entry-title">AI课堂教学观察</div>
+      <div class="entry-desc">智能驱动教学质量提升的创新工具</div>
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('02teach/02teachAI_info.html', '_blank')">了解方案</button>
+        <button class="entry-btn" onclick="window.open('02teach/02teachAI_index.html', '_blank')">开始使用</button>
+      </div>
+      
+      <!-- <button class="entry-btn" onclick="location.href='02teach/index2-ketang.html'">进入</button> -->
+    </div>
+
+
+
+      <!-- 综合素养学情评价 -->
+      <div class="entry-card">
+        <span style="position:relative;display:inline-block;width:54px;height:54px;">
+          <img class="entry-icon" src="https://unpkg.com/lucide-static@latest/icons/graduation-cap.svg" alt="学生综合素养图标" style="height: 54px;">
+          <!-- <img src="images/bar-chart-6.svg" alt="数据分析" style="position:absolute;right:4px;bottom:4px;width:13px;height:13px;z-index:2;background:rgba(246, 242, 242, 0.301);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,0.08);" /> -->
+        </span>
+        <div class="entry-title"><br>核心素养发展评价</div>
+        <div class="entry-desc">数据驱动全面发展评估的智能中枢</div>
+        <div style="display: flex; justify-content: center; gap: 10px;">
+          <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('07AceXueyejiance/07Ace_info.html', '_blank')">了解方案</button>
+          <button class="entry-btn" onclick="window.open('07AceXueyejiance/07Ace_index.html', '_blank')">开始使用</button>
+        </div>
+        
+        <!-- <button class="entry-btn" onclick="location.href='02teach/index2-ketang.html'">进入</button> -->
+      </div>
+
+
+    
+     <!-- 学生发展能力指导 学生发展能力指导-旧 -->
+    <!-- <div class="entry-card">
+      <img class="entry-icon" src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="学生能力图标" />
+      <div class="entry-title">学生发展能力指导</div>
+      <div class="entry-desc">关注学生核心素养，促进全面成长。</div>
+      <button class="entry-btn" onclick="location.href='index1-student.html'">进入</button>
+    </div>
+     -->
+      
+   
+
+       <!-- 智慧作业 -->
+       <!-- <div class="entry-card">
+        <img class="entry-icon" src="images/zuoye.svg" alt="智慧作业图标" />
+        <div class="entry-title">智慧作业</div>
+        <div class="entry-desc">数据驱动教学，数智化作业学情分析，构建完整智能学情画像，精准定位学生需求，优化教学方法和评估方式。</div>
+        
+        <div style="display: flex; justify-content: center; gap: 10px;">
+          <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('05student/index1-student_info.html', '_blank')">了解方案</button>
+          <button class="entry-btn" onclick="window.open('06zuoye/index6-zuoye.html', '_blank')">开始使用</button>
+        </div>
+        </div>
+       -->
+     
+      
+
+    <!-- 高中升学规划评价
+    <div class="entry-card"> 
+      <img class="entry-icon" src="images/Indicator.svg" alt="学生能力图标" />
+      <div class="entry-title">高中升学规划评价</div>
+      <div class="entry-desc">多元升学规划，打破信息壁垒，定制升学路径培优与评价指引。</div>
+      <button class="entry-btn" onclick="location.href='index1-student.html'">进入</button>
+    </div> -->
+
+    <!-- 小沃AI助手 -->
+    <!-- <div class="entry-card">
+      <img class="entry-icon" src="images/AI003.svg" alt="优师AI图标" />
+      <div class="entry-title">小沃AI助手</div>
+      <div class="entry-desc">小沃AI助手，自研大模型为教育赋能，为教师提供全方面的一站式AI数智化应用。</div>
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <button class="entry-btn" onclick="window.open('0327A-youshiAI/index.html', '_blank')">查看说明</button>
+        <button class="entry-btn" onclick="window.open('index-AI.html', '_blank')">开始使用</button>
+      </div>
+    </div> -->
+    
+
+
+    
+
+      <!-- 专业发展规划 -->
+      <!-- <div class="entry-card">
+        <img class="entry-icon" src="https://unpkg.com/lucide-static@latest/icons/compass.svg" alt="专业发展规划图标" />
+        <div class="entry-title">教师专业发展规划</div>
+        <div class="entry-desc">科学规划成长路径，助力教师专业发展。</div>
+        <div style="display: flex; justify-content: center; gap: 10px;">
+          <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('01planning/index1-planning_info.html', '_blank')">了解方案</button>
+          <button class="entry-btn" onclick="window.open('01planning/index1-planning.html', '_blank')">开始使用</button>
+        </div>
+      </div> -->
+
+
+  <script>
+    // 登录功能
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginBtn = document.getElementById('loginBtn');
+      const userInfo = document.getElementById('userInfo');
+      const dropdownIcon = document.getElementById('dropdownIcon');
+      const dropdownMenu = document.getElementById('dropdownMenu');
+      const logoutBtn = document.getElementById('logoutBtn');
+      
+      // 点击登录按钮
+      loginBtn.addEventListener('click', function() {
+        loginBtn.style.display = 'none';
+        userInfo.style.display = 'flex';
+      });
+      
+      // 点击下拉图标
+      dropdownIcon.addEventListener('click', function() {
+        dropdownMenu.classList.toggle('show');
+        dropdownIcon.style.transform = dropdownMenu.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0)';
+      });
+      
+      // 点击退出
+      logoutBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        userInfo.style.display = 'none';
+        loginBtn.style.display = 'flex';
+        dropdownMenu.classList.remove('show');
+        dropdownIcon.style.transform = 'rotate(0)';
+      });
+      
+      // 点击页面其他区域关闭下拉菜单
+      document.addEventListener('click', function(e) {
+        if (!userInfo.contains(e.target)) {
+          dropdownMenu.classList.remove('show');
+          dropdownIcon.style.transform = 'rotate(0)';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

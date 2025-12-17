@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教师数字素养发展报告 - XX市XX学校</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#6B7280',
+            success: '#36D399',
+            warning: '#FBBD23',
+            danger: '#F87272',
+            purple: '#9333EA',
+            orange: '#F97316',
+            green: '#10B981',
+            light: '#F9FAFB',
+            dark: '#1F2937'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style>
+    * {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    
+    /* 玻璃拟态效果 */
+    .glass {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+    
+    /* 模块分隔线 */
+    .module-divider {
+      border: 2px dashed rgba(255, 255, 255, 0.3);
+      margin: 2rem 0;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* 动画效果 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+    
+    .pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    /* 卡片悬停效果 */
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .module-container {
+        flex-direction: column;
+      }
+      
+      .chart-container {
+        width: 100% !important;
+        height: 300px !important;
+      }
+    }
+    
+    /* 滚动条样式 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+  <div class="max-w-7xl mx-auto space-y-8">
+    
+    <!-- 模块1：报告封面/头部 -->
+    <section class="rounded-3xl p-4 md:p-6 fade-in-up" style="background: transparent;">
+      <div class="flex items-center gap-6">
+        <div class="flex-shrink-0">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=200&h=120&fit=crop" 
+               alt="学校" 
+               class="w-[350px] h-[180px] rounded-lg object-cover border-2 border-white shadow-lg"
+               onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2260%22%3E%3Crect fill=%22%23165DFF%22 width=%22100%22 height=%2260%22/%3E%3Ctext fill=%22white%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2220%22%3E学校%3C/text%3E%3C/svg%3E'">
+        </div>
+        <div class="flex-1 text-left">
+          <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">XX市XX学校</h1>
+          <h2 class="text-2xl md:text-3xl font-semibold text-white mb-3">教师数字素养发展报告-学校版</h2>
+          <div class="flex items-center space-x-2 text-white/90">
+            <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="日期" class="w-4 h-4" onerror="this.style.display='none'">
+            <span class="text-base">2025年11月</span>
+          </div>
+          <p class="text-white/80 mt-2 text-sm">教育部教育信息化战略研究基地（华中）</p>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块2：报告综述 -->
+    <section class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="报告" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        报告综述
+      </h2>
+      <div class="space-y-4 text-gray-700 leading-relaxed">
+        <p>新一轮科技革命推动经济社会数字化转型，教育作为国之大计、党之大计，正面临深刻变革。2025年1月，中共中央国务院印发《教育强国建设规划纲要（2024－2035年）》，同年4月教育部等九部门联合印发《关于加快推进教育数字化的意见》，明确了国家教育数字化战略行动的发展方向。</p>
+        <p><strong>教师数字素养</strong>是指教师适当利用数字技术获取、加工、使用、管理以及评价数字信息和资源，发现、分析和解决教育教学问题，优化、创新和变革教育教学活动而具有的意识、能力和责任。</p>
+        <p>本次评测内容包括<strong>数字化意识、数字技术知识与技能、数字化应用、数字社会责任、专业发展</strong>五个维度，共计三十三个指标。</p>
+       
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块3：测评说明 -->
+    <section class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-list.svg" alt="测评" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        测评说明
+      </h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card-hover glass-card rounded-xl p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">指标体系</h3>
+          <p class="text-gray-600 text-sm">本测评指标体系依据《教师数字素养》教育行业标准设计。《教师数字素养》（JY/T 0646—2022）是由中华人民共和国教育部于 2022 年 11 月 30 日发布实施、国内首个关于数字时代教师发展的标准，明确了教师数字素养内涵和核心内容，包括数字化意识、数字技术知识与技能、数字化应用、数字社会责任和专业发展 5 个一级维度、13 个二级维度，以及 33 个三级维度。</p>
+        </div>
+        <div class="card-hover glass-card rounded-xl p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">测评问卷</h3>
+          <p class="text-gray-600 text-sm">该问卷分为基础信息题和专业测试题两部分。基础信息题用于了解教师的性别、年龄、学历等基本信息；专业测试题共有 37 题，包括单选题、多选题、量表题，
+            用于评测教师在数字化意识、数字技术知识与技能、数字化应用、数字社会责任和专业发展五个维度的水平。</p>
+        </div>
+        <div class="card-hover glass-card rounded-xl p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">测算方法</h3>
+          <p class="text-gray-600 text-sm">针对测评数据，采用主客观组合赋权法测算指标权重，采用线性加权法测算教师数字素养得分（满分100分）。TDL 表示教师数字素养发展得分（满分为 100 分），n 为教师数字素养的一级指标个数，m 为教师数字素养第 i 个一级指标的二级指标个数，k 为教师数字素养第 i 个一级指标第 j 个二级指标的三级指标个数。中，三级维度题目回答正确的（即 100 分），标记为表现优秀，其他情况则为表现较差，即教师不具备该维度的相应要求。</p>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块4：调研对象基本情况 -->
+    <section class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="调研对象" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        调研对象基本情况
+      </h2>
+      
+      <!-- 总人数卡片 -->
+      <div class="glass-card rounded-xl p-6 mb-8 text-center card-hover">
+        <div class="text-5xl font-bold text-primary mb-2">418</div>
+        <div class="text-gray-600">参与测评教师总数</div>
+      </div>
+      
+      <!-- 分布图表 -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 性别分布 -->
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">性别分布</h3>
+          <canvas id="genderChart" class="chart-container" style="width: 100%; height: 250px;"></canvas>
+        </div>
+        
+        <!-- 年龄分布 -->
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">年龄分布</h3>
+          <canvas id="ageChart" class="chart-container" style="width: 100%; height: 250px;"></canvas>
+        </div>
+        
+        <!-- 学科分布 -->
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">学科分布</h3>
+          <canvas id="subjectChart" class="chart-container" style="width: 100%; height: 250px;"></canvas>
+        </div>
+        
+        <!-- 专业类型分布 -->
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">专业类型分布</h3>
+          <canvas id="majorChart" class="chart-container" style="width: 100%; height: 250px;"></canvas>
+        </div>
+        
+        <!-- 学历分布 -->
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">学历分布</h3>
+          <canvas id="educationChart" class="chart-container" style="width: 100%; height: 250px;"></canvas>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块5：整体情况概览 -->
+    <section class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" alt="整体情况" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        教师数字素养整体情况
+      </h2>
+      
+      <!-- 整体得分展示 -->
+      <div class="grid md:grid-cols-2 gap-8 mb-8">
+        <div class="glass-card rounded-xl p-8 text-center card-hover">
+          <div class="text-6xl font-bold text-primary mb-4">61.05</div>
+          <div class="text-xl text-gray-600 mb-2">整体得分</div>
+          <div class="text-sm text-gray-500">满分100分</div>
+          <div class="mt-4">
+            <div class="w-full bg-gray-200 rounded-full h-4">
+              <div class="bg-primary h-4 rounded-full" style="width: 61.05%"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 五大维度雷达图 -->
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">五大维度雷达图</h3>
+          <canvas id="radarChart" class="chart-container" style="width: 100%; height: 300px;"></canvas>
+        </div>
+      </div>
+      
+      <!-- 五大维度得分卡片 -->
+      <div class="grid md:grid-cols-5 gap-4">
+        <div class="glass-card rounded-xl p-6 text-center card-hover">
+          <div class="text-3xl font-bold text-primary mb-2">66.10</div>
+          <div class="text-sm text-gray-600 mb-2">数字化意识</div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-primary h-2 rounded-full" style="width: 66.1%"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-6 text-center card-hover">
+          <div class="text-3xl font-bold text-orange mb-2">53.16</div>
+          <div class="text-sm text-gray-600 mb-2">数字技术知识与技能</div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-orange h-2 rounded-full" style="width: 53.16%"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-6 text-center card-hover">
+          <div class="text-3xl font-bold text-green mb-2">60.06</div>
+          <div class="text-sm text-gray-600 mb-2">数字化应用</div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-green h-2 rounded-full" style="width: 60.06%"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-6 text-center card-hover">
+          <div class="text-3xl font-bold text-purple mb-2">76.87</div>
+          <div class="text-sm text-gray-600 mb-2">数字社会责任</div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-purple h-2 rounded-full" style="width: 76.87%"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-6 text-center card-hover">
+          <div class="text-3xl font-bold text-warning mb-2">51.60</div>
+          <div class="text-sm text-gray-600 mb-2">专业发展</div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-warning h-2 rounded-full" style="width: 51.6%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块6：各维度详细分析 -->
+    <section class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/bar-chart-2.svg" alt="详细分析" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        各维度详细表现情况
+      </h2>
+      
+      <!-- 维度1：数字化意识 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">数字化意识 (66.10分)</h3>
+        <div class="grid md:grid-cols-3 gap-4 mb-4">
+          <div class="text-center p-4 bg-blue-50 rounded-lg">
+            <div class="text-2xl font-bold text-primary">61.36</div>
+            <div class="text-sm text-gray-600">数字化认识</div>
+          </div>
+          <div class="text-center p-4 bg-green-50 rounded-lg">
+            <div class="text-2xl font-bold text-green">71.58</div>
+            <div class="text-sm text-gray-600">数字化意愿</div>
+          </div>
+          <div class="text-center p-4 bg-purple-50 rounded-lg">
+            <div class="text-2xl font-bold text-purple">62.56</div>
+            <div class="text-sm text-gray-600">数字化意志</div>
+          </div>
+        </div>
+        <canvas id="dimension1Chart" class="chart-container" style="width: 100%; height: 200px;"></canvas>
+      </div>
+      
+      <!-- 维度2：数字技术知识与技能 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">数字技术知识与技能 (53.16分)</h3>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+          <div class="text-center p-4 bg-orange-50 rounded-lg">
+            <div class="text-2xl font-bold text-orange">40.67</div>
+            <div class="text-sm text-gray-600">数字技术知识</div>
+          </div>
+          <div class="text-center p-4 bg-yellow-50 rounded-lg">
+            <div class="text-2xl font-bold text-warning">58.52</div>
+            <div class="text-sm text-gray-600">数字技术技能</div>
+          </div>
+        </div>
+        <canvas id="dimension2Chart" class="chart-container" style="width: 100%; height: 200px;"></canvas>
+      </div>
+      
+      <!-- 维度3：数字化应用 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">数字化应用 (60.06分)</h3>
+        <div class="grid md:grid-cols-4 gap-4 mb-4">
+          <div class="text-center p-4 bg-green-50 rounded-lg">
+            <div class="text-2xl font-bold text-green">56.55</div>
+            <div class="text-sm text-gray-600">数字化教学设计</div>
+          </div>
+          <div class="text-center p-4 bg-blue-50 rounded-lg">
+            <div class="text-2xl font-bold text-primary">64.09</div>
+            <div class="text-sm text-gray-600">数字化教学实施</div>
+          </div>
+          <div class="text-center p-4 bg-purple-50 rounded-lg">
+            <div class="text-2xl font-bold text-purple">56.10</div>
+            <div class="text-sm text-gray-600">数字化学业评价</div>
+          </div>
+          <div class="text-center p-4 bg-pink-50 rounded-lg">
+            <div class="text-2xl font-bold text-pink-500">63.76</div>
+            <div class="text-sm text-gray-600">数字化协同育人</div>
+          </div>
+        </div>
+        <canvas id="dimension3Chart" class="chart-container" style="width: 100%; height: 200px;"></canvas>
+      </div>
+      
+      <!-- 维度4：数字社会责任 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">数字社会责任 (76.87分)</h3>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+          <div class="text-center p-4 bg-purple-50 rounded-lg">
+            <div class="text-2xl font-bold text-purple">80.94</div>
+            <div class="text-sm text-gray-600">法治道德规范</div>
+          </div>
+          <div class="text-center p-4 bg-indigo-50 rounded-lg">
+            <div class="text-2xl font-bold text-indigo-600">73.54</div>
+            <div class="text-sm text-gray-600">数字安全保护</div>
+          </div>
+        </div>
+        <canvas id="dimension4Chart" class="chart-container" style="width: 100%; height: 200px;"></canvas>
+      </div>
+      
+      <!-- 维度5：专业发展 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">专业发展 (51.60分)</h3>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+          <div class="text-center p-4 bg-yellow-50 rounded-lg">
+            <div class="text-2xl font-bold text-warning">53.15</div>
+            <div class="text-sm text-gray-600">数字化学习与研修</div>
+          </div>
+          <div class="text-center p-4 bg-orange-50 rounded-lg">
+            <div class="text-2xl font-bold text-orange">49.46</div>
+            <div class="text-sm text-gray-600">数字化教学研究与创新</div>
+          </div>
+        </div>
+        <canvas id="dimension5Chart" class="chart-container" style="width: 100%; height: 200px;"></canvas>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块7：对比分析 -->
+    <section class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/git-compare.svg" alt="对比分析" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        对比分析
+      </h2>
+      
+      <!-- 性别对比 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">不同性别教师对比</h3>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+          <div class="text-center p-4 bg-pink-50 rounded-lg">
+            <div class="text-3xl font-bold text-pink-500 mb-2">62.39</div>
+            <div class="text-sm text-gray-600">女教师整体得分</div>
+          </div>
+          <div class="text-center p-4 bg-blue-50 rounded-lg">
+            <div class="text-3xl font-bold text-primary mb-2">57.86</div>
+            <div class="text-sm text-gray-600">男教师整体得分</div>
+          </div>
+        </div>
+        <canvas id="genderCompareChart" class="chart-container" style="width: 100%; height: 300px;"></canvas>
+      </div>
+      
+      <!-- 年龄对比 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">不同年龄教师对比</h3>
+        <canvas id="ageCompareChart" class="chart-container" style="width: 100%; height: 300px;"></canvas>
+      </div>
+      
+      <!-- 学科对比 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">不同学科教师对比</h3>
+        <canvas id="subjectCompareChart" class="chart-container" style="width: 100%; height: 300px;"></canvas>
+      </div>
+      
+      <!-- 专业类型对比 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">不同专业类型教师对比</h3>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+          <div class="text-center p-4 bg-green-50 rounded-lg">
+            <div class="text-3xl font-bold text-green mb-2">63.40</div>
+            <div class="text-sm text-gray-600">非师范类教师</div>
+          </div>
+          <div class="text-center p-4 bg-blue-50 rounded-lg">
+            <div class="text-3xl font-bold text-primary mb-2">59.97</div>
+            <div class="text-sm text-gray-600">师范类教师</div>
+          </div>
+        </div>
+        <canvas id="majorCompareChart" class="chart-container" style="width: 100%; height: 300px;"></canvas>
+      </div>
+      
+      <!-- 学历对比 -->
+      <div class="mb-8 glass-card rounded-xl p-6 card-hover">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">不同学历教师对比</h3>
+        <canvas id="educationCompareChart" class="chart-container" style="width: 100%; height: 300px;"></canvas>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块8：总结与建议 -->
+    <section class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/lightbulb.svg" alt="总结建议" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        总结与建议
+      </h2>
+      
+      <!-- 现状分析 -->
+      <div class="glass-card rounded-xl p-6 mb-8 card-hover">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">现状分析</h3>
+        <div class="space-y-3 text-gray-700">
+          <p>南京市金陵河西学校教师数字素养发展水平得分为<strong class="text-primary">61.05分</strong>，整体发展情况良好。</p>
+          <p>从五大评估维度来看：</p>
+          <ul class="list-disc list-inside space-y-2 ml-4">
+            <li>教师在<strong>数字社会责任维度</strong>和<strong>数字化意识维度</strong>表现相对较好</li>
+            <li>在<strong>数字技术知识与技能维度</strong>、<strong>专业发展维度</strong>以及<strong>数字化应用维度</strong>还存在一定提升空间</li>
+            <li>81.34%的教师开展教育数字化实践、探索、创新的能动性较强</li>
+            <li>仅有6.94%的教师能够开展数字化教学研究，15.07%的教师能够利用数字技术资源支持教学反思与改进</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- 提升建议 -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg mr-3">1</div>
+            <h3 class="text-xl font-semibold text-gray-800">增强数字化教学意识与转型信心</h3>
+          </div>
+          <p class="text-gray-600 text-sm">主动适应教育发展新要求，深刻认识数字技术是推动教育理念更新与教学模式变革的核心驱动力。</p>
+        </div>
+        
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-green text-white flex items-center justify-center font-bold text-lg mr-3">2</div>
+            <h3 class="text-xl font-semibold text-gray-800">系统提升数字技术知识与技能</h3>
+          </div>
+          <p class="text-gray-600 text-sm">夯实融合教学专业基础，深入理解数字技术的基本概念、工作原理及其教育应用逻辑。</p>
+        </div>
+        
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-purple text-white flex items-center justify-center font-bold text-lg mr-3">3</div>
+            <h3 class="text-xl font-semibold text-gray-800">强化数字伦理与安全意识</h3>
+          </div>
+          <p class="text-gray-600 text-sm">规范数字化教学行为，系统学习并严格遵守网络安全、数据保护与知识产权等相关法律法规。</p>
+        </div>
+        
+        <div class="glass-card rounded-xl p-6 card-hover">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-warning text-white flex items-center justify-center font-bold text-lg mr-3">4</div>
+            <h3 class="text-xl font-semibold text-gray-800">积极参与数字化研修与研究</h3>
+          </div>
+          <p class="text-gray-600 text-sm">实现专业能力的持续进化，主动利用国家中小学智慧教育平台等资源进行知识更新与能力拓展。</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer class="text-center text-white text-sm py-4">
+      <p>© 2025 教育部教育信息化战略研究基地（华中） | 南京市金陵河西学校</p>
+    </footer>
+  </div>
+  
+  <script>
+    // 图表配置
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+    Chart.defaults.color = '#6B7280';
+    
+    // 性别分布饼图
+    const genderCtx = document.getElementById('genderChart').getContext('2d');
+    new Chart(genderCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['女教师', '男教师'],
+        datasets: [{
+          data: [294, 124],
+          backgroundColor: ['#EC4899', '#3B82F6'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const label = context.label || '';
+                const value = context.parsed || 0;
+                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                const percentage = ((value / total) * 100).toFixed(2);
+                return `${label}: ${value}人 (${percentage}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+    
+    // 年龄分布柱状图
+    const ageCtx = document.getElementById('ageChart').getContext('2d');
+    new Chart(ageCtx, {
+      type: 'bar',
+      data: {
+        labels: ['25岁及以下', '26-35岁', '36-45岁', '46-55岁', '56岁及以上'],
+        datasets: [{
+          label: '人数',
+          data: [9, 158, 143, 72, 36],
+          backgroundColor: '#165DFF',
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+    
+    // 学科分布饼图
+    const subjectCtx = document.getElementById('subjectChart').getContext('2d');
+    new Chart(subjectCtx, {
+      type: 'pie',
+      data: {
+        labels: ['语文', '数学', '英语', '文科综合', '理科综合', '艺体', '其他'],
+        datasets: [{
+          data: [97, 83, 73, 28, 67, 62, 8],
+          backgroundColor: [
+            '#165DFF', '#10B981', '#F97316', '#9333EA', '#FBBD23', '#F87272', '#6B7280'
+          ],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+    
+    // 专业类型分布饼图
+    const majorCtx = document.getElementById('majorChart').getContext('2d');
+    new Chart(majorCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['师范类', '非师范类'],
+        datasets: [{
+          data: [287, 131],
+          backgroundColor: ['#10B981', '#165DFF'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+    
+    // 学历分布饼图
+    const educationCtx = document.getElementById('educationChart').getContext('2d');
+    new Chart(educationCtx, {
+      type: 'pie',
+      data: {
+        labels: ['大专', '本科', '研究生'],
+        datasets: [{
+          data: [4, 270, 144],
+          backgroundColor: ['#6B7280', '#165DFF', '#9333EA'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+    
+    // 五大维度雷达图
+    const radarCtx = document.getElementById('radarChart').getContext('2d');
+    new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: ['数字化意识', '数字技术知识与技能', '数字化应用', '数字社会责任', '专业发展'],
+        datasets: [{
+          label: '得分',
+          data: [66.10, 53.16, 60.06, 76.87, 51.60],
+          backgroundColor: 'rgba(22, 93, 255, 0.2)',
+          borderColor: '#165DFF',
+          borderWidth: 2,
+          pointBackgroundColor: '#165DFF',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: '#165DFF'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { stepSize: 20 }
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+    
+    // 维度1图表
+    const dim1Ctx = document.getElementById('dimension1Chart').getContext('2d');
+    new Chart(dim1Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化认识', '数字化意愿', '数字化意志'],
+        datasets: [{
+          label: '得分',
+          data: [61.36, 71.58, 62.56],
+          backgroundColor: ['#165DFF', '#10B981', '#9333EA'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 维度2图表
+    const dim2Ctx = document.getElementById('dimension2Chart').getContext('2d');
+    new Chart(dim2Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['数字技术知识', '数字技术技能'],
+        datasets: [{
+          label: '得分',
+          data: [40.67, 58.52],
+          backgroundColor: ['#F97316', '#FBBD23'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 维度3图表
+    const dim3Ctx = document.getElementById('dimension3Chart').getContext('2d');
+    new Chart(dim3Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化教学设计', '数字化教学实施', '数字化学业评价', '数字化协同育人'],
+        datasets: [{
+          label: '得分',
+          data: [56.55, 64.09, 56.10, 63.76],
+          backgroundColor: ['#10B981', '#165DFF', '#9333EA', '#EC4899'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 维度4图表
+    const dim4Ctx = document.getElementById('dimension4Chart').getContext('2d');
+    new Chart(dim4Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['法治道德规范', '数字安全保护'],
+        datasets: [{
+          label: '得分',
+          data: [80.94, 73.54],
+          backgroundColor: ['#9333EA', '#6366F1'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 维度5图表
+    const dim5Ctx = document.getElementById('dimension5Chart').getContext('2d');
+    new Chart(dim5Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化学习与研修', '数字化教学研究与创新'],
+        datasets: [{
+          label: '得分',
+          data: [53.15, 49.46],
+          backgroundColor: ['#FBBD23', '#F97316'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 性别对比图表
+    const genderCompareCtx = document.getElementById('genderCompareChart').getContext('2d');
+    new Chart(genderCompareCtx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化意识', '数字技术知识与技能', '数字化应用', '数字社会责任', '专业发展'],
+        datasets: [
+          {
+            label: '女教师',
+            data: [67.52, 55.97, 60.94, 79.32, 50.93],
+            backgroundColor: '#EC4899'
+          },
+          {
+            label: '男教师',
+            data: [62.74, 46.52, 57.95, 71.07, 53.18],
+            backgroundColor: '#3B82F6'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 年龄对比图表
+    const ageCompareCtx = document.getElementById('ageCompareChart').getContext('2d');
+    new Chart(ageCompareCtx, {
+      type: 'line',
+      data: {
+        labels: ['25岁及以下', '26-35岁', '36-45岁', '46-55岁', '56岁及以上'],
+        datasets: [{
+          label: '整体得分',
+          data: [62.65, 64.84, 58.20, 61.31, 54.74],
+          borderColor: '#165DFF',
+          backgroundColor: 'rgba(22, 93, 255, 0.1)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 学科对比图表
+    const subjectCompareCtx = document.getElementById('subjectCompareChart').getContext('2d');
+    new Chart(subjectCompareCtx, {
+      type: 'bar',
+      data: {
+        labels: ['语文', '数学', '英语', '文科综合', '理科综合', '艺体', '其他'],
+        datasets: [{
+          label: '整体得分',
+          data: [58.52, 59.78, 60.55, 61.12, 65.46, 60.31, 77.72],
+          backgroundColor: [
+            '#165DFF', '#10B981', '#F97316', '#9333EA', '#FBBD23', '#F87272', '#6B7280'
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 专业类型对比图表
+    const majorCompareCtx = document.getElementById('majorCompareChart').getContext('2d');
+    new Chart(majorCompareCtx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化意识', '数字技术知识与技能', '数字化应用', '数字社会责任', '专业发展'],
+        datasets: [
+          {
+            label: '师范类',
+            data: [64.37, 52.12, 59.31, 74.89, 51.45],
+            backgroundColor: '#165DFF'
+          },
+          {
+            label: '非师范类',
+            data: [69.90, 55.44, 61.68, 81.21, 51.93],
+            backgroundColor: '#10B981'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 学历对比图表
+    const educationCompareCtx = document.getElementById('educationCompareChart').getContext('2d');
+    new Chart(educationCompareCtx, {
+      type: 'bar',
+      data: {
+        labels: ['大专', '本科', '研究生'],
+        datasets: [{
+          label: '整体得分',
+          data: [53.91, 59.68, 63.81],
+          backgroundColor: ['#6B7280', '#165DFF', '#9333EA'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

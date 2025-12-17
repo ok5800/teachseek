@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>名师专家智能体 · 首页</title>
+	<meta name="description" content="按地区/学科/主题筛选名师专家智能体，进入工作室空间，开展教-研-训一体化实践。">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+	<link href="agent.css" rel="stylesheet">
+</head>
+<body>
+	<header class="container py-4">
+		<div class="card-glass p-4">
+			<div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+				<div>
+					<h1 class="hero-title mb-1">名师专家智能体集群</h1>
+					<p class="hero-sub mb-0">以专家引领构建“教-研-训”闭环，服务区域与学校的高质量教学。</p>
+				</div>
+				<div class="d-flex gap-2">
+					<a class="btn btn-glass btn-sm" href="readme1.md" target="_blank" rel="noopener">产品说明</a>
+					<a class="btn btn-primary btn-sm" href="Agent_ZXM.html">示例工作室</a>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main class="container pb-5">
+		<div class="module-row mb-3">
+			<section class="module-box card-glass">
+				<h2 class="fs-6 mb-3">条件筛选</h2>
+				<div class="filter-bar d-flex flex-wrap">
+					<select id="f-region" class="form-select form-select-sm filter-select" aria-label="地区筛选">
+						<option value="">全部地区</option>
+						<option>北京市</option>
+						<option>上海市</option>
+						<option>浙江省</option>
+						<option>江苏省</option>
+					</select>
+					<select id="f-subject" class="form-select form-select-sm filter-select" aria-label="学科筛选">
+						<option value="">全部学科</option>
+						<option>语文</option>
+						<option>数学</option>
+						<option>英语</option>
+						<option>科学</option>
+					</select>
+					<select id="f-topic" class="form-select form-select-sm filter-select" aria-label="主题筛选">
+						<option value="">全部主题</option>
+						<option>新课标</option>
+						<option>分层教学</option>
+						<option>项目化学习</option>
+						<option>课堂观察</option>
+					</select>
+					<input id="f-key" class="form-control form-control-sm filter-input" placeholder="搜索专家/工作室/关键词" aria-label="关键词搜索">
+					<button id="btn-clear" class="btn btn-outline-light btn-sm">清空</button>
+				</div>
+				<div class="mt-2 small text-muted-2">结果：<span id="result-count">0</span> 个智能体</div>
+			</section>
+			<section class="module-box card-glass">
+				<h2 class="fs-6 mb-3">聚焦推荐</h2>
+				<div class="d-flex align-items-center gap-3">
+					<img class="avatar" src="https://images.unsplash.com/photo-1544717305-996b815c338c?q=80&w=256&auto=format&fit=crop" alt="名师头像">
+					<div>
+						<div class="fw-semibold">张晓明 · 数学特级教师</div>
+						<div class="small text-muted-2">主题：分层教学 / 同课异构 · 北京市</div>
+						<div class="mt-2 d-flex gap-2">
+							<a class="btn btn-primary btn-sm" href="Agent_ZXM.html">进入工作室</a>
+							<button class="btn btn-glass btn-sm" data-bs-toggle="modal" data-bs-target="#modalSub">订阅课程</button>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="module-box card-glass">
+				<h2 class="fs-6 mb-3">区域速览</h2>
+				<p class="small text-muted-2 mb-2">示例数据</p>
+				<ul class="list-unstyled mb-0 small">
+					<li>入驻专家：<strong>28</strong></li>
+					<li>工作室：<strong>12</strong></li>
+					<li>近30天活动：<strong>36</strong></li>
+				</ul>
+			</section>
+		</div>
+
+		<section class="card-glass p-3">
+			<div class="d-flex align-items-center justify-content-between mb-2">
+				<h2 class="fs-6 mb-0">智能体列表</h2>
+				<button id="btn-load" class="btn btn-sm btn-glass">加载更多</button>
+			</div>
+			<div id="agent-list" class="row g-3"></div>
+		</section>
+	</main>
+
+	<div class="modal fade" id="modalSub" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content card-glass">
+				<div class="modal-header border-0">
+					<h3 class="modal-title fs-6">订阅课程计划</h3>
+					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="关闭"></button>
+				</div>
+				<div class="modal-body">
+					<p class="small text-muted-2">订阅后将收到新课程与活动通知。</p>
+					<form class="d-grid gap-2">
+						<label class="form-label small" for="email">邮箱</label>
+						<input id="email" type="email" class="form-control" placeholder="name@example.com" required>
+						<button type="submit" class="btn btn-primary">订阅</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<footer class="container py-4">
+		<p class="small text-muted-2 mb-0">© 全国中小学教师继续教育网 · 名师专家智能体</p>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+	<script>
+	const AGENTS = [
+		{ id:1, name:'张晓明工作室', title:'张晓明是全国中小学教师继续教育网（简称“继教网”）的核心成员，担任执行总裁兼总编。他在教师培训领域具有以下特点：培训模式创新，他主导推行线上线下结合的“混合式培训”模式，通过螺旋式递进的方式优化培训效果，强调线上与线下有机融合。这种模式被描述为“把线上课程与线下实践交替推进，实现培训目标', region:'', subject:'', topic:'', tags:['','',''], cover:'https://puui.qpic.cn/vpic_cover/v0650tswrt3/v0650tswrt3_hz.jpg/1280', avatar:'https://puui.qpic.cn/vpic_cover/v0650tswrt3/v0650tswrt3_hz.jpg/1280', link:'Agent_ZXM.html' },
+		{ id:2, name:'肖川 · 教育学博士', title:'1963年1月3日出生，湖南望城人，教育学博士，北京师范大学教育学部教育基本理论研究院教授，英国教育哲学协会会员；北京师范大学校课程中心“优秀教师与教育专家合作论坛”首席专家；北京师范大学生命教育研究中心主任；教育部“十一五”规划课题“中小学生命教育的理论与实践研究”首席专家；《人民教育》', region:'', subject:'', topic:'', tags:['',''], cover:'https://p5.itc.cn/q_70/images03/20200918/f15af4c7aa7d4a888ba5cd7889cf852d.jpeg', avatar:'https://p5.itc.cn/q_70/images03/20200918/f15af4c7aa7d4a888ba5cd7889cf852d.jpeg', link:'#' },
+		{ id:3, name:'李晶 · 北京教育学院，教授', title:'北京教育学院，教授。主要研究方向：教师培训、综合理科教育。荣誉称号：北京市优秀教师。获奖情况：北京市第二届基础教育优秀成果奖 一等奖；北京市高等教育优秀成果奖 一等奖；教育部培训资源专家库遴选的科学专业第一批培训专家。主要论著：1．《中小学教师继续教育课程开发指南》', region:'', subject:'', topic:'', tags:['',''], cover:'http://www.bjcjl.net/xyxw/201907/W020190712271539797466.jpg', avatar:'http://www.bjcjl.net/xyxw/201907/W020190712271539797466.jpg', link:'#' },
+		{ id:4, name:'马云鹏', title:'男，东北师范大学 教育学部 博士生导师，教授。【主要科研方向】课程实施与评价、中小学课程改革、中小学数学教育。【主要科研项目】[1] 全国教育科学 “ 十一五 ” 规划教育部重点课题《适应素质教育需要的中小学学科教学改革研究》。[2] 教育部人文社会科学研究项目（农村教育研究所招标项目）《农村基础教育课程改革实施现状与对策', region:'', subject:'', topic:'', tags:['',''], cover:'https://zyxxjs.nenu.edu.cn/__local/D/28/6D/4876D5CA667B1361FE6DEB240A4_5A82D4F8_12A3CA.jpg?e=.jpg', avatar:'https://zyxxjs.nenu.edu.cn/__local/D/28/6D/4876D5CA667B1361FE6DEB240A4_5A82D4F8_12A3CA.jpg?e=.jpg', link:'#' }
+	];
+
+	let page = 1;
+	const pageSize = 8;
+
+	const listEl = document.getElementById('agent-list');
+	const countEl = document.getElementById('result-count');
+
+	function matches(agent){
+		const r = document.getElementById('f-region').value;
+		const s = document.getElementById('f-subject').value;
+		const t = document.getElementById('f-topic').value;
+		const k = document.getElementById('f-key').value.trim().toLowerCase();
+		return (!r || agent.region===r)
+			&& (!s || agent.subject===s)
+			&& (!t || agent.topic===t)
+			&& (!k || (agent.name+agent.title+agent.topic+agent.region+agent.subject+agent.tags.join(',')).toLowerCase().includes(k));
+	}
+
+	function renderCards(reset=false){
+		const filtered = AGENTS.filter(matches);
+		countEl.textContent = filtered.length;
+		const slice = filtered.slice(0, page*pageSize);
+		if(reset) listEl.innerHTML='';
+		listEl.innerHTML = slice.map(a => `
+			<div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+				<article class="card-glass p-2 h-100 card-hover">
+					<img class="cover mb-2" src="${a.cover}" alt="${a.name} 封面图片" loading="lazy">
+					<div class="d-flex align-items-center gap-2 mb-2">
+						<img class="avatar" src="${a.avatar}" alt="${a.name} 头像" loading="lazy">
+						<div>
+							<h3 class="h6 mb-0">${a.name}</h3>
+							<div class="small text-muted-2">${a.title} · ${a.region} · ${a.subject}</div>
+						</div>
+					</div>
+					<div class="d-flex flex-wrap gap-1 mb-2">
+						${a.tags.map(tag => `<span class='badge badge-soft'>${tag}</span>`).join('')}
+					</div>
+					<div class="d-flex gap-2">
+						<a class="btn btn-primary btn-sm flex-grow-1" href="${a.link}">进入工作室</a>
+						<button class="btn btn-glass btn-sm" aria-label="关注">关注</button>
+					</div>
+				</article>
+			</div>
+		`).join('');
+	}
+
+	function bindFilters(){
+		['f-region','f-subject','f-topic','f-key'].forEach(id=>{
+			document.getElementById(id).addEventListener('input', ()=>{ page=1; renderCards(true); });
+		});
+		document.getElementById('btn-clear').addEventListener('click', ()=>{
+			document.getElementById('f-region').value='';
+			document.getElementById('f-subject').value='';
+			document.getElementById('f-topic').value='';
+			document.getElementById('f-key').value='';
+			page=1; renderCards(true);
+		});
+		document.getElementById('btn-load').addEventListener('click', ()=>{ page++; renderCards(); });
+	}
+
+	document.addEventListener('DOMContentLoaded', ()=>{ renderCards(true); bindFilters(); });
+	</script>
+</body>
+</html>

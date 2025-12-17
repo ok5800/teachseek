@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeachSeek数智教育平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#FF7D00',
+            tertiary: '#36CFC9',
+            dark: '#1D2129',
+            light: '#F2F3F5',
+            'primary-light': '#E8F3FF',
+            'secondary-light': '#FFF4E5'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .glass-dark {
+        background: rgba(29, 33, 41, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+      .gradient-mask {
+        mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-gray-50 text-dark antialiased">
+  <!-- 顶部导航栏 -->
+  <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300">
+    <div class="glass py-3 px-4 md:px-8">
+      <div class="container mx-auto flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2">
+          <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+            <i class="fa fa-graduation-cap text-white text-xl"></i>
+          </div>
+          <span class="text-xl font-bold text-primary">TeachSeek</span>
+        </div>
+        
+        <!-- 导航链接 - 桌面端 -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="font-medium hover:text-primary transition-colors">首页</a>
+          <a href="#features" class="font-medium hover:text-primary transition-colors">功能模块</a>
+          <a href="#roles" class="font-medium hover:text-primary transition-colors">角色中心</a>
+          <a href="#system" class="font-medium hover:text-primary transition-colors">系统架构</a>
+          <a href="#partners" class="font-medium hover:text-primary transition-colors">合作机构</a>
+        </nav>
+        
+        <!-- 登录/注册按钮 -->
+        <div class="hidden md:flex items-center space-x-4">
+          <button class="px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">登录</button>
+          <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">注册</button>
+        </div>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="menuBtn" class="md:hidden text-xl">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端菜单 -->
+    <div id="mobileMenu" class="hidden glass-dark md:hidden absolute w-full">
+      <div class="container mx-auto py-4 px-4 flex flex-col space-y-4">
+        <a href="#home" class="text-white font-medium py-2 hover:text-secondary transition-colors">首页</a>
+        <a href="#features" class="text-white font-medium py-2 hover:text-secondary transition-colors">功能模块</a>
+        <a href="#roles" class="text-white font-medium py-2 hover:text-secondary transition-colors">角色中心</a>
+        <a href="#system" class="text-white font-medium py-2 hover:text-secondary transition-colors">系统架构</a>
+        <a href="#partners" class="text-white font-medium py-2 hover:text-secondary transition-colors">合作机构</a>
+        <div class="flex space-x-4 pt-2">
+          <button class="flex-1 px-4 py-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors">登录</button>
+          <button class="flex-1 px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors">注册</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 英雄区域 -->
+    <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 bg-gradient-to-br from-primary-light to-white">
+      <div class="container mx-auto">
+        <div class="flex flex-col md:flex-row items-center">
+          <div class="md:w-1/2 mb-10 md:mb-0">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-dark mb-4">
+              数字赋能：构建教师专业发展<br><span class="text-primary">新生态</span>
+            </h1>
+            <p class="text-gray-600 text-lg mb-8 max-w-lg">
+              以大数据与人工智能技术为支撑，构建"垂直大模型+TeachSeek智教平台+智能能体群"层级联动的动态循环系统，全面推动教师专业发展。
+            </p>
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+              <button class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/20 hover:shadow-xl">
+                立即体验 <i class="fa fa-arrow-right ml-2"></i>
+              </button>
+              <button class="px-6 py-3 border border-primary text-primary rounded-lg hover:bg-primary-light transition-colors">
+                了解更多 <i class="fa fa-info-circle ml-2"></i>
+              </button>
+            </div>
+            
+            <!-- 信任标志 -->
+            <div class="mt-12">
+              <p class="text-gray-500 text-sm mb-4">受到行业领先机构的信任</p>
+              <div class="flex flex-wrap items-center gap-6">
+                <div class="h-8 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+                  <img src="https://picsum.photos/id/101/120/30" alt="合作伙伴" class="h-full object-contain">
+                </div>
+                <div class="h-8 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+                  <img src="https://picsum.photos/id/102/120/30" alt="合作伙伴" class="h-full object-contain">
+                </div>
+                <div class="h-8 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+                  <img src="https://picsum.photos/id/103/120/30" alt="合作伙伴" class="h-full object-contain">
+                </div>
+                <div class="h-8 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+                  <img src="https://picsum.photos/id/104/120/30" alt="合作伙伴" class="h-full object-contain">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="md:w-1/2 relative">
+            <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-500">
+              <img src="https://picsum.photos/id/20/600/400" alt="TeachSeek平台展示" class="w-full h-auto">
+            </div>
+            <div class="absolute top-1/4 -left-4 w-32 h-32 bg-secondary/20 rounded-full filter blur-2xl -z-10"></div>
+            <div class="absolute bottom-1/4 -right-4 w-40 h-40 bg-primary/20 rounded-full filter blur-3xl -z-10"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 数据概览 -->
+    <section class="py-12 px-4 bg-white">
+      <div class="container mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="text-center p-6 rounded-xl bg-primary-light card-hover">
+            <div class="text-3xl md:text-4xl font-bold text-primary mb-2">10M+</div>
+            <div class="text-gray-600">教师用户</div>
+          </div>
+          <div class="text-center p-6 rounded-xl bg-secondary-light card-hover">
+            <div class="text-3xl md:text-4xl font-bold text-secondary mb-2">50K+</div>
+            <div class="text-gray-600">培训课程</div>
+          </div>
+          <div class="text-center p-6 rounded-xl bg-tertiary/10 card-hover">
+            <div class="text-3xl md:text-4xl font-bold text-tertiary mb-2">300+</div>
+            <div class="text-gray-600">合作区域</div>
+          </div>
+          <div class="text-center p-6 rounded-xl bg-purple-50 card-hover">
+            <div class="text-3xl md:text-4xl font-bold text-purple-600 mb-2">98%</div>
+            <div class="text-gray-600">满意度</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 功能模块 -->
+    <section id="features" class="py-16 px-4 bg-gray-50">
+      <div class="container mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">核心功能模块</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">构建"智能测评+精准培训+动态评价+AI智能体"的层级联动生态循环系统，全面赋能教师专业发展</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- 智能测评系统 -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+            <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+              <i class="fa fa-bar-chart text-primary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">智能测评系统</h3>
+            <ul class="space-y-2 text-gray-600 mb-6">
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>教师专业发展评价</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>教学素养评价</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>智能诊断分析</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>多模态评价工具</span>
+              </li>
+            </ul>
+            <button class="text-primary font-medium hover:text-primary/80 transition-colors flex items-center">
+              了解详情 <i class="fa fa-angle-right ml-1"></i>
+            </button>
+          </div>
+          
+          <!-- 精准培训系统 -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+            <div class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center mb-6">
+              <i class="fa fa-graduation-cap text-secondary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">精准培训系统</h3>
+            <ul class="space-y-2 text-gray-600 mb-6">
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>精品课程资源库</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>分层培训项目</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>智能资源匹配</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>学习路径规划</span>
+              </li>
+            </ul>
+            <button class="text-secondary font-medium hover:text-secondary/80 transition-colors flex items-center">
+              了解详情 <i class="fa fa-angle-right ml-1"></i>
+            </button>
+          </div>
+          
+          <!-- 动态评价系统 -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+            <div class="w-14 h-14 rounded-xl bg-tertiary/10 flex items-center justify-center mb-6">
+              <i class="fa fa-line-chart text-tertiary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">动态评价系统</h3>
+            <ul class="space-y-2 text-gray-600 mb-6">
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>教育多维评价模型</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>动态指标引擎</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>实时评价分析工具</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>可视化报告工具</span>
+              </li>
+            </ul>
+            <button class="text-tertiary font-medium hover:text-tertiary/80 transition-colors flex items-center">
+              了解详情 <i class="fa fa-angle-right ml-1"></i>
+            </button>
+          </div>
+          
+          <!-- AI智能体 -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+            <div class="w-14 h-14 rounded-xl bg-purple-100 flex items-center justify-center mb-6">
+              <i class="fa fa-robot text-purple-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">AI智能体</h3>
+            <ul class="space-y-2 text-gray-600 mb-6">
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>区域智能助手</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>AI教学指导智能体</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>名师智能体群</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                <span>个性化学习推荐</span>
+              </li>
+            </ul>
+            <button class="text-purple-600 font-medium hover:text-purple-600/80 transition-colors flex items-center">
+              了解详情 <i class="fa fa-angle-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- 数据可视化展示 -->
+        <div class="mt-16 bg-white rounded-2xl p-6 md:p-8 shadow-lg">
+          <h3 class="text-xl font-semibold mb-6">教师专业发展数据分析</h3>
+          <div class="h-80">
+            <canvas id="teacherDevelopmentChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 角色中心 -->
+    <section id="roles" class="py-16 px-4 bg-white">
+      <div class="container mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">角色中心</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">为不同角色提供定制化功能与服务，满足多样化需求</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- 教师角色 -->
+          <div class="relative rounded-2xl overflow-hidden group card-hover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent z-10"></div>
+            <img src="https://picsum.photos/id/201/400/500" alt="教师角色" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute bottom-0 left-0 right-0 p-6 z-20">
+              <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-4">
+                <i class="fa fa-user text-white text-xl"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-2">教师</h3>
+              <p class="text-white/80 mb-4">个性化专业发展路径与资源推荐</p>
+              <button class="w-full py-2 border border-white text-white rounded-lg hover:bg-white/10 transition-colors">
+                进入教师中心
+              </button>
+            </div>
+          </div>
+          
+          <!-- 专家名师角色 -->
+          <div class="relative rounded-2xl overflow-hidden group card-hover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent z-10"></div>
+            <img src="https://picsum.photos/id/202/400/500" alt="专家名师角色" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute bottom-0 left-0 right-0 p-6 z-20">
+              <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-4">
+                <i class="fa fa-star text-white text-xl"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-2">专家名师</h3>
+              <p class="text-white/80 mb-4">教学经验分享与教师指导</p>
+              <button class="w-full py-2 border border-white text-white rounded-lg hover:bg-white/10 transition-colors">
+                进入专家中心
+              </button>
+            </div>
+          </div>
+          
+          <!-- 学校管理员角色 -->
+          <div class="relative rounded-2xl overflow-hidden group card-hover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent z-10"></div>
+            <img src="https://picsum.photos/id/203/400/500" alt="学校管理员角色" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute bottom-0 left-0 right-0 p-6 z-20">
+              <div class="w-12 h-12 rounded-full bg-tertiary flex items-center justify-center mb-4">
+                <i class="fa fa-building text-white text-xl"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-2">学校管理员</h3>
+              <p class="text-white/80 mb-4">学校教师发展管理与分析</p>
+              <button class="w-full py-2 border border-white text-white rounded-lg hover:bg-white/10 transition-colors">
+                进入学校管理中心
+              </button>
+            </div>
+          </div>
+          
+          <!-- 区域管理员角色 -->
+          <div class="relative rounded-2xl overflow-hidden group card-hover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent z-10"></div>
+            <img src="https://picsum.photos/id/204/400/500" alt="区域管理员角色" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute bottom-0 left-0 right-0 p-6 z-20">
+              <div class="w-12 h-12 rounded-full bg-purple-600 flex items-center justify-center mb-4">
+                <i class="fa fa-map text-white text-xl"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-2">区域管理员</h3>
+              <p class="text-white/80 mb-4">区域教育资源统筹与规划</p>
+              <button class="w-full py-2 border border-white text-white rounded-lg hover:bg-white/10 transition-colors">
+                进入区域管理中心
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 系统架构 -->
+    <section id="system" class="py-16 px-4 bg-gray-50">
+      <div class="container mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">层级联动生态循环系统</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">构建数据驱动的动态循环系统，全面推动教师专业发展</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-6 md:p-8 shadow-lg mb-12">
+          <!-- 系统架构图 -->
+          <div class="overflow-x-auto">
+            <div class="min-w-[800px]">
+              <!-- 系统架构可视化 -->
+              <div class="relative py-10">
+                <!-- 中心循环箭头 -->
+                <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border-4 border-dashed border-primary/30 flex items-center justify-center">
+                  <i class="fa fa-refresh text-primary text-2xl animate-spin-slow"></i>
+                  <div class="absolute text-xs font-medium text-primary">循环联动</div>
+                </div>
+                
+                <!-- 四个主要模块 -->
+                <div class="absolute left-1/2 -translate-x-1/2 top-0 bg-primary text-white px-4 py-2 rounded-lg shadow-lg">
+                  <div class="text-center font-medium">智能测评</div>
+                  <div class="text-xs mt-1">针对不同层次教师</div>
+                </div>
+                
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 bg-secondary text-white px-4 py-2 rounded-lg shadow-lg">
+                  <div class="text-center font-medium">精准培训</div>
+                  <div class="text-xs mt-1">面授/混合/远程项目</div>
+                </div>
+                
+                <div class="absolute left-1/2 -translate-x-1/2 bottom-0 bg-tertiary text-white px-4 py-2 rounded-lg shadow-lg">
+                  <div class="text-center font-medium">动态评价</div>
+                  <div class="text-xs mt-1">区域/学校/个人数据</div>
+                </div>
+                
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 bg-purple-600 text-white px-4 py-2 rounded-lg shadow-lg">
+                  <div class="text-center font-medium">AI智能体群</div>
+                  <div class="text-xs mt-1">名师/教学智能体</div>
+                </div>
+                
+                <!-- 连接线 -->
+                <div class="absolute left-1/2 top-[15%] w-[1px] h-[35%] bg-gray-200"></div>
+                <div class="absolute right-[15%] top-1/2 w-[35%] h-[1px] bg-gray-200"></div>
+                <div class="absolute left-1/2 bottom-[15%] w-[1px] h-[35%] bg-gray-200"></div>
+                <div class="absolute left-[15%] top-1/2 w-[35%] h-[1px] bg-gray-200"></div>
+                
+                <!-- 数据流箭头 -->
+                <div class="absolute left-[48%] top-[45%] text-primary transform rotate-90">
+                  <i class="fa fa-arrow-up"></i>
+                </div>
+                <div class="absolute right-[45%] top-[48%] text-secondary">
+                  <i class="fa fa-arrow-right"></i>
+                </div>
+                <div class="absolute left-[48%] bottom-[45%] text-tertiary transform -rotate-90">
+                  <i class="fa fa-arrow-up"></i>
+                </div>
+                <div class="absolute left-[45%] top-[48%] text-purple-600 transform -rotate-180">
+                  <i class="fa fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 数据驱动流程 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl shadow-lg">
+            <div class="flex items-center mb-4">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                <span class="text-primary font-bold">1</span>
+              </div>
+              <h3 class="text-lg font-semibold">智能诊断</h3>
+            </div>
+            <p class="text-gray-600 mb-4">基于多维度评价体系，对教师能力和个人意愿进行智能分析，生成精准培训需求。</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">能力画像</span>
+              <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">需求分析</span>
+              <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">智能推荐</span>
+            </div>
+          </div>
+          
+          <div class="bg-white p-6 rounded-2xl shadow-lg">
+            <div class="flex items-center mb-4">
+              <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center mr-3">
+                <span class="text-secondary font-bold">2</span>
+              </div>
+              <h3 class="text-lg font-semibold">学习支持</h3>
+            </div>
+            <p class="text-gray-600 mb-4">提供面授与远程相结合的混合式学习模式，结合名师智能体群提供全程指导与支持。</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-secondary-light text-secondary text-sm rounded-full">混合学习</span>
+              <span class="px-3 py-1 bg-secondary-light text-secondary text-sm rounded-full">名师指导</span>
+              <span class="px-3 py-1 bg-secondary-light text-secondary text-sm rounded-full">路径规划</span>
+            </div>
+          </div>
+          
+          <div class="bg-white p-6 rounded-2xl shadow-lg">
+            <div class="flex items-center mb-4">
+              <div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center mr-3">
+                <span class="text-tertiary font-bold">3</span>
+              </div>
+              <h3 class="text-lg font-semibold">效果验证</h3>
+            </div>
+            <p class="text-gray-600 mb-4">构建区域、学校和个人三级数据库，通过动态评价形成数字画像，持续优化培训方案。</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-tertiary/10 text-tertiary text-sm rounded-full">数据看板</span>
+              <span class="px-3 py-1 bg-tertiary/10 text-tertiary text-sm rounded-full">效果追踪</span>
+              <span class="px-3 py-1 bg-tertiary/10 text-tertiary text-sm rounded-full">持续优化</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 合作机构 -->
+    <section id="partners" class="py-16 px-4 bg-white">
+      <div class="container mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">合作机构</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">与顶尖教育机构和高校合作，共同推动教师专业发展</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-gray-50 rounded-2xl p-6 flex flex-col items-center text-center card-hover">
+            <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fa fa-university text-primary text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">高等院校</h3>
+            <p class="text-gray-600 mb-4">东北师范大学、华中师范大学等重点师范院校</p>
+            <button class="text-primary font-medium hover:text-primary/80 transition-colors">查看详情</button>
+          </div>
+          
+          <div class="bg-gray-50 rounded-2xl p-6 flex flex-col items-center text-center card-hover">
+            <div class="w-20 h-20 rounded-full bg-secondary/10 flex items-center justify-center mb-4">
+              <i class="fa fa-users text-secondary text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">专业协会</h3>
+            <p class="text-gray-600 mb-4">中国教育技术协会、全国信息技术标准化委员会</p>
+            <button class="text-secondary font-medium hover:text-secondary/80 transition-colors">查看详情</button>
+          </div>
+          
+          <div class="bg-gray-50 rounded-2xl p-6 flex flex-col items-center text-center card-hover">
+            <div class="w-20 h-20 rounded-full bg-tertiary/10 flex items-center justify-center mb-4">
+              <i class="fa fa-building text-tertiary text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">出版机构</h3>
+            <p class="text-gray-600 mb-4">江西出版传媒集团、北京师范大学出版社</p>
+            <button class="text-tertiary font-medium hover:text-tertiary/80 transition-colors">查看详情</button>
+          </div>
+          
+          <div class="bg-gray-50 rounded-2xl p-6 flex flex-col items-center text-center card-hover">
+            <div class="w-20 h-20 rounded-full bg-purple-100 flex items-center justify-center mb-4">
+              <i class="fa fa-globe text-purple-600 text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">教育管理部门</h3>
+            <p class="text-gray-600 mb-4">全国各省市教育行政部门及教研机构</p>
+            <button class="text-purple-600 font-medium hover:text-purple-600/80 transition-colors">查看详情</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 行动召唤 -->
+    <section class="py-16 px-4 bg-primary relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-full opacity-10">
+        <div class="absolute top-10 left-10 w-40 h-40 rounded-full bg-white"></div>
+        <div class="absolute bottom-10 right-10 w-60 h-60 rounded-full bg-white"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-white"></div>
+      </div>
+      
+      <div class="container mx-auto relative z-10">
+        <div class="max-w-3xl mx-auto text-center text-white">
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">开启教师专业发展新征程</h2>
+          <p class="text-white/80 text-lg mb-8">加入TeachSeek数智教育平台，体验数据驱动的教师专业发展新模式</p>
+          <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <button class="px-8 py-3 bg-white text-primary rounded-lg font-medium hover:bg-gray-100 transition-colors shadow-lg">
+              立即注册 <i class="fa fa-user-plus ml-2"></i>
+            </button>
+            <button class="px-8 py-3 border border-white text-white rounded-lg font-medium hover:bg-white/10 transition-colors">
+              预约演示 <i class="fa fa-calendar ml-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8 px-4">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
+              <i class="fa fa-graduation-cap text-primary text-xl"></i>
+            </div>
+            <span class="text-xl font-bold">TeachSeek</span>
+          </div>
+          <p class="text-gray-400 mb-6">
+            数字赋能教师专业发展，构建教育新生态
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-linkedin"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-6">平台功能</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">智能测评系统</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">精准培训系统</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">动态评价系统</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">AI智能体</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">资源库</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-6">支持与服务</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">帮助中心</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">使用指南</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">反馈建议</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-6">联系我们</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-gray-400 mt-1 mr-3"></i>
+              <span class="text-gray-400">北京市海淀区中关村南大街5号</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone text-gray-400 mr-3"></i>
+              <span class="text-gray-400">400-123-4567</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-envelope text-gray-400 mr-3"></i>
+              <span class="text-gray-400">contact@teachseek.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2023 TeachSeek数智教育平台. 保留所有权利</p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-500 text-sm hover:text-gray-300 transition-colors">隐私政策</a>
+            <a href="#" class="text-gray-500 text-sm hover:text-gray-300 transition-colors">服务条款</a>
+            <a href="#" class="text-gray-500 text-sm hover:text-gray-300 transition-colors">版权声明</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- 模态框 - 登录 -->
+  <div id="loginModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center">
+    <div class="glass w-full max-w-md rounded-2xl p-6 md:p-8">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-xl font-bold">用户登录</h3>
+        <button id="closeLoginModal" class="text-gray-500 hover:text-gray-700">
+          <i class="fa fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <form>
+        <div class="mb-4">
+          <label class="block text-gray-700 mb-2">角色类型</label>
+          <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+            <option>教师</option>
+            <option>专家名师</option>
+            <option>学校管理员</option>
+            <option>区域管理员</option>
+          </select>
+        </div>
+        
+        <div class="mb-4">
+          <label class="block text-gray-700 mb-2">用户名/手机号</label>
+          <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入用户名或手机号">
+        </div>
+        
+        <div class="mb-6">
+          <label class="block text-gray-700 mb-2">密码</label>
+          <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入密码">
+        </div>
+        
+        <button type="submit" class="w-full py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors mb-4">
+          登录
+        </button>
+        
+        <div class="flex justify-between text-sm">
+          <a href="#" class="text-primary hover:underline">忘记密码?</a>
+          <a href="#" class="text-primary hover:underline">还没有账号? 立即注册</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-white', 'shadow-md');
+        navbar.classList.remove('glass');
+      } else {
+        navbar.classList.remove('bg-white', 'shadow-md');
+      }
+    });
+    
+    // 移动端菜单切换
+    document.getElementById('menuBtn').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // 登录模态框
+    const loginButtons = document.querySelectorAll('button:not(.bg-primary):contains("登录")');
+    const loginModal = document.getElementById('loginModal');
+    const closeLoginModal = document.getElementById('closeLoginModal');
+    
+    loginButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        loginModal.classList.remove('hidden');
+        loginModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    
+    closeLoginModal.addEventListener('click', function() {
+      loginModal.classList.add('hidden');
+      loginModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    });
+    
+    // 点击模态框外部关闭
+    loginModal.addEventListener('click', function(e) {
+      if (e.target === loginModal) {
+        loginModal.classList.add('hidden');
+        loginModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    });
+    
+    // 教师发展图表
+    const ctx = document.getElementById('teacherDevelopmentChart').getContext('2d');
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        datasets: [
+          {
+            label: '教学能力提升',
+            data: [65, 68, 72, 75, 78, 82, 85, 87, 89, 91, 93, 95],
+            borderColor: '#165DFF',
+            backgroundColor: 'rgba(22, 93, 255, 0.1)',
+            tension: 0.4,
+            fill: true
+          },
+          {
+            label: '专业知识掌握',
+            data: [60, 63, 67, 70, 75, 79, 83, 86, 88, 90, 92, 94],
+            borderColor: '#FF7D00',
+            backgroundColor: 'rgba(255, 125, 0, 0.1)',
+            tension: 0.4,
+            fill: true
+          },
+          {
+            label: '教学创新能力',
+            data: [55, 58, 63, 68, 73, 78, 82, 85, 88, 90, 92, 94],
+            borderColor: '#36CFC9',
+            backgroundColor: 'rgba(54, 207, 201, 0.1)',
+            tension: 0.4,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false
+          }
+        },
+        scales: {
+          y: {
+            min: 50,
+            max: 100,
+            ticks: {
+              stepSize: 10
+            }
+          }
+        },
+        interaction: {
+          mode: 'nearest',
+          axis: 'x',
+          intersect: false
+        }
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          
+          // 关闭移动菜单
+          document.getElementById('mobileMenu').classList.add('hidden');
+        }
+      });
+    });
+    
+    // 添加动画类
+    document.head.insertAdjacentHTML('beforeend', `
+      <style>
+        @keyframes spin-slow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      </style>
+    `);
+  </script>
+</body>
+</html>

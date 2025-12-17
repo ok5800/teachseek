@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TeachSeek 登录</title>
+    <meta name="color-scheme" content="dark light">
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="TeachSeek 教育数智平台登录入口，支持手机号/密码与验证码登录。">
+  </head>
+  <body>
+    <header class="header" role="banner">
+      <div class="header__inner container">
+        <div class="header__brand">
+          <div class="header__logo" aria-hidden="true"></div>
+          <span>TeachSeek</span>
+        </div>
+        <nav class="header__nav" aria-label="主导航">
+          <a class="header__link" href="login.html" aria-current="page">登录</a>
+          <a class="header__link" href="teacher_assessment_hall.html">测评大厅</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container" role="main">
+      <section class="section" aria-labelledby="login-title">
+        <h1 id="login-title" class="section__title">登录 TeachSeek</h1>
+        <p class="section__desc">使用手机号与密码登录，或获取短信验证码快速登录。</p>
+
+        <div class="grid grid--cards">
+          <article class="card card--mock" aria-label="登录表单">
+            <div class="card__body">
+              <form class="form" action="#" method="post" novalidate>
+                <div class="form__row">
+                  <label class="form__label" for="phone">手机号</label>
+                  <input class="form__input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9]{11}" placeholder="请输入 11 位手机号" required aria-required="true">
+                  <div class="form__help">示例：13800001234</div>
+                </div>
+
+                <div class="form__row">
+                  <label class="form__label" for="password">密码</label>
+                  <input class="form__input" id="password" name="password" type="password" autocomplete="current-password" placeholder="至少 8 位，含字母与数字" minlength="8" required aria-required="true">
+                </div>
+
+                <div class="form__row">
+                  <button type="submit" class="btn" aria-label="密码登录">密码登录</button>
+                  <button type="button" class="btn btn--ghost" aria-label="使用验证码登录">获取验证码</button>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <article class="card" aria-label="安全与合规">
+            <div class="card__body">
+              <h2 class="card__title">国产化与合规</h2>
+              <p class="card__meta">麒麟/统信浏览器兼容；等保三级日志留痕；PII 脱敏加密。</p>
+              <div class="alert" role="note">如无法加载图标，请切换为文本图标模式。</div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner container">
+        <span>© 2025 TeachSeek</span>
+        <span>无障碍：支持键盘导航、语义化标签、对比度≥4.5:1</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

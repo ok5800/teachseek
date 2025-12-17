@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成长档案 - TeachSeek 数智化教育平台</title>
+    <link rel="stylesheet" href="portfolio.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="images/logo_teachseek3.png" alt="TeachSeek" class="brand-icon" style="width:210px; height:50px; max-width:none; max-height:none;">
+            </div>
+            <div class="nav-menu">
+                <a href="index-z.html" class="nav-link">首页</a>
+                <a href="assessment.html" class="nav-link">智能测评</a>
+                <a href="resources.html" class="nav-link">精准培训</a>
+                <a href="analysis.html" class="nav-link">评价分析</a>
+                <a href="portfolio.html" class="nav-link active">成长档案</a>
+                <a href="admin.html" class="nav-link">管理后台</a>
+            </div>
+            <!-- 右上角登录区域 -->
+            <div class="nav-user">
+                <div class="user-info">
+                    <img src="images/avatar-default.png" alt="用户头像" class="user-avatar">
+                    <span class="user-name">赵老师</span>
+                    <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="下拉" class="dropdown-icon">
+                </div>
+                <div class="user-dropdown">
+                    <a href="#" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="">
+                        我的个人资料
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/folder.svg" alt="">
+                        我的空间
+                    </a>
+                    <a href="portfolio.html" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/chart-line.svg" alt="">
+                        我的成长档案
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/log-out.svg" alt="">
+                        退出登录
+                    </a>
+                </div>
+            </div>
+            <div class="nav-mobile-toggle">
+                <img src="https://unpkg.com/lucide-static@latest/icons/menu.svg" alt="菜单">
+            </div>
+        </div>
+    </nav>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-brand">
+                <img src="https://unpkg.com/lucide-static@latest/icons/graduation-cap.svg" alt="TeachSeek">
+                <span>TeachSeek</span>
+            </div>
+            <div class="mobile-menu-close">
+                <img src="https://unpkg.com/lucide-static@latest/icons/x.svg" alt="关闭">
+            </div>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="index.html" class="mobile-link">首页</a>
+            <a href="assessment.html" class="mobile-link">测评中心</a>
+            <a href="resources.html" class="mobile-link">资源中心</a>
+            <a href="portfolio.html" class="mobile-link active">成长档案</a>
+            <a href="admin.html" class="mobile-link">管理后台</a>
+        </div>
+        <div class="mobile-menu-user">
+            <div class="mobile-user-info">
+                <img src="images/avatar-default.png" alt="用户头像">
+                <span>赵老师</span>
+            </div>
+            <div class="mobile-user-links">
+                <a href="#" class="mobile-user-link">个人资料</a>
+                <a href="#" class="mobile-user-link">我的空间</a>
+                <a href="#" class="mobile-user-link">成长档案</a>
+                <a href="#" class="mobile-user-link">退出登录</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="portfolio-main">
+        <!-- 页面头部 -->
+        <div class="page-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1>我的成长档案</h1>
+                        <p>记录专业发展轨迹，见证成长每一步</p>
+                    </div>
+                    <div class="header-actions">
+                    <button class="btn btn-primary" id="exportPortfolio" title="导出档案">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="下载图标">
+                        导出档案
+                    </button>
+                    <button class="btn btn-outline" id="sharePortfolio" title="分享档案">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/share-2.svg" alt="分享图标">
+                        分享档案
+                    </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人画像概览 -->
+        <section class="profile-overview">
+            <div class="container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="images/avatar-default.png" alt="用户头像">
+                            <div class="profile-status online"></div>
+                        </div>
+                        <div class="profile-info">
+                            <h2>赵老师</h2>
+                            <p class="profile-title">中学语文教师 | 高级教师</p>
+                            <p class="profile-school">信沃学校 初中部</p>
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">156</span>
+                                    <span class="stat-label">学习时长</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">23</span>
+                                    <span class="stat-label">完成测评</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">45</span>
+                                    <span class="stat-label">获得证书</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-badges">
+                            <div class="badge-item" data-tooltip="优秀教师">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/award.svg" alt="">
+                            </div>
+                            <div class="badge-item" data-tooltip="创新教学">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/lightbulb.svg" alt="">
+                            </div>
+                            <div class="badge-item" data-tooltip="学习达人">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 能力雷达图 -->
+        <section class="ability-radar">
+            <div class="container">
+                <div class="section-header">
+                    <h3>能力画像分析</h3>
+                    <p>基于多维度测评数据生成的能力雷达图</p>
+                </div>
+                <div class="radar-container">
+                    <div class="radar-chart">
+                        <canvas id="abilityRadar" width="400" height="400"></canvas>
+                    </div>
+                    <div class="radar-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3b82f6;"></div>
+                            <span>当前水平</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #10b981;"></div>
+                            <span>目标水平</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f59e0b;"></div>
+                            <span>同行平均</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 成长轨迹 -->
+        <section class="growth-trajectory">
+            <div class="container">
+                <div class="section-header">
+                    <h3>成长轨迹</h3>
+                    <div class="trajectory-controls">
+                        <select id="timeRange" class="time-range-select" title="选择时间范围">
+                            <option value="6m">近6个月</option>
+                            <option value="1y" selected>近1年</option>
+                            <option value="2y">近2年</option>
+                            <option value="all">全部</option>
+                        </select>
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="chart" title="图表视图">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/chart-line.svg" alt="图表视图">
+                            </button>
+                            <button class="view-btn" data-view="timeline" title="时间线视图">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/list.svg" alt="时间线视图">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="trajectory-content">
+                    <div class="chart-view active" id="chartView">
+                        <canvas id="growthChart" width="800" height="300"></canvas>
+                    </div>
+                    <div class="timeline-view" id="timelineView">
+                        <div class="timeline-container">
+                            <div class="timeline-item">
+                                <div class="timeline-marker completed"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024年3月</div>
+                                    <div class="timeline-title">完成教师专业能力测评</div>
+                                    <div class="timeline-desc">获得综合评分：85分，在课堂教学设计方面表现突出</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker completed"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024年5月</div>
+                                    <div class="timeline-title">参加AI教学应用培训</div>
+                                    <div class="timeline-desc">完成20学时培训，获得结业证书</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker completed"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024年7月</div>
+                                    <div class="timeline-title">数字素养测评优秀</div>
+                                    <div class="timeline-desc">在信息化教学工具应用方面达到优秀水平</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker current"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024年9月</div>
+                                    <div class="timeline-title">正在进行核心素养发展评价</div>
+                                    <div class="timeline-desc">已完成60%的测评内容</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker pending"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024年11月</div>
+                                    <div class="timeline-title">计划参加名师工作室研修</div>
+                                    <div class="timeline-desc">已报名，等待开班通知</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 测评记录 -->
+        <section class="assessment-records">
+            <div class="container">
+                <div class="section-header">
+                    <h3>测评记录</h3>
+                    <a href="assessment.html" class="view-all-link">查看全部 <img src="https://unpkg.com/lucide-static@latest/icons/arrow-right.svg" alt=""></a>
+                </div>
+                <div class="assessment-grid">
+                    <div class="assessment-card">
+                        <div class="assessment-header">
+                            <div class="assessment-icon">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="">
+                            </div>
+                            <div class="assessment-info">
+                                <h4>教师专业能力测评</h4>
+                                <p class="assessment-date">2024-03-15</p>
+                            </div>
+                            <div class="assessment-score">85</div>
+                        </div>
+                        <div class="assessment-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                            <span class="progress-text">优秀</span>
+                        </div>
+                        <div class="assessment-actions">
+                            <button class="btn btn-sm btn-outline" title="查看报告">查看报告</button>
+                            <button class="btn btn-sm btn-primary" title="对比分析">对比分析</button>
+                        </div>
+                    </div>
+                    
+                    <div class="assessment-card">
+                        <div class="assessment-header">
+                            <div class="assessment-icon">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/smartphone.svg" alt="">
+                            </div>
+                            <div class="assessment-info">
+                                <h4>数字素养测评</h4>
+                                <p class="assessment-date">2024-07-20</p>
+                            </div>
+                            <div class="assessment-score">92</div>
+                        </div>
+                        <div class="assessment-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%"></div>
+                            </div>
+                            <span class="progress-text">优秀</span>
+                        </div>
+                        <div class="assessment-actions">
+                            <button class="btn btn-sm btn-outline" title="查看报告">查看报告</button>
+                            <button class="btn btn-sm btn-primary" title="对比分析">对比分析</button>
+                        </div>
+                    </div>
+                    
+                    <div class="assessment-card">
+                        <div class="assessment-header">
+                            <div class="assessment-icon">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/eye.svg" alt="">
+                            </div>
+                            <div class="assessment-info">
+                                <h4>AI课堂观察</h4>
+                                <p class="assessment-date">2024-08-10</p>
+                            </div>
+                            <div class="assessment-score">78</div>
+                        </div>
+                        <div class="assessment-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%"></div>
+                            </div>
+                            <span class="progress-text">良好</span>
+                        </div>
+                        <div class="assessment-actions">
+                            <button class="btn btn-sm btn-outline" title="查看报告">查看报告</button>
+                            <button class="btn btn-sm btn-primary" title="对比分析">对比分析</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 培训记录 -->
+        <section class="training-records">
+            <div class="container">
+                <div class="section-header">
+                    <h3>培训记录</h3>
+                    <a href="resources.html" class="view-all-link">查看全部 <img src="https://unpkg.com/lucide-static@latest/icons/arrow-right.svg" alt=""></a>
+                </div>
+                <div class="training-list">
+                    <div class="training-item">
+                        <div class="training-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="">
+                        </div>
+                        <div class="training-content">
+                            <h4>AI教学应用培训</h4>
+                            <p class="training-desc">学习AI技术在教学中的应用方法</p>
+                            <div class="training-meta">
+                                <span class="training-date">2024年5月</span>
+                                <span class="training-duration">20学时</span>
+                                <span class="training-status completed">已完成</span>
+                            </div>
+                        </div>
+                        <div class="training-certificate">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/award.svg" alt="">
+                            <span>证书</span>
+                        </div>
+                    </div>
+                    
+                    <div class="training-item">
+                        <div class="training-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="">
+                        </div>
+                        <div class="training-content">
+                            <h4>名师工作室研修</h4>
+                            <p class="training-desc">参与名师工作室的研修活动</p>
+                            <div class="training-meta">
+                                <span class="training-date">2024年9月</span>
+                                <span class="training-duration">进行中</span>
+                                <span class="training-status in-progress">进行中</span>
+                            </div>
+                        </div>
+                        <div class="training-certificate">
+                            <span>进行中</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 对比分析 -->
+        <section class="comparison-analysis">
+            <div class="container">
+                <div class="section-header">
+                    <h3>对比分析</h3>
+                    <div class="comparison-tabs">
+                        <button class="tab-btn active" data-tab="peer">同行对比</button>
+                        <button class="tab-btn" data-tab="standard">标准对比</button>
+                        <button class="tab-btn" data-tab="history">历史对比</button>
+                    </div>
+                </div>
+                <div class="comparison-content">
+                    <div class="tab-panel active" id="peer-tab">
+                        <div class="comparison-chart">
+                            <canvas id="peerComparisonChart" width="600" height="300"></canvas>
+                        </div>
+                        <div class="comparison-insights">
+                            <div class="insight-item">
+                                <div class="insight-icon">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" alt="">
+                                </div>
+                                <div class="insight-content">
+                                    <h4>优势领域</h4>
+                                    <p>在课堂教学设计和学生评价方面表现突出，超过85%的同行</p>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/alert-triangle.svg" alt="">
+                                </div>
+                                <div class="insight-content">
+                                    <h4>提升建议</h4>
+                                    <p>建议加强信息技术应用能力的提升，关注新兴教学工具的学习</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="standard-tab">
+                        <div class="standards-grid">
+                            <div class="standard-item met">
+                                <div class="standard-icon">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/check-circle.svg" alt="">
+                                </div>
+                                <div class="standard-content">
+                                    <h4>教学设计能力</h4>
+                                    <p>达到高级教师标准要求</p>
+                                </div>
+                            </div>
+                            <div class="standard-item met">
+                                <div class="standard-icon">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/check-circle.svg" alt="">
+                                </div>
+                                <div class="standard-content">
+                                    <h4>课堂管理能力</h4>
+                                    <p>达到高级教师标准要求</p>
+                                </div>
+                            </div>
+                            <div class="standard-item partial">
+                                <div class="standard-icon">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/minus-circle.svg" alt="">
+                                </div>
+                                <div class="standard-content">
+                                    <h4>信息技术应用</h4>
+                                    <p>部分达到高级教师标准要求</p>
+                                </div>
+                            </div>
+                            <div class="standard-item not-met">
+                                <div class="standard-icon">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/x-circle.svg" alt="">
+                                </div>
+                                <div class="standard-content">
+                                    <h4>教育研究能力</h4>
+                                    <p>需要加强教育研究方法论学习</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="history-tab">
+                        <div class="history-chart">
+                            <canvas id="historyChart" width="600" height="300"></canvas>
+                        </div>
+                        <div class="history-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">总体提升</span>
+                                <span class="summary-value positive">+12%</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">最快提升领域</span>
+                                <span class="summary-value">数字素养</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">平均提升速度</span>
+                                <span class="summary-value">每月+2.3%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 发展规划 -->
+        <section class="development-plan">
+            <div class="container">
+                <div class="section-header">
+                    <h3>发展规划</h3>
+                    <button class="btn btn-primary" id="editPlanBtn" title="编辑规划">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/edit.svg" alt="编辑图标">
+                        编辑规划
+                    </button>
+                </div>
+                <div class="plan-timeline">
+                    <div class="plan-phase">
+                        <div class="phase-header">
+                            <div class="phase-marker current"></div>
+                            <div class="phase-info">
+                                <h4>短期目标（1-3个月）</h4>
+                                <p class="phase-duration">2024年9月 - 11月</p>
+                            </div>
+                        </div>
+                        <div class="phase-tasks">
+                            <div class="task-item completed">
+                                <div class="task-checkbox">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="">
+                                </div>
+                                <div class="task-content">
+                                    <span class="task-text">完成核心素养发展评价</span>
+                                    <span class="task-date">已完成</span>
+                                </div>
+                            </div>
+                            <div class="task-item in-progress">
+                                <div class="task-checkbox">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="">
+                                </div>
+                                <div class="task-content">
+                                    <span class="task-text">参加名师工作室研修</span>
+                                    <span class="task-date">进行中</span>
+                                </div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-checkbox"></div>
+                                <div class="task-content">
+                                    <span class="task-text">学习新兴教学工具</span>
+                                    <span class="task-date">待开始</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="plan-phase">
+                        <div class="phase-header">
+                            <div class="phase-marker"></div>
+                            <div class="phase-info">
+                                <h4>中期目标（3-6个月）</h4>
+                                <p class="phase-duration">2024年12月 - 2025年3月</p>
+                            </div>
+                        </div>
+                        <div class="phase-tasks">
+                            <div class="task-item">
+                                <div class="task-checkbox"></div>
+                                <div class="task-content">
+                                    <span class="task-text">完成教育研究方法论学习</span>
+                                    <span class="task-date">待开始</span>
+                                </div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-checkbox"></div>
+                                <div class="task-content">
+                                    <span class="task-text">开展教学创新实践</span>
+                                    <span class="task-date">待开始</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="plan-phase">
+                        <div class="phase-header">
+                            <div class="phase-marker"></div>
+                            <div class="phase-info">
+                                <h4>长期目标（6-12个月）</h4>
+                                <p class="phase-duration">2025年4月 - 9月</p>
+                            </div>
+                        </div>
+                        <div class="phase-tasks">
+                            <div class="task-item">
+                                <div class="task-checkbox"></div>
+                                <div class="task-content">
+                                    <span class="task-text">申请高级教师职称</span>
+                                    <span class="task-date">待开始</span>
+                                </div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-checkbox"></div>
+                                <div class="task-content">
+                                    <span class="task-text">发表教育研究论文</span>
+                                    <span class="task-date">待开始</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 成就展示 -->
+        <section class="achievements">
+            <div class="container">
+                <div class="section-header">
+                    <h3>我的成就</h3>
+                    <a href="#" class="view-all-link">查看全部 <img src="https://unpkg.com/lucide-static@latest/icons/arrow-right.svg" alt=""></a>
+                </div>
+                <div class="achievements-grid">
+                    <div class="achievement-card earned">
+                        <div class="achievement-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/award.svg" alt="">
+                        </div>
+                        <div class="achievement-content">
+                            <h4>优秀教师</h4>
+                            <p>2024年度优秀教师</p>
+                            <div class="achievement-date">2024-06</div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-card earned">
+                        <div class="achievement-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/lightbulb.svg" alt="">
+                        </div>
+                        <div class="achievement-content">
+                            <h4>创新教学</h4>
+                            <p>教学创新实践奖</p>
+                            <div class="achievement-date">2024-05</div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-card earned">
+                        <div class="achievement-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="">
+                        </div>
+                        <div class="achievement-content">
+                            <h4>学习达人</h4>
+                            <p>完成100学时学习</p>
+                            <div class="achievement-date">2024-04</div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-card">
+                        <div class="achievement-icon locked">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/lock.svg" alt="">
+                        </div>
+                        <div class="achievement-content">
+                            <h4>研究专家</h4>
+                            <p>发表5篇研究论文</p>
+                            <div class="achievement-progress">2/5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- 页脚 -->
+<footer class="footer" style="background: #2d3748; padding: 48px 0; font-family: Inter, sans-serif; color: #e2e8f0;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+        <div class="footer-content" style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+            <div class="footer-section" style="flex: 1; min-width: 200px;">
+                <div class="footer-brand" style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                    <img src="images/icon-01-new02.png" alt="TeachSeek" style="width: 32px; height: 32px; filter: brightness(0) invert(1);">
+                    <span style="font-size: 1.25rem; font-weight: 600; color: #fff;">TeachSeek</span>
+                </div>
+                <p class="footer-description" style="color: #cbd5e1; margin-bottom: 16px; line-height: 1.5;">
+                    数智化教育平台，赋能教师专业发展，助力教师成长
+                </p>
+                <div class="footer-social" style="display: flex; gap: 16px;">
+                    <a href="#" class="social-link" style="color: #a0aec0; transition: color 0.3s;">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="邮箱" style="width: 20px; height: 20px; filter: invert(100%);">
+                    </a>
+                    <a href="#" class="social-link" style="color: #a0aec0; transition: color 0.3s;">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="电话" style="width: 20px; height: 20px; filter: invert(100%);">
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section" style="flex: 1; min-width: 150px;">
+                <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">功能模块</h4>
+                <ul class="footer-links" style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px;"><a href="assessment.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">测评工具</a></li>
+                    <li style="margin-bottom: 8px;"><a href="resources.html#ai-teaching" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">精准培训</a></li>
+                    <li style="margin-bottom: 8px;"><a href="analysis.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">数智评价</a></li>
+                    <li style="margin-bottom: 8px;"><a href="portfolio.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">AI智能体</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section" style="flex: 1; min-width: 150px;">
+                <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">服务支持</h4>
+                <ul class="footer-links" style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">使用指南</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">常见问题</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">技术支持</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">意见反馈</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section" style="flex: 1; min-width: 200px;">
+                <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">联系我们</h4>
+                <div class="contact-info" style="line-height: 1.5;">
+                    <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                        <span>support@teachseek.com</span>
+                    </div>
+                    <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                        <span>400-123-4567</span>
+                    </div>
+                    <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                        <span>工作时间：9:00-18:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom" style="text-align: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem;">
+            <div class="footer-divider"></div>
+            <div class="footer-bottom-content">
+                <p>&copy; 2025 全国中小学教师继续教育网 TeachSeek数智化教育平台. 保留所有权利.</p>
+                <div class="footer-bottom-links" style="display: flex; justify-content: center; gap: 24px; margin-top: 8px;">
+                    <a href="#" style="color: #a0aec0; text-decoration: none; transition: color 0.3s;">隐私政策</a>
+                    <a href="#" style="color: #a0aec0; text-decoration: none; transition: color 0.3s;">服务条款</a>
+                    <a href="#" style="color: #a0aec0; text-decoration: none; transition: color 0.3s;">网站地图</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script src="portfolio.js?v=202412151430"></script>
+</body>
+</html>

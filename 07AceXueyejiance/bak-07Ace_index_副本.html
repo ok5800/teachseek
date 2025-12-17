@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教师数字素养评价分析报告</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'PingFang SC', Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+    }
+    .glass-header {
+      margin-top: 40px;
+      margin-bottom: 32px;
+      padding: 24px 48px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.28);
+      text-align: center;
+      width: 100%;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      box-sizing: border-box;
+    }
+    .glass-header h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #6A5ACD;
+      margin: 0;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .main-mockup {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      align-items: stretch;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      padding: 0 16px 48px 16px;
+    }
+    .mock-card {
+      flex: 0 0 calc(25% - 18px);
+      min-width: 260px;
+      max-width: 320px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 100%, rgb(34, 34, 34) 100%), rgba(255,255,255,0.046);
+      border-radius: 20px;
+      box-shadow: 0 6px 24px 0 rgba(31,38,135,0.13);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 2px dashed rgba(120,120,120,0.17);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 18px 22px 18px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: visible;
+      margin-bottom: 16px;
+    }
+    .mock-card:hover {
+      box-shadow: 0 10px 32px 0 rgba(31,38,135,0.22);
+      transform: translateY(-6px) scale(1.03);
+      border-color: #b5b5b5;
+    }
+    .mock-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 2px 6px rgba(219, 223, 229, 0.441));
+    }
+    .mock-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+    .mock-desc {
+      font-size: 0.98rem;
+      color: #444;
+      margin-bottom: 16px;
+      text-align: center;
+      min-height: 36px;
+    }
+    .mock-score {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #6A5ACD;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .entry-btn {
+      background: linear-gradient(90deg, #6A5ACD 0%, #38bdf8 100%);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 28px;
+      font-size: 1rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+      margin-top: 10px;
+    }
+    .entry-btn:hover {
+      background: linear-gradient(90deg, #38bdf8 0%, #6A5ACD 100%);
+      color: #fff;
+    }
+    @media (max-width: 1100px) {
+      .main-mockup {
+        flex-direction: column;
+        gap: 0;
+        align-items: center;
+      }
+      .mock-card {
+        max-width: 98vw;
+        min-width: 0;
+      }
+    }
+    @media (max-width: 900px) {
+      .main-mockup {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .mock-card {
+        flex: 0 0 100%;
+        margin-bottom: 20px;
+      }
+    }
+    @media (max-width: 700px) {
+      .main-mockup {
+        padding: 0 2px 32px 2px;
+      }
+      .mock-card {
+        padding: 18px 6px 16px 6px;
+        border-radius: 14px;
+      }
+      .mock-title {
+        font-size: 1rem;
+      }
+      .mock-desc {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-header">
+    <h1>教师数字素养评价分析报告</h1>
+  </div>
+  <div class="main-mockup">
+    <!-- 教师卡片 -->
+    <div class="mock-card">
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="教师">
+      <div class="mock-title">教师视角</div>
+      <div class="mock-score">87分</div>
+      <div class="mock-desc">高于全校82%教师，数字素养能力优秀。建议加强AI工具创新应用，参与校级数字化培训。</div>
+      <button class="entry-btn" onclick="showDetail('teacher')">查看详细报告</button>
+    </div>
+    <!-- 年级组长卡片 -->
+    <div class="mock-card">
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="年级组长">
+      <div class="mock-title">年级组长视角</div>
+      <div class="mock-score">83分</div>
+      <div class="mock-desc">本年级数字素养整体良好，部分教师需加强数据安全与AI应用能力。建议组织专题培训。</div>
+      <button class="entry-btn" onclick="showDetail('grade')">查看年级报告</button>
+    </div>
+    <!-- 学科组长卡片 -->
+    <div class="mock-card">
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/layers.svg" alt="学科组长">
+      <div class="mock-title">学科组长视角</div>
+      <div class="mock-score">85分</div>
+      <div class="mock-desc">学科组数字素养能力突出，建议加强跨学科数字化协作，推动资源共建共享。</div>
+      <button class="entry-btn" onclick="showDetail('subject')">查看学科报告</button>
+    </div>
+    <!-- 学校管理员卡片 -->
+    <div class="mock-card">
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/building-2.svg" alt="学校管理员">
+      <div class="mock-title">学校管理员视角</div>
+      <div class="mock-score">84分</div>
+      <div class="mock-desc">学校整体数字素养水平较高，需关注个别年级和学科的均衡发展，完善激励机制。</div>
+      <button class="entry-btn" onclick="showDetail('admin')">查看学校报告</button>
+    </div>
+  </div>
+  <!-- 详细报告弹窗 -->
+  <div class="glass-modal" id="detailModal" style="display:none;">
+    <div class="glass-modal-content" id="modalContent">
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+      <h3 id="modalTitle">详细报告</h3>
+      <div id="modalBody">
+        <!-- 动态填充 -->
+      </div>
+    </div>
+  </div>
+  <script>
+    function showDetail(role) {
+      const modal = document.getElementById('detailModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      modal.style.display = 'flex';
+      let content = '';
+      if(role === 'teacher') {
+        modalTitle.textContent = '个人数字素养详细报告';
+        content = `
+          <p>您的数字素养能力在信息技术应用、数据分析、AI创新等方面表现突出。</p>
+          <ul style="text-align:left;margin:0 auto;max-width:340px;">
+            <li>• <b>信息技术应用：</b> 能熟练运用多种数字工具辅助教学。</li>
+            <li>• <b>数据分析能力：</b> 能独立分析学生学情数据，调整教学策略。</li>
+            <li>• <b>AI创新应用：</b> 积极尝试AI工具，提升课堂互动与效率。</li>
+            <li>• <b>发展建议：</b> 参与校级数字化培训，关注前沿教育技术。</li>
+          </ul>
+        `;
+      } else if(role === 'grade') {
+        modalTitle.textContent = '年级数字素养分析报告';
+        content = `
+          <p>本年级教师数字素养能力分布如下：</p>
+          <ul style="text-align:left;margin:0 auto;max-width:340px;">
+            <li>• <b>均分：</b> 83分，整体良好。</li>
+            <li>• <b>薄弱点：</b> 数据安全、AI创新应用。</li>
+            <li>• <b>建议：</b> 组织专题培训，经验交流，关注个别教师成长。</li>
+          </ul>
+        `;
+      } else if(role === 'subject') {
+        modalTitle.textContent = '学科数字素养分析报告';
+        content = `
+          <p>学科组数字素养能力表现：</p>
+          <ul style="text-align:left;margin:0 auto;max-width:340px;">
+            <li>• <b>均分：</b> 85分，表现突出。</li>
+            <li>• <b>优势：</b> 数字化教学资源丰富，协作氛围好。</li>
+            <li>• <b>建议：</b> 推动跨学科协作，创新数字化教学模式。</li>
+          </ul>
+        `;
+      } else if(role === 'admin') {
+        modalTitle.textContent = '学校数字素养总览报告';
+        content = `
+          <p>全校数字素养能力分析：</p>
+          <ul style="text-align:left;margin:0 auto;max-width:340px;">
+            <li>• <b>均分：</b> 84分，整体水平较高。</li>
+            <li>• <b>发展建议：</b> 制定全校提升计划，完善激励机制，关注均衡发展。</li>
+          </ul>
+        `;
+      }
+      modalBody.innerHTML = content;
+    }
+    function closeModal() {
+      document.getElementById('detailModal').style.display = 'none';
+    }
+    // 关闭弹窗点击遮罩
+    document.getElementById('detailModal').onclick = function(e) {
+      if(e.target === this) closeModal();
+    };
+  </script>
+</body>
+</html> 

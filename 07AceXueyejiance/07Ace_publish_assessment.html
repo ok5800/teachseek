@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布测评</title>
+    <style>
+        /* 基础样式 */
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #6c757d;
+            --background-color: #f8f9fa;
+            --text-color: #333;
+            --text-secondary: #666;
+            --border-color: #e0e0e0;
+            --hover-bg: rgba(58, 134, 255, 0.08);
+            --border-radius: 8px;
+            --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background-color: #fff;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            margin: 20px;
+            padding: 24px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        /* 修复图标显示 */
+        .card-title .icon {
+            width: 28px;
+            height: 28px;
+            margin-right: 12px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* SVG 图标样式 */
+        .icon svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(58, 134, 255, 0.2);
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 12px 40px;
+            min-width: 150px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #2a75e8;
+            box-shadow: 0 2px 8px rgba(58, 134, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+            border-color: #dee2e6;
+        }
+
+        /* 选择器样式 */
+        .selection-container {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .selection-box {
+            width: calc(50% - 8px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 16px;
+            background-color: #fafafa;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .selection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .selection-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .selection-actions {
+            display: flex;
+            gap: 8px;
+            font-size: 0.9rem;
+            align-items: center;
+        }
+
+        .select-all-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .select-all-btn:hover {
+            background-color: rgba(58, 134, 255, 0.1);
+        }
+
+        .selection-count {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .selection-search {
+            margin-bottom: 12px;
+        }
+
+        .selection-search input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .selection-search input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(58, 134, 255, 0.2);
+        }
+
+        /* 减少选择区域面积 */
+        .selection-list {
+            max-height: 120px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        /* 自定义滚动条 */
+        .selection-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .selection-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .selection-list::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+        .selection-list::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+
+        .selection-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4px;
+            padding: 4px 6px;
+            border-radius: 4px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .selection-item:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .selection-item input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* 测评题内容区域 */
+        .assessment-content {
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 20px;
+            background-color: #fafafa;
+        }
+
+        .assessment-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .question-item {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .question-number {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .question-content {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .question-options {
+            margin-left: 20px;
+        }
+
+        .option-item {            margin-bottom: 8px;            padding-left: 8px;            position: relative;        }
+
+        /* 操作栏 */
+        .action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 16px 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .card {
+                margin: 10px;
+                padding: 16px;
+                padding-bottom: 100px;
+            }
+
+            .selection-box {
+                width: 100%;
+                margin-bottom: 16px;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                padding: 12px 16px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* 为非移动设备添加底部内边距 */
+        body {
+            padding-bottom: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-title">
+            <div class="icon">
+                <!-- SVG Publish Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+            </div>
+            <span>发布测评 - 四年级语文期中测评</span>
+        </div>
+
+        <!-- 选择班级和学生 -->
+        <div class="selection-container">
+            <div class="selection-box">
+                <div class="selection-header">
+                    <div class="selection-title">选择班级</div>
+                    <div class="selection-actions">
+                        <button class="select-all-btn" onclick="toggleAllCheckboxes('class-')">全选</button>
+                        <span class="selection-count" id="class-count">已选择: 0/5</span>
+                    </div>
+                </div>
+                <div class="selection-search">
+                    <input type="text" placeholder="搜索班级..." oninput="filterItems('class-', this.value)">
+                </div>
+                <div class="selection-list">
+                    <div class="selection-item" data-text="四年级1班">
+                        <input type="checkbox" id="class-1" onchange="updateSelectionCount('class-', 'class-count')">
+                        <label for="class-1">四年级1班</label>
+                    </div>
+                    <div class="selection-item" data-text="四年级2班">
+                        <input type="checkbox" id="class-2" onchange="updateSelectionCount('class-', 'class-count')">
+                        <label for="class-2">四年级2班</label>
+                    </div>
+                    <div class="selection-item" data-text="四年级3班">
+                        <input type="checkbox" id="class-3" onchange="updateSelectionCount('class-', 'class-count')">
+                        <label for="class-3">四年级3班</label>
+                    </div>
+                    <div class="selection-item" data-text="四年级4班">
+                        <input type="checkbox" id="class-4" onchange="updateSelectionCount('class-', 'class-count')">
+                        <label for="class-4">四年级4班</label>
+                    </div>
+                    <div class="selection-item" data-text="四年级5班">
+                        <input type="checkbox" id="class-5" onchange="updateSelectionCount('class-', 'class-count')">
+                        <label for="class-5">四年级5班</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selection-box">
+                <div class="selection-header">
+                    <div class="selection-title">选择学生</div>
+                    <div class="selection-actions">
+                        <button class="select-all-btn" onclick="toggleAllCheckboxes('student-')">全选</button>
+                        <span class="selection-count" id="student-count">已选择: 0/10</span>
+                    </div>
+                </div>
+                <div class="selection-search">
+                    <input type="text" placeholder="搜索学生..." oninput="filterItems('student-', this.value)">
+                </div>
+                <div class="selection-list">
+                    <div class="selection-item" data-text="张三 四年级1班">
+                        <input type="checkbox" id="student-1" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-1">张三 - 四年级1班</label>
+                    </div>
+                    <div class="selection-item" data-text="李四 四年级1班">
+                        <input type="checkbox" id="student-2" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-2">李四 - 四年级1班</label>
+                    </div>
+                    <div class="selection-item" data-text="王五 四年级2班">
+                        <input type="checkbox" id="student-3" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-3">王五 - 四年级2班</label>
+                    </div>
+                    <div class="selection-item" data-text="赵六 四年级2班">
+                        <input type="checkbox" id="student-4" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-4">赵六 - 四年级2班</label>
+                    </div>
+                    <div class="selection-item" data-text="孙七 四年级3班">
+                        <input type="checkbox" id="student-5" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-5">孙七 - 四年级3班</label>
+                    </div>
+                    <div class="selection-item" data-text="周八 四年级3班">
+                        <input type="checkbox" id="student-6" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-6">周八 - 四年级3班</label>
+                    </div>
+                    <div class="selection-item" data-text="吴九 四年级4班">
+                        <input type="checkbox" id="student-7" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-7">吴九 - 四年级4班</label>
+                    </div>
+                    <div class="selection-item" data-text="郑十 四年级4班">
+                        <input type="checkbox" id="student-8" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-8">郑十 - 四年级4班</label>
+                    </div>
+                    <div class="selection-item" data-text="王十一 四年级5班">
+                        <input type="checkbox" id="student-9" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-9">王十一 - 四年级5班</label>
+                    </div>
+                    <div class="selection-item" data-text="李十二 四年级5班">
+                        <input type="checkbox" id="student-10" onchange="updateSelectionCount('student-', 'student-count')">
+                        <label for="student-10">李十二 - 四年级5班</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JavaScript for selection features -->
+        <script>
+            // 更新选择数量统计
+            function updateSelectionCount(prefix, counterId) {
+                const checkboxes = document.querySelectorAll(`input[id^="${prefix}"]`);
+                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+                const totalCount = checkboxes.length;
+                document.getElementById(counterId).textContent = `已选择: ${checkedCount}/${totalCount}`;
+            }
+
+            // 全选/取消全选
+            function toggleAllCheckboxes(prefix) {
+                const checkboxes = document.querySelectorAll(`input[id^="${prefix}"]`);
+                const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+                checkboxes.forEach(cb => {
+                    cb.checked = !allChecked;
+                });
+                
+                // 更新对应计数器
+                const counterId = prefix === 'class-' ? 'class-count' : 'student-count';
+                updateSelectionCount(prefix, counterId);
+            }
+
+            // 过滤功能
+            function filterItems(prefix, searchText) {
+                const items = document.querySelectorAll(`.selection-item[data-text]`);
+                items.forEach(item => {
+                    const text = item.getAttribute('data-text').toLowerCase();
+                    const search = searchText.toLowerCase();
+                    item.style.display = text.includes(search) ? 'flex' : 'none';
+                });
+            }
+        </script>
+
+        <!-- 测评题内容区域 -->
+        <div class="assessment-content">
+            <div class="assessment-title">测评题内容</div>
+
+            <div class="question-item">
+                <div class="question-number">1. 8前面的数是什么?</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question1_A" name="question1" value="A" title="A 7"><label for="question1_A">A 7</label></div>
+<div class="option-item"><input type="radio" id="question1_B" name="question1" value="B" title="B 9"><label for="question1_B">B 9</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">2. 7比4多多少？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question2_A" name="question2" value="A" title="A 2"><label for="question2_A">A 2</label></div>
+<div class="option-item"><input type="radio" id="question2_B" name="question2" value="B" title="B 3"><label for="question2_B">B 3</label></div>
+<div class="option-item"><input type="radio" id="question2_C" name="question2" value="C" title="C 4"><label for="question2_C">C 4</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">3. 5比6少多少？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question3_A" name="question3" value="A" title="A 1"><label for="question3_A">A 1</label></div>
+<div class="option-item"><input type="radio" id="question3_B" name="question3" value="B" title="B 2"><label for="question3_B">B 2</label></div>
+<div class="option-item"><input type="radio" id="question3_C" name="question3" value="C" title="C 3"><label for="question3_C">C 3</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">4. 请为〇里选择＞、＜或=。<br>1〇9</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question4_A" name="question4" value="A" title="A ＞"><label for="question4_A">A ＞</label></div>
+<div class="option-item"><input type="radio" id="question4_B" name="question4" value="B" title="B ＜"><label for="question4_B">B ＜</label></div>
+<div class="option-item"><input type="radio" id="question4_C" name="question4" value="C" title="C ="><label for="question4_C">C =</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">5. 请为〇里选择＞、＜或=。<br>2+3〇5</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question5_A" name="question5" value="A" title="A &gt;"><label for="question5_A">A &gt;</label></div>
+<div class="option-item"><input type="radio" id="question5_B" name="question5" value="B" title="B &lt;"><label for="question5_B">B &lt;</label></div>
+<div class="option-item"><input type="radio" id="question5_C" name="question5" value="C" title="C ="><label for="question5_C">C =</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">6. 请为〇里选择＞、＜或=。<br>7-3〇4+2</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question6_A" name="question6" value="A" title="A &gt;"><label for="question6_A">A &gt;</label></div>
+<div class="option-item"><input type="radio" id="question6_B" name="question6" value="B" title="B &lt;"><label for="question6_B">B &lt;</label></div>
+<div class="option-item"><input type="radio" id="question6_C" name="question6" value="C" title="C ="><label for="question6_C">C =</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">7. 3+5=</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question7_A" name="question7" value="A" title="A 6"><label for="question7_A">A 6</label></div>
+<div class="option-item"><input type="radio" id="question7_B" name="question7" value="B" title="B 7"><label for="question7_B">B 7</label></div>
+<div class="option-item"><input type="radio" id="question7_C" name="question7" value="C" title="C 8"><label for="question7_C">C 8</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">8. 6-4=</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question8_A" name="question8" value="A" title="A 1"><label for="question8_A">A 1</label></div>
+<div class="option-item"><input type="radio" id="question8_B" name="question8" value="B" title="B 2"><label for="question8_B">B 2</label></div>
+<div class="option-item"><input type="radio" id="question8_C" name="question8" value="C" title="C 3"><label for="question8_C">C 3</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">9. 8-0=</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question9_A" name="question9" value="A" title="A 6"><label for="question9_A">A 6</label></div>
+<div class="option-item"><input type="radio" id="question9_B" name="question9" value="B" title="B 7"><label for="question9_B">B 7</label></div>
+<div class="option-item"><input type="radio" id="question9_C" name="question9" value="C" title="C 8"><label for="question9_C">C 8</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">10. 0+3=</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question10_A" name="question10" value="A" title="A 3"><label for="question10_A">A 3</label></div>
+<div class="option-item"><input type="radio" id="question10_B" name="question10" value="B" title="B 4"><label for="question10_B">B 4</label></div>
+<div class="option-item"><input type="radio" id="question10_C" name="question10" value="C" title="C 5"><label for="question10_C">C 5</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">11. 7-6=</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question11_A" name="question11" value="A" title="A 0"><label for="question11_A">A 0</label></div>
+<div class="option-item"><input type="radio" id="question11_B" name="question11" value="B" title="B 1"><label for="question11_B">B 1</label></div>
+<div class="option-item"><input type="radio" id="question11_C" name="question11" value="C" title="C 2"><label for="question11_C">C 2</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">12. 8-8=</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question12_A" name="question12" value="A" title="A 0"><label for="question12_A">A 0</label></div>
+<div class="option-item"><input type="radio" id="question12_B" name="question12" value="B" title="B 1"><label for="question12_B">B 1</label></div>
+<div class="option-item"><input type="radio" id="question12_C" name="question12" value="C" title="C 2"><label for="question12_C">C 2</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">13. 比8小，比6大的数有哪些？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question13_A" name="question13" value="A" title="A 6,7,8"><label for="question13_A">A 6,7,8</label></div>
+<div class="option-item"><input type="radio" id="question13_B" name="question13" value="B" title="B 7"><label for="question13_B">B 7</label></div>
+<div class="option-item"><input type="radio" id="question13_C" name="question13" value="C" title="C 6,7"><label for="question13_C">C 6,7</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">14. 请为横线里选择合适的数。<br>10-____ =5</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question14_A" name="question14" value="A" title="A 4"><label for="question14_A">A 4</label></div>
+<div class="option-item"><input type="radio" id="question14_B" name="question14" value="B" title="B 5"><label for="question14_B">B 5</label></div>
+<div class="option-item"><input type="radio" id="question14_C" name="question14" value="C" title="C 6"><label for="question14_C">C 6</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">15. 请为横线里选择合适的数。<br>7-____ =2</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question15_A" name="question15" value="A" title="A 2"><label for="question15_A">A 2</label></div>
+<div class="option-item"><input type="radio" id="question15_B" name="question15" value="B" title="B 5"><label for="question15_B">B 5</label></div>
+<div class="option-item"><input type="radio" id="question15_C" name="question15" value="C" title="C 6"><label for="question15_C">C 6</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">16. 请为横线里选择合适的数。<br>4+____ =7</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question16_A" name="question16" value="A" title="A 3"><label for="question16_A">A 3</label></div>
+<div class="option-item"><input type="radio" id="question16_B" name="question16" value="B" title="B 4"><label for="question16_B">B 4</label></div>
+<div class="option-item"><input type="radio" id="question16_C" name="question16" value="C" title="C 5"><label for="question16_C">C 5</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">17. 在3、5、0、4、2、1这六个数中，最大的数是哪个？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question17_A" name="question17" value="A" title="A 3"><label for="question17_A">A 3</label></div>
+<div class="option-item"><input type="radio" id="question17_B" name="question17" value="B" title="B 5"><label for="question17_B">B 5</label></div>
+<div class="option-item"><input type="radio" id="question17_C" name="question17" value="C" title="C 2"><label for="question17_C">C 2</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">18. 在3、5、0、4、2、1这六个数中，最小的数是哪个？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question18_A" name="question18" value="A" title="A 0"><label for="question18_A">A 0</label></div>
+<div class="option-item"><input type="radio" id="question18_B" name="question18" value="B" title="B 1"><label for="question18_B">B 1</label></div>
+<div class="option-item"><input type="radio" id="question18_C" name="question18" value="C" title="C 2"><label for="question18_C">C 2</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">19. 在3、5、0、4、2、1这六个数中，右数第3个数是哪个？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question19_A" name="question19" value="A" title="A 5"><label for="question19_A">A 5</label></div>
+<div class="option-item"><input type="radio" id="question19_B" name="question19" value="B" title="B 0"><label for="question19_B">B 0</label></div>
+<div class="option-item"><input type="radio" id="question19_C" name="question19" value="C" title="C 4"><label for="question19_C">C 4</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">20. 在3、5、0、4、2、1这六个数中，从大到小的顺序正确排列是哪一个？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question20_A" name="question20" value="A" title="A 5&gt;3&gt;4&gt;2&gt;0&gt;1"><label for="question20_A">A 5&gt;3&gt;4&gt;2&gt;0&gt;1</label></div>
+<div class="option-item"><input type="radio" id="question20_B" name="question20" value="B" title="B 5&gt;4&gt;3&gt;2&gt;1&gt;0"><label for="question20_B">B 5&gt;4&gt;3&gt;2&gt;1&gt;0</label></div>
+<div class="option-item"><input type="radio" id="question20_C" name="question20" value="C" title="C 4&gt;5&gt;3&gt;3&gt;1&gt;0"><label for="question20_C">C 4&gt;5&gt;3&gt;3&gt;1&gt;0</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">21. 有8块西瓜，吃了2块，还剩几块？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question21_A" name="question21" value="A" title="A 5块"><label for="question21_A">A 5块</label></div>
+<div class="option-item"><input type="radio" id="question21_B" name="question21" value="B" title="B 6块"><label for="question21_B">B 6块</label></div>
+<div class="option-item"><input type="radio" id="question21_C" name="question21" value="C" title="C 7块"><label for="question21_C">C 7块</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">22. 小明做了3颗☆，小红做了4颗☆，一共做了多少颗☆？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question22_A" name="question22" value="A" title="A 7颗"><label for="question22_A">A 7颗</label></div>
+<div class="option-item"><input type="radio" id="question22_B" name="question22" value="B" title="B 8颗"><label for="question22_B">B 8颗</label></div>
+<div class="option-item"><input type="radio" id="question22_C" name="question22" value="C" title="C 9颗"><label for="question22_C">C 9颗</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">23. 妈妈买了6个苹果，妹妹吃了3个，还剩多少个？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question23_A" name="question23" value="A" title="A 2个"><label for="question23_A">A 2个</label></div>
+<div class="option-item"><input type="radio" id="question23_B" name="question23" value="B" title="B 3个"><label for="question23_B">B 3个</label></div>
+<div class="option-item"><input type="radio" id="question23_C" name="question23" value="C" title="C 4个"><label for="question23_C">C 4个</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">24. 有7个小朋友比赛跑步，东东前面有3个同学，东东跑在第几个？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question24_A" name="question24" value="A" title="A 第3个"><label for="question24_A">A 第3个</label></div>
+<div class="option-item"><input type="radio" id="question24_B" name="question24" value="B" title="B 第4个"><label for="question24_B">B 第4个</label></div>
+<div class="option-item"><input type="radio" id="question24_C" name="question24" value="C" title="C 第5个"><label for="question24_C">C 第5个</label></div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question-number">25. 有7个小朋友比赛跑步，东东前面有3个同学，他后面还有几个同学？</div>
+                <div class="question-options">
+<div class="option-item"><input type="radio" id="question25_A" name="question25" value="A" title="A 3个"><label for="question25_A">A 3个</label></div>
+<div class="option-item"><input type="radio" id="question25_B" name="question25" value="B" title="B 4个"><label for="question25_B">B 4个</label></div>
+<div class="option-item"><input type="radio" id="question25_C" name="question25" value="C" title="C 5个"><label for="question25_C">C 5个</label></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 操作栏 -->
+        <div class="action-bar">
+            <button class="btn btn-secondary" id="resetBtn">重置</button>
+            <button class="btn btn-primary" id="publishBtn">发布测评</button>
+        </div>
+    </div>
+
+    <script>
+        // 重置按钮功能
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            // 取消所有选中的单选按钮
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => {
+                radio.checked = false;
+            });
+            
+            // 显示重置成功提示
+            alert('已重置所有选择！');
+        });
+
+        // 发布测评按钮功能
+        document.getElementById('publishBtn').addEventListener('click', function() {
+            // 收集所有选中的班级
+            const selectedClasses = [];
+            const classCheckboxes = document.querySelectorAll('input[id^="class-"]:checked');
+            classCheckboxes.forEach(checkbox => {
+                const label = document.querySelector(`label[for="${checkbox.id}"]`);
+                if (label) {
+                    selectedClasses.push(label.textContent);
+                }
+            });
+            
+            // 收集所有选中的学生
+            const selectedStudents = [];
+            const studentCheckboxes = document.querySelectorAll('input[id^="student-"]:checked');
+            studentCheckboxes.forEach(checkbox => {
+                const label = document.querySelector(`label[for="${checkbox.id}"]`);
+                if (label) {
+                    selectedStudents.push(label.textContent);
+                }
+            });
+            
+            // 构建结果信息
+            let result = `测评发布信息：\n\n`;
+            result += `班级选择：共${selectedClasses.length}个班级\n`;
+            if (selectedClasses.length > 0) {
+                result += `已选择班级：${selectedClasses.join('、')}\n\n`;
+            } else {
+                result += `未选择任何班级\n\n`;
+            }
+            
+            result += `学生选择：共${selectedStudents.length}名学生\n`;
+            if (selectedStudents.length > 0) {
+                result += `已选择学生：\n${selectedStudents.map(student => `- ${student}`).join('\n')}\n\n`;
+            } else {
+                result += `未选择任何学生\n\n`;
+            }
+            
+            // 收集所有选中的答案（保留原有功能）
+            const answers = {};
+            let answeredCount = 0;
+            
+            // 遍历所有题目（1-25）
+            for (let i = 1; i <= 25; i++) {
+                const questionName = `question${i}`;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption) {
+                    answers[questionName] = selectedOption.value;
+                    answeredCount++;
+                }
+            }
+           
+            result += '测评已发布！';
+            
+            // 显示结果
+            alert(result);
+        });
+    </script>
+</body>
+</html>

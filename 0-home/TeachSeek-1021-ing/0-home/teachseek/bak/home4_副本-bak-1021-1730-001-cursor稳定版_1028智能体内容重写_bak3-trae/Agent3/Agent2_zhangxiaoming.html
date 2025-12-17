@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名师AI智能体 - 优师汇智能体</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #6b40e0 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* 玻璃拟态效果 */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .navbar-brand:hover i {
+            color: white;
+        }
+        
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        /* 智能体头部信息 */
+        .agent-header {
+            padding: 2rem 0;
+            color: white;
+        }
+
+        .agent-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .agent-identity {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .agent-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: var(--shadow-heavy);
+            flex-shrink: 0;
+        }
+
+        .name-wrap {
+            text-align: left;
+        }
+
+        .agent-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .agent-title {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        .agent-stats {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .content-tabs {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+        }
+
+        .tab-btn:hover {
+            background: var(--glass-bg);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 对话区域 */
+        .chat-container {
+            height: 500px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 0.75rem;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .message.agent .message-content {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 输入区域 */
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .chat-input input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 学习路径 */
+        .learning-path {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .path-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .path-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .path-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .path-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .path-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .path-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .path-progress {
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        /* 课程资源 */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .course-thumbnail {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* 评价反馈 */
+        .evaluation-form {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .star.active {
+            color: var(--warning-color);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+        /* AI评价与诊断 */
+        .ai-diagnosis {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.25rem;
+        }
+        .upload-area {
+            border: 1px dashed rgba(255, 255, 255, 0.35);
+            border-radius: 12px;
+            padding: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .btn-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* 查看报告按钮美化 */
+        .btn-report {
+            position: relative;
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(6, 182, 212, 0.5);
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            overflow: hidden;
+        }
+
+        /* 进度条模态框样式 */
+        .progress-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+
+        .progress-container {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .progress-title {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-subtitle {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .progress-bar-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
+            border-radius: 15px;
+            width: 0%;
+            transition: width 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-percentage {
+            text-align: center;
+            color: #06b6d4;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .progress-status {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            min-height: 1.5rem;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.875rem;
+            position: relative;
+        }
+
+        .progress-step.active {
+            color: #06b6d4;
+        }
+
+        .progress-step.completed {
+            color: #10b981;
+        }
+
+        .progress-step::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #64748b;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active::after {
+            background: #06b6d4;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+
+        .progress-step.completed::after {
+            background: #10b981;
+        }
+
+        .progress-cancel {
+            text-align: center;
+        }
+
+        .cancel-btn {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cancel-btn:hover {
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        /* 进度条动画增强 */
+        .progress-container {
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 进度条脉冲效果 */
+        .progress-bar-container {
+            position: relative;
+        }
+
+        .progress-bar-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.2), transparent);
+            animation: pulse 2s infinite;
+            border-radius: 15px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .progress-container {
+                width: 95%;
+                padding: 1.5rem;
+            }
+            
+            .progress-title {
+                font-size: 1.25rem;
+            }
+            
+            .progress-percentage {
+                font-size: 1.5rem;
+            }
+            
+            .progress-steps {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .progress-step {
+                text-align: left;
+                padding-left: 1rem;
+            }
+            
+            .progress-step::after {
+                left: 0;
+                transform: none;
+            }
+        }
+
+        /* 完成状态动画 */
+        .progress-step.completed {
+            animation: checkmark 0.5s ease-in-out;
+        }
+
+        @keyframes checkmark {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .btn-report::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+                    mask-composite: exclude;
+            pointer-events: none;
+        }
+        .btn-report:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+            border-color: rgba(6, 182, 212, 0.8);
+        }
+        .btn-report i {
+            color: var(--accent-color);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .agent-header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            
+            .agent-identity {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .name-wrap {
+                text-align: center;
+            }
+            
+            .agent-name {
+                font-size: 1.75rem;
+            }
+            
+            .agent-stats {
+                flex-direction: row;
+                gap: 1.5rem;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .chat-container {
+                height: 400px;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .agent-header {
+                padding: 1.5rem 0;
+            }
+            
+            .agent-avatar-large {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .agent-name {
+                font-size: 1.5rem;
+            }
+            
+            .agent-stats {
+                gap: 1rem;
+            }
+            
+            .content-tabs {
+                padding: 1rem;
+            }
+            
+            .chat-container {
+                height: 350px;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景动画 -->
+    <div class="bg-animation"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="Agent2.html">
+                <i class="fas fa-robot me-2"></i>
+                优师汇智能体
+            </a>
+            <a href="Agent2.html" class="back-btn">
+                <i class="fas fa-arrow-left me-2"></i>
+                返回主页
+            </a>
+        </div>
+    </nav>
+
+    <!-- 智能体头部信息 -->
+    <section class="agent-header">
+        <div class="container">
+            <div class="agent-header-content">
+                <div class="agent-identity">
+                    <img id="agentAvatar" src="" alt="智能体头像" class="agent-avatar-large">
+                    <div class="name-wrap">
+                        <h1 id="agentName" class="agent-name">智能体名称</h1>
+                        <p id="agentTitle" class="agent-title">智能体标题</p>
+                    </div>
+                </div>
+                <!--智能体统计信息-->
+                <div class="agent-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="studentCount">0</div>
+                        <div class="stat-label">学员</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="courseCount">0</div>
+                        <div class="stat-label">资源量</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="ratingScore">0</div>
+                        <div class="stat-label">引领指数</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模拟报告页面（占位，可后续替换为真实报告） -->
+    <!-- 轻量占位说明：此文件将在首次点击“查看报告”时打开，如需替换真实报告，请创建相应HTML并修改 viewReport 跳转路径。 -->
+    <!-- 智能体主要区域 -->
+    <section class="main-content">
+        <div class="container">
+            <div class="content-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('chat')">
+                        <i class="fas fa-comments me-2"></i>
+                        智能对话
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('learning')">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        专业引领
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('courses')">
+                        <i class="fas fa-book me-2"></i>
+                        资源宝库
+                    </button>
+
+                    <button class="tab-btn" onclick="switchTab('ai')">
+                        <i class="fas fa-stethoscope me-2"></i>
+                        AI评价与诊断
+                    </button>
+
+                    <!-- <button class="tab-btn" onclick="switchTab('evaluation')">
+                        <i class="fas fa-star me-2"></i>
+                        评价反馈
+                    </button> -->
+                </div>
+
+                <!-- 智能对话标签页 -->
+                <div id="chatTab" class="tab-content active">
+                    <div class="chat-container" id="chatContainer">
+                        <div class="message agent">
+                            <img src="https://puui.qpic.cn/vpic_cover/v0650tswrt3/v0650tswrt3_hz.jpg/1280" alt="智能体" class="message-avatar">
+                            <div class="message-content">
+                                <p>您好！我是您的专属智能体，我可以帮助您解决教学中的各种问题，包括课程设计、教学方法、学生管理等。请告诉我您需要什么帮助？以下方输入问题即可与我的数字人进行对话！</p>
+                                <div class="message-time">刚刚</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="输入您的问题..." onkeypress="handleKeyPress(event)">
+                        <button class="send-btn" onclick="sendMessage()" aria-label="发送消息">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 学习路径标签页 -->
+                <div id="learningTab" class="tab-content">
+                    <div class="learning-path">
+                        <div class="path-item" onclick="startLearningPath('basic')">
+                            <div class="path-header">
+                                <div class="path-icon">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div>
+                                    <h3 class="path-title">基础教学技能</h3>
+                                    <p class="path-description">掌握核心教学方法和技能，建立扎实的教学基础</p>
+                                </div>
+                            </div>
+                            <div class="path-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 30%"></div>
+                                </div>
+                                <small style="color: rgba(255, 255, 255, 0.7);">30% 完成</small>
+                            </div>
+                        </div>
+
+                        <div class="path-item" onclick="startLearningPath('advanced')">
+                            <div class="path-header">
+                                <div class="path-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <div>
+                                    <h3 class="path-title">高级教学策略</h3>
+                                    <p class="path-description">学习创新教学方法和现代教育技术应用</p>
+                                </div>
+                            </div>
+                            <div class="path-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 15%"></div>
+                                </div>
+                                <small style="color: rgba(255, 255, 255, 0.7);">15% 完成</small>
+                            </div>
+                        </div>
+
+                        <div class="path-item" onclick="startLearningPath('research')">
+                            <div class="path-header">
+                                <div class="path-icon">
+                                    <i class="fas fa-microscope"></i>
+                                </div>
+                                <div>
+                                    <h3 class="path-title">教研协作能力</h3>
+                                    <p class="path-description">提升教研协作和成果分享能力</p>
+                                </div>
+                            </div>
+                            <div class="path-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <small style="color: rgba(255, 255, 255, 0.7);">未开始</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 课程资源标签页 -->
+                <div id="coursesTab" class="tab-content">
+                    <div class="course-grid">
+                        <div class="course-card" onclick="openCourse('course1')">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=200&fit=crop" alt="课程封面" class="course-thumbnail">
+                            <h3 class="course-title">核心素养导向的教学设计</h3>
+                            <p class="course-description">学习如何基于核心素养进行课程设计和教学实施，提升学生综合能力。</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock me-1"></i>2小时</span>
+                                <span><i class="fas fa-users me-1"></i>1,2500人学习</span>
+                            </div>
+                        </div>
+
+                        <div class="course-card" onclick="openCourse('course2')">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=200&fit=crop" alt="课程封面" class="course-thumbnail">
+                            <h3 class="course-title">分层教学实践指南</h3>
+                            <p class="course-description">掌握分层教学的理论基础和实践方法，实现因材施教。</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock me-1"></i>1.5小时</span>
+                                <span><i class="fas fa-users me-1"></i>980人学习</span>
+                            </div>
+                        </div>
+
+                        <div class="course-card" onclick="openCourse('course3')">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=200&fit=crop" alt="课程封面" class="course-thumbnail">
+                            <h3 class="course-title">现代教育技术应用</h3>
+                            <p class="course-description">学习如何运用现代教育技术提升教学效果和学生学习体验。</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock me-1"></i>3小时</span>
+                                <span><i class="fas fa-users me-1"></i>1,100人学习</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 评价反馈标签页 -->
+                <div id="evaluationTab" class="tab-content">
+                    <div class="evaluation-form">
+                        <h3 class="text-white mb-4">智能体评价反馈</h3>
+                        <form id="evaluationForm">
+                            <div class="form-group">
+                                <label class="form-label">整体满意度</label>
+                                <div class="rating-stars" id="ratingStars">
+                                    <i class="fas fa-star star" data-rating="1"></i>
+                                    <i class="fas fa-star star" data-rating="2"></i>
+                                    <i class="fas fa-star star" data-rating="3"></i>
+                                    <i class="fas fa-star star" data-rating="4"></i>
+                                    <i class="fas fa-star star" data-rating="5"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">具体建议</label>
+                                <textarea class="form-control" rows="4" placeholder="请分享您的使用体验和改进建议..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">推荐给同事</label>
+                                <select class="form-control">
+                                    <option>非常推荐</option>
+                                    <option>推荐</option>
+                                    <option>一般</option>
+                                    <option>不推荐</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                提交反馈
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- AI评价与诊断标签页 -->
+                <div id="aiTab" class="tab-content">
+                    <div class="ai-diagnosis">
+                        <h3 class="text-white mb-3">AI评价与诊断</h3>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="aiScope" class="form-label">选择评价范围</label>
+                                <select id="aiScope" class="form-control" aria-label="选择评价范围">
+                                    <option value="">请选择</option>
+                                    <option value="class">整校</option>
+                                    <option value="grade">本学校年级</option>
+                                    <option value="teacher">本学校单个班级</option>
+                                    <option value="school">教师个人</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="aiMethod" class="form-label">选择评价方式</label>
+                                <select id="aiMethod" class="form-control" aria-label="选择评价方式">
+                                    <option value="">请选择</option>
+                                    <option value="rubric">教师数字素养测评</option>
+                                    <option value="peer">学生发展规划（高中）</option>
+                                    <option value="ai">AI课堂教学诊断</option>
+                                    <option value="mixed">核心素养发展评价</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 upload-area">
+                            <label for="aiData" class="form-label">上传数据（课堂记录、作业数据、测试成绩等）</label>
+                            <input id="aiData" type="file" class="form-control" multiple aria-label="上传评价数据">
+                            <small class="d-block mt-2" style="color: rgba(255,255,255,0.7);">支持 CSV、XLSX、PDF、PNG（最多5个文件，单文件≤20MB）</small>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" class="submit-btn" onclick="generateDiagnosis()">
+                                <i class="fas fa-microscope me-2"></i>
+                                生成诊断
+                            </button>
+                            <button type="button" class="btn-report" onclick="viewReport()" aria-label="查看AI诊断报告">
+                                <i class="fas fa-file-alt me-2"></i>
+                                查看报告
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 智能体数据
+        const agentData = {
+            1: {
+                name: "张晓明工作室",
+                title: "全国中小学教师继续教育网总编、黑龙江省教育学院原副院长、二级教授",
+                avatar: "https://puui.qpic.cn/vpic_cover/v0650tswrt3/v0650tswrt3_hz.jpg/1280",
+                stats: {
+                    students: 12500,
+                    courses: 45,
+                    rating: 99
+                }
+            },
+            2: {
+                name: "李华数学工作室",
+                title: "数学教学专家",
+                avatar: "https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",
+                stats: {
+                    students: 980,
+                    courses: 38,
+                    rating: 4.8
+                }
+            },
+            3: {
+                name: "王丽英语工作室",
+                title: "英语教学专家",
+                avatar: "https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",
+                stats: {
+                    students: 1100,
+                    courses: 42,
+                    rating: 4.7
+                }
+            }
+        };
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAgentData();
+            initializeRatingStars();
+            initializeEvaluationForm();
+        });
+
+        // 加载智能体数据
+        function loadAgentData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const agentId = urlParams.get('id') || '1';
+            const agentName = urlParams.get('name') || '张晓明工作室';
+            
+            const agent = agentData[agentId] || agentData[1];
+            
+            document.getElementById('agentAvatar').src = agent.avatar;
+            document.getElementById('agentName').textContent = agent.name;
+            document.getElementById('agentTitle').textContent = agent.title;
+            document.getElementById('studentCount').textContent = agent.stats.students;
+            document.getElementById('courseCount').textContent = agent.stats.courses;
+            document.getElementById('ratingScore').textContent = agent.stats.rating;
+        }
+
+        // 切换标签页
+        function switchTab(tabName) {
+            // 隐藏所有标签页内容
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 移除所有按钮的激活状态
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 显示选中的标签页
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // 激活对应的按钮
+            event.target.classList.add('active');
+        }
+
+        // 生成AI诊断
+        function generateDiagnosis() {
+            const scope = document.getElementById('aiScope').value;
+            const method = document.getElementById('aiMethod').value;
+            const files = document.getElementById('aiData').files;
+            if (!scope) { alert('请选择评价范围'); return; }
+            if (!method) { alert('请选择评价方式'); return; }
+            if (!files || files.length === 0) { alert('请上传评价数据'); return; }
+            
+            // 显示进度条模态框
+            showProgressModal();
+            startProgress();
+        }
+
+        // 显示进度条模态框
+        function showProgressModal() {
+            const modal = document.getElementById('progressModal');
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 隐藏进度条模态框
+        function hideProgressModal() {
+            const modal = document.getElementById('progressModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 开始进度条动画
+        function startProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const progressPercentage = document.getElementById('progressPercentage');
+            const progressStatus = document.getElementById('progressStatus');
+            
+            let progress = 0;
+            let currentStep = 0;
+            let isPaused = false;
+            
+            const steps = [
+                { text: '正在验证上传的数据...', duration: 2000, target: 20 },
+                { text: 'AI正在分析教学行为...', duration: 3000, target: 45 },
+                { text: '生成个性化诊断报告...', duration: 2500, target: 70 },
+                { text: '优化建议生成中...', duration: 2000, target: 85 },
+                { text: '报告格式化处理...', duration: 1500, target: 95 },
+                { text: '诊断完成！', duration: 1000, target: 100 }
+            ];
+            
+            const stepElements = ['step1', 'step2', 'step3', 'step4'];
+            
+            function updateProgress() {
+                if (progress < 100 && !isPaused) {
+                    // 更慢的进度增长
+                    const increment = Math.random() * 1.9 + 2.1; // 0.1-0.4% 每次增长
+                    progress += increment;
+                    if (progress > 100) progress = 100;
+                    
+                    progressBar.style.width = progress + '%';
+                    progressPercentage.textContent = Math.round(progress) + '%';
+                    
+                    // 更新步骤状态
+                    const stepIndex = Math.floor(progress / 25);
+                    if (stepIndex < stepElements.length) {
+                        // 清除所有步骤状态
+                        stepElements.forEach((stepId, index) => {
+                            const stepEl = document.getElementById(stepId);
+                            stepEl.classList.remove('active', 'completed');
+                            if (index < stepIndex) {
+                                stepEl.classList.add('completed');
+                            } else if (index === stepIndex) {
+                                stepEl.classList.add('active');
+                            }
+                        });
+                    }
+                    
+                    // 更新状态文字 - 基于进度范围
+                    let currentStepText = '';
+                    if (progress < 20) {
+                        currentStepText = steps[0].text;
+                    } else if (progress < 45) {
+                        currentStepText = steps[1].text;
+                    } else if (progress < 70) {
+                        currentStepText = steps[2].text;
+                    } else if (progress < 85) {
+                        currentStepText = steps[3].text;
+                    } else if (progress < 95) {
+                        currentStepText = steps[4].text;
+                    } else {
+                        currentStepText = steps[5].text;
+                    }
+                    progressStatus.textContent = currentStepText;
+                    
+                    // 在某些阶段添加短暂停顿，模拟真实处理时间
+                    if ((progress > 15 && progress < 20) || 
+                        (progress > 40 && progress < 45) || 
+                        (progress > 65 && progress < 70) || 
+                        (progress > 80 && progress < 85)) {
+                        isPaused = true;
+                        setTimeout(() => {
+                            isPaused = false;
+                            updateProgress();
+                        }, Math.random() * 1000 + 500); // 0.5-1.5秒的随机停顿
+                    } else {
+                        setTimeout(updateProgress, 150); // 更慢的更新频率
+                    }
+                } else if (progress >= 100) {
+                    // 完成所有步骤
+                    stepElements.forEach(stepId => {
+                        document.getElementById(stepId).classList.add('completed');
+                        document.getElementById(stepId).classList.remove('active');
+                    });
+                    
+                    // 显示完成状态
+                    setTimeout(() => {
+                        hideProgressModal();
+                        alert('诊断已生成，您可以点击"查看报告"查看结果。');
+                    }, 1500);
+                } else {
+                    // 如果暂停，继续等待
+                    setTimeout(updateProgress, 100);
+                }
+            }
+            
+            updateProgress();
+        }
+
+        // 取消进度
+        function cancelProgress() {
+            if (confirm('确定要取消AI诊断生成吗？')) {
+                hideProgressModal();
+                // 重置进度条
+                document.getElementById('progressBar').style.width = '0%';
+                document.getElementById('progressPercentage').textContent = '0%';
+                document.getElementById('progressStatus').textContent = '正在初始化...';
+                
+                // 重置步骤状态
+                ['step1', 'step2', 'step3', 'step4'].forEach(stepId => {
+                    document.getElementById(stepId).classList.remove('active', 'completed');
+                });
+            }
+        }
+
+        // 查看报告（示例跳转）
+        function viewReport() {
+            window.open('ai_classroom_diagnosis_report.html', '_blank');
+        }
+
+        // 发送消息
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // 显示正在输入指示器
+                showTypingIndicator();
+                
+                // 模拟AI回复
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    addMessage(getAIResponse(message), 'agent');
+                }, 1500);
+            }
+        }
+
+        // 处理回车键发送
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // 添加消息到聊天容器
+        function addMessage(content, sender) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' 
+                ? 'https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500'
+                : 'https://puui.qpic.cn/vpic_cover/v0650tswrt3/v0650tswrt3_hz.jpg/1280';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <img src="${avatar}" alt="${sender}" class="message-avatar">
+                <div class="message-content">
+                    <p>${content}</p>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 显示正在输入指示器
+        function showTypingIndicator() {
+            const chatContainer = document.getElementById('chatContainer');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message agent';
+            typingDiv.id = 'typingIndicator';
+            
+            typingDiv.innerHTML = `
+                <img src="https://puui.qpic.cn/vpic_cover/v0650tswrt3/v0650tswrt3_hz.jpg/1280" alt="智能体" class="message-avatar">
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <span>正在输入</span>
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(typingDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 隐藏正在输入指示器
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // 获取AI回复
+        function getAIResponse(userMessage) {
+            const responses = [
+                "这是一个很好的问题！让我为您详细解答...",
+                "根据我的教学经验，我建议您...",
+                "这个问题涉及到教学的核心要素，让我来帮您分析...",
+                "您提到的这个点很重要，我们可以从以下几个方面来考虑...",
+                "基于最新的教育理念，我推荐您...",
+                "这是一个常见的教学挑战，我的建议是...",
+                "让我为您提供一个具体的解决方案...",
+                "您的问题很有价值，这需要我们深入思考..."
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // 开始学习路径
+        function startLearningPath(pathType) {
+            alert(`开始学习路径：${pathType}`);
+            // 这里可以添加跳转到具体学习内容的逻辑
+        }
+
+        // 打开课程
+        function openCourse(courseId) {
+            alert(`打开课程：${courseId}`);
+            // 这里可以添加跳转到课程详情的逻辑
+        }
+
+        // 初始化评分星星
+        function initializeRatingStars() {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                star.addEventListener('click', () => {
+                    // 移除所有星星的激活状态
+                    stars.forEach(s => s.classList.remove('active'));
+                    // 激活点击的星星及其前面的星星
+                    for (let i = 0; i <= index; i++) {
+                        stars[i].classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // 初始化评价表单
+        function initializeEvaluationForm() {
+            document.getElementById('evaluationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('感谢您的反馈！您的建议对我们很重要。');
+            });
+        }
+    </script>
+
+    <!-- 进度条模态框 -->
+    <div id="progressModal" class="progress-modal">
+        <div class="progress-container">
+            <div class="progress-header">
+                <h3 class="progress-title">
+                    <i class="fas fa-brain"></i>
+                    AI智能诊断生成中
+                </h3>
+                <p class="progress-subtitle">正在分析教学数据，请稍候...</p>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            
+            <div id="progressPercentage" class="progress-percentage">0%</div>
+            
+            <div id="progressStatus" class="progress-status">正在初始化...</div>
+            
+            <div class="progress-steps">
+                <div class="progress-step" id="step1">数据验证</div>
+                <div class="progress-step" id="step2">AI分析</div>
+                <div class="progress-step" id="step3">报告生成</div>
+                <div class="progress-step" id="step4">完成</div>
+            </div>
+            
+            <div class="progress-cancel">
+                <button class="cancel-btn" onclick="cancelProgress()">
+                    <i class="fas fa-times"></i>
+                    取消生成
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

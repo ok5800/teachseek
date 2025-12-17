@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上传课堂分析 - 智能教学评价系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .upload-container {
+            background: rgba(255, 255, 255, 0.95);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: -25px;
+
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            margin-top: -20px;            
+        }
+
+        .section01 {
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            margin-top: -20px;   
+        }
+
+        .section02 {
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            margin-top: -50px;   
+        }
+
+
+        .section-title01 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: -55px;
+            
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: -25px;
+            
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .upload-area {
+            border: 1px dashed #bdc3c7;
+            border-radius: 5px;
+            padding: 4px 2px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: rgba(88, 114, 217, 0.519);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            width: 60%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .upload-area01 {
+            border: 1px dashed #bdc3c7;
+            border-radius: 5px;
+            padding: 4px 2px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: rgba(52, 81, 197, 0.932);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-area01:hover {
+            border-color: #667eea;
+            background: rgba(72, 90, 171, 0.737);
+        }
+        
+
+        .upload-area02 {
+            border: 1px dashed #bdc3c7;
+            border-radius: 5px;
+            padding: 4px 2px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: rgba(52, 81, 197, 0.932);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            width: 15%;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 20px;
+        }
+
+        .upload-area01:hover {
+            border-color: #667eea;
+            background: rgba(72, 90, 171, 0.737);
+        }
+
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: rgb(86, 88, 99);
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .upload-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .upload-text {
+            font-size: 1rem;
+            color: #2c3e50;
+            margin-left: 10px;
+        }
+
+        .upload-text01 {
+            font-size: 1rem;
+            color: #f6f8f9;
+            margin-left: 10px;
+        }
+
+
+        .upload-hint {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            white-space: nowrap;
+            min-width: 200px;
+        }
+
+        .file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .warning {
+            background: rgba(182, 114, 106, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            border-radius: 8px;
+            /* padding: 15px;
+            margin: 1px 0; */
+            color: #bc493c;
+            font-size: 0.9rem;
+        
+        }
+
+        .info {
+            height: 30px;
+            width: 72%;
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 8px;
+            padding: 3px;
+            margin: 0 0;
+            margin-left: 105px;
+            color: #2980b9;
+            font-size: 0.9rem;
+        }
+
+
+        .info01 {
+            height: 30px;
+            width: 77%;
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 8px;
+            padding: 3px;
+            margin: 0 0;
+            margin-left: 105px;
+            color: #2980b9;
+            font-size: 0.9rem;
+        }
+
+        .video-tabs {
+            width: 24.5%;
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e1e8ed;
+
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #7f8c8d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #667eea;
+            font-weight: bold;
+            border-bottom-color: #667eea;
+        }
+
+        .video-example {
+            width: 100%;
+            max-width: 300px;
+            height: 180px;
+            background: #2c3e50;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-example::before {
+            content: '▶';
+            font-size: 2rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 40px auto 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .back-btn {
+            background: linear-gradient(90deg, #6ec1e4 0%, #bfe9ff 100%);
+            color: #222;
+            font-weight: 600;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 24px;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+            cursor: pointer;
+            transition: background 0.18s, color 0.18s;
+            outline: none;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            margin-left: 0;
+            display: inline-flex;
+        }
+        .back-btn:hover {
+            background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+            color: #fff;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e1e8ed;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 8px;
+        }
+
+        .file-name {
+            flex: 1;
+            font-size: 0.9rem;
+            color: #2c3e50;
+        }
+
+        .file-size {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* 上传状态样式 */
+        .upload-status {
+            margin-top: 15px;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 6px;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            display: none;
+            width: 40%;
+            margin-left: 100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .upload-status.show {
+            display: block;
+        }
+
+        .upload-status-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .upload-status-title {
+            font-size: 0.85rem;
+            color: #2c3e50;
+            font-weight: 500;
+            width: 60%;
+        }
+
+        .upload-status-percentage {
+            font-size: 0.8rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .upload-status-filename {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .upload-progress-container {
+            position: relative;
+            width: 100%;
+            height: 6px;
+            background: #e1e8ed;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .upload-progress-bar {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .upload-status-text {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+        .upload-success {
+            color: #27ae60;
+        }
+
+        .upload-error {
+            color: #e74c3c;
+        }
+
+        .upload-status-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+        
+        .upload-pause-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+        
+        .upload-pause-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 12px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-pause-btn:hover {
+            background: #5a6fd8;
+            transform: scale(1.05);
+        }
+        
+        .upload-pause-btn.paused {
+            background: #27ae60;
+        }
+        
+        .upload-pause-btn.paused:hover {
+            background: #229954;
+        }
+
+        .upload-status-delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .upload-status-delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .modal-message {
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+
+        .modal-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .upload-container {
+                padding: 15px;
+                margin-top: -15px;
+            }
+
+            .section, .section01, .section02 {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+
+            .section-title, .section-title01 {
+                font-size: 1.3rem;
+                margin-bottom: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-label {
+                font-size: 0.95rem;
+                margin-bottom: 6px;
+            }
+
+            .form-control {
+                padding: 10px 12px;
+                font-size: 0.95rem;
+            }
+
+            /* 移动端教案上传样式 */
+            .form-group[style*="display: flex"] {
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            .form-group[style*="display: flex"] .form-label {
+                margin-bottom: 10px;
+                min-width: auto !important;
+            }
+
+            .form-group[style*="display: flex"] > div {
+                margin-left: 0 !important;
+                width: 100%;
+            }
+
+            .upload-area01 {
+                width: 100% !important;
+                height: 50px !important;
+                padding: 8px 12px !important;
+            }
+
+            .upload-area02 {
+                width: 100% !important;
+                height: 50px !important;
+                margin-left: 0 !important;
+                margin-top: 10px;
+            }
+
+            .upload-text01 {
+                font-size: 0.9rem;
+            }
+
+            .upload-hint {
+                min-width: auto !important;
+                white-space: normal !important;
+                margin-left: 0 !important;
+                margin-top: 8px;
+                font-size: 0.8rem;
+            }
+
+            .info {
+                width: 100% !important;
+                margin-left: 0 !important;
+                padding: 12px !important;
+                height: auto !important;
+                font-size: 0.85rem;
+            }
+
+            .info01 {
+                width: 100% !important;
+                margin-left: 0 !important;
+                padding: 12px !important;
+                height: auto !important;
+                font-size: 0.85rem;
+            }
+
+            .upload-status {
+                margin-top: 15px;
+                padding: 12px;
+                width: 100% !important;
+                margin-left: 0 !important;
+            }
+
+            .upload-status-filename {
+                font-size: 0.8rem;
+            }
+
+            .upload-status-text {
+                font-size: 0.75rem;
+            }
+
+            .upload-status-title {
+                width: 70% !important;
+            }
+
+            .upload-status-actions {
+                margin-top: 10px;
+            }
+
+            .upload-status-delete-btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+
+            /* 移动端视频上传样式 */
+            .video-tabs {
+                width: 100% !important;
+                flex-direction: row;
+                margin-bottom: 15px;
+            }
+
+            .tab {
+                flex: 1;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+
+            /* 移动端视频上传区域 */
+            #videoUploadFilePanel > div {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                margin-left: 0 !important;
+                gap: 10px !important;
+            }
+
+            #videoUploadFilePanel span {
+                font-size: 0.9rem;
+                margin-bottom: 5px;
+            }
+
+            .video-example {
+                position: static !important;
+                width: 100% !important;
+                height: 120px !important;
+                margin: 10px 0 !important;
+            }
+
+            /* 移动端视频地址输入 */
+            #videoUploadUrlPanel > div {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                margin-left: 0 !important;
+                gap: 10px !important;
+            }
+
+            #videoUploadUrlPanel input {
+                width: 100% !important;
+                margin-right: 0 !important;
+            }
+
+            #videoUploadUrlPanel button {
+                width: 100%;
+                margin-top: 5px;
+            }
+
+            /* 移动端警告信息 */
+            .warning {
+                font-size: 0.8rem;
+                padding: 10px;
+                margin: 10px 0;
+            }
+
+            /* 移动端提交按钮 */
+            .submit-btn {
+                width: 100%;
+                padding: 15px 20px;
+                font-size: 1rem;
+                margin-top: 30px;
+            }
+
+            /* 移动端模态框 */
+            .modal-content {
+                padding: 25px;
+                margin: 20px;
+                max-width: none;
+                width: calc(100% - 40px);
+            }
+
+            .modal-title {
+                font-size: 1.3rem;
+            }
+
+            .modal-message {
+                font-size: 0.9rem;
+            }
+            .back-btn {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        /* 超小屏幕适配 */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .header p {
+                font-size: 0.9rem;
+            }
+
+            .upload-container {
+                padding: 10px;
+            }
+
+            .section, .section01, .section02 {
+                padding: 15px 10px;
+            }
+
+            .section-title, .section-title01 {
+                font-size: 1.2rem;
+            }
+
+            .form-control {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+
+            .upload-area01, .upload-area02 {
+                height: 45px !important;
+                padding: 6px 10px !important;
+            }
+
+            .upload-text01 {
+                font-size: 0.85rem;
+            }
+
+            .info {
+                padding: 10px !important;
+                font-size: 0.8rem;
+            }
+
+            .warning {
+                font-size: 0.75rem;
+                padding: 8px;
+            }
+
+            .submit-btn {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e1e8ed;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+   
+
+
+
+    <div class="container">
+        <!-- 页面标题+返回 start-->
+        <div class="flex justify-between items-center mb-6" style="display: flex; align-items: center; gap: 20px;">
+            <div class="flex items-center mb-6" style="margin-left: -50px; display: flex; align-items: center; gap: 20px;">
+                <button class="back-btn" onclick="location.href='02teachAI_index.html'" style="margin-left: 50px;">返回</button>
+                <h2 class="text-xl md:text-lg text-white" style="margin-left: 0px; margin-top: 10px; color: #fff; font-size: 1.1rem;">我的课堂</h2>
+            </div>
+        </div>
+        <!-- 页面标题+返回 end-->
+        <div class="header">
+            <h1>上传课堂分析</h1>
+            <p>AI课堂观察与智慧分析 —— 让每一堂课都有价值</p>
+        </div>
+
+        <div class="upload-container">
+            <!-- 课堂基本信息 -->
+            <div class="section">
+                <h2 class="section-title">课堂基本信息</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="semester" style="color: #888b8e;">学期 <span class="required">*</span></label>
+                        <select class="form-control" id="semester" title="选择学期">
+                            <option>回显格式：2024-2025学年/下学期     下拉选择时可做级联，存在业务字典</option>
+                            <option>2024-2025学年/上学期</option>
+                            <option>2023-2024学年/下学期</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="grade" style="color: #888b8e;">年级 <span class="required">*</span></label>
+                        <select class="form-control" id="grade" required title="选择年级" onchange="updateSubjects()">
+                            <option value="">选择年级</option>
+                            <optgroup label="小学">
+                                <option value="grade1">一年级</option>
+                                <option value="grade2">二年级</option>
+                                <option value="grade3">三年级</option>
+                                <option value="grade4">四年级</option>
+                                <option value="grade5">五年级</option>
+                                <option value="grade6">六年级</option>
+                            </optgroup>
+                            <optgroup label="初中">
+                                <option value="grade7">七年级</option>
+                                <option value="grade8">八年级</option>
+                                <option value="grade9">九年级</option>
+                            </optgroup>
+                            <optgroup label="高中">
+                                <option value="grade10">高一</option>
+                                <option value="grade11">高二</option>
+                                <option value="grade12">高三</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="class" style="color: #888b8e;">班级 <span class="required">*</span></label>
+                        <select class="form-control" id="class" required title="选择班级">
+                            <option value="" style="color: #bdc3c7;">选择班级</option>
+                            <option value="class1">1班</option>
+                            <option value="class2">2班</option>
+                            <option value="class3">3班</option>
+                            <option value="class4">4班</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="subject" style="color: #888b8e;">学科 <span class="required">*</span></label>
+                        <select class="form-control" id="subject" required title="选择学科">
+                            <option value="">选择学科</option>
+                            <option value="math">语文</option>
+                            <option value="chinese">数学</option>
+                            <option value="english">英语</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="courseName" style="color: #888b8e;">课程名称 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="courseName" placeholder="请输入" required title="输入课程名称">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="color: #888b8e;">上课日期 <span class="required">*</span></label>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <div style="flex: 1;">
+                                <div style="position: relative; display: flex; align-items: center;">
+                                    <input 
+                                        type="text" 
+                                        class="form-control" 
+                                        id="classDateYMD" 
+                                        placeholder="请选择日期" 
+                                        pattern="\d{4}/\d{2}/\d{2}" 
+                                        required 
+                                        title="请选择日期，格式为YYYY/MM/DD" 
+                                        readonly
+                                        style="padding-right: 36px; background-color: #fff; cursor: pointer;"
+                                        onclick="document.getElementById('classDatePicker').showPicker();"
+                                    >
+                                    <input 
+                                        type="date" 
+                                        id="classDatePicker" 
+                                        style="position: absolute; right: 36px; opacity: 0; width: 0; height: 0; pointer-events: none;"
+                                        onchange="
+                                            if(this.value){
+                                                const d = this.value.split('-');
+                                                document.getElementById('classDateYMD').value = d[0] + '-' + d[1].padStart(2,'0') + '-' + d[2].padStart(2,'0');
+                                            }
+                                        "
+                                    >
+                                    <svg style="position: absolute; right: 10px; pointer-events: none; width: 20px; height: 20px; color: #b0b0b0;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <rect x="3" y="4" width="18" height="18" rx="4" stroke="#b0b0b0" stroke-width="2" fill="none"/>
+                                        <line x1="16" y1="2" x2="16" y2="6" stroke="#b0b0b0" stroke-width="2"/>
+                                        <line x1="8" y1="2" x2="8" y2="6" stroke="#b0b0b0" stroke-width="2"/>
+                                        <line x1="3" y1="10" x2="21" y2="10" stroke="#b0b0b0" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <!-- <input type="datetime-local" class="form-control" id="classStartTime" required title="选择开始时间"> -->
+                            </div>
+                            <!-- <div style="flex: 1;">
+                                <input type="datetime-local" class="form-control" id="classEndTime" required title="选择结束时间">
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 课堂分析文件 -->
+            <div class="section01" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                <h2 class="section-title" style="margin-bottom: 0;">课堂分析文件</h2>
+                <div class="warning" style="margin-left: auto; text-align: right; white-space: nowrap; z-index: 10; position: relative;">
+                    <strong>&nbsp;&nbsp;&nbsp;&nbsp;⚠️ 重要提醒：</strong>上传视频时请勿关闭或离开当前页面，否则会上传中断。&nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+            </div>
+
+            <!-- 文件上传容器 -->
+            <div class="section02">
+                <!-- 上传教案 -->
+                <div class="form-group" style="display: flex; align-items: center;">
+                    <label class="form-label" style="margin-bottom: 0; min-width: 80px;">教案上传</label>
+                    <div style="display: flex; align-items: center; margin-left: 24px;">
+                                                 <div class="upload-area01" id="lessonPlanUpload" style="margin-right: 18px;">
+                             <img src="../images/upload_AIke_w.svg" alt="上传教案" style="width: 25px; height: 25px;">
+                             <div class="upload-text01">选择文件</div>
+                             <input type="file" class="file-input" accept=".docx,.pdf,.doc" data-max-size="5" title="选择教案文件" onchange="handleLessonPlanUpload(this)">
+                         </div>
+                         <div class="upload-hint">docx, pdf, doc格式，大小不超过5M</div>
+                    </div>
+                </div>
+                    
+                    
+                    <!-- 上传状态显示区域 -->
+                    <div class="upload-status" id="lessonPlanUploadStatus">
+                        <div class="upload-status-header">
+                            <span class="upload-status-title">上传进度</span>
+                            <span class="upload-status-percentage" id="lessonPlanProgressText">0%</span>
+                        </div>
+                        <div class="upload-status-filename" id="lessonPlanFilename"></div>
+                        <div class="upload-progress-container">
+                            <div class="upload-progress-bar" id="lessonPlanProgressBar"></div>
+                        </div>
+                        <div class="upload-pause-row">
+                            <button class="upload-pause-btn" id="lessonPlanPauseBtn" onclick="toggleLessonPlanUpload()" title="暂停/继续">⏸️ 暂停</button>
+                        </div>
+                        <div class="upload-status-text" id="lessonPlanStatusText">准备上传...</div>
+
+                        <div class="upload-status-actions" id="lessonPlanActions" style="display: flex; align-items: center; gap: 10px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span id="lessonPlanUploadedMark" style="font-size: 0.8rem; color: #27ae60; display: none;">✓ 文件已上传</span>
+                            </div>
+                            <span id="lessonPlanUploadedMark" style="font-size: 0.8rem; color: #27ae60; display: none;">✓ 文件已上传</span>
+                            <button class="upload-status-delete-btn" onclick="deleteLessonPlanFile()">删除</button>
+                        </div>
+                    </div>
+                
+                    <div class="info">
+                        <strong>&nbsp;&nbsp;&nbsp;&nbsp;💡 温馨提示：</strong>建议您上传教案，这样评价报告数据会更丰富；如果没有课程教案，我们也支持生成分析报告。
+                    </div>
+
+
+                 <!-- 上传视频，增加页签切换 -->
+                 <div class="form-group" style="margin-top: 60px;">
+                    <label class="form-label" style="margin-bottom: 0; min-width: 80px;">视频上传</label>
+                    <div style="margin-left: 100px;margin-top: -35px;">
+                        <!-- 页签切换 -->
+                        <div class="video-tabs" style="margin-bottom: 10px;">
+                            <button class="tab active" id="videoUploadTab_file" type="button" onclick="switchVideoTab('file')">上传文件</button>
+                            <button class="tab" id="videoUploadTab_url" type="button" onclick="switchVideoTab('url')">视频地址</button>
+                        </div>
+                        <!-- 上传文件区域 -->
+                        <div id="videoUploadFilePanel">
+                            <div style="display: flex; align-items: center; justify-content: center; gap: 18px;margin-left: -300px;margin-top: 20px;">
+                                <span style="font-size: 1rem; color: #2c3e50; white-space: nowrap;">教师画面视频</span>
+                                <div class="upload-area02" id="teacherVideoUpload" style="display: flex; align-items: center;">
+                                    <img src="../images/upload_AIke_w.svg" alt="上传视频" style="width: 25px; height: 25px;">
+                                    <div class="upload-text01">选择文件</div>
+                                    <input type="file" class="file-input" accept=".mp4,.mov,.avi,.wmv" data-max-size="2048" title="选择视频文件" onchange="handleTeacherVideoUpload(this)">
+                                </div>
+                                <div class="upload-hint" style="margin-left: 10px;">mp4, mov, avi, wmv格式，大小不超过2G</div>
+                            </div>
+                            
+                            <!-- 教师视频上传状态显示区域 -->
+                            <div class="upload-status" id="teacherVideoUploadStatus" style="margin-top: 15px; margin-left: 100px;">
+                                <div class="upload-status-header">
+                                    <span class="upload-status-title">上传进度</span>
+                                    <span class="upload-status-percentage" id="teacherVideoProgressText">0%</span>
+                                </div>
+                                <div class="upload-status-filename" id="teacherVideoFilename"></div>
+                                <div class="upload-progress-container">
+                                    <div class="upload-progress-bar" id="teacherVideoProgressBar"></div>
+                                </div>
+                                <div class="upload-pause-row">
+                                    <button class="upload-pause-btn" id="teacherVideoPauseBtn" onclick="toggleTeacherVideoUpload()" title="暂停/继续">⏸️ 暂停</button>
+                                </div>
+                                <div class="upload-status-text" id="teacherVideoStatusText">准备上传...</div>
+                                <div class="upload-status-actions" id="teacherVideoActions" style="display: flex; align-items: center; gap: 10px; justify-content: space-between;">
+                                    <span id="teacherVideoUploadedMark" style="font-size: 0.8rem; color: #27ae60; display: none;">✓ 文件已上传</span>
+                                    <button class="upload-status-delete-btn" onclick="deleteTeacherVideoFile()" style="margin-left: auto;">删除</button>
+                                </div>
+                            </div>
+                           
+                            <div class="video-example" style="position: absolute; right: 0; top: 0; width: 150px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 240px; margin-right: 160px;">
+                                <img src="../images/teacherVideo_example.png" alt="教师画面示例" style="width: 150px; height: 100px;">
+                                <div style="font-size: 0.65rem; color: #f6f8f9; margin-top: 2px;">教师画面示例</div>
+                            </div>
+
+
+
+
+                            提示
+系统检测到您上传的教师画面视频和学生画面视频文件完全一致，不符合我们要求的视频规范，这将会影响您的AI报告分析结果。
+如需更换视频重新上传请点击【取消】，继续上传则点击【确认】。
+
+
+
+
+
+                            <div style="display: flex; align-items: center; justify-content: center; gap: 18px;margin-left: -300px;margin-top: 20px;">
+                                <span style="font-size: 1rem; color: #2c3e50; white-space: nowrap;">学生画面视频</span>
+                                <div class="upload-area02" id="studentVideoUpload" style="display: flex; align-items: center;">
+                                    <img src="../images/upload_AIke_w.svg" alt="上传视频" style="width: 25px; height: 25px;">
+                                    <div class="upload-text01">选择文件</div>
+                                    <input type="file" class="file-input" accept=".mp4,.mov,.avi,.wmv" data-max-size="2048" title="选择视频文件" onchange="handleStudentVideoUpload(this)">
+                                </div>
+                                <div class="upload-hint" style="margin-left: 10px;">mp4, mov, avi, wmv格式，大小不超过2G</div>
+                            </div>
+                            
+                            <!-- 学生视频上传状态显示区域 -->
+                            <div class="upload-status" id="studentVideoUploadStatus" style="margin-top: 15px; margin-left: 100px;">
+                                <div class="upload-status-header">
+                                    <span class="upload-status-title">上传进度</span>
+                                    <span class="upload-status-percentage" id="studentVideoProgressText">0%</span>
+                                </div>
+                                <div class="upload-status-filename" id="studentVideoFilename"></div>
+                                <div class="upload-progress-container">
+                                    <div class="upload-progress-bar" id="studentVideoProgressBar"></div>
+                                </div>
+                                <div class="upload-pause-row">
+                                    <button class="upload-pause-btn" id="studentVideoPauseBtn" onclick="toggleStudentVideoUpload()" title="暂停/继续">⏸️ 暂停</button>
+                                </div>
+                                <div class="upload-status-text" id="studentVideoStatusText">准备上传...</div>
+                                <div class="upload-status-actions" id="studentVideoActions" style="display: flex; align-items: center; gap: 10px;">
+                                    <span id="studentVideoUploadedMark" style="font-size: 0.8rem; color: #27ae60; display: none;">✓ 文件已上传</span>
+                                    <button class="upload-status-delete-btn" onclick="deleteStudentVideoFile()">删除</button>
+                                </div>
+                            </div>
+                            
+                            <div class="video-example" style="position: absolute; right: 0; top: 0; width: 150px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 240px; margin-left: 200px;">
+                                <img src="../images/studentVideo_example.png" alt="学生画面示例" style="width: 150px; height: 100px;">
+                                <div style="font-size: 0.65rem; color: #f6f8f9; margin-top: 2px;">学生画面示例</div>
+                            </div>
+                        </div>
+
+
+                        <!-- 视频地址区域 -->
+                        <div id="videoUploadUrlPanel" style="display: none;">
+                            <div style="display: flex; align-items: center;margin-left: 5px;margin-top: 15px">
+                                <span style="font-size: 1rem; color: #2c3e50; white-space: nowrap;">教师画面视频</span>
+                                <div style="width: 30px;"></div>
+                                <input type="url" class="form-control" id="videoUrlInput" placeholder="请输入视频地址，如http://..." style="width: 320px; margin-right: 12px;">
+                                <button type="button" class="submit-btn" style="padding: 6px 18px; font-size: 0.95rem; border-radius: 16px; margin: 0;" onclick="checkVideoUrl()">校验地址</button>
+                            </div>
+                            <div style="display: flex; align-items: center;margin-left: 5px;margin-top: 15px">
+                                <span style="font-size: 1rem; color: #2c3e50; white-space: nowrap;">学生画面视频</span>
+                                <div style="width: 30px;"></div>
+                                <input type="url" class="form-control" id="videoUrlInput" placeholder="请输入视频地址，如http://..." style="width: 320px; margin-right: 12px;">
+                                <button type="button" class="submit-btn" style="padding: 6px 18px; font-size: 0.95rem; border-radius: 16px; margin: 0;" onclick="checkVideoUrl()">校验地址</button>
+                            </div>
+
+
+
+取消
+
+确认
+
+
+
+
+                            <div id="videoUrlCheckResult" style="margin-top: 6px; font-size: 0.9rem; color: #2980b9; display: none;"></div>
+                        </div>
+                    </div>
+                 </div>
+                 <div class="info01">
+                    <strong>&nbsp;&nbsp;&nbsp;&nbsp;💡 温馨提示：</strong>建议您上传本地视频文件，上传更稳定；如无本地文件，可填写视频地址，&nbsp;<span style="color: red;">请检查确保视频声音正常。</span>
+                 </div>
+                 <script>
+
+
+                 // 页签切换逻辑
+                 function switchVideoTab(tab) {
+                    var fileTab = document.getElementById('videoUploadTab_file');
+                    var urlTab = document.getElementById('videoUploadTab_url');
+                    var filePanel = document.getElementById('videoUploadFilePanel');
+                    var urlPanel = document.getElementById('videoUploadUrlPanel');
+                    if(tab === 'file') {
+                        fileTab.classList.add('active');
+                        urlTab.classList.remove('active');
+                        filePanel.style.display = '';
+                        urlPanel.style.display = 'none';
+                    } else {
+                        fileTab.classList.remove('active');
+                        urlTab.classList.add('active');
+                        filePanel.style.display = 'none';
+                        urlPanel.style.display = '';
+                    }
+                 }
+                 // 校验视频地址（简单校验）
+                 function checkVideoUrl() {
+                    var url = document.getElementById('videoUrlInput').value.trim();
+                    var resultDiv = document.getElementById('videoUrlCheckResult');
+                    if(!url) {
+                        resultDiv.style.display = 'block';
+                        resultDiv.style.color = '#e74c3c';
+                        resultDiv.textContent = '请输入视频地址';
+                        return;
+                    }
+                    // 简单正则校验
+                    var reg = /^https?:\/\/.+\.(mp4|mov|avi|wmv)(\?.*)?$/i;
+                    if(reg.test(url)) {
+                        resultDiv.style.display = 'block';
+                        resultDiv.style.color = '#27ae60';
+                        resultDiv.textContent = '视频地址格式校验通过';
+                    } else {
+                        resultDiv.style.display = 'block';
+                        resultDiv.style.color = '#e74c3c';
+                        resultDiv.textContent = '视频地址格式不正确，请输入以.mp4/.mov/.avi/.wmv结尾的有效链接';
+                    }
+                 }
+                 </script>
+            </div>
+
+              
+
+            <button class="submit-btn" id="submitBtn">提交分析</button>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">上传成功</h3>
+            <p class="modal-message">您的课堂分析文件已成功上传，系统正在处理中，请稍候查看分析结果。</p>
+            <button class="modal-btn" onclick="closeModal()">确定</button>
+        </div>
+    </div>
+
+    <script>
+        // 文件上传处理
+        document.querySelectorAll('.upload-area').forEach(area => {
+            const fileInput = area.querySelector('.file-input');
+            const maxSize = parseInt(fileInput.dataset.maxSize) || 5;
+
+            area.addEventListener('click', () => fileInput.click());
+            area.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                area.classList.add('dragover');
+            });
+            area.addEventListener('dragleave', () => {
+                area.classList.remove('dragover');
+            });
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileUpload(files[0], area, maxSize);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileUpload(e.target.files[0], area, maxSize);
+                }
+            });
+        });
+
+        function handleFileUpload(file, area, maxSize) {
+            const fileSize = file.size / (1024 * 1024); // MB
+            if (fileSize > maxSize) {
+                alert(`文件大小不能超过${maxSize}MB`);
+                return;
+            }
+
+            // 创建文件信息显示
+            const fileInfo = document.createElement('div');
+            fileInfo.className = 'file-info';
+            fileInfo.innerHTML = `
+                <span class="file-name">${file.name}</span>
+                <span class="file-size">${(fileSize).toFixed(2)}MB</span>
+                <button class="remove-btn" onclick="removeFile(this)">删除</button>
+            `;
+
+            // 移除之前的文件信息
+            const existingInfo = area.parentNode.querySelector('.file-info');
+            if (existingInfo) {
+                existingInfo.remove();
+            }
+
+            area.parentNode.appendChild(fileInfo);
+        }
+
+        function removeFile(btn) {
+            const fileInfo = btn.parentNode;
+            const fileInput = fileInfo.parentNode.querySelector('.file-input');
+            fileInput.value = '';
+            fileInfo.remove();
+        }
+
+        // 标签页切换
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // 表单验证
+        function validateForm() {
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    field.style.borderColor = '#e74c3c';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#e1e8ed';
+                }
+            });
+
+            // 检查是否有上传的视频文件
+            const teacherVideo = document.querySelector('#teacherVideoUpload .file-info');
+            const studentVideo = document.querySelector('#studentVideoUpload .file-info');
+
+            if (!teacherVideo || !studentVideo) {
+                alert('请上传教师画面视频和学生画面视频');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // 提交按钮处理
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            if (validateForm()) {
+                // 显示加载状态
+                const btn = document.getElementById('submitBtn');
+                const originalText = btn.textContent;
+                btn.textContent = '处理中...';
+                btn.disabled = true;
+
+                // 模拟上传过程
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    showModal();
+                }, 2000);
+            }
+        });
+
+        // 模态框控制
+        function showModal() {
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // 点击模态框外部关闭
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+
+        // 表单字段实时验证
+        document.querySelectorAll('.form-control').forEach(field => {
+            field.addEventListener('blur', () => {
+                if (field.hasAttribute('required') && !field.value) {
+                    field.style.borderColor = '#e74c3c';
+                } else {
+                    field.style.borderColor = '#e1e8ed';
+                }
+            });
+
+            field.addEventListener('input', () => {
+                if (field.value) {
+                    field.style.borderColor = '#e1e8ed';
+                }
+            });
+        });
+
+        // 响应式处理
+        function handleResize() {
+            const container = document.querySelector('.container');
+            if (window.innerWidth <= 768) {
+                container.style.padding = '10px';
+                // 移动端特殊处理
+                adjustMobileLayout();
+            } else {
+                container.style.padding = '20px';
+                // PC端恢复默认布局
+                restoreDesktopLayout();
+            }
+        }
+
+        // 移动端布局调整
+        function adjustMobileLayout() {
+            // 调整视频示例位置
+            const videoExamples = document.querySelectorAll('.video-example');
+            videoExamples.forEach(example => {
+                if (example.style.position === 'absolute') {
+                    example.style.position = 'static';
+                    example.style.width = '100%';
+                    example.style.margin = '10px 0';
+                }
+            });
+
+            // 调整上传区域
+            const uploadAreas = document.querySelectorAll('.upload-area01, .upload-area02');
+            uploadAreas.forEach(area => {
+                area.style.width = '100%';
+                area.style.height = '50px';
+            });
+        }
+
+        // 恢复桌面端布局
+        function restoreDesktopLayout() {
+            // 恢复视频示例位置
+            const teacherExample = document.querySelector('.video-example[style*="margin-top: 240px; margin-right: 160px"]');
+            const studentExample = document.querySelector('.video-example[style*="margin-top: 240px; margin-left: 200px"]');
+            
+            if (teacherExample) {
+                teacherExample.style.position = 'absolute';
+                teacherExample.style.right = '0';
+                teacherExample.style.top = '0';
+                teacherExample.style.width = '150px';
+                teacherExample.style.height = '120px';
+                teacherExample.style.marginTop = '240px';
+                teacherExample.style.marginRight = '160px';
+            }
+            
+            if (studentExample) {
+                studentExample.style.position = 'absolute';
+                studentExample.style.right = '0';
+                studentExample.style.top = '0';
+                studentExample.style.width = '150px';
+                studentExample.style.height = '120px';
+                studentExample.style.marginTop = '240px';
+                studentExample.style.marginLeft = '200px';
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+
+        // 全局变量用于控制上传状态
+        let lessonPlanUploadInterval = null;
+        let lessonPlanUploadPaused = false;
+        let lessonPlanCurrentProgress = 0;
+        
+        // 教师视频上传状态变量
+        let teacherVideoUploadInterval = null;
+        let teacherVideoUploadPaused = false;
+        let teacherVideoCurrentProgress = 0;
+        
+        // 学生视频上传状态变量
+        let studentVideoUploadInterval = null;
+        let studentVideoUploadPaused = false;
+        let studentVideoCurrentProgress = 0;
+
+        // 教案上传处理函数
+        function handleLessonPlanUpload(input) {
+            console.log('handleLessonPlanUpload called');
+            const file = input.files[0];
+            if (!file) return;
+
+            const statusDiv = document.getElementById('lessonPlanUploadStatus');
+            const filenameDiv = document.getElementById('lessonPlanFilename');
+            const progressBar = document.getElementById('lessonPlanProgressBar');
+            const progressText = document.getElementById('lessonPlanProgressText');
+            const statusText = document.getElementById('lessonPlanStatusText');
+            const actionsDiv = document.getElementById('lessonPlanActions');
+            const pauseBtn = document.getElementById('lessonPlanPauseBtn');
+
+            // 显示上传状态区域
+            statusDiv.classList.add('show');
+            
+            // 隐藏操作按钮，显示进度
+            actionsDiv.style.display = 'none';
+            
+            // 重置暂停状态
+            lessonPlanUploadPaused = false;
+            lessonPlanCurrentProgress = 0;
+            
+            // 设置文件名
+            filenameDiv.textContent = file.name;
+            
+            // 显示暂停按钮
+            console.log('Showing pause button');
+            pauseBtn.style.display = 'inline-flex';
+            pauseBtn.classList.remove('paused');
+            pauseBtn.textContent = '⏸️ 暂停';
+            pauseBtn.title = '暂停上传';
+            
+            // 模拟上传进度
+            lessonPlanUploadInterval = setInterval(() => {
+                if (!lessonPlanUploadPaused) {
+                    lessonPlanCurrentProgress += Math.random() * 15;
+                    if (lessonPlanCurrentProgress > 100) lessonPlanCurrentProgress = 100;
+                    
+                    progressBar.style.width = lessonPlanCurrentProgress + '%';
+                    progressText.textContent = Math.round(lessonPlanCurrentProgress) + '%';
+                    
+                    if (lessonPlanCurrentProgress < 30) {
+                        statusText.textContent = '正在上传文件...';
+                        statusText.className = 'upload-status-text';
+                    } else if (lessonPlanCurrentProgress < 70) {
+                        statusText.textContent = '正在处理文件...';
+                        statusText.className = 'upload-status-text';
+                    } else if (lessonPlanCurrentProgress < 100) {
+                        statusText.textContent = '即将完成...';
+                        statusText.className = 'upload-status-text';
+                    } else {
+                        statusText.textContent = '上传成功！';
+                        statusText.className = 'upload-status-text upload-success';
+                        clearInterval(lessonPlanUploadInterval);
+                        
+                        // 隐藏暂停按钮
+                        pauseBtn.style.display = 'none';
+                        
+                        // 显示操作按钮
+                        actionsDiv.style.display = 'flex';
+                    }
+                }
+            }, 200);
+        }
+
+        // 切换上传暂停/继续状态
+        function toggleLessonPlanUpload() {
+            console.log('toggleLessonPlanUpload called');
+            const pauseBtn = document.getElementById('lessonPlanPauseBtn');
+            const statusText = document.getElementById('lessonPlanStatusText');
+            
+            lessonPlanUploadPaused = !lessonPlanUploadPaused;
+            
+            if (lessonPlanUploadPaused) {
+                // 暂停状态
+                pauseBtn.classList.add('paused');
+                pauseBtn.textContent = '▶️ 继续';
+                pauseBtn.title = '继续上传';
+                statusText.textContent = '上传已暂停';
+                statusText.className = 'upload-status-text upload-error';
+            } else {
+                // 继续状态
+                pauseBtn.classList.remove('paused');
+                pauseBtn.textContent = '⏸️ 暂停';
+                pauseBtn.title = '暂停上传';
+                if (lessonPlanCurrentProgress < 30) {
+                    statusText.textContent = '正在上传文件...';
+                } else if (lessonPlanCurrentProgress < 70) {
+                    statusText.textContent = '正在处理文件...';
+                } else {
+                    statusText.textContent = '即将完成...';
+                }
+                statusText.className = 'upload-status-text';
+            }
+        }
+
+        // 删除教案文件函数
+        function deleteLessonPlanFile() {
+            const statusDiv = document.getElementById('lessonPlanUploadStatus');
+            const input = document.querySelector('#lessonPlanUpload input[type="file"]');
+            const actionsDiv = document.getElementById('lessonPlanActions');
+            const progressBar = document.getElementById('lessonPlanProgressBar');
+            const progressText = document.getElementById('lessonPlanProgressText');
+            const statusText = document.getElementById('lessonPlanStatusText');
+            const filenameDiv = document.getElementById('lessonPlanFilename');
+            const pauseBtn = document.getElementById('lessonPlanPauseBtn');
+
+            // 停止上传进度
+            if (lessonPlanUploadInterval) {
+                clearInterval(lessonPlanUploadInterval);
+                lessonPlanUploadInterval = null;
+            }
+            
+            // 重置暂停状态
+            lessonPlanUploadPaused = false;
+            lessonPlanCurrentProgress = 0;
+
+            // 清空文件输入
+            input.value = '';
+            
+            // 重置进度条
+            progressBar.style.width = '0%';
+            progressText.textContent = '0%';
+            
+            // 清空文件名
+            filenameDiv.textContent = '';
+            
+            // 重置状态文字
+            statusText.textContent = '准备上传...';
+            statusText.className = 'upload-status-text';
+            
+            // 隐藏暂停按钮
+            pauseBtn.style.display = 'none';
+            
+            // 隐藏操作按钮
+            actionsDiv.style.display = 'none';
+            
+            // 隐藏上传状态区域
+            statusDiv.classList.remove('show');
+        }
+
+        // 教师视频上传处理函数
+        function handleTeacherVideoUpload(input) {
+            console.log('handleTeacherVideoUpload called');
+            const file = input.files[0];
+            if (!file) return;
+
+            const statusDiv = document.getElementById('teacherVideoUploadStatus');
+            const filenameDiv = document.getElementById('teacherVideoFilename');
+            const progressBar = document.getElementById('teacherVideoProgressBar');
+            const progressText = document.getElementById('teacherVideoProgressText');
+            const statusText = document.getElementById('teacherVideoStatusText');
+            const actionsDiv = document.getElementById('teacherVideoActions');
+            const pauseBtn = document.getElementById('teacherVideoPauseBtn');
+
+            // 显示上传状态区域
+            statusDiv.classList.add('show');
+            
+            // 隐藏操作按钮，显示进度
+            actionsDiv.style.display = 'none';
+            
+            // 重置暂停状态
+            teacherVideoUploadPaused = false;
+            teacherVideoCurrentProgress = 0;
+            
+            // 设置文件名
+            filenameDiv.textContent = file.name;
+            
+            // 显示暂停按钮
+            pauseBtn.style.display = 'inline-flex';
+            pauseBtn.classList.remove('paused');
+            pauseBtn.textContent = '⏸️ 暂停';
+            pauseBtn.title = '暂停上传';
+            
+            // 模拟上传进度
+            teacherVideoUploadInterval = setInterval(() => {
+                if (!teacherVideoUploadPaused) {
+                    teacherVideoCurrentProgress += Math.random() * 10;
+                    if (teacherVideoCurrentProgress > 100) teacherVideoCurrentProgress = 100;
+                    
+                    progressBar.style.width = teacherVideoCurrentProgress + '%';
+                    progressText.textContent = Math.round(teacherVideoCurrentProgress) + '%';
+                    
+                    if (teacherVideoCurrentProgress < 30) {
+                        statusText.textContent = '正在上传视频文件...';
+                        statusText.className = 'upload-status-text';
+                    } else if (teacherVideoCurrentProgress < 70) {
+                        statusText.textContent = '正在处理视频文件...';
+                        statusText.className = 'upload-status-text';
+                    } else if (teacherVideoCurrentProgress < 100) {
+                        statusText.textContent = '即将完成...';
+                        statusText.className = 'upload-status-text';
+                    } else {
+                        statusText.textContent = '上传成功！';
+                        statusText.className = 'upload-status-text upload-success';
+                        clearInterval(teacherVideoUploadInterval);
+                        
+                        // 隐藏暂停按钮
+                        pauseBtn.style.display = 'none';
+                        
+                        // 显示操作按钮
+                        actionsDiv.style.display = 'flex';
+                    }
+                }
+            }, 300);
+        }
+
+        // 切换教师视频上传暂停/继续状态
+        function toggleTeacherVideoUpload() {
+            console.log('toggleTeacherVideoUpload called');
+            const pauseBtn = document.getElementById('teacherVideoPauseBtn');
+            const statusText = document.getElementById('teacherVideoStatusText');
+            
+            teacherVideoUploadPaused = !teacherVideoUploadPaused;
+            
+            if (teacherVideoUploadPaused) {
+                // 暂停状态
+                pauseBtn.classList.add('paused');
+                pauseBtn.textContent = '▶️ 继续';
+                pauseBtn.title = '继续上传';
+                statusText.textContent = '上传已暂停';
+                statusText.className = 'upload-status-text upload-error';
+            } else {
+                // 继续状态
+                pauseBtn.classList.remove('paused');
+                pauseBtn.textContent = '⏸️ 暂停';
+                pauseBtn.title = '暂停上传';
+                if (teacherVideoCurrentProgress < 30) {
+                    statusText.textContent = '正在上传视频文件...';
+                } else if (teacherVideoCurrentProgress < 70) {
+                    statusText.textContent = '正在处理视频文件...';
+                } else {
+                    statusText.textContent = '即将完成...';
+                }
+                statusText.className = 'upload-status-text';
+            }
+        }
+
+        // 删除教师视频文件函数
+        function deleteTeacherVideoFile() {
+            const statusDiv = document.getElementById('teacherVideoUploadStatus');
+            const input = document.querySelector('#teacherVideoUpload input[type="file"]');
+            const actionsDiv = document.getElementById('teacherVideoActions');
+            const progressBar = document.getElementById('teacherVideoProgressBar');
+            const progressText = document.getElementById('teacherVideoProgressText');
+            const statusText = document.getElementById('teacherVideoStatusText');
+            const filenameDiv = document.getElementById('teacherVideoFilename');
+            const pauseBtn = document.getElementById('teacherVideoPauseBtn');
+
+            // 停止上传进度
+            if (teacherVideoUploadInterval) {
+                clearInterval(teacherVideoUploadInterval);
+                teacherVideoUploadInterval = null;
+            }
+            
+            // 重置暂停状态
+            teacherVideoUploadPaused = false;
+            teacherVideoCurrentProgress = 0;
+
+            // 清空文件输入
+            input.value = '';
+            
+            // 重置进度条
+            progressBar.style.width = '0%';
+            progressText.textContent = '0%';
+            
+            // 清空文件名
+            filenameDiv.textContent = '';
+            
+            // 重置状态文字
+            statusText.textContent = '准备上传...';
+            statusText.className = 'upload-status-text';
+            
+            // 隐藏暂停按钮
+            pauseBtn.style.display = 'none';
+            
+            // 隐藏操作按钮
+            actionsDiv.style.display = 'none';
+            
+            // 隐藏上传状态区域
+            statusDiv.classList.remove('show');
+        }
+
+        // 学生视频上传处理函数
+        function handleStudentVideoUpload(input) {
+            console.log('handleStudentVideoUpload called');
+            const file = input.files[0];
+            if (!file) return;
+
+            const statusDiv = document.getElementById('studentVideoUploadStatus');
+            const filenameDiv = document.getElementById('studentVideoFilename');
+            const progressBar = document.getElementById('studentVideoProgressBar');
+            const progressText = document.getElementById('studentVideoProgressText');
+            const statusText = document.getElementById('studentVideoStatusText');
+            const actionsDiv = document.getElementById('studentVideoActions');
+            const pauseBtn = document.getElementById('studentVideoPauseBtn');
+
+            // 显示上传状态区域
+            statusDiv.classList.add('show');
+            
+            // 隐藏操作按钮，显示进度
+            actionsDiv.style.display = 'none';
+            
+            // 重置暂停状态
+            studentVideoUploadPaused = false;
+            studentVideoCurrentProgress = 0;
+            
+            // 设置文件名
+            filenameDiv.textContent = file.name;
+            
+            // 显示暂停按钮
+            pauseBtn.style.display = 'inline-flex';
+            pauseBtn.classList.remove('paused');
+            pauseBtn.textContent = '⏸️ 暂停';
+            pauseBtn.title = '暂停上传';
+            
+            // 模拟上传进度
+            studentVideoUploadInterval = setInterval(() => {
+                if (!studentVideoUploadPaused) {
+                    studentVideoCurrentProgress += Math.random() * 10;
+                    if (studentVideoCurrentProgress > 100) studentVideoCurrentProgress = 100;
+                    
+                    progressBar.style.width = studentVideoCurrentProgress + '%';
+                    progressText.textContent = Math.round(studentVideoCurrentProgress) + '%';
+                    
+                    if (studentVideoCurrentProgress < 30) {
+                        statusText.textContent = '正在上传视频文件...';
+                        statusText.className = 'upload-status-text';
+                    } else if (studentVideoCurrentProgress < 70) {
+                        statusText.textContent = '正在处理视频文件...';
+                        statusText.className = 'upload-status-text';
+                    } else if (studentVideoCurrentProgress < 100) {
+                        statusText.textContent = '即将完成...';
+                        statusText.className = 'upload-status-text';
+                    } else {
+                        statusText.textContent = '上传成功！';
+                        statusText.className = 'upload-status-text upload-success';
+                        clearInterval(studentVideoUploadInterval);
+                        
+                        // 隐藏暂停按钮
+                        pauseBtn.style.display = 'none';
+                        
+                        // 显示操作按钮
+                        actionsDiv.style.display = 'flex';
+                    }
+                }
+            }, 300);
+        }
+
+        // 切换学生视频上传暂停/继续状态
+        function toggleStudentVideoUpload() {
+            console.log('toggleStudentVideoUpload called');
+            const pauseBtn = document.getElementById('studentVideoPauseBtn');
+            const statusText = document.getElementById('studentVideoStatusText');
+            
+            studentVideoUploadPaused = !studentVideoUploadPaused;
+            
+            if (studentVideoUploadPaused) {
+                // 暂停状态
+                pauseBtn.classList.add('paused');
+                pauseBtn.textContent = '▶️ 继续';
+                pauseBtn.title = '继续上传';
+                statusText.textContent = '上传已暂停';
+                statusText.className = 'upload-status-text upload-error';
+            } else {
+                // 继续状态
+                pauseBtn.classList.remove('paused');
+                pauseBtn.textContent = '⏸️ 暂停';
+                pauseBtn.title = '暂停上传';
+                if (studentVideoCurrentProgress < 30) {
+                    statusText.textContent = '正在上传视频文件...';
+                } else if (studentVideoCurrentProgress < 70) {
+                    statusText.textContent = '正在处理视频文件...';
+                } else {
+                    statusText.textContent = '即将完成...';
+                }
+                statusText.className = 'upload-status-text';
+            }
+        }
+
+        // 删除学生视频文件函数
+        function deleteStudentVideoFile() {
+            const statusDiv = document.getElementById('studentVideoUploadStatus');
+            const input = document.querySelector('#studentVideoUpload input[type="file"]');
+            const actionsDiv = document.getElementById('studentVideoActions');
+            const progressBar = document.getElementById('studentVideoProgressBar');
+            const progressText = document.getElementById('studentVideoProgressText');
+            const statusText = document.getElementById('studentVideoStatusText');
+            const filenameDiv = document.getElementById('studentVideoFilename');
+            const pauseBtn = document.getElementById('studentVideoPauseBtn');
+
+            // 停止上传进度
+            if (studentVideoUploadInterval) {
+                clearInterval(studentVideoUploadInterval);
+                studentVideoUploadInterval = null;
+            }
+            
+            // 重置暂停状态
+            studentVideoUploadPaused = false;
+            studentVideoCurrentProgress = 0;
+
+            // 清空文件输入
+            input.value = '';
+            
+            // 重置进度条
+            progressBar.style.width = '0%';
+            progressText.textContent = '0%';
+            
+            // 清空文件名
+            filenameDiv.textContent = '';
+            
+            // 重置状态文字
+            statusText.textContent = '准备上传...';
+            statusText.className = 'upload-status-text';
+            
+            // 隐藏暂停按钮
+            pauseBtn.style.display = 'none';
+            
+            // 隐藏操作按钮
+            actionsDiv.style.display = 'none';
+            
+            // 隐藏上传状态区域
+            statusDiv.classList.remove('show');
+        }
+
+        // 移动端触摸优化
+        if ('ontouchstart' in window) {
+            // 为移动端添加触摸反馈
+            document.querySelectorAll('.upload-area01, .upload-area02, .tab, .submit-btn').forEach(element => {
+                element.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                
+                element.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        }
+    </script>
+</body>
+</html> 

@@ -1,0 +1,39 @@
+<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ai-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#667eea" />
+      <stop offset="100%" stop-color="#764ba2" />
+    </linearGradient>
+    <filter id="ai-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
+      <feFlood flood-color="#667eea" flood-opacity="0.5" result="glowColor"/>
+      <feComposite in="glowColor" in2="blur" operator="in" result="glow"/>
+      <feBlend in="SourceGraphic" in2="glow" mode="screen"/>
+    </filter>
+  </defs>
+  
+  <!-- 外层光圈 -->
+  <circle cx="20" cy="20" r="18" fill="none" stroke="url(#ai-gradient)" stroke-width="0.5" opacity="0.5">
+    <animate attributeName="r" values="18;19;18" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- 主体圆形背景 -->
+  <circle cx="20" cy="20" r="15" fill="url(#ai-gradient)" filter="url(#ai-glow)"/>
+  
+  <!-- AI大脑形状 -->
+  <path d="M15 15 L25 15 L27 20 L25 25 L15 25 L13 20 Z" fill="white" opacity="0.9"/>
+  
+  <!-- 大脑内部连接线 -->
+  <path d="M17 17 L23 17 M17 20 L23 20 M17 23 L23 23" stroke="#667eea" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="15.5" cy="17" r="1" fill="#667eea"/>
+  <circle cx="15.5" cy="20" r="1" fill="#667eea"/>
+  <circle cx="15.5" cy="23" r="1" fill="#667eea"/>
+  <circle cx="24.5" cy="17" r="1" fill="#667eea"/>
+  <circle cx="24.5" cy="20" r="1" fill="#667eea"/>
+  <circle cx="24.5" cy="23" r="1" fill="#667eea"/>
+  
+  <!-- 中心智能符号 -->
+  <path d="M18 18 L22 22 M18 22 L22 18" stroke="white" stroke-width="1.5" stroke-linecap="round">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+  </path>
+</svg>

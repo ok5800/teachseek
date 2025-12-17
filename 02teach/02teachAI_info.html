@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数智化评价解决方案 - TeachSeek</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3f87c7;
+            --primary-light: #a1c4fd;
+            --secondary: #34a853;
+            --accent: #ea4335;
+            --text: #333333;
+            --text-light: #666666;
+            --background: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+            --edu-blue: #1e88e5;
+            --edu-green: #43a047;
+            --edu-purple: #8e24aa;
+            --edu-orange: #fb8c00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        
+        body {
+  font-family: 'Noto Sans SC', system-ui, sans-serif; /* 增加系统字体回退 */
+  background-color: var(--background, #f0f2f5); /* 默认值兜底 */
+  color: var(--text, #333333);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image: url('https://img1.baidu.com/it/u=169413304,1189606959&fm=253&fmt=auto&app=138&f=JPEG?w=1000&h=500'); /* 使用压缩后的 WebP 格式 */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* 桌面端保留，移动端通过媒体查询禁用 */
+  
+}
+
+
+
+/* 当背景图加载失败时的备用方案 */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f0f2f5 0%, #e0e0e0 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* JS检测背景图加载状态后控制opacity */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(248, 249, 250, 0.85);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 0 100px;
+            padding: 2rem;
+        }
+
+        /* 顶部标题和副标题描述文字的样式 */
+        header {
+            text-align: center;
+            padding: 0rem 0rem;
+            height: 155px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            max-height: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .nav-container {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            padding: 1rem 0rem;
+            background: linear-gradient(to right, #378bc6ab, #f6f8f9);
+            border-radius: 10px 10px 10px 10px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-left: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 150px;
+            transition: max-width 0.3s ease;
+            overflow: hidden;
+        }
+
+        .nav-container:hover {
+            max-width: 220px;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            width: 100%;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            width: 100%;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-right: 0.8rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--secondary);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border-radius: 12px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .document-card {
+            display: flex;
+            align-items: center;
+            background: var(--glass);
+            border-radius: 12px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .document-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .document-icon {
+            width: 32px;
+            height: 32px;
+            margin-right: 1rem;
+        }
+
+        .document-info {
+            flex: 1;
+        }
+
+        .document-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .document-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .advantage-card {
+            background: var(--glass);
+            border-radius: 12px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .advantage-icon {
+            width: 32px;
+            height: 32px;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .advantage-content {
+            flex: 1;
+        }
+
+        .advantage-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .image-container {
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .image-container img {
+            width: 60%;
+            height: 300px;    
+            display: block;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+        }
+
+        .btn:hover {
+            background: #3367d6;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Floating action buttons */
+        .floating-buttons {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .floating-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .floating-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 120px;
+            background-color: var(--glass);
+            color: var(--text);
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background: var(--glass);
+            margin: 5% auto;  /* Changed from 10% to 5% to move the modal up */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            width: 100%;
+            max-width: 800px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            color: var(--text);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            padding-top: 15px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .policy-header {
+            background: linear-gradient(135deg, var(--edu-blue), var(--edu-purple));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            opacity: 0.2;
+            mix-blend-mode: overlay;
+        }
+
+        .policy-header h3 {
+            color: white;
+            margin-top: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .policy-header p {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 0;
+        }
+
+        .policy-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .section-divider {
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            margin: 3rem 0;
+            border-radius: 3px;
+        }
+
+        .animated-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .animated-bg span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 0;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+                margin-left: 70px;
+            }
+
+            header {
+                padding: 2rem 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                max-width: 60px;
+                padding: 0.8rem 0.3rem;
+            }
+            
+            .nav-container:hover {
+                max-width: 180px;
+            }
+
+            .nav-item {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .nav-item i {
+                font-size: 1rem;
+                margin-right: 0.6rem;
+            }
+
+            .floating-buttons {
+                bottom: 20px;
+                top: auto;
+                right: 20px;
+                transform: none;
+                flex-direction: column;
+            }
+
+            .tooltip .tooltip-text {
+                right: 60px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                margin-left: 50px;
+            }
+            
+            .nav-container {
+                max-width: 40px;
+            }
+            
+            .nav-item i {
+                font-size: 0.9rem;
+                margin-right: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <!-- Floating Action Buttons -->
+    <div class="floating-buttons">
+        <div class="tooltip">
+            <div class="floating-btn" id="shareBtn">
+                <i class="fas fa-share-alt"></i>
+            </div>
+            <span class="tooltip-text">分享</span>
+        </div>
+        <div class="tooltip">
+            <div class="floating-btn" id="topBtn">
+                <i class="fas fa-arrow-up"></i>
+            </div>
+            <span class="tooltip-text">返回顶部</span>
+        </div>
+        <div class="tooltip">
+            <div class="floating-btn" id="contactBtn">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <span class="tooltip-text">联系我们</span>
+        </div>
+    </div>
+    
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3>分享此方案</h3>
+            </div>
+            <div class="modal-body">
+                <p>选择以下方式分享解决方案：</p>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                    <div class="floating-btn">
+                        <i class="fab fa-weixin"></i>
+                    </div>
+                    <div class="floating-btn">
+                        <i class="fab fa-weibo"></i>
+                    </div>
+                    <div class="floating-btn">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="floating-btn">
+                        <i class="fas fa-link"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3>联系我们</h3>
+            </div>
+            <div class="modal-body">
+                <p>如果您对我们的解决方案有任何疑问，请通过以下方式联系我们：</p>
+                <div style="margin: 20px 0;">
+                    <p><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary);"></i> 400-888-XXXX</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary);"></i> contact@edu-solution.com</p>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary);"></i> 北京市海淀区中关村教育科技园</p>
+                </div>
+                <form style="margin-top: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <input type="text" placeholder="您的姓名" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.8);">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <input type="email" placeholder="您的邮箱" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.8);">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <textarea placeholder="您的留言" rows="4" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.8);"></textarea>
+                    </div>
+                    <button class="btn" style="width: 100%;">提交</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+
+
+    <!-- Policy Content Modals 查看政策文件页面弹窗 -->
+    <div id="policy1Modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3>《中共中央 国务院关于深化教育教学改革全面提高义务教育质量的意见》</h3>
+            </div>
+            <div class="modal-body">
+                <p>2019年6月23日，中共中央、国务院印发了《关于深化教育教学改革全面提高义务教育质量的意见》，这是新时代我国义务教育改革发展的纲领性文件。</p>
+                <p>该文件明确指出：</p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>全面贯彻党的教育方针，落实立德树人根本任务，遵循教育规律，强化教师队伍基础作用，围绕凝聚人心、完善人格、开发人力、培育人才、造福人民的工作目标，发展素质教育，培养德智体美劳全面发展的社会主义建设者和接班人。</li>
+                    <li>加强教师队伍建设，提高教师专业素质能力。实施义务教育教师素质提升计划，加强师德师风建设，完善教师培训体系，提高校长实施素质教育能力，用好乡村教师生活补助政策，落实教师待遇，确保教师工资不低于当地公务员平均工资水平。</li>
+                    <li>教师要提升育人能力，关注学生全面发展。通过专业培训和实践，提升教师对学生身心发展规律的把握能力，加强对学生的指导，促进学生德智体美劳全面发展。</li>
+                    <li>全面贯彻党的教育方针，落实立德树人根本任务，遵循教育规律，强化教师队伍基础作用，围绕凝聚人心、完善人格、开发人力、培育人才、造福人民的工作目标，发展素质教育，培养德智体美劳全面发展的社会主义建设者和接班人。</li>
+                    <li>加强教师队伍建设，提高教师专业素质能力。实施义务教育教师素质提升计划，加强师德师风建设，完善教师培训体系，提高校长实施素质教育能力，用好乡村教师生活补助政策，落实教师待遇，确保教师工资不低于当地公务员平均工资水平。</li>
+                    <li>教师要提升育人能力，关注学生全面发展。通过专业培训和实践，提升教师对学生身心发展规律的把握能力，加强对学生的指导，促进学生德智体美劳全面发展。</li>
+
+                    <li>全面贯彻党的教育方针，落实立德树人根本任务，遵循教育规律，强化教师队伍基础作用，围绕凝聚人心、完善人格、开发人力、培育人才、造福人民的工作目标，发展素质教育，培养德智体美劳全面发展的社会主义建设者和接班人。</li>
+                    <li>加强教师队伍建设，提高教师专业素质能力。实施义务教育教师素质提升计划，加强师德师风建设，完善教师培训体系，提高校长实施素质教育能力，用好乡村教师生活补助政策，落实教师待遇，确保教师工资不低于当地公务员平均工资水平。</li>
+                    <li>教师要提升育人能力，关注学生全面发展。通过专业培训和实践，提升教师对学生身心发展规律的把握能力，加强对学生的指导，促进学生德智体美劳全面发展。</li>
+
+                    <li>全面贯彻党的教育方针，落实立德树人根本任务，遵循教育规律，强化教师队伍基础作用，围绕凝聚人心、完善人格、开发人力、培育人才、造福人民的工作目标，发展素质教育，培养德智体美劳全面发展的社会主义建设者和接班人。</li>
+                    <li>加强教师队伍建设，提高教师专业素质能力。实施义务教育教师素质提升计划，加强师德师风建设，完善教师培训体系，提高校长实施素质教育能力，用好乡村教师生活补助政策，落实教师待遇，确保教师工资不低于当地公务员平均工资水平。</li>
+                    <li>教师要提升育人能力，关注学生全面发展。通过专业培训和实践，提升教师对学生身心发展规律的把握能力，加强对学生的指导，促进学生德智体美劳全面发展。</li>
+                </ul>
+                
+                <!-- 下载附件部分 -->
+                <div class="download-section" style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.9); border-radius: 8px;">
+                    <h4 style="margin-bottom: 15px; color: var(--primary);">相关文件下载</h4>
+                    <div class="download-links" style="display: flex; flex-direction: column; gap: 10px;">
+                        <a href="#" class="download-link" style="display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--glass-bg); border-radius: 6px; text-decoration: none; color: var(--text);">
+                            <i class="fas fa-file-pdf" style="color: #ff4444;"></i>
+                            <span>《中共中央 国务院关于深化教育教学改革全面提高义务教育质量的意见》完整文件</span>
+                        </a>
+                        <a href="#" class="download-link" style="display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--glass-bg); border-radius: 6px; text-decoration: none; color: var(--text);">
+                            <i class="fas fa-file-word" style="color: #2b579a;"></i>
+                            <span>政策解读与实施指南</span>
+                        </a>
+                        <a href="#" class="download-link" style="display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--glass-bg); border-radius: 6px; text-decoration: none; color: var(--text);">
+                            <i class="fas fa-file-excel" style="color: #217346;"></i>
+                            <span>政策落实情况统计表</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="policy2Modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3>《教育部关于加强教师教育课程建设的意见》</h3>
+            </div>
+            <div class="modal-body">
+                <p>教育部于2011年10月发布的《关于加强教师教育课程建设的意见》（教师〔2011〕6号）是指导我国教师教育课程改革的重要文件。</p>
+                <p>该文件强调：</p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>教师教育课程是教师教育的核心要素，是提高教师培养质量的关键环节。要以科学的课程观、教师观为指导，构建符合我国国情的教师教育课程体系。</li>
+                    <li>明确提出教师需具备学生发展指导能力，这是教师专业素养的重要组成部分。教师应了解学生身心发展规律，能够根据学生的个体差异，提供有针对性的指导。</li>
+                    <li>教师教育课程应包括学生发展与教育心理学、学生指导与班级管理等内容，帮助教师掌握学生发展指导的理论与方法。</li>
+                    <li>要加强实践性课程建设，通过教育见习、实习、研习等多种形式，提高教师的实践能力和学生指导能力。</li>
+                </ul>
+                
+                <!-- 下载附件部分 -->
+                <div class="download-section" style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.9); border-radius: 8px;">
+                    <h4 style="margin-bottom: 15px; color: var(--primary);">相关文件下载</h4>
+                    <div class="download-links" style="display: flex; flex-direction: column; gap: 10px;">
+                        <a href="#" class="download-link" style="display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--glass-bg); border-radius: 6px; text-decoration: none; color: var(--text);">
+                            <i class="fas fa-file-pdf" style="color: #ff4444;"></i>
+                            <span>《教育部关于加强教师教育课程建设的意见》完整文件</span>
+                        </a>
+                        <a href="#" class="download-link" style="display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--glass-bg); border-radius: 6px; text-decoration: none; color: var(--text);">
+                            <i class="fas fa-file-word" style="color: #2b579a;"></i>
+                            <span>政策解读与实施指南</span>
+                        </a>
+                        <a href="#" class="download-link" style="display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--glass-bg); border-radius: 6px; text-decoration: none; color: var(--text);">
+                            <i class="fas fa-file-excel" style="color: #217346;"></i>
+                            <span>课程建设评估表</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="policy3Modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3>《教师教育振兴行动计划》</h3>
+            </div>
+            <div class="modal-body">
+                <p>2018年3月，教育部等五部门印发《教师教育振兴行动计划（2018—2022年）》，这是指导当前和今后一段时期教师教育改革发展的重要文件。</p>
+                <p>该计划明确：</p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>实施卓越教师培养计划2.0，分类推进教师培养模式改革，探索小学全科教师培养模式，开展中小学名师名校长领航工程。</li>
+                    <li>提出教师专业素养提升的具体要求，包括师德修养、专业知识、教育教学能力、学生发展指导能力、教育研究能力和学校管理能力等方面。</li>
+                    <li>强调教师要具备学生发展指导能力，能够根据学生身心发展规律和个体差异，有针对性地进行教育引导，促进学生全面发展。</li>
+                    <li>建设一批国家教师教育基地，整合职前职后教师教育资源，推动教师教育协同创新。</li>
+                    <li>实施教师教育在线开放课程建设计划，遴选200门教师教育国家精品在线开放课程，推出一批国家教师教育精品资源。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="container">
+        <header>
+            <h1>基于AI课堂智慧分析的解决方案</h1>
+            <p class="subtitle">对教师教学设计、教学行为、课堂互动、学生参与度、高阶思维问题等进行精准分析，自动生成教师成长分析报告、学校整体分析数据。</p>
+        </header>
+
+        
+        <div class="nav-container">
+            <nav class="nav-menu">
+                <a href="#policy" class="nav-item" id="nav-policy">
+                    <i class="fas fa-file-alt"></i>
+                    <span>政策文件</span>
+                </a>
+                <a href="#intro" class="nav-item" id="nav-intro">
+                    <i class="fas fa-info-circle"></i>
+                    <span>方案介绍</span>
+                </a>
+                <a href="#features" class="nav-item" id="nav-features">
+                    <i class="fas fa-star"></i>
+                    <span>方案特点</span>
+                </a>
+                <a href="#indicators" class="nav-item" id="nav-indicators">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>诊断指标</span>
+                </a>
+                <a href="#reports" class="nav-item" id="nav-reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>分析报告</span>
+                </a>
+                <a href="#training" class="nav-item" id="nav-training">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>能力提升培训</span>
+                </a>
+                <a href="#advantages" class="nav-item" id="nav-advantages">
+                    <i class="fas fa-medal"></i>
+                    <span>继教网优势</span>
+                </a>
+            </nav>
+        </div>
+
+        <section id="policy" class="section glass-card">
+            <h2>政策文件</h2>
+            
+            <div class="policy-header">
+                <h3>国家教育政策支持</h3>
+                <p>近年来，国家高度重视教师队伍建设和教师专业发展，先后出台了一系列政策文件，为教师学生发展能力指导提供了政策依据和方向指引。这些政策文件强调教师应具备学生发展指导能力，了解学生身心发展规律，能够根据学生个体差异提供有针对性的指导，促进学生全面发展。以下是与教师学生发展能力指导密切相关的重要政策文件。</p>
+            </div>
+            
+            <div class="document-card" onclick="document.getElementById('policy1Modal').style.display='block'">
+                <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="文档" class="document-icon">
+                <div class="document-info">
+                    <div class="document-title">《中共中央 国务院关于深化教育教学改革全面提高义务教育质量的意见》</div>
+                    <div class="document-desc">强调教师要提升育人能力，关注学生全面发展</div>
+                </div>
+            </div>
+            
+            <div class="document-card" onclick="document.getElementById('policy2Modal').style.display='block'">
+                <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="文档" class="document-icon">
+                <div class="document-info">
+                    <div class="document-title">《教育部关于加强教师教育课程建设的意见》</div>
+                    <div class="document-desc">明确教师需具备学生发展指导能力</div>
+                </div>
+            </div>
+            
+            <div class="document-card" onclick="document.getElementById('policy3Modal').style.display='block'">
+                <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="文档" class="document-icon">
+                <div class="document-info">
+                    <div class="document-title">《教师教育振兴行动计划》</div>
+                    <div class="document-desc">提出教师专业素养提升的具体要求</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+        
+        <section id="intro" class="section glass-card">
+            <h2>方案介绍</h2>
+            <div class="animated-bg">
+                <span style="width:80px; height:80px; left:10%; animation-delay:0s;"></span>
+                <span style="width:20px; height:20px; left:20%; animation-delay:2s;"></span>
+                <span style="width:30px; height:30px; left:30%; animation-delay:4s;"></span>
+                <span style="width:50px; height:50px; left:40%; animation-delay:6s;"></span>
+                <span style="width:25px; height:25px; left:50%; animation-delay:8s;"></span>
+                <span style="width:80px; height:80px; left:60%; animation-delay:10s;"></span>
+                <span style="width:35px; height:35px; left:70%; animation-delay:12s;"></span>
+                <span style="width:45px; height:45px; left:80%; animation-delay:14s;"></span>
+                <span style="width:65px; height:65px; left:90%; animation-delay:16s;"></span>
+            </div>
+            
+            <div style="display: flex; gap: 2rem; align-items: center; margin: 2rem 0;">
+                <div style="flex: 1;">
+                    <p style="margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.1rem; color: var(--text);">
+                        本解决方案旨在全面提升教师对学生发展的指导能力，通过系统化的诊断、分析和培训，帮助教师更好地理解学生发展规律，精准把握学生个体差异，有效指导学生全面发展。<br><br>方案主要整合了先进的教育理念、科学的评估工具和实用的指导策略，形成了一套完整的教师学生发展能力指导体系，包括能力诊断、分析报告、培训提升和实践应用四个环节，为教师专业成长和学生全面发展提供有力支持。
+                    </p>
+                </div>
+                <div style="flex: 1;">
+                    <img src="https://sq.cqie.edu.cn/upfiles/2024/04/2024040913441497290.jpg" alt="教师指导学生" style="width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow);">
+                </div>
+            </div>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px; justify-content: center;">
+                <div style="flex: 1; min-width: 200px; background: linear-gradient(135deg, var(--edu-blue), var(--primary)); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-check.svg" alt="诊断" style="width: 40px; height: 40px; filter: invert(1); margin-bottom: 10px;">
+                    <h4>能力诊断</h4>
+                </div>
+                <div style="flex: 1; min-width: 200px; background: linear-gradient(135deg, var(--primary), var(--edu-purple)); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-list.svg" alt="分析" style="width: 40px; height: 40px; filter: invert(1); margin-bottom: 10px;">
+                    <h4>分析报告</h4>
+                </div>
+                <div style="flex: 1; min-width: 200px; background: linear-gradient(135deg, var(--edu-purple), var(--edu-green)); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/graduation-cap.svg" alt="培训" style="width: 40px; height: 40px; filter: invert(1); margin-bottom: 10px;">
+                    <h4>培训提升</h4>
+                </div>
+                <div style="flex: 1; min-width: 200px; background: linear-gradient(135deg, var(--edu-green), var(--edu-orange)); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/zap.svg" alt="实践" style="width: 40px; height: 40px; filter: invert(1); margin-bottom: 10px;">
+                    <h4>实践应用</h4>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+        
+        <section id="features" class="section glass-card">
+            <h2>方案特点</h2>
+            <p>我们的解决方案具有以下突出特点：</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="精准" class="feature-icon">
+                    <div class="feature-title">精准诊断</div>
+                    <p>基于科学指标体系，精准诊断教师学生发展指导能力现状，找准提升方向</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/database.svg" alt="数据" class="feature-icon">
+                    <div class="feature-title">数据驱动</div>
+                    <p>运用大数据分析，生成个性化分析报告，为教师能力提升提供数据支持</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="个性化" class="feature-icon">
+                    <div class="feature-title">个性化培训</div>
+                    <p>根据诊断结果，提供针对性培训方案，满足不同教师的专业发展需求</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/refresh-cw.svg" alt="闭环" class="feature-icon">
+                    <div class="feature-title">闭环管理</div>
+                    <p>形成"诊断-分析-培训-实践-反馈"的闭环管理，持续提升教师能力</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="资源" class="feature-icon">
+                    <div class="feature-title">丰富资源</div>
+                    <p>提供丰富的教学资源和案例库，支持教师实践应用和经验分享</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/award.svg" alt="专业" class="feature-icon">
+                    <div class="feature-title">专业支持</div>
+                    <p>由教育专家团队提供专业指导和支持，确保方案实施效果</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+        
+        <section id="indicators" class="section glass-card">
+            <h2>诊断指标介绍</h2>
+            <p>我们构建了科学完善的教师学生发展指导能力诊断指标体系，包括以下维度：</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/eye.svg" alt="认知" class="feature-icon">
+                    <div class="feature-title">学生发展认知能力</div>
+                    <p>包括对学生身心发展规律的理解、学生个体差异的认识等方面</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/search.svg" alt="观察" class="feature-icon">
+                    <div class="feature-title">学生发展观察能力</div>
+                    <p>包括学生行为观察、学习状态分析、潜能发现等方面</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-list.svg" alt="评估" class="feature-icon">
+                    <div class="feature-title">学生发展评估能力</div>
+                    <p>包括多元评价方法运用、发展性评价实施、评估工具使用等方面</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/message-square.svg" alt="沟通" class="feature-icon">
+                    <div class="feature-title">学生发展沟通能力</div>
+                    <p>包括与学生有效沟通、家校协同育人、师生关系建立等方面</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/compass.svg" alt="指导" class="feature-icon">
+                    <div class="feature-title">学生发展指导能力</div>
+                    <p>包括学习指导、心理辅导、生涯规划指导、特殊学生帮扶等方面</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/settings.svg" alt="调适" class="feature-icon">
+                    <div class="feature-title">教学调适能力</div>
+                    <p>包括教学内容调适、教学方法优化、教学环境创设等方面</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+        
+        <section id="reports" class="section glass-card">
+            <h2>分析报告介绍</h2>
+            <p>基于诊断数据，我们将为教师生成全面、专业的分析报告，帮助教师了解自身能力现状和提升方向。</p>
+            
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="数据分析报告">
+            </div>
+            
+            <h3>报告内容包括：</h3>
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/chart-line.svg" alt="能力画像" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">能力画像</div>
+                    <p>直观展示教师在各维度的能力水平，形成个人能力雷达图</p>
+                </div>
+            </div>
+            
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/feather.svg" alt="对标分析" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">对标分析</div>
+                    <p>将个人能力与区域平均水平、优秀教师标准进行对比分析</p>
+                </div>
+            </div>
+            
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" alt="优势分析" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">优势与不足分析</div>
+                    <p>详细分析教师在学生发展指导方面的优势和不足</p>
+                </div>
+            </div>
+            
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/map.svg" alt="提升路径" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">提升路径建议</div>
+                    <p>根据分析结果，提供个性化的能力提升路径和方法建议</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+        
+        <section id="training" class="section glass-card">
+            <h2>基于学生发展核心素养学情评价的解决方案</h2>
+            <p>依托智能诊断引擎，实现对学生核心能力的精准感知与动态评估；通过全链条行为追踪技术，持续监测学习过程表现；结合多维度效果评价体系，量化阶段性成长成果。同步赋能教师专业发展，为教学策略优化提供数据支撑，最终服务于学校个性化人才选拔及升学/职业岗位的精准匹配，打造"评估-培养-输出"一体化的全人发展生态。</p>
+            
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="教师培训">
+            </div>
+            
+            <h3>培训内容：</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/book.svg" alt="理论" class="feature-icon">
+                    <div class="feature-title">理论学习</div>
+                    <p>学生发展心理学、教育学理论，最新教育政策解读等</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="方法" class="feature-icon">
+                    <div class="feature-title">方法工具</div>
+                    <p>学生观察方法、评估工具使用、个性化指导策略等</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="案例" class="feature-icon">
+                    <div class="feature-title">案例研讨</div>
+                    <p>典型案例分析、经验分享、问题解决策略讨论等</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/activity.svg" alt="实践" class="feature-icon">
+                    <div class="feature-title">实践演练</div>
+                    <p>角色扮演、情境模拟、实际问题解决等实践活动</p>
+                </div>
+            </div>
+            
+            <h3>培训形式：</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/monitor.svg" alt="在线" class="feature-icon">
+                    <div class="feature-title">在线学习</div>
+                    <p>丰富的在线课程资源，支持教师自主学习</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="工作坊" class="feature-icon">
+                    <div class="feature-title">专题工作坊</div>
+                    <p>聚焦特定主题的小组研讨和实践活动</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="导师" class="feature-icon">
+                    <div class="feature-title">一对一辅导</div>
+                    <p>专家导师针对性指导，解决个性化问题</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="社群" class="feature-icon">
+                    <div class="feature-title">学习共同体</div>
+                    <p>教师间互助学习、经验分享的专业成长社群</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+        
+        <section id="advantages" class="section glass-card">
+            <h2>继教网的优势</h2>
+            <p>选择我们的解决方案，您将获得以下优势支持：</p>
+            
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="专家团队" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">专业团队支持</div>
+                    <p>由教育专家、心理学家、数据分析师组成的专业团队，提供全方位支持</p>
+                </div>
+            </div>
+            
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/database.svg" alt="资源库" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">丰富的资源库</div>
+                    <p>海量优质课程资源、案例库和工具库，满足教师多样化学习需求</p>
+                </div>
+            </div>
+            
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/layers.svg" alt="平台" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">智能学习平台</div>
+                    <p>基于AI技术的智能学习平台，提供个性化学习路径和智能推荐</p>
+                </div>
+            </div>
+            
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="社群" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">专业学习社群</div>
+                    <p>汇聚全国优秀教师的专业学习社群，促进交流与分享</p>
+                </div>
+            </div>
+            
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="认证" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">权威认证体系</div>
+                    <p>完成培训后颁发权威认证证书，助力教师职业发展</p>
+                </div>
+            </div>
+            
+            <div class="advantage-card">
+                <img src="https://unpkg.com/lucide-static@latest/icons/headphones.svg" alt="服务" class="advantage-icon">
+                <div class="advantage-content">
+                    <div class="advantage-title">全程服务保障</div>
+                    <p>提供全程技术支持和服务保障，确保方案顺利实施</p>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 3rem; text-align: center;">
+                <a href="#" class="btn">立即咨询</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 TeacherSeek.com.cn | 信沃科技集团提供技术支持</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Floating button functionality
+        document.getElementById('topBtn').addEventListener('click', function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+        
+        document.getElementById('shareBtn').addEventListener('click', function() {
+            document.getElementById('shareModal').style.display = 'block';
+        });
+        
+        document.getElementById('contactBtn').addEventListener('click', function() {
+            document.getElementById('contactModal').style.display = 'block';
+        });
+        
+        // Close modals
+        var closeButtons = document.getElementsByClassName('close-modal');
+        for (var i = 0; i < closeButtons.length; i++) {
+            closeButtons[i].addEventListener('click', function() {
+                var modals = document.getElementsByClassName('modal');
+                for (var j = 0; j < modals.length; j++) {
+                    modals[j].style.display = 'none';
+                }
+            });
+        }
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            var modals = document.getElementsByClassName('modal');
+            for (var i = 0; i < modals.length; i++) {
+                if (event.target == modals[i]) {
+                    modals[i].style.display = 'none';
+                }
+            }
+        });
+        
+        // Show/hide top button based on scroll position
+        window.addEventListener('scroll', function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                document.getElementById('topBtn').style.display = 'flex';
+            } else {
+                document.getElementById('topBtn').style.display = 'none';
+            }
+        });
+        
+        // Initially hide top button
+        document.getElementById('topBtn').style.display = 'none';
+        
+        // Add subtle hover effect to document cards
+        var documentCards = document.getElementsByClassName('document-card');
+        for (var i = 0; i < documentCards.length; i++) {
+            documentCards[i].style.cursor = 'pointer';
+        }
+        
+        // Highlight active navigation item based on scroll position
+        window.addEventListener('scroll', function() {
+            var sections = [
+                { id: 'policy', navId: 'nav-policy' },
+                { id: 'intro', navId: 'nav-intro' },
+                { id: 'features', navId: 'nav-features' },
+                { id: 'indicators', navId: 'nav-indicators' },
+                { id: 'reports', navId: 'nav-reports' },
+                { id: 'training', navId: 'nav-training' },
+                { id: 'advantages', navId: 'nav-advantages' }
+            ];
+            
+            var scrollPosition = window.scrollY + 200; // Add offset for better UX
+            
+            // Find the current section
+            for (var i = 0; i < sections.length; i++) {
+                var section = document.getElementById(sections[i].id);
+                var nextSection = sections[i+1] ? document.getElementById(sections[i+1].id) : null;
+                
+                if (section) {
+                    var sectionTop = section.offsetTop;
+                    var sectionBottom = nextSection ? nextSection.offsetTop : document.body.scrollHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                        // Remove active class from all nav items
+                        var navItems = document.getElementsByClassName('nav-item');
+                        for (var j = 0; j < navItems.length; j++) {
+                            navItems[j].classList.remove('active');
+                        }
+                        
+                        // Add active class to current nav item
+                        var currentNavItem = document.getElementById(sections[i].navId);
+                        if (currentNavItem) {
+                            currentNavItem.classList.add('active');
+                        }
+                        
+                        break;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

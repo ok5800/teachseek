@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeachSeek - 管理后台</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="images/logo_teachseek3.png" alt="TeachSeek" class="brand-icon" style="width:210px; height:50px; max-width:none; max-height:none;">
+            </div>
+            
+            <div class="nav-menu">
+                <a href="index-z.html" class="nav-link">首页</a>
+                <a href="assessment.html" class="nav-link">智能测评</a>
+                <a href="resources.html" class="nav-link">精准培训</a>
+                <a href="analysis.html" class="nav-link">评价分析</a>
+                <a href="portfolio.html" class="nav-link">成长档案</a>
+                <a href="admin.html" class="nav-link active">管理后台</a>
+            </div>
+            <!-- 右上角登录区域 -->
+            <div class="nav-user">
+                <div class="user-dropdown">
+                    <img src="../../images/avatar-default.png" alt="用户头像" class="user-avatar">
+                    <span class="user-name">管理员</span>
+                    <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="下拉" class="dropdown-icon">
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="">
+                            我的个人资料
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/settings.svg" alt="">
+                            系统设置
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/help-circle.svg" alt="">
+                            帮助中心
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/log-out.svg" alt="">
+                            退出登录
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-mobile-toggle">
+                <img src="https://unpkg.com/lucide-static@latest/icons/menu.svg" alt="菜单">
+            </div>
+        </div>
+    </nav>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-brand">
+                <img src="https://unpkg.com/lucide-static@latest/icons/graduation-cap.svg" alt="TeachSeek">
+                <span>TeachSeek</span>
+            </div>
+            <div class="mobile-menu-close">
+                <img src="https://unpkg.com/lucide-static@latest/icons/x.svg" alt="关闭">
+            </div>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="index.html" class="mobile-link">首页</a>
+            <a href="assessment.html" class="mobile-link">测评中心</a>
+            <a href="resources.html" class="mobile-link">资源中心</a>
+            <a href="portfolio.html" class="mobile-link">成长档案</a>
+            <a href="admin.html" class="mobile-link active">管理后台</a>
+        </div>
+        <div class="mobile-menu-user">
+            <div class="mobile-user-info">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="管理员">
+                <div>
+                    <div style="font-weight: 500;">管理员</div>
+                    <div style="font-size: 0.875rem; color: #6b7280;">系统管理员</div>
+                </div>
+            </div>
+            <div class="mobile-user-links">
+                <a href="#" class="mobile-user-link">个人资料</a>
+                <a href="#" class="mobile-user-link">系统设置</a>
+                <a href="#" class="mobile-user-link">帮助中心</a>
+                <a href="#" class="mobile-user-link">退出登录</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理后台主体 -->
+    <div class="admin-container">
+        <!-- 侧边栏 -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h3>管理菜单</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">用户管理</div>
+                    <a href="#users" class="nav-item active" data-section="users">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="用户管理">
+                        <span>用户管理</span>
+                    </a>
+                    <a href="#roles" class="nav-item" data-section="roles">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/user-check.svg" alt="角色权限">
+                        <span>角色权限</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">内容管理</div>
+                    <a href="#assessments" class="nav-item" data-section="assessments">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-check.svg" alt="测评管理">
+                        <span>测评管理</span>
+                    </a>
+                    <a href="#resources" class="nav-item" data-section="resources">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/folder.svg" alt="资源管理">
+                        <span>资源管理</span>
+                    </a>
+                    <a href="#courses" class="nav-item" data-section="courses">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="课程管理">
+                        <span>课程管理</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">系统配置</div>
+                    <a href="#models" class="nav-item" data-section="models">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/brain.svg" alt="评价模型">
+                        <span>评价模型</span>
+                    </a>
+                    <a href="#indicators" class="nav-item" data-section="indicators">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="指标体系">
+                        <span>指标体系</span>
+                    </a>
+                    <a href="#analytics" class="nav-item" data-section="analytics">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/bar-chart-3.svg" alt="数据分析">
+                        <span>数据分析</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">系统运维</div>
+                    <a href="#system" class="nav-item" data-section="system">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/settings.svg" alt="系统设置">
+                        <span>系统设置</span>
+                    </a>
+                    <a href="#logs" class="nav-item" data-section="logs">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="系统日志">
+                        <span>系统日志</span>
+                    </a>
+                    <a href="#backup" class="nav-item" data-section="backup">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/database.svg" alt="备份恢复">
+                        <span>备份恢复</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="admin-main">
+            <!-- 用户管理 -->
+            <section id="users" class="admin-section active">
+                <div class="section-header">
+                    <h2>用户管理</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showUserModal()" title="添加新用户">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/user-plus.svg" alt="添加用户">
+                            添加用户
+                        </button>
+                        <button class="btn btn-outline" onclick="exportUsers()" title="导出用户数据">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="导出">
+                            导出用户
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label>用户类型:</label>
+                        <select id="userTypeFilter" title="选择用户类型">
+                            <option value="">全部</option>
+                            <option value="teacher">教师</option>
+                            <option value="manager">管理者</option>
+                            <option value="admin">管理员</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>状态:</label>
+                        <select id="userStatusFilter" title="选择用户状态">
+                            <option value="">全部</option>
+                            <option value="active">活跃</option>
+                            <option value="inactive">未激活</option>
+                            <option value="suspended">已停用</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>搜索:</label>
+                        <input type="text" id="userSearch" placeholder="搜索用户名、姓名、学校...">
+                    </div>
+                    <button class="btn btn-sm" onclick="filterUsers()" title="筛选用户">筛选</button>
+                </div>
+                
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>用户ID</th>
+                                <th>用户名</th>
+                                <th>姓名</th>
+                                <th>用户类型</th>
+                                <th>学校/区域</th>
+                                <th>注册时间</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <!-- 用户数据将通过JavaScript动态加载 -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination">
+                    <button class="page-btn" onclick="changePage('prev')" disabled title="上一页">上一页</button>
+                    <span class="page-info">第 1 页，共 1 页</span>
+                    <button class="page-btn" onclick="changePage('next')" disabled title="下一页">下一页</button>
+                </div>
+            </section>
+
+            <!-- 角色权限 -->
+            <section id="roles" class="admin-section">
+                <div class="section-header">
+                    <h2>角色权限管理</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showRoleModal()">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/plus.svg" alt="添加角色">
+                            添加角色
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="role-grid">
+                    <div class="role-card">
+                        <div class="role-header">
+                            <h4>系统管理员</h4>
+                            <span class="role-badge admin">管理员</span>
+                        </div>
+                        <div class="role-permissions">
+                            <div class="permission-item">✓ 用户管理</div>
+                            <div class="permission-item">✓ 系统配置</div>
+                            <div class="permission-item">✓ 数据管理</div>
+                            <div class="permission-item">✓ 系统监控</div>
+                        </div>
+                        <div class="role-actions">
+                            <button class="btn btn-sm" onclick="editRole('admin')" title="编辑系统管理员角色">编辑</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteRole('admin')" title="删除系统管理员角色">删除</button>
+                        </div>
+                    </div>
+                    
+                    <div class="role-card">
+                        <div class="role-header">
+                            <h4>区域管理者</h4>
+                            <span class="role-badge manager">管理者</span>
+                        </div>
+                        <div class="role-permissions">
+                            <div class="permission-item">✓ 用户查看</div>
+                            <div class="permission-item">✓ 数据分析</div>
+                            <div class="permission-item">✓ 培训管理</div>
+                            <div class="permission-item">✗ 系统配置</div>
+                        </div>
+                        <div class="role-actions">
+                            <button class="btn btn-sm" onclick="editRole('manager')" title="编辑区域管理者角色">编辑</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteRole('manager')" title="删除区域管理者角色">删除</button>
+                        </div>
+                    </div>
+                    
+                    <div class="role-card">
+                        <div class="role-header">
+                            <h4>教师用户</h4>
+                            <span class="role-badge teacher">教师</span>
+                        </div>
+                        <div class="role-permissions">
+                            <div class="permission-item">✓ 个人资料</div>
+                            <div class="permission-item">✓ 测评参与</div>
+                            <div class="permission-item">✓ 资源访问</div>
+                            <div class="permission-item">✗ 用户管理</div>
+                        </div>
+                        <div class="role-actions">
+                            <button class="btn btn-sm" onclick="editRole('teacher')" title="编辑教师用户角色">编辑</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteRole('teacher')" title="删除教师用户角色">删除</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 测评管理 -->
+            <section id="assessments" class="admin-section">
+                <div class="section-header">
+                    <h2>测评管理</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showAssessmentModal()" title="添加新测评">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/plus.svg" alt="添加测评">
+                            添加测评
+                        </button>
+                        <button class="btn btn-outline" onclick="importAssessments()" title="批量导入测评">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="导入">
+                            批量导入
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="assessment-types">
+                    <div class="type-card">
+                        <div class="type-header">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-check.svg" alt="专业能力测评">
+                            <h4>教师专业能力测评</h4>
+                        </div>
+                        <div class="type-stats">
+                            <div class="stat">
+                                <span class="stat-number">24</span>
+                                <span class="stat-label">题库数量</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">1,256</span>
+                                <span class="stat-label">参与人数</span>
+                            </div>
+                        </div>
+                        <div class="type-actions">
+                            <button class="btn btn-sm" onclick="manageAssessment('professional')" title="管理专业能力测评题库">管理题库</button>
+                            <button class="btn btn-sm btn-outline" onclick="viewReports('professional')" title="查看专业能力测评报告">查看报告</button>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card">
+                        <div class="type-header">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/laptop.svg" alt="数字素养测评">
+                            <h4>数字素养测评</h4>
+                        </div>
+                        <div class="type-stats">
+                            <div class="stat">
+                                <span class="stat-number">18</span>
+                                <span class="stat-label">题库数量</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">987</span>
+                                <span class="stat-label">参与人数</span>
+                            </div>
+                        </div>
+                        <div class="type-actions">
+                            <button class="btn btn-sm" onclick="manageAssessment('digital')">管理题库</button>
+                            <button class="btn btn-sm btn-outline" onclick="viewReports('digital')">查看报告</button>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card">
+                        <div class="type-header">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/eye.svg" alt="课堂观察测评">
+                            <h4>AI课堂观察测评</h4>
+                        </div>
+                        <div class="type-stats">
+                            <div class="stat">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">观察维度</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">543</span>
+                                <span class="stat-label">观察记录</span>
+                            </div>
+                        </div>
+                        <div class="type-actions">
+                            <button class="btn btn-sm" onclick="manageAssessment('observation')">管理维度</button>
+                            <button class="btn btn-sm btn-outline" onclick="viewReports('observation')">查看报告</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 资源管理 -->
+            <section id="resources" class="admin-section">
+                <div class="section-header">
+                    <h2>资源管理</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showResourceModal()">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/plus.svg" alt="添加资源">
+                            添加资源
+                        </button>
+                        <button class="btn btn-outline" onclick="batchUpload()">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="批量上传">
+                            批量上传
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="resource-categories">
+                    <div class="category-card">
+                        <div class="category-header">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="课程资源">
+                            <h4>课程资源</h4>
+                        </div>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <span class="stat-number">156</span>
+                                <span class="stat-label">课程数量</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">2.3GB</span>
+                                <span class="stat-label">存储大小</span>
+                            </div>
+                        </div>
+                        <div class="category-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="progress-text">75% 已审核</span>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm" onclick="manageCategory('courses')">管理资源</button>
+                            <button class="btn btn-sm btn-outline" onclick="reviewPending('courses')">待审核 (39)</button>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-header">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/tools.svg" alt="教研工具">
+                            <h4>教研工具</h4>
+                        </div>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <span class="stat-number">89</span>
+                                <span class="stat-label">工具数量</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">856MB</span>
+                                <span class="stat-label">存储大小</span>
+                            </div>
+                        </div>
+                        <div class="category-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                            <span class="progress-text">90% 已审核</span>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm" onclick="manageCategory('tools')">管理资源</button>
+                            <button class="btn btn-sm btn-outline" onclick="reviewPending('tools')">待审核 (9)</button>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-header">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/robot.svg" alt="AI智能体">
+                            <h4>AI智能体</h4>
+                        </div>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <span class="stat-number">23</span>
+                                <span class="stat-label">智能体数量</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">1.2GB</span>
+                                <span class="stat-label">存储大小</span>
+                            </div>
+                        </div>
+                        <div class="category-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <span class="progress-text">65% 已审核</span>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm" onclick="manageCategory('ai')">管理资源</button>
+                            <button class="btn btn-sm btn-outline" onclick="reviewPending('ai')">待审核 (8)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 课程管理 -->
+            <section id="courses" class="admin-section">
+                <div class="section-header">
+                    <h2>课程管理</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showCourseModal()">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/plus.svg" alt="添加课程">
+                            添加课程
+                        </button>
+                        <button class="btn btn-outline" onclick="importCourses()">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="导入课程">
+                            批量导入
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="course-filters">
+                    <div class="filter-group">
+                        <label>课程分类:</label>
+                        <select id="courseCategoryFilter" title="选择课程分类">
+                            <option value="">全部分类</option>
+                            <option value="professional">专业发展</option>
+                            <option value="digital">数字素养</option>
+                            <option value="teaching">教学方法</option>
+                            <option value="assessment">评价评估</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>课程状态:</label>
+                        <select id="courseStatusFilter" title="选择课程状态">
+                            <option value="">全部状态</option>
+                            <option value="draft">草稿</option>
+                            <option value="published">已发布</option>
+                            <option value="archived">已归档</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>搜索:</label>
+                        <input type="text" id="courseSearch" placeholder="搜索课程名称、讲师...">
+                    </div>
+                    <button class="btn btn-sm" onclick="filterCourses()" title="筛选课程">筛选</button>
+                </div>
+                
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=300&h=200&fit=crop" alt="AI辅助教学设计">
+                            <div class="course-status published">已发布</div>
+                        </div>
+                        <div class="course-content">
+                            <h4>AI辅助教学设计</h4>
+                            <p class="course-desc">学习如何运用AI技术优化教学设计，提升课堂效果</p>
+                            <div class="course-meta">
+                                <span><img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="讲师"> 张教授</span>
+                                <span><img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="时长"> 8小时</span>
+                                <span><img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="学员"> 256人</span>
+                            </div>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%"></div>
+                                </div>
+                                <span class="progress-text">78% 完成率</span>
+                            </div>
+                            <div class="course-actions">
+                                <button class="btn btn-sm" onclick="editCourse(1)" title="编辑课程">编辑</button>
+                                <button class="btn btn-sm btn-outline" onclick="viewCourseStats(1)" title="查看课程统计">统计</button>
+                                <button class="btn btn-sm btn-danger" onclick="archiveCourse(1)" title="归档课程">归档</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300&h=200&fit=crop" alt="数字化课堂管理">
+                            <div class="course-status published">已发布</div>
+                        </div>
+                        <div class="course-content">
+                            <h4>数字化课堂管理</h4>
+                            <p class="course-desc">掌握数字化工具和策略，有效管理现代课堂环境</p>
+                            <div class="course-meta">
+                                <span><img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="讲师"> 李博士</span>
+                                <span><img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="时长"> 6小时</span>
+                                <span><img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="学员"> 189人</span>
+                            </div>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <span class="progress-text">65% 完成率</span>
+                            </div>
+                            <div class="course-actions">
+                                <button class="btn btn-sm" onclick="editCourse(2)">编辑</button>
+                                <button class="btn btn-sm btn-outline" onclick="viewCourseStats(2)">统计</button>
+                                <button class="btn btn-sm btn-danger" onclick="archiveCourse(2)">归档</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=300&h=200&fit=crop" alt="学生核心素养评价">
+                            <div class="course-status draft">草稿</div>
+                        </div>
+                        <div class="course-content">
+                            <h4>学生核心素养评价</h4>
+                            <p class="course-desc">学习科学评价学生核心素养发展的方法和工具</p>
+                            <div class="course-meta">
+                                <span><img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="讲师"> 王研究员</span>
+                                <span><img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="时长"> 10小时</span>
+                                <span><img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="学员"> 0人</span>
+                            </div>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">0% 完成率</span>
+                            </div>
+                            <div class="course-actions">
+                                <button class="btn btn-sm" onclick="editCourse(3)">编辑</button>
+                                <button class="btn btn-sm btn-primary" onclick="publishCourse(3)">发布</button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteCourse(3)">删除</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 评价模型 -->
+            <section id="models" class="admin-section">
+                <div class="section-header">
+                    <h2>评价模型管理</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showModelModal()" title="添加新模型">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/plus.svg" alt="添加模型">
+                            添加模型
+                        </button>
+                        <button class="btn btn-outline" onclick="importModels()" title="导入模型">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="导入模型">
+                            导入模型
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="model-grid">
+                    <div class="model-card">
+                        <div class="model-header">
+                            <h4>教师专业能力发展模型</h4>
+                            <span class="model-version">v2.1</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="info-item">
+                                <span class="info-label">维度数量:</span>
+                                <span class="info-value">8个</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">指标数量:</span>
+                                <span class="info-value">156个</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">权重配置:</span>
+                                <span class="info-value">已配置</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">最后更新:</span>
+                                <span class="info-value">2024-01-15</span>
+                            </div>
+                        </div>
+                        <div class="model-status active">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/check-circle.svg" alt="启用">
+                            <span>当前启用</span>
+                        </div>
+                        <div class="model-actions">
+                            <button class="btn btn-sm" onclick="editModel('professional')" title="编辑教师专业能力发展模型">编辑</button>
+                            <button class="btn btn-sm btn-outline" onclick="viewModelDetails('professional')" title="查看模型详情">详情</button>
+                            <button class="btn btn-sm btn-danger" onclick="disableModel('professional')" title="停用模型">停用</button>
+                        </div>
+                    </div>
+                    
+                    <div class="model-card">
+                        <div class="model-header">
+                            <h4>数字素养评价模型</h4>
+                            <span class="model-version">v1.8</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="info-item">
+                                <span class="info-label">维度数量:</span>
+                                <span class="info-value">6个</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">指标数量:</span>
+                                <span class="info-value">89个</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">权重配置:</span>
+                                <span class="info-value">已配置</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">最后更新:</span>
+                                <span class="info-value">2024-02-01</span>
+                            </div>
+                        </div>
+                        <div class="model-status active">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/check-circle.svg" alt="启用">
+                            <span>当前启用</span>
+                        </div>
+                        <div class="model-actions">
+                            <button class="btn btn-sm" onclick="editModel('digital')">编辑</button>
+                            <button class="btn btn-sm btn-outline" onclick="viewModelDetails('digital')">详情</button>
+                            <button class="btn btn-sm btn-danger" onclick="disableModel('digital')">停用</button>
+                        </div>
+                    </div>
+                    
+                    <div class="model-card">
+                        <div class="model-header">
+                            <h4>AI课堂观察模型</h4>
+                            <span class="model-version">v3.0</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="info-item">
+                                <span class="info-label">维度数量:</span>
+                                <span class="info-value">12个</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">指标数量:</span>
+                                <span class="info-value">234个</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">权重配置:</span>
+                                <span class="info-value">已配置</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">最后更新:</span>
+                                <span class="info-value">2024-01-20</span>
+                            </div>
+                        </div>
+                        <div class="model-status inactive">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/pause-circle.svg" alt="停用">
+                            <span>已停用</span>
+                        </div>
+                        <div class="model-actions">
+                            <button class="btn btn-sm" onclick="editModel('observation')">编辑</button>
+                            <button class="btn btn-sm btn-outline" onclick="viewModelDetails('observation')">详情</button>
+                            <button class="btn btn-sm btn-primary" onclick="enableModel('observation')">启用</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 指标体系 -->
+            <section id="indicators" class="admin-section">
+                <div class="section-header">
+                    <h2>指标体系管理</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showIndicatorModal()" title="添加新指标">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/plus.svg" alt="添加指标">
+                            添加指标
+                        </button>
+                        <button class="btn btn-outline" onclick="importIndicators()" title="导入指标体系">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="导入指标">
+                            导入指标
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="indicator-tree">
+                    <div class="tree-node">
+                        <div class="node-header">
+                            <span class="node-toggle expanded">▼</span>
+                            <span class="node-title">教师专业能力发展</span>
+                            <span class="node-count">8个维度</span>
+                            <div class="node-actions">
+                                <button class="btn btn-xs" onclick="addSubIndicator('professional')">添加子指标</button>
+                                <button class="btn btn-xs btn-outline" onclick="editIndicator('professional')">编辑</button>
+                            </div>
+                        </div>
+                        <div class="node-children">
+                            <div class="tree-node">
+                                <div class="node-header">
+                                    <span class="node-toggle">▶</span>
+                                    <span class="node-title">专业理念与师德</span>
+                                    <span class="node-count">12个指标</span>
+                                    <div class="node-actions">
+                                        <button class="btn btn-xs" onclick="addSubIndicator('ethics')">添加</button>
+                                        <button class="btn btn-xs btn-outline" onclick="editIndicator('ethics')">编辑</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tree-node">
+                                <div class="node-header">
+                                    <span class="node-toggle">▶</span>
+                                    <span class="node-title">专业知识</span>
+                                    <span class="node-count">15个指标</span>
+                                    <div class="node-actions">
+                                        <button class="btn btn-xs" onclick="addSubIndicator('knowledge')">添加</button>
+                                        <button class="btn btn-xs btn-outline" onclick="editIndicator('knowledge')">编辑</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tree-node">
+                                <div class="node-header">
+                                    <span class="node-toggle">▶</span>
+                                    <span class="node-title">专业能力</span>
+                                    <span class="node-count">18个指标</span>
+                                    <div class="node-actions">
+                                        <button class="btn btn-xs" onclick="addSubIndicator('ability')">添加</button>
+                                        <button class="btn btn-xs btn-outline" onclick="editIndicator('ability')">编辑</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tree-node">
+                        <div class="node-header">
+                            <span class="node-toggle">▶</span>
+                            <span class="node-title">数字素养评价</span>
+                            <span class="node-count">6个维度</span>
+                            <div class="node-actions">
+                                <button class="btn btn-xs" onclick="addSubIndicator('digital')">添加子指标</button>
+                                <button class="btn btn-xs btn-outline" onclick="editIndicator('digital')">编辑</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 数据分析 -->
+            <section id="analytics" class="admin-section">
+                <div class="section-header">
+                    <h2>数据分析中心</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="exportAnalytics()" title="导出分析数据">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="导出数据">
+                            导出数据
+                        </button>
+                        <button class="btn btn-outline" onclick="refreshAnalytics()" title="刷新数据">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/refresh-cw.svg" alt="刷新">
+                            刷新数据
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="analytics-dashboard">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h4>平台概览</h4>
+                            </div>
+                            <div class="card-content">
+                                <div class="metric-row">
+                                    <div class="metric">
+                                        <span class="metric-value">2,847</span>
+                                        <span class="metric-label">总用户数</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value">156</span>
+                                        <span class="metric-label">今日活跃</span>
+                                    </div>
+                                </div>
+                                <div class="metric-row">
+                                    <div class="metric">
+                                        <span class="metric-value">4,321</span>
+                                        <span class="metric-label">测评记录</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value">892</span>
+                                        <span class="metric-label">培训记录</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h4>用户增长趋势</h4>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-placeholder">
+                                    <canvas id="userGrowthChart" width="300" height="150"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h4>测评参与情况</h4>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-placeholder">
+                                    <canvas id="assessmentChart" width="300" height="150"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h4>资源使用统计</h4>
+                            </div>
+                            <div class="card-content">
+                                <div class="chart-placeholder">
+                                    <canvas id="resourceChart" width="300" height="150"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 系统设置 -->
+            <section id="system" class="admin-section">
+                <div class="section-header">
+                    <h2>系统设置</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="saveSettings()" title="保存系统设置">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/save.svg" alt="保存设置">
+                            保存设置
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="settings-tabs">
+                    <div class="tab-nav">
+                        <button class="tab-btn active" data-tab="general">基础设置</button>
+                        <button class="tab-btn" data-tab="security">安全设置</button>
+                        <button class="tab-btn" data-tab="ai">AI配置</button>
+                        <button class="tab-btn" data-tab="notification">通知设置</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <div class="tab-panel active" data-tab="general">
+                            <div class="form-group">
+                                <label>平台名称:</label>
+                                <input type="text" id="platformName" value="TeachSeek数智化教育平台">
+                            </div>
+                            <div class="form-group">
+                                <label>平台Logo:</label>
+                                <div class="file-upload">
+                                    <input type="file" id="platformLogo" accept="image/*">
+                                    <button class="btn btn-sm btn-outline">选择文件</button>
+                                    <span class="file-name">未选择文件</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>默认语言:</label>
+                                <select id="defaultLanguage" title="选择默认语言">
+                                    <option value="zh-CN" selected>简体中文</option>
+                                    <option value="zh-TW">繁體中文</option>
+                                    <option value="en-US">English</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>时区设置:</label>
+                                <select id="timezone" title="选择时区">
+                                    <option value="Asia/Shanghai" selected>北京时间 (UTC+8)</option>
+                                    <option value="Asia/Tokyo">东京时间 (UTC+9)</option>
+                                    <option value="America/New_York">纽约时间 (UTC-5)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-panel" data-tab="security">
+                            <div class="form-group">
+                                <label>密码复杂度:</label>
+                                <select id="passwordComplexity" title="选择密码复杂度">
+                                    <option value="low">低 (6位以上)</option>
+                                    <option value="medium" selected>中 (8位以上，包含字母数字)</option>
+                                    <option value="high">高 (10位以上，包含大小写字母、数字、特殊字符)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>登录失败重试次数:</label>
+                                <input type="number" id="loginAttempts" value="5" min="3" max="10" title="设置登录失败重试次数">
+                            </div>
+                            <div class="form-group">
+                                <label>会话超时时间 (分钟):</label>
+                                <input type="number" id="sessionTimeout" value="30" min="15" max="1440" title="设置会话超时时间">
+                            </div>
+                            <div class="form-group">
+                                <label>启用双因素认证:</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="enable2FA">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-panel" data-tab="ai">
+                            <div class="form-group">
+                                <label>AI模型服务:</label>
+                                <select id="aiService" title="选择AI模型服务">
+                                    <option value="openai">OpenAI GPT</option>
+                                    <option value="claude">Claude</option>
+                                    <option value="ernie" selected>文心一言</option>
+                                    <option value="qianwen">通义千问</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>API密钥:</label>
+                                <input type="password" id="apiKey" placeholder="输入API密钥" title="输入API密钥">
+                            </div>
+                            <div class="form-group">
+                                <label>最大token数:</label>
+                                <input type="number" id="maxTokens" value="2048" min="512" max="8192" title="设置最大token数">
+                            </div>
+                            <div class="form-group">
+                                <label>启用AI课堂分析:</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="enableAIObservation" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-panel" data-tab="notification">
+                            <div class="form-group">
+                                <label>邮件通知:</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="enableEmail" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>短信通知:</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="enableSMS">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>站内通知:</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="enableInApp" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>通知频率:</label>
+                                <select id="notificationFrequency" title="选择通知频率">
+                                    <option value="immediate">即时</option>
+                                    <option value="hourly">每小时</option>
+                                    <option value="daily" selected>每天</option>
+                                    <option value="weekly">每周</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 系统日志 -->
+            <section id="logs" class="admin-section">
+                <div class="section-header">
+                    <h2>系统日志</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="exportLogs()" title="导出系统日志">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="导出日志">
+                            导出日志
+                        </button>
+                        <button class="btn btn-outline btn-danger" onclick="clearLogs()" title="清空系统日志">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/trash-2.svg" alt="清空日志">
+                            清空日志
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="log-filters">
+                    <div class="filter-group">
+                        <label>日志级别:</label>
+                        <select id="logLevelFilter" title="选择日志级别">
+                            <option value="">全部</option>
+                            <option value="error">错误</option>
+                            <option value="warning">警告</option>
+                            <option value="info">信息</option>
+                            <option value="debug">调试</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>操作类型:</label>
+                        <select id="logTypeFilter" title="选择操作类型">
+                            <option value="">全部</option>
+                            <option value="login">登录</option>
+                            <option value="operation">操作</option>
+                            <option value="error">错误</option>
+                            <option value="security">安全</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>时间范围:</label>
+                        <input type="date" id="logDateFilter" title="选择日期范围">
+                    </div>
+                    <button class="btn btn-sm" onclick="filterLogs()" title="筛选日志">筛选</button>
+                </div>
+                
+                <div class="log-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>时间</th>
+                                <th>用户</th>
+                                <th>级别</th>
+                                <th>类型</th>
+                                <th>描述</th>
+                                <th>IP地址</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logTableBody">
+                            <!-- 日志数据将通过JavaScript动态加载 -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 备份恢复 -->
+            <section id="backup" class="admin-section">
+                <div class="section-header">
+                    <h2>备份与恢复</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="createBackup()" title="创建数据备份">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/database.svg" alt="创建备份">
+                            创建备份
+                        </button>
+                        <button class="btn btn-outline" onclick="scheduleBackup()" title="设置定时备份">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="定时备份">
+                            定时备份
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="backup-list">
+                    <div class="backup-item">
+                        <div class="backup-info">
+                            <div class="backup-name">完整备份 - 2024-03-15</div>
+                            <div class="backup-meta">
+                                <span>大小: 2.3GB</span>
+                                <span>创建时间: 2024-03-15 02:00</span>
+                                <span>状态: 完成</span>
+                            </div>
+                        </div>
+                        <div class="backup-actions">
+                            <button class="btn btn-sm" onclick="downloadBackup('2024-03-15')" title="下载备份">下载</button>
+                            <button class="btn btn-sm btn-outline" onclick="restoreBackup('2024-03-15')" title="恢复备份">恢复</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteBackup('2024-03-15')" title="删除备份">删除</button>
+                        </div>
+                    </div>
+                    
+                    <div class="backup-item">
+                        <div class="backup-info">
+                            <div class="backup-name">数据备份 - 2024-03-14</div>
+                            <div class="backup-meta">
+                                <span>大小: 1.8GB</span>
+                                <span>创建时间: 2024-03-14 02:00</span>
+                                <span>状态: 完成</span>
+                            </div>
+                        </div>
+                        <div class="backup-actions">
+                            <button class="btn btn-sm" onclick="downloadBackup('2024-03-14')" title="下载备份">下载</button>
+                            <button class="btn btn-sm btn-outline" onclick="restoreBackup('2024-03-14')" title="恢复备份">恢复</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteBackup('2024-03-14')" title="删除备份">删除</button>
+                        </div>
+                    </div>
+                    
+                    <div class="backup-item">
+                        <div class="backup-info">
+                            <div class="backup-name">配置备份 - 2024-03-13</div>
+                            <div class="backup-meta">
+                                <span>大小: 45MB</span>
+                                <span>创建时间: 2024-03-13 02:00</span>
+                                <span>状态: 完成</span>
+                            </div>
+                        </div>
+                        <div class="backup-actions">
+                            <button class="btn btn-sm" onclick="downloadBackup('2024-03-13')">下载</button>
+                            <button class="btn btn-sm btn-outline" onclick="restoreBackup('2024-03-13')">恢复</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteBackup('2024-03-13')">删除</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="backup-schedule">
+                    <h4>定时备份设置</h4>
+                    <div class="schedule-form">
+                        <div class="form-group">
+                            <label>启用定时备份:</label>
+                            <label class="switch">
+                                <input type="checkbox" id="enableSchedule" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>备份频率:</label>
+                            <select id="backupFrequency">
+                                <option value="daily" selected>每天</option>
+                                <option value="weekly">每周</option>
+                                <option value="monthly">每月</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>备份时间:</label>
+                            <input type="time" id="backupTime" value="02:00">
+                        </div>
+                        <div class="form-group">
+                            <label>保留备份数量:</label>
+                            <input type="number" id="backupRetention" value="7" min="1" max="30">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveBackupSchedule()">保存设置</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer" style="background: #2d3748; padding: 48px 0; font-family: Inter, sans-serif; color: #e2e8f0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+            <div class="footer-content" style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+                <div class="footer-section" style="flex: 1; min-width: 200px;">
+                    <div class="footer-brand" style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                        <img src="images/icon-01-new02.png" alt="TeachSeek" style="width: 32px; height: 32px; filter: brightness(0) invert(1);">
+                        <span style="font-size: 1.25rem; font-weight: 600; color: #fff;">TeachSeek</span>
+                    </div>
+                    <p class="footer-description" style="color: #cbd5e1; margin-bottom: 16px; line-height: 1.5;">
+                        数智化教育平台，赋能教师专业发展，助力教师成长
+                    </p>
+                    <div class="footer-social" style="display: flex; gap: 16px;">
+                        <a href="#" class="social-link" style="color: #a0aec0; transition: color 0.3s;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="邮箱" style="width: 20px; height: 20px; filter: invert(100%);">
+                        </a>
+                        <a href="#" class="social-link" style="color: #a0aec0; transition: color 0.3s;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="电话" style="width: 20px; height: 20px; filter: invert(100%);">
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section" style="flex: 1; min-width: 150px;">
+                    <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">功能模块</h4>
+                    <ul class="footer-links" style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 8px;"><a href="assessment.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">测评工具</a></li>
+                        <li style="margin-bottom: 8px;"><a href="resources.html#ai-teaching" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">精准培训</a></li>
+                        <li style="margin-bottom: 8px;"><a href="analysis.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">数智评价</a></li>
+                        <li style="margin-bottom: 8px;"><a href="portfolio.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">AI智能体</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" style="flex: 1; min-width: 150px;">
+                    <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">服务支持</h4>
+                    <ul class="footer-links" style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">使用指南</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">常见问题</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">技术支持</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">意见反馈</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" style="flex: 1; min-width: 200px;">
+                    <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">联系我们</h4>
+                    <div class="contact-info" style="line-height: 1.5;">
+                        <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                            <span>support@teachseek.com</span>
+                        </div>
+                        <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                            <span>400-123-4567</span>
+                        </div>
+                        <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                            <span>工作时间：9:00-18:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom" style="text-align: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem;">
+                <div class="footer-divider"></div>
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 全国中小学教师继续教育网 TeachSeek数智化教育平台. 保留所有权利.</p>
+                    <div class="footer-bottom-links" style="display: flex; justify-content: center; gap: 24px; margin-top: 8px;">
+                        <a href="#" style="color: #a0aec0; text-decoration: none; transition: color 0.3s;">隐私政策</a>
+                        <a href="#" style="color: #a0aec0; text-decoration: none; transition: color 0.3s;">服务条款</a>
+                        <a href="#" style="color: #a0aec0; text-decoration: none; transition: color 0.3s;">网站地图</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>

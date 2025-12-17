@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>数智化评价解决方案 - TeachSeek</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --exam-width: 800px; }
+        body { 
+            background: url('../images/bg-cpURL.png') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI','PingFang SC','Hiragino Sans GB',Arial,sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* 遮罩层效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .exam-overlay { 
+            display: flex; 
+            align-items: flex-start; 
+            justify-content: center; 
+            min-height: 100vh; 
+            padding: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .exam-dialog { 
+            width: var(--exam-width); 
+            max-width: 95vw; 
+            background: rgba(255,255,255,0.98); 
+            border-radius: 20px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3); 
+            overflow: hidden; 
+            position: relative; 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 3;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .exam-header { 
+            padding: 24px 28px; 
+            border-bottom: 1px solid #e9ecef; 
+            position: sticky; 
+            top: 0; 
+            background: rgba(255,255,255,0.95); 
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: left;
+        }
+        .exam-title { 
+            font-family: "黑体", "SimHei", sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            margin: 0; 
+            font-weight: 800; 
+            line-height: 1.2; 
+            color: #1f2937; 
+            letter-spacing: 1px;
+            text-align: left;
+        }
+        .exam-subtitle { 
+            margin: 6px 0 0; 
+            color: #6b7280; 
+            font-size: 0.95rem;
+            margin-bottom: -10px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .close-btn:hover {
+            background-color: #7db6ee;
+            color: #2311e6;
+            transform: scale(1.1);
+        }
+        
+        .close-btn:active {
+            transform: scale(0.95);
+        }
+        .exam-body { position: relative; display: block; }
+        .exam-content { padding: 20px 24px 32px; }
+        .question { margin-bottom: 18px; background: rgba(255,255,255,0.9); border-radius: 15px; padding: 18px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.06); }
+        .question-title { font-weight: 700; color: #374151; margin: 0 0 12px; font-size: 1.1rem; }
+        .options { display: grid; gap: 10px; }
+        .option { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid #eef2f7; border-radius: 10px; cursor: pointer; background: #fff; }
+        .option:hover { background: #f8fafc; }
+        .answer-navigator { position: fixed; top: 120px; right: 20px; width: 220px; background: rgba(255,255,255,0.98); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 100; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .navigator-header { padding: 12px; background: linear-gradient(135deg, #6A5ACD, #9370DB); color: #fff; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+        .navigator-body { padding: 12px; max-height: 300px; overflow-y: auto; }
+        .answer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .answer-item { display: inline-flex; align-items: center; justify-content: center; height: 34px; border-radius: 8px; background: #f3f4f6; color: #374151; font-weight: 600; cursor: pointer; border: 1px solid #e5e7eb; }
+        .answer-item.answered { background: #6A5ACD; color: #fff; border-color: #6A5ACD; }
+        .answer-item:focus { outline: 2px solid #6A5ACD; outline-offset: 2px; }
+        .navigator-footer { padding: 10px 12px; background: rgba(106,90,205,0.06); display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: #666; }
+        .exam-footer { padding: 16px 24px 24px; border-top: 1px solid #e9ecef; display: flex; gap: 12px; }
+        @media (max-width: 992px) { .answer-navigator { display:none; } }
+    </style>
+</head>
+<body>
+    <main class="exam-overlay" role="main">
+        <section class="exam-dialog" role="dialog" aria-modal="true" aria-labelledby="exam-title">
+            <header class="exam-header">
+                <div>
+                    <h1 id="exam-title" class="exam-title">四年级语文期中测评</h1>
+                    <p class="exam-subtitle">共<span style="color: #ea5b2f;"> 25 </span>题</p>
+                </div>
+                <button class="close-btn" onclick="closePage()" title="关闭页面">
+                    <i class="fas fa-times"></i>
+                </button>
+            </header>
+            <div class="exam-body">
+                <div class="exam-content">
+                    <div id="questions"></div>
+                  
+                        <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                            <button type="button" class="btn btn-success" id="submitBtn" style="background-color: #2e3cdc;height: 50px;width: 150px;font-size: 1.2rem;">提交答案</button>
+                            <button type="button" class="btn btn-outline-secondary" id="resetBtn" style="height: 50px;width: 100px;font-size: 1.2rem;">重置</button>
+                        </div>
+        
+            </div>
+        </section>
+    </main>
+
+    <!-- 右侧悬浮答题卡 -->
+    <aside class="answer-navigator" aria-label="答题卡">
+        <div class="navigator-header">
+            <span>答题进度</span>
+            <span id="miniProgress">0/25</span>
+        </div>
+        <div class="navigator-body">
+            <div id="answerGrid" class="answer-grid"></div>
+        </div>
+        <div class="navigator-footer">
+            <span id="answeredCountText">已答 <span style="color: #ea5b2f;"> 0 </span></span>
+            <span class="text-muted">点击题号跳转</span>
+        </div>
+    </aside>
+
+    <script>
+    const NUM_QUESTIONS = 25;
+    const optionsLetters = ["A","B","C","D"];
+
+    function buildQuestions() {
+        const container = document.getElementById('questions');
+        const frag = document.createDocumentFragment();
+        for (let i = 1; i <= NUM_QUESTIONS; i++) {
+            const q = document.createElement('article');
+            q.className = 'question';
+            q.id = 'q' + i;
+            const h = document.createElement('h2');
+            h.className = 'question-title';
+            h.textContent = i + '、下面句子中加粗词语的含义最接近的一项是？';
+            const list = document.createElement('div');
+            list.className = 'options';
+            optionsLetters.forEach((letter, idx) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = 'q' + i;
+                input.value = letter;
+                input.addEventListener('change', () => markAnswered(i));
+                const span = document.createElement('span');
+                span.textContent = letter + '．选项示例文本 ' + (idx+1);
+                label.appendChild(input);
+                label.appendChild(span);
+                list.appendChild(label);
+            });
+            q.appendChild(h);
+            q.appendChild(list);
+            frag.appendChild(q);
+        }
+        container.appendChild(frag);
+    }
+
+    function buildAnswerGrid() {
+        const grid = document.getElementById('answerGrid');
+        const frag = document.createDocumentFragment();
+        for (let i = 1; i <= NUM_QUESTIONS; i++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'answer-item';
+            btn.textContent = i;
+            btn.setAttribute('data-q', i);
+            btn.addEventListener('click', () => scrollToQuestion(i));
+            frag.appendChild(btn);
+        }
+        grid.appendChild(frag);
+    }
+
+    function scrollToQuestion(i) {
+        const el = document.getElementById('q' + i);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function getAnswers() {
+        const answers = {};
+        for (let i = 1; i <= NUM_QUESTIONS; i++) {
+            const checked = document.querySelector('input[name="q' + i + '"]:checked');
+            answers[i] = checked ? checked.value : '';
+        }
+        return answers;
+    }
+
+    function markAnswered(i) {
+        const gridItem = document.querySelector('.answer-item[data-q="' + i + '"]');
+        if (!gridItem) return;
+        const checked = document.querySelector('input[name="q' + i + '"]:checked');
+        gridItem.classList.toggle('answered', !!checked);
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const text = document.getElementById('progressText');
+        const answers = getAnswers();
+        const answeredCount = Object.values(answers).filter(Boolean).length;
+        const numbersEl = document.getElementById('progressNumbers');
+        if (numbersEl) {
+            numbersEl.textContent = `${answeredCount} / ${NUM_QUESTIONS}`;
+        } else if (text) {
+            text.textContent = `已答 ${answeredCount} / ${NUM_QUESTIONS}`;
+        }
+        const answeredCountText = document.getElementById('answeredCountText');
+        const miniProgress = document.getElementById('miniProgress');
+        if (answeredCountText) answeredCountText.textContent = `已答 ${answeredCount}`;
+        if (miniProgress) miniProgress.textContent = `${answeredCount}/${NUM_QUESTIONS}`;
+    }
+
+    function resetAll() {
+        document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+        document.querySelectorAll('.answer-item').forEach(el => el.classList.remove('answered'));
+        updateProgress();
+    }
+
+    function submitAll() {
+        const answers = getAnswers();
+        const answered = Object.values(answers).filter(Boolean).length;
+        if (!answered) {
+            alert('请先选择答案后再提交');
+            return;
+        }
+        alert('提交成功！已答 ' + answered + ' 题。');
+    }
+
+    function closePage() {
+        // 检查是否在iframe中
+        if (window.parent !== window) {
+            // 如果在iframe中，通知父窗口关闭
+            window.parent.postMessage('closeModal', '*');
+        } else {
+            // 如果不在iframe中，直接关闭窗口
+            window.close();
+            // 如果window.close()不起作用，尝试返回上一页
+            if (!window.closed) {
+                window.history.back();
+            }
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        buildQuestions();
+        buildAnswerGrid();
+        updateProgress();
+        document.getElementById('resetBtn').addEventListener('click', resetAll);
+        document.getElementById('submitBtn').addEventListener('click', submitAll);
+    });
+    </script>
+</body>
+</html>
+
+

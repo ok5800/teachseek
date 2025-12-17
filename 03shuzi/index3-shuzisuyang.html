@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数智化评价解决方案 - TeachSeek</title>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      background: 
+        linear-gradient(rgba(42, 53, 79, 0.576), rgba(107, 125, 143, 0.834)),
+        url('https://img0.baidu.com/it/u=2128176420,1654206607&fm=253&fmt=auto&app=138&f=JPEG?w=875&h=500') no-repeat center center fixed;
+      background-size: cover;
+    }
+    /* https://img0.baidu.com/it/u=1815297846,2521571631&fm=253&fmt=auto&app=120&f=JPEG?w=665&h=285 */
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    /* 左侧悬浮步骤条样式 */
+    .floating-steps {
+      position: fixed;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1000;
+      width: 280px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      width: 120px;
+      padding: 12px 8px;
+      position: relative;
+    }
+    
+    /* 切换按钮样式 */
+    .toggle-btn {
+      width: auto;
+      min-width: 50px;
+      height: 28px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 8px;
+      align-self: flex-end;
+      padding: 0 10px;
+      gap: 4px;
+    }
+    
+    .toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+    
+    .toggle-btn i {
+      color: #fff;
+      font-size: 10px;
+      transition: transform 0.3s ease;
+    }
+    
+    .toggle-btn span {
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    
+    /* 收起状态样式 */
+    .steps-container.expanded {
+      width: 240px;
+      padding: 16px;
+    }
+    
+    .steps-container.collapsed .step-item {
+      padding: 8px;
+      justify-content: center;
+    }
+    
+    .steps-container.expanded .step-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    
+    .steps-container.expanded .step-indicator {
+      display: block;
+    }
+    
+    .steps-container.expanded .toggle-btn {
+      margin-top: 8px;
+    }
+    
+    .steps-container.expanded .toggle-btn i {
+      transform: rotate(0deg);
+    }
+    
+    /* 展开状态下的步骤数字样式 */
+    .steps-container.expanded .step-number {
+      margin-right: 12px;
+      width: 32px;
+      height: 32px;
+      font-size: 14px;
+    }
+    
+    /* 简称样式 */
+    .step-title-short {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-left: -12px;
+    }
+    
+    .steps-container.expanded .step-title-short {
+      display: none;
+    }
+    
+    .steps-container.expanded .step-title {
+      display: block;
+    }
+    
+    /* 默认收起状态的样式 */
+    .step-item {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+    }
+    
+    .step-content {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .step-indicator {
+      display: none;
+    }
+    
+    .step-number {
+      margin-right: 0;
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    
+    .step-title-short {
+      display: block;
+      margin-top: 0;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    
+    .step-title {
+      display: none;
+    }
+    
+    /* 收起状态下的步骤布局调整 */
+    .steps-container.expanded .step-item {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      
+    }
+    
+    .step-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: visible;
+    }
+    
+    .step-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(110, 193, 228, 0.1), rgba(191, 233, 255, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      
+    }
+    
+    .step-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(110, 193, 228, 0.4);
+      transform: translateX(4px);
+    }
+    
+    .step-item:hover::before {
+      opacity: 1;
+    }
+    
+    .step-item.active {
+      background: rgba(110, 193, 228, 0.2);
+      border-color: rgba(110, 193, 228, 0.6);
+      box-shadow: 0 4px 16px rgba(110, 193, 228, 0.3);
+    }
+    
+    .step-item.active::before {
+      opacity: 1;
+    }
+    
+    .step-item.completed {
+      background: rgba(76, 175, 80, 0.12);
+      border-color: rgba(76, 175, 80, 0.4);
+    }
+    
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #fff;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+    }
+    
+    .step-item.active .step-number {
+      background: linear-gradient(135deg, #6ec1e4, #bfe9ff);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(110, 193, 228, 0.4);
+    }
+    
+    .step-item.active .step-title,
+    .step-item.active .step-title-short {
+      color: #ffffff !important;
+      font-size: 15px !important;
+    }
+    
+    .step-item.completed .step-number {
+      background: linear-gradient(135deg, #4caf50, #81c784);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(76, 175, 80, 0.4);
+    }
+    
+    .step-content {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 2px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      line-height: 1.2;
+      margin-left: -15px;
+    }
+    
+    .step-subtitle {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+      line-height: 1.2;
+    }
+    
+    .step-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+      margin-left: 8px;
+    }
+    
+    .step-item.active .step-indicator {
+      background: #fff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    }
+    
+    .step-item.completed .step-indicator {
+      background: #4caf50;
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.6);
+    }
+    
+    /* 默认状态下的连接线（收起状态） */
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 22%;
+      top: 46px;
+      width: 1px;
+      height: 25px;
+      background: linear-gradient(to bottom, rgba(128, 236, 173, 0.5), rgba(255, 255, 255, 0.2));
+      z-index: 1;
+      border-radius: 4px;
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    /* 激活状态的连接线 */
+    .step-item.active:not(:last-child)::after {
+      background: linear-gradient(to bottom, rgba(110, 193, 228, 0.7), rgba(110, 193, 228, 0.3));
+      box-shadow: 0 0 6px rgba(110, 193, 228, 0.4);
+      width: 5px;
+    }
+    
+    /* 完成状态的连接线 */
+    .step-item.completed:not(:last-child)::after {
+      background: linear-gradient(to bottom, rgba(76, 175, 80, 0.7), rgba(76, 175, 80, 0.3));
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.4);
+      width: 3px;
+    }
+    
+    /* 展开状态下隐藏连接线 */
+    .steps-container.expanded .step-item:not(:last-child)::after {
+      display: none;
+    }
+    
+    /* 隐藏最后一个步骤的连接线 */
+    .step-item[data-step="6"]::after {
+      display: none;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 1200px) {
+      .floating-steps {
+        left: 10px;
+        width: 240px;
+      }
+      
+      .step-title {
+        font-size: 12px;
+      }
+      
+      .step-subtitle {
+        font-size: 10px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .floating-steps {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto 20px auto;
+        max-height: none;
+      }
+      
+      .steps-container {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 12px;
+        gap: 8px;
+      }
+      
+      .step-item {
+        flex-shrink: 0;
+        width: 200px;
+        min-width: 200px;
+      }
+      
+
+      
+      .step-title {
+        font-size: 12px;
+      }
+      
+      .step-subtitle {
+        font-size: 10px;
+      }
+    }
+    .glass-header {
+      margin-top: 30px;
+      margin-bottom: 24px;
+      padding: 24px 48px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.28);
+      text-align: center;
+      width: 100%;
+      height: 100px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      box-sizing: border-box;
+      padding: 0 24px;
+    }
+    .glass-header h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #d1d1f5;
+      margin: 0;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+    .main-mockup {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      align-items: stretch;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      padding: 0 16px;
+    }
+    .mock-card {
+      flex: 0 0 calc(50% - 8px);
+      min-width: 200px;
+      max-width: none;
+      background: 
+        linear-gradient(
+          135deg, 
+          rgba(74, 112, 217, 0.722) 100%, 
+          rgb(34, 34, 34) 100%
+        ),
+        rgba(255, 255, 255, 0.046);
+      border-radius: 20px;
+      box-shadow: 0 6px 24px 0 rgba(31,38,135,0.13);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 2px dashed rgba(120,120,120,0.17);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 20px 16px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: visible;
+      margin-bottom: 16px;
+    }
+    .mock-card:hover {
+      box-shadow: 0 10px 32px 0 rgba(31,38,135,0.22);
+      transform: translateY(-6px) scale(1.03);
+      border-color: #b5b5b5;
+    }
+    .mock-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 2px 6px rgba(219, 223, 229, 0.441));
+    }
+    .mock-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .mock-desc {
+      font-size: 0.9rem;
+      color: #eae3e3;
+      margin-bottom: 16px;
+      text-align: center;
+      min-height: 36px;
+    }
+
+    .entry-btn {
+      background: linear-gradient(90deg, #6ec1e4 0%, #bfe9ff 100%);
+      color: #222;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+      display: inline-block;
+      margin: 0 4px;
+    }
+    .entry-btn:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+    }
+
+    .back-btn {
+      background: linear-gradient(90deg, #6ec1e4 0%, #bfe9ff 100%);
+      color: #222;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 24px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      margin-left: 0;
+      margin-right: auto;
+      display: block;
+    }
+    .back-btn:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+    }
+    @media (max-width: 900px) {
+      .main-mockup {
+        padding: 0 16px;
+      }
+      .mock-card {
+        flex: 0 0 calc(50% - 12px);
+      }
+    }
+    @media (max-width: 768px) {
+      html, body {
+        height: auto;
+      }
+      body {
+        overflow-x: hidden;
+        padding-bottom: 40px;
+      }
+      .glass-header, .main-mockup, .back-btn {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .glass-header {
+        width: 90%;
+        padding: 20px;
+      }
+      .glass-header h1 {
+        font-size: 1.8rem;
+      }
+      .main-mockup {
+        width: 90%;
+      }
+      .mock-card {
+        flex: 0 0 100%;
+        margin-bottom: 20px;
+      }
+    }
+    /* 自定义滚动条样式 */
+    ::-webkit-scrollbar { 
+      width: 8px; 
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,0.5);
+    }
+    
+    body { 
+      scrollbar-width: thin; 
+      scrollbar-color: rgba(255,255,255,0.3) rgba(255,255,255,0.1);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .modal-container {
+      background: linear-gradient(135deg, #ffffff, #f5f7fa);
+      border-radius: 16px;
+      width: 90%;
+      max-width: 1200px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+    
+    .modal-overlay.active .modal-container {
+      transform: scale(1);
+    }
+    
+    .modal-header {
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      padding: 1.5rem;
+      border-radius: 16px 16px 0 0;
+      position: relative;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+    
+    .modal-body {
+      padding: 2.5rem;
+    }
+    
+    .evaluation-item {
+      margin-bottom: 1.5rem;
+      border-left: 1px solid #3b82f6;
+      padding-left: 1.2rem;
+      transition: transform 0.2s ease;
+    }
+    
+    .evaluation-item:hover {
+      transform: translateX(5px);
+    }
+    
+    .highlight-yellow {
+      background: linear-gradient(transparent 60%, rgba(253, 224, 71, 0.5) 40%);
+    }
+    
+    .highlight-purple {
+      background: linear-gradient(transparent 60%, rgba(167, 139, 250, 0.5) 40%);
+    }
+    
+    .highlight-pink {
+      background: linear-gradient(transparent 60%, rgba(244, 114, 182, 0.5) 40%);
+    }
+    
+    .progress-container {
+      background-color: #e5e7eb;
+      border-radius: 9999px;
+      height: 0.25rem;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      transition: width 1s ease-in-out;
+    }
+    
+    /* Framework diagram styles */
+    .framework-diagram {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .framework-node {
+      fill: #f0f4f8;
+      stroke: #94a3b8;
+      stroke-width: 1.5;
+      rx: 4;
+      ry: 4;
+    }
+    
+    .framework-header {
+      fill: #cbd5e1;
+      stroke: #64748b;
+      stroke-width: 1.5;
+      stroke-dasharray: 4;
+      rx: 4;
+      ry: 4;
+    }
+    
+    .framework-text {
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      font-size: 12px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    
+    .framework-header-text {
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    
+    .framework-line {
+      stroke: #94a3b8;
+      stroke-width: 1;
+    }
+    
+    .framework-legend {
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      font-size: 11px;
+      fill: #64748b;
+    }
+    
+    /* Two-column layout */
+    .two-column-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    
+    @media (max-width: 768px) {
+      .two-column-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .modal-body {
+        padding: 1.5rem;
+      }
+      
+      .modal-container {
+        width: 95%;
+        max-height: 95vh;
+      }
+      
+      .evaluation-item {
+        padding-left: 1rem;
+        margin-bottom: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- 左侧悬浮步骤条 -->
+  <div class="floating-steps">
+    <div class="steps-container">
+      <div class="step-item active" data-step="1" onclick="switchStep(1)">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <div class="step-title">数字素养测评</div>
+          <div class="step-title-short">素养测评</div>
+        </div>
+        <div class="step-indicator"></div>
+      </div>
+      
+     
+      
+      <div class="step-item" data-step="3" onclick="switchStep(3)">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <div class="step-title">数字化研培能力提升</div>
+          <div class="step-title-short">培训学习</div>
+        </div>
+        <div class="step-indicator"></div>
+      </div>
+      
+      <div class="step-item" data-step="4" onclick="switchStep(4)">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <div class="step-title">数字资源供给</div>
+          <div class="step-title-short">资源供给</div>
+        </div>
+        <div class="step-indicator"></div>
+      </div>
+      
+      <div class="step-item" data-step="5" onclick="switchStep(5)">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <div class="step-title">教师发展数字化实践</div>
+          <div class="step-title-short">AI应用</div>
+        </div>
+        <div class="step-indicator"></div>
+      </div>
+      
+              <!-- <div class="step-item" data-step="6" onclick="switchStep(6)">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <div class="step-title">教师国际合作</div>
+          <div class="step-title-short">国际合作</div>
+        </div>
+        <div class="step-indicator"></div>
+      </div> -->
+      
+      <!-- 切换按钮 -->
+      <div class="toggle-btn" onclick="toggleSteps()">
+        <i class="fas fa-chevron-right" id="toggle-icon"></i>
+        <span id="toggle-text">展开</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-[800px] mx-auto p-6">
+     
+    <!-- 返回按钮 -->
+     <button class="back-btn" onclick="location.href='../index1.html'">返回主页</button>
+  
+
+  <div class="glass-header">
+    <h1>数字素养诊断与能力指导</h1>
+  </div>
+
+  <!-- 卡片区域 -->
+  <div class="main-mockup">
+    <div class="mock-card">
+      <img class="mock-icon" src="../images/test1.svg" alt="核心素养" />
+      <div class="mock-title">教师数字素养诊断</div>
+      <div class="mock-desc">全面诊断教师数字素养能力，为精准提升奠定基础</div>
+      <div class="flex gap-2">
+        <button class="entry-btn" onclick="showModal()">查看方案</button>
+
+        <button class="entry-btn" onclick="window.open('../03shuzi/index_shuzi01cp.html', '_blank')">开始测评</button>
+      </div>
+    </div>
+    
+    <div class="mock-card">
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/activity.svg" alt="能力成长" />
+      <div class="mock-title">诊断与分析</div>
+      <div class="mock-desc">根据教师数字素养框架进行诊测并形成分析报告</div>
+      <div style="text-align: center;">
+        <button class="entry-btn" onclick="window.open('../03shuzi/index_shuzi02bg.html', '_blank')">个人报告</button>
+        <button class="entry-btn" onclick="window.open('../03shuzi/其它1128/cursor数字素养测评报告-学校版3.0.html', '_blank')">学校报告</button>
+        <button class="entry-btn" onclick="window.open('../03shuzi/其它1128/cursor数字素养测评报告-区域版3.0-简单版.html', '_blank')">区域报告</button>
+      </div>
+    </div>
+    <div class="mock-card">
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/sparkles.svg" alt="发展建议" />
+      <div class="mock-title">发展建议及指导提升</div>
+      <div class="mock-desc">根据测评结果，提供精准匹配的培训课程，定制化提升方案</div>
+      <button class="entry-btn" onclick="window.open('../03shuzi/index_shuzi03ts.html', '_blank')">去学习</button>
+    </div>
+
+
+    <div class="mock-card">
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="成果展示" />
+      <div class="mock-title">成果展示</div>
+      <div class="mock-desc">记录并展示专业发展不同阶段的成长与成就</div>
+      <button class="entry-btn" onclick="location.href='advisor_main1.html'">查看</button>
+    </div>
+    <div class="mock-card">
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="成果展示" />
+      <div class="mock-title">管理控制台</div>
+      <div class="mock-desc">学校维护、各类可视化报告查看等</div>
+      <button class="entry-btn" onclick="window.open('https://ztpj.veducloud.cn:53001/173199716815', '_blank')">管理</button>
+    </div>
+
+    <div class="mock-card">
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="成果展示" />
+      <div class="mock-title">AI应用</div>
+      <div class="mock-desc">AI大模型助力数字教学实践</div>
+      <button class="entry-btn" onclick="window.open('../0-home/TeachSeek-1021-ing/0-home/teachseek/home4/Agent3/Agent2.html', '_blank')">使用</button>
+    </div>
+
+  </div>
+  
+  <!-- 评价方案模态窗口 -->
+  <div id="evaluationModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 class="text-2xl font-bold text-white">教师数字素养评价方案</h2>
+        <div class="modal-close" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="mb-6">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-clipboard-check text-2xl text-blue-600 mr-3"></i>
+            <h3 class="text-xl font-semibold text-gray-800">方案概述</h3>
+          </div>
+          <p class="text-gray-700 leading-relaxed">
+            教师数字素养评价方案是一套系统性评估教师数字能力的综合工具，旨在从多维度评估教师的数字技能、数字教学方法和数字资源应用能力，为教师专业发展提供精准指导。该方案基于<span class="highlight-yellow">国际教育技术标准</span>和<span class="highlight-purple">中国教师教育技术能力标准</span>，结合教育信息化2.0行动计划的要求设计。
+          </p>
+          </br>
+        </div>
+
+
+        
+        <div class="flex items-center mb-3">
+          <i class="fas fa-chart-pie text-xl text-blue-600 mr-2"></i>
+          <h4 class="text-lg font-medium text-gray-800">评估框架及维度</h4>
+        </div>
+
+        <div class="flex flex-col gap-6 mb-8">
+          <div class="bg-white p-5 rounded-lg shadow-md">
+           
+            
+            <div class="two-column-grid">
+              
+              <!-- 左侧：教师数字素养框架示意图 -->
+               
+              <div class="border border-gray-200 rounded-lg p-4 shadow-sm bg-gray-50">
+                <div class="flex items-center mb-3">
+                  <i class="fas fa-tasks text-xl text-blue-600 mr-2"></i>
+                  <h4 class="text-lg font-medium text-gray-800">数字素养框架</h4>
+                </div>
+                <div class="overflow-hidden">
+                  <svg class="framework-diagram" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 框架名称 -->
+                    <rect x="150" y="20" width="300" height="40" class="framework-header" />
+                    <text x="300" y="40" class="framework-header-text">教师数字素养框架</text>
+                    
+                    <!-- 一级维度 -->
+                    <rect x="50" y="100" width="90" height="40" class="framework-node" />
+                    <rect x="160" y="100" width="90" height="40" class="framework-node" />
+                    <rect x="270" y="100" width="90" height="40" class="framework-node" />
+                    <rect x="380" y="100" width="90" height="40" class="framework-node" />
+                    <rect x="490" y="100" width="90" height="40" class="framework-node" />
+                    
+                    <text x="95" y="120" class="framework-text" style="font-size: 10px;">数字化意识</text>
+                    <text x="205" y="115" class="framework-text" style="font-size: 10px;">数字技术</text>
+                    <text x="205" y="130" class="framework-text" style="font-size: 10px;">知识与技能</text>
+                    <text x="315" y="120" class="framework-text" style="font-size: 10px;">数字化应用</text>
+                    <text x="425" y="120" class="framework-text" style="font-size: 10px;">数字社会责任</text>
+                    <text x="535" y="120" class="framework-text" style="font-size: 10px;">专业发展</text>
+                    
+                    <!-- 连接线 -->
+                    <line x1="300" y1="60" x2="300" y2="80" class="framework-line" />
+                    <line x1="95" y1="80" x2="535" y2="80" class="framework-line" />
+                    <line x1="95" y1="80" x2="95" y2="100" class="framework-line" />
+                    <line x1="205" y1="80" x2="205" y2="100" class="framework-line" />
+                    <line x1="315" y1="80" x2="315" y2="100" class="framework-line" />
+                    <line x1="425" y1="80" x2="425" y2="100" class="framework-line" />
+                    <line x1="535" y1="80" x2="535" y2="100" class="framework-line" />
+                    
+                    <!-- 二级维度连接线 -->
+                    <line x1="95" y1="140" x2="95" y2="160" class="framework-line" />
+                    <line x1="50" y1="160" x2="140" y2="160" class="framework-line" />
+                    <line x1="50" y1="160" x2="50" y2="180" class="framework-line" />
+                    <line x1="95" y1="160" x2="95" y2="180" class="framework-line" />
+                    <line x1="140" y1="160" x2="140" y2="180" class="framework-line" />
+                    
+                    <line x1="205" y1="140" x2="205" y2="160" class="framework-line" />
+                    <line x1="160" y1="160" x2="250" y2="160" class="framework-line" />
+                    <line x1="160" y1="160" x2="160" y2="180" class="framework-line" />
+                    <line x1="250" y1="160" x2="250" y2="180" class="framework-line" />
+                    
+                    <line x1="315" y1="140" x2="315" y2="160" class="framework-line" />
+                    <line x1="270" y1="160" x2="360" y2="160" class="framework-line" />
+                    <line x1="270" y1="160" x2="270" y2="180" class="framework-line" />
+                    <line x1="300" y1="160" x2="300" y2="180" class="framework-line" />
+                    <line x1="330" y1="160" x2="330" y2="180" class="framework-line" />
+                    <line x1="360" y1="160" x2="360" y2="180" class="framework-line" />
+                    
+                    <line x1="425" y1="140" x2="425" y2="160" class="framework-line" />
+                    <line x1="380" y1="160" x2="470" y2="160" class="framework-line" />
+                    <line x1="380" y1="160" x2="380" y2="180" class="framework-line" />
+                    <line x1="470" y1="160" x2="470" y2="180" class="framework-line" />
+                    
+                    <line x1="535" y1="140" x2="535" y2="160" class="framework-line" />
+                    <line x1="490" y1="160" x2="580" y2="160" class="framework-line" />
+                    <line x1="490" y1="160" x2="490" y2="180" class="framework-line" />
+                    <line x1="580" y1="160" x2="580" y2="180" class="framework-line" />
+                    
+                    <!-- 二级维度 -->
+                    <rect x="25" y="180" width="50" height="140" class="framework-node" />
+                    <rect x="75" y="180" width="40" height="140" class="framework-node" />
+                    <rect x="115" y="180" width="50" height="140" class="framework-node" />
+                    
+                    <rect x="165" y="180" width="40" height="140" class="framework-node" />
+                    <rect x="205" y="180" width="40" height="140" class="framework-node" />
+                    
+                    <rect x="245" y="180" width="50" height="140" class="framework-node" />
+                    <rect x="295" y="180" width="40" height="140" class="framework-node" />
+                    <rect x="335" y="180" width="40" height="140" class="framework-node" />
+                    <rect x="375" y="180" width="50" height="140" class="framework-node" />
+                    
+                    <rect x="425" y="180" width="40" height="140" class="framework-node" />
+                    <rect x="465" y="180" width="40" height="140" class="framework-node" />
+                    
+                    <rect x="505" y="180" width="40" height="140" class="framework-node" />
+                    <rect x="545" y="180" width="40" height="140" class="framework-node" />
+                    
+                    <!-- 二级维度文字 (垂直排列) -->
+                    <text x="50" y="250" class="framework-text" transform="rotate(-90, 50, 250)" style="font-size: 9px;">数字化认识</text>
+                    <text x="95" y="250" class="framework-text" transform="rotate(-90, 95, 250)" style="font-size: 9px;">数字化意愿</text>
+                    <text x="140" y="250" class="framework-text" transform="rotate(-90, 140, 250)" style="font-size: 9px;">数字化意志</text>
+                    
+                    <text x="185" y="250" class="framework-text" transform="rotate(-90, 185, 250)" style="font-size: 9px;">数字技术知识</text>
+                    <text x="225" y="250" class="framework-text" transform="rotate(-90, 225, 250)" style="font-size: 9px;">数字技术技能</text>
+                    
+                    <text x="270" y="250" class="framework-text" transform="rotate(-90, 270, 250)" style="font-size: 9px;">数字化教学设计</text>
+                    <text x="315" y="250" class="framework-text" transform="rotate(-90, 315, 250)" style="font-size: 9px;">数字化教学实施</text>
+                    <text x="355" y="250" class="framework-text" transform="rotate(-90, 355, 250)" style="font-size: 9px;">数字化学业评价</text>
+                    <text x="400" y="250" class="framework-text" transform="rotate(-90, 400, 250)" style="font-size: 9px;">数字化协同育人</text>
+                    
+                    <text x="445" y="250" class="framework-text" transform="rotate(-90, 445, 250)" style="font-size: 9px;">法治道德规范</text>
+                    <text x="485" y="250" class="framework-text" transform="rotate(-90, 485, 250)" style="font-size: 9px;">数字安全保护</text>
+                    
+                    <text x="525" y="250" class="framework-text" transform="rotate(-90, 525, 250)" style="font-size: 9px;">自我提升</text>
+                    <text x="565" y="250" class="framework-text" transform="rotate(-90, 565, 250)" style="font-size: 9px;">同伴互助</text>
+                    
+                    <!-- 图例 -->
+                    <g transform="translate(150, 340)">
+                      <rect x="0" y="0" width="300" height="25" fill="none" />
+                      <rect x="20" y="0" width="60" height="25" class="framework-header" />
+                      <rect x="120" y="0" width="60" height="25" class="framework-node" />
+                      <rect x="220" y="0" width="60" height="25" class="framework-node" />
+                      
+                      <text x="50" y="13" class="framework-legend" text-anchor="middle">框架名称</text>
+                      <text x="150" y="13" class="framework-legend" text-anchor="middle">一级维度</text>
+                      <text x="250" y="13" class="framework-legend" text-anchor="middle">二级维度</text>
+                    </g>
+                  </svg>
+                </div>
+                <!-- <div class="text-center text-sm text-gray-500 font-medium mt-2">数字素养框架示意图</div> -->
+              </div>
+
+
+
+
+              <!-- 右侧：数字化意识及子级文本内容 -->
+              <div class="max-h-96 overflow-y-auto pr-2">
+                <div class="flex items-center mb-3">
+                  <i class="fas fa-tasks text-xl text-blue-600 mr-2"></i>
+                  <h4 class="text-lg font-medium text-gray-800">维度与指标</h4>
+                </div>
+                <ul class="space-y-2">
+                  <li class="evaluation-item">
+                    <div class="font-medium text-gray-800">数字化意识</div>
+                    <div class="text-sm text-gray-600">评估教师客观存在的数字化相关活动在教师头脑中的能动反映，包括数字化认识，数字化意愿，以及数字化意志。</div>
+                    <div class="progress-container">
+                      <div class="progress-bar" style="width: 70%"></div>
+                    </div>
+                    <ul class="pl-6 mt-2 space-y-2">
+                      <li class="evaluation-item">
+                        <div class="font-medium text-gray-700">· 数字化认识</div>
+                        <div class="text-xs text-gray-600">评估教师对数字技术在经济社会及教育发展中价值的理解</div>
+                        <div class="progress-container">
+                          <div class="progress-bar" style="width: 95%"></div>
+                        </div>
+                      </li>
+                      <li class="evaluation-item">
+                        <div class="font-medium text-gray-700">· 数字化意愿</div>
+                        <div class="text-xs text-gray-600">评估教师对数字技术资源及其应用于教育教学的态度</div>
+                        <div class="progress-container">
+                          <div class="progress-bar" style="width: 70%"></div>
+                        </div>
+                      </li>
+                      <li class="evaluation-item">
+                        <div class="font-medium text-gray-700">· 数字化意志</div>
+                        <div class="text-xs text-gray-600">评估教师积极克服困难和解决问题的信念</div>
+                        <div class="progress-container">
+                          <div class="progress-bar" style="width: 65%"></div>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+
+                <ul class="space-y-2 mt-4">
+                  <li class="evaluation-item">
+                    <div class="font-medium text-gray-800">数字化技术与知识技能</div>
+                    <div class="text-sm text-gray-600">评估教师在日常教育教学活动中应了解的数字技术知识与需要掌握的数字技术技能，包括数字技术知识，以及数字技术技能</div>
+                    <div class="progress-container">
+                      <div class="progress-bar" style="width: 70%"></div>
+                    </div>
+                    <ul class="pl-6 mt-2 space-y-2">
+                      <li class="evaluation-item">
+                        <div class="font-medium text-gray-700">· 数字技术知识</div>
+                        <div class="text-xs text-gray-600">评估教师应了解的常见数字技术知识</div>
+                        <div class="progress-container">
+                          <div class="progress-bar" style="width: 85%"></div>
+                        </div>
+                      </li>
+                      <li class="evaluation-item">
+                        <div class="font-medium text-gray-700">· 数字技术技能</div>
+                        <div class="text-xs text-gray-600">评估教师应掌握的数字技术资源应用技能</div>
+                        <div class="progress-container">
+                          <div class="progress-bar" style="width: 70%"></div>
+                        </div>
+                      </li>
+                     
+                    </ul>
+                  </li>
+                </ul>
+
+               
+                <ul class="space-y-2 mt-4">
+                  <li class="evaluation-item">
+                    <div class="font-medium text-gray-800">数字化应用</div>
+                    <div class="text-sm text-gray-600">评估教师应用数字技术资源开展教育教学活动的能力，包括数字化教学设计，数字化教学实施，数字化学业评价，以及数字化协同育人。</div>
+                    <div class="progress-container">
+                      <div class="progress-bar" style="width: 70%"></div>
+                    </div>
+                    <ul class="pl-6 mt-2 space-y-2">
+                      <li class="evaluation-item">
+                        <div class="font-medium text-gray-700">· 数字化教学设计</div>
+                        <div class="text-xs text-gray-600">评估教师选用数字技术资源开展学习情况分析、设计教学活动和创设学习环境的能力</div>
+                        <div class="progress-container">
+                          <div class="progress-bar" style="width: 85%"></div>
+                        </div>
+                      </li>
+                      <li class="evaluation-item">
+                        <div class="font-medium text-gray-700">· 数字化教学实施</div>
+                        <div class="text-xs text-gray-600">评估教师应用数字技术资源实施教学的能力</div>
+                        <div class="progress-container">
+                          <div class="progress-bar" style="width: 70%"></div>
+                        </div>
+                      </li>
+                      <li class="evaluation-item">
+                        <div class="font-medium text-gray-700">· 数字化教学评价</div>
+                        <div class="text-xs text-gray-600">评估教师应用数字技术资源开展学生学业评价的能力</div>
+                        <div class="progress-container">
+                          <div class="progress-bar" style="width: 65%"></div>
+                        </div>
+                      </li>
+                      <div class="font-medium text-gray-700">· 数字化协同育人</div>
+                      <div class="text-xs text-gray-600">评估教师应用数字技术资源促进学校家庭社会协同育人的能力</div>
+                      <div class="progress-container">
+                        <div class="progress-bar" style="width: 65%"></div>
+                      </div>
+                    </li>
+                    </ul>
+                  </li>
+                </ul>
+
+
+               
+
+
+
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-lg shadow-md">
+            <div class="flex items-center mb-3">
+              <i class="fas fa-tasks text-xl text-blue-600 mr-2"></i>
+              <h4 class="text-lg font-medium text-gray-800">评价方法</h4>
+            </div>
+            <ul class="space-y-2">
+              <li class="evaluation-item">
+                <div class="font-medium text-gray-800">问卷调查</div>
+                <div class="text-sm text-gray-600">基于<span class="highlight-pink">自我评估量表</span>的在线调查</div>
+              </li>
+              <li class="evaluation-item">
+                <div class="font-medium text-gray-800">量表测试</div>
+                <div class="text-sm text-gray-600">基于教师数字能力的多维能业评估</div>
+              </li>
+              <!-- <li class="evaluation-item">
+                <div class="font-medium text-gray-800">教学案例分析</div>
+                <div class="text-sm text-gray-600">对数字教学设计和实施的评估</div>
+              </li> -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="mb-6">
+        </br>          </br>
+
+
+          <div class="flex items-center mb-4">
+            <i class="fas fa-graduation-cap text-2xl text-blue-600 mr-3"></i>
+            <h3 class="text-xl font-semibold text-gray-800">评价流程</h3>
+          </div>
+          <div class="bg-white p-5 rounded-lg shadow-md">
+            <div class="flex flex-wrap justify-around gap-2">
+              <div class="flex flex-col items-center w-28">
+                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-2">
+                  <i class="fas fa-user-edit text-blue-600"></i>
+                </div>
+                <div class="text-center text-sm font-medium">登陆并填写信息</div>
+              </div>
+              <div class="hidden sm:block pt-6">
+                <i class="fas fa-arrow-right text-gray-400"></i>
+              </div>
+              <div class="flex flex-col items-center w-28">
+                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-2">
+                  <i class="fas fa-tasks text-blue-600"></i>
+                </div>
+                <div class="text-center text-sm font-medium">进行测评</div>
+              </div>
+              <div class="hidden sm:block pt-6">
+                <i class="fas fa-arrow-right text-gray-400"></i>
+              </div>
+              <div class="flex flex-col items-center w-28">
+                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-2">
+                  <i class="fas fa-chart-bar text-blue-600"></i>
+                </div>
+                <div class="text-center text-sm font-medium">生成分析报告</div>
+              </div>
+              <div class="hidden sm:block pt-6">
+                <i class="fas fa-arrow-right text-gray-400"></i>
+              </div>
+              <div class="flex flex-col items-center w-28">
+                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-2">
+                  <i class="fas fa-chalkboard-teacher text-blue-600"></i>
+                </div>
+                <div class="text-center text-sm font-medium">精准培训与能力提升服务</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+        </br>          </br>
+
+
+          <div class="flex items-center mb-4">
+
+            <i class="fas fa-lightbulb text-2xl text-blue-600 mr-3"></i>
+            <h3 class="text-xl font-semibold text-gray-800">预期结果</h3>
+          </div>
+          <div class="bg-blue-50 p-5 rounded-lg border-l-4 border-blue-500">
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-blue-600 mt-1 mr-2"></i>
+                <span class="text-gray-700">为教师提供数字素养现状的客观评价，明确自身发展方向</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-blue-600 mt-1 mr-2"></i>
+                <span class="text-gray-700">为教师及学校提供数字素养的专家指导和全国范围内的工作室名师引领</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-blue-600 mt-1 mr-2"></i>
+                <span class="text-gray-700">帮助学校管理者了解教师队伍数字素养整体情况，制定有针对性的培训计划</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-blue-600 mt-1 mr-2"></i>
+                <span class="text-gray-700">通过定制化培训提升，促进教育信息化与教学深度融合</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 flex justify-center">
+          <button class="entry-btn" onclick="window.open('', '_blank')">开始测评</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 步骤条交互功能
+    let currentStep = 1;
+    const totalSteps = 6;
+    let isCollapsed = true;
+    
+    function switchStep(stepNumber) {
+      // 移除所有步骤的active类
+      document.querySelectorAll('.step-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // 为之前的步骤添加completed类
+      for (let i = 1; i < stepNumber; i++) {
+        const prevStep = document.querySelector(`[data-step="${i}"]`);
+        if (prevStep) {
+          prevStep.classList.add('completed');
+        }
+      }
+      
+      // 移除当前和未来步骤的completed类
+      for (let i = stepNumber; i <= totalSteps; i++) {
+        const step = document.querySelector(`[data-step="${i}"]`);
+        if (step) {
+          step.classList.remove('completed');
+        }
+      }
+      
+      // 为当前步骤添加active类
+      const currentStepElement = document.querySelector(`[data-step="${stepNumber}"]`);
+      if (currentStepElement) {
+        currentStepElement.classList.add('active');
+      }
+      
+      currentStep = stepNumber;
+      
+      // 根据步骤更新卡片内容
+      updateCardContent(stepNumber);
+    }
+    
+    function updateCardContent(stepNumber) {
+      const cardContainer = document.querySelector('.main-mockup');
+      if (!cardContainer) return;
+      
+      // 定义每个步骤的内容
+      const stepContent = {
+        1: {
+          title: "教师数字素养诊断",
+          description: "全面诊断教师数字素养能力，为精准提升奠定基础",
+          buttons: [
+            { text: "查看方案", action: "showModal()" },
+            { text: "开始测评", action: "window.open('../03shuzi/index_shuzi01cp.html', '_blank')" }
+          ]
+        },
+        2: {
+          title: "诊断与分析",
+          description: "根据教师数字素养框架进行诊测并形成分析报告",
+          buttons: [
+            { text: "分析报告", action: "window.open('../03shuzi/index_shuzi02bg.html', '_blank')" }
+          ]
+        },
+        3: {
+          title: "发展建议及指导提升",
+          description: "根据测评结果，提供精准匹配的培训课程，定制化提升方案",
+          buttons: [
+            { text: "去学习", action: "window.open('../03shuzi/index_shuzi03ts.html', '_blank')" }
+          ]
+        },
+        4: {
+          title: "数字资源供给",
+          description: "提供丰富的数字化教学资源和课程内容，支持教师专业发展。",
+          buttons: [
+            { text: "资源中心", action: "location.href='digital_assessment.html'" }
+          ]
+        },
+        5: {
+          title: "成果展示",
+          description: "记录并展示专业发展不同阶段的成长与成就",
+          buttons: [
+            { text: "查看", action: "location.href='advisor_main1.html'" }
+          ]
+        },
+        6: {
+          title: "管理控制台",
+          description: "学校维护、各类可视化报告查看",
+          buttons: [
+            { text: "管理", action: "window.open('https://ztpj.veducloud.cn:53001/173199716815', '_blank')" }
+          ]
+        }
+      };
+      
+      const content = stepContent[stepNumber];
+      if (!content) return;
+      
+      // 更新第一个卡片内容
+      const firstCard = cardContainer.querySelector('.mock-card');
+      if (firstCard) {
+        const titleElement = firstCard.querySelector('.mock-title');
+        const descElement = firstCard.querySelector('.mock-desc');
+        const buttonsContainer = firstCard.querySelector('.flex.gap-2') || firstCard.querySelector('.entry-btn').parentNode;
+        
+        if (titleElement) titleElement.textContent = content.title;
+        if (descElement) descElement.textContent = content.description;
+        
+        // 更新按钮
+        if (buttonsContainer) {
+          buttonsContainer.innerHTML = '';
+          content.buttons.forEach(button => {
+            const btn = document.createElement('button');
+            btn.className = 'entry-btn';
+            btn.textContent = button.text;
+            btn.onclick = new Function(button.action);
+            buttonsContainer.appendChild(btn);
+          });
+        }
+      }
+    }
+    
+    // 切换步骤条展开/收起状态
+    function toggleSteps() {
+      const stepsContainer = document.querySelector('.steps-container');
+      const toggleIcon = document.getElementById('toggle-icon');
+      const toggleText = document.getElementById('toggle-text');
+      
+      isCollapsed = !isCollapsed;
+      
+      if (isCollapsed) {
+        stepsContainer.classList.remove('expanded');
+        toggleIcon.classList.remove('fa-chevron-left');
+        toggleIcon.classList.add('fa-chevron-right');
+        toggleText.textContent = '展开';
+      } else {
+        stepsContainer.classList.add('expanded');
+        toggleIcon.classList.remove('fa-chevron-right');
+        toggleIcon.classList.add('fa-chevron-left');
+        toggleText.textContent = '收起';
+      }
+    }
+    
+    // 初始化步骤条
+    document.addEventListener('DOMContentLoaded', function() {
+      // 设置初始步骤
+      switchStep(1);
+      
+      // 添加悬停效果
+      document.querySelectorAll('.step-item').forEach(item => {
+        item.addEventListener('mouseenter', function() {
+          if (!this.classList.contains('active') && !isCollapsed) {
+            this.style.transform = 'translateX(4px)';
+          }
+        });
+        
+        item.addEventListener('mouseleave', function() {
+          if (!this.classList.contains('active') && !isCollapsed) {
+            this.style.transform = 'translateX(0)';
+          }
+        });
+      });
+    });
+    
+    // Modal functionality
+    function showModal() {
+      const modal = document.getElementById('evaluationModal');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      
+      // Animate progress bars after modal is visible
+      setTimeout(() => {
+        const progressBars = document.querySelectorAll('.progress-bar');
+        progressBars.forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => {
+            bar.style.width = width;
+          }, 300);
+        });
+      }, 300);
+    }
+    
+    function closeModal() {
+      const modal = document.getElementById('evaluationModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    
+    // Close modal when clicking outside the modal content
+    document.getElementById('evaluationModal').addEventListener('click', function(event) {
+      if (event.target === this) {
+        closeModal();
+      }
+    });
+    
+    // Close modal with ESC key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && document.getElementById('evaluationModal').classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

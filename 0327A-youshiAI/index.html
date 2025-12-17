@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优师AI助手 - 教师专业AI助手</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 悬浮按钮样式 */
+        .ai-assistant-button {
+            position: fixed;
+            right: 280px;
+            top: 65%; /* 从底部改为中部 */
+            transform: translateY(-50%); /* 垂直居中 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 更强的弹性动画 */
+        }
+        
+        .ai-assistant-button:hover {
+            transform: translateY(-50%) scale(1.12); /* 更明显的缩放效果 */
+            filter: brightness(1.2); /* 增加亮度效果 */
+        }
+        
+        .ai-assistant-button:hover .ai-assistant-icon {
+            box-shadow: 0 0 20px rgba(23, 85, 161, 0.9); /* 更强的阴影发光效果 */
+        }
+        
+        .ai-assistant-button:hover .ai-assistant-text {
+            background-color: #1755a1;
+            color: white;
+            transform: scale(1.1); /* 放大效果 */
+        }
+        
+        .ai-assistant-icon {
+            width: 60px; /* 增大尺寸让效果更明显 */
+            height: 60px; /* 增大尺寸让效果更明显 */
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a3d7a, #1755a1); /* 渐变蓝色背景 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* 更强的阴影 */
+            position: relative;
+            overflow: hidden;
+            border: 4px solid transparent; /* 透明边框，用于渐变 */
+            animation: borderPulse 3s infinite;
+            background-clip: padding-box; /* 确保背景不会延伸到边框 */
+        }
+        
+        /* 图标样式调整 */
+        .ai-assistant-icon img {
+            width: 20px; /* 更小的图标尺寸 */
+            height: 20px;
+            object-fit: contain;
+            z-index: 2;
+            position: relative;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9)); /* 更强的发光效果 */
+            transition: transform 0.5s ease;
+            animation: pulse3D 2s infinite; /* 添加3D脉冲效果 */
+        }
+        
+        @keyframes pulse3D {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.3) rotate(5deg); /* 更明显的脉冲效果 */
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        
+        .ai-assistant-button:hover .ai-assistant-icon img {
+            transform: rotate(25deg) scale(1.2); /* 更明显的旋转效果 */
+            animation-play-state: paused; /* 悬停时暂停动画 */
+        }
+        
+        /* 图标背景旋转效果 */
+        .ai-assistant-icon::before {
+            content: '';
+            position: absolute;
+            width: 150%; /* 扩大尺寸 */
+            height: 150%; /* 扩大尺寸 */
+            top: -25%;
+            left: -25%;
+            background: conic-gradient(
+                from 0deg,
+                rgba(97, 231, 134, 0.5), /* 增强颜色饱和度 */
+                rgba(97, 231, 134, 0.2),
+                rgba(23, 85, 161, 0.5), /* 增强颜色饱和度 */
+                rgba(97, 231, 134, 0.5) /* 增强颜色饱和度 */
+            );
+            border-radius: 50%;
+            z-index: 1;
+            animation: rotate 4s linear infinite; /* 加快旋转速度 */
+            opacity: 0.9; /* 提高不透明度 */
+        }
+        
+        /* 扫描线效果 - 重命名为scan-line以避免冲突 */
+        .ai-assistant-icon .scan-line {
+            position: absolute;
+            width: 150%; /* 扩大尺寸 */
+            height: 4px; /* 增大高度 */
+            background: rgba(255, 255, 255, 0.8); /* 提高亮度 */
+            top: 50%;
+            left: -25%;
+            transform: translateY(-50%) rotate(0deg);
+            z-index: 3;
+            animation: scan 1.5s linear infinite, rotate 6s linear infinite; /* 添加旋转动画 */
+            opacity: 0.9; /* 提高不透明度 */
+            box-shadow: 0 0 8px #61E786; /* 添加发光效果 */
+        }
+        
+        @keyframes scan {
+            0% {
+                top: -10%;
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.9;
+            }
+            100% {
+                top: 110%;
+                opacity: 0.3;
+            }
+        }
+        
+        .ai-assistant-text {
+            color: #1755a1;
+            font-size: 12px;
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.9); /* 增加不透明度 */
+            padding: 4px 10px; /* 增加内边距 */
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* 增强阴影 */
+            transition: all 0.3s ease;
+            animation: textPulse 2s infinite alternate; /* 添加文字脉冲效果 */
+        }
+        
+        @keyframes textPulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* 科技感环形效果 */
+        .ai-assistant-button::before {
+            content: '';
+            position: absolute;
+            width: 80px; /* 增大尺寸 */
+            height: 80px; /* 增大尺寸 */
+            border-radius: 50%;
+            border: 3px dashed rgba(97, 231, 134, 0.7); /* 更粗的边框和更高的不透明度 */
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: spin 8s linear infinite;
+            filter: drop-shadow(0 0 5px rgba(97, 231, 134, 0.5)); /* 添加发光效果 */
+        }
+        
+        /* 动画效果 */
+        @keyframes spin {
+            0% {
+                transform: translateX(-50%) rotate(0deg);
+            }
+            100% {
+                transform: translateX(-50%) rotate(360deg);
+            }
+        }
+        
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* 边框脉冲效果 */
+        @keyframes borderPulse {
+            0% {
+                border-color: #61E786;
+                box-shadow: 0 0 10px rgba(97, 231, 134, 0.7), inset 0 0 5px rgba(97, 231, 134, 0.5);
+            }
+            50% {
+                border-color: #1755a1;
+                box-shadow: 0 0 20px rgba(23, 85, 161, 0.9), inset 0 0 10px rgba(23, 85, 161, 0.7);
+            }
+            100% {
+                border-color: #61E786;
+                box-shadow: 0 0 10px rgba(97, 231, 134, 0.7), inset 0 0 5px rgba(97, 231, 134, 0.5);
+            }
+        }
+        
+        /* 数据浮动效果 - 使用额外的元素 */
+        .ai-assistant-button .data-flow {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px; /* 增大宽度 */
+            height: 0;
+            background: linear-gradient(to top, rgba(97, 231, 134, 0), rgba(97, 231, 134, 0.9)); /* 更亮的颜色 */
+            animation: dataFlow 2s infinite;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 0 5px rgba(97, 231, 134, 0.5); /* 添加发光效果 */
+        }
+        
+        .ai-assistant-button .data-flow:nth-child(1) {
+            animation-delay: 0s;
+            left: 35%;
+            height: 2px;
+            background: linear-gradient(to top, rgba(97, 231, 134, 0), rgba(255, 255, 255, 0.9));
+        }
+        
+        .ai-assistant-button .data-flow:nth-child(2) {
+            animation-delay: 0.7s;
+            left: 65%;
+            height: 2px;
+            background: linear-gradient(to top, rgba(23, 85, 161, 0), rgba(23, 85, 161, 0.9));
+        }
+        
+        .ai-assistant-button .data-flow:nth-child(3) {
+            animation-delay: 1.4s;
+            left: 50%;
+            height: 3px;
+            background: linear-gradient(to top, rgba(97, 231, 134, 0), rgba(97, 231, 134, 0.9));
+        }
+        
+        /* 添加数字雨效果 */
+        .ai-assistant-button .binary {
+            position: absolute;
+            font-size: 8px; /* 增大字体 */
+            color: rgba(97, 231, 134, 0.9); /* 更亮的颜色 */
+            pointer-events: none;
+            opacity: 0;
+            font-family: monospace;
+            text-shadow: 0 0 3px rgba(97, 231, 134, 0.8); /* 添加文字发光效果 */
+        }
+        
+        .ai-assistant-button .binary:nth-child(4) {
+            top: -15px;
+            left: 70%;
+            animation: binaryRain 3s infinite;
+            animation-delay: 0.3s;
+        }
+        
+        .ai-assistant-button .binary:nth-child(5) {
+            top: -15px;
+            left: 30%;
+            animation: binaryRain 3s infinite;
+            animation-delay: 1.2s;
+        }
+        
+        .ai-assistant-button .binary:nth-child(6) {
+            top: 15px;
+            left: 45%;
+            animation: binaryRain 2.5s infinite reverse;
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes binaryRain {
+            0% {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            30% {
+                opacity: 0.9; /* 提高不透明度 */
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(40px); /* 增加移动距离 */
+            }
+        }
+        
+        @keyframes dataFlow {
+            0% {
+                height: 0;
+                top: -5px;
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.9; /* 提高不透明度 */
+            }
+            100% {
+                height: 40px; /* 增加长度 */
+                top: -45px; /* 增加移动距离 */
+                opacity: 0;
+            }
+        }
+        
+        /* 增加科技感的脉冲效果 */
+        .ai-assistant-button::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(97, 231, 134, 0.3) 0%, rgba(23, 85, 161, 0) 70%);
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            animation: radialPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes radialPulse {
+            0% {
+                transform: translateX(-50%) scale(0.8);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateX(-50%) scale(1.4);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateX(-50%) scale(0.8);
+                opacity: 0.7;
+            }
+        }
+        
+        /* 添加呼吸灯光效果 */
+        .ai-assistant-icon::after {
+            content: '';
+            position: absolute;
+            width: 150%; /* 扩大尺寸 */
+            height: 4px; /* 增大高度 */
+            background: rgba(255, 255, 255, 0.8); /* 提高亮度 */
+            top: 50%;
+            left: -25%;
+            transform: translateY(-50%) rotate(0deg);
+            z-index: 3;
+            animation: scan 1.5s linear infinite, rotate 6s linear infinite; /* 添加旋转动画 */
+            opacity: 0.9; /* 提高不透明度 */
+            box-shadow: 0 0 8px #61E786; /* 添加发光效果 */
+        }
+        
+        /* 添加圆形闪烁效果 */
+        .ai-assistant-button .flash {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: rgba(97, 231, 134, 0.9);
+            opacity: 0;
+            pointer-events: none;
+            animation: flash 3s infinite;
+            box-shadow: 0 0 5px rgba(97, 231, 134, 0.8);
+        }
+        
+        .ai-assistant-button .flash:nth-child(7) {
+            top: -5px;
+            left: 75%;
+            animation-delay: 0.3s;
+        }
+        
+        .ai-assistant-button .flash:nth-child(8) {
+            top: 10px;
+            left: 25%;
+            animation-delay: 1.7s;
+        }
+        
+        @keyframes flash {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            25% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+            75% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- 顶部状态栏 -->
+    
+
+        <!-- 网站导航 -->
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">小沃AI助手</div>
+<div class="url">teachseek.com.cn</div>
+            </div>
+            <div class="nav-right">
+                <button class="close-btn" onclick="location.href='../index1.html'">← 返回 </button>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-container">
+            <!-- 标题部分 -->
+            <div class="title-section">
+                <div class="ai-badge">AI驱动 · 教育赋能</div>
+                <p class="subtitle">教育AI专项训练，为教师提供全方面的一站式AI数智化应用</p>
+            </div>
+
+            <!-- 成长路径图 -->
+
+            <div class="roadmap-section">
+                <h2 class="roadmap-title">AI赋能 教·学·评·管</h2>
+                
+                   
+            <div class="difficulty-indicator">
+                <span class="left-text">↓顺序</span>
+                <span class="right-text">深度→</span>
+            </div>
+
+            
+                <div class="roadmap-item">
+                    <div class="roadmap-left">资料收集</div>
+                    <div class="roadmap-right">通过课堂智能体的数据，优化教研方式</div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-left">教案制作</div>
+                    <div class="roadmap-right">可把自己创建的智能体应用到各个场景</div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-left">课件制作</div>
+                    <div class="roadmap-right">知道提示词，可创建个性需求的智能体</div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-left">作业批改</div>
+                    <div class="roadmap-right">掌握通用大模型提问公式、追问对话技巧</div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-left">出卷组卷</div>
+                    <div class="roadmap-right">大模型的初级感知，了解、应用</div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-left">成绩分析</div>
+                    <div class="roadmap-right">大模型是什么？基础知识了解</div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-left">课题论文</div>
+                    <div class="roadmap-right">大模型是什么？基础知识了解</div>
+                </div>
+            </br>
+
+                <div class="roadmap-question">
+                    <a href="../index.html" target="_blank" class="ai-ability-link">教师应用AI能力提升图谱</a>
+                </div>
+                <style>
+                    .ai-ability-link {
+                        color: inherit;
+                        text-decoration: none;
+                        display: inline-block;
+                        padding: 5px 10px;
+                        border-radius: 5px;
+                        transition: all 0.3s ease;
+                    }
+                    .ai-ability-link:hover {
+                        background: linear-gradient(135deg, #1755a1, #7b5dd3);
+                        color: white;
+                        transform: scale(1.05);
+                    }
+                    .ai-ability-link:active {
+                        transform: scale(0.98);
+                    }
+                </style>
+              </div>
+
+
+            <!-- 讲师信息 -->
+            <div class="lecturer-section">
+                <h2 class="lecturer-title">全国中小学教师继续教育网</h2>
+                <p class="lecturer-bio">
+                    全国中小学教师继续教育网(www.teacher.com.cn，简称"继教网"或"全国继教网")，我们以"用AI技术赋能每一名教师"为使命，致力于为全国教师群体提供智能化、个性化的专业发展解决方案，助力教育数字化转型与高质量发展。同时也专注教师信息技术应用能力提升课程开发与培训，与各地基地校合作，研究GenAI在教育领域应用，涵盖教师AI应用能力提升、智能教学辅助工具、学校数据自采集系统等，推动AI技术实践落地。              </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 悬浮小沃AI助手按钮 -->
+    <div class="ai-assistant-button" onclick="window.open('../index-ai.html', '_blank')">
+        <div class="data-flow"></div>
+        <div class="data-flow"></div>
+        <div class="data-flow"></div>
+        <div class="binary">1011</div>
+        <div class="binary">0101</div>
+        <div class="binary">1001</div>
+        <div class="flash"></div>
+        <div class="flash"></div>
+        <div class="ai-assistant-icon">
+            <div class="scan-line"></div>
+            <img src="../images/AI003.svg" alt="AI助手图标">
+        </div>
+        <div class="ai-assistant-text">现在使用小沃AI助手</div>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,3248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数智化评价解决方案 - TeachSeek</title>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      background: 
+        linear-gradient(rgba(42, 53, 79, 0.576), rgba(107, 125, 143, 0.834)),
+        url('../images/bg3_1.png') no-repeat center center fixed;
+      background-size: cover;
+    }
+    /* https://img0.baidu.com/it/u=1815297846,2521571631&fm=253&fmt=auto&app=120&f=JPEG?w=665&h=285 */
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    
+    /* 响应式设计 */
+    @media (max-width: 1200px) {
+      .floating-steps {
+        left: 10px;
+        width: 240px;
+      }
+      
+      .step-title {
+        font-size: 12px;
+      }
+      
+      .step-subtitle {
+        font-size: 10px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .floating-steps {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto 20px auto;
+        max-height: none;
+      }
+      
+      .steps-container {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 12px;
+        gap: 8px;
+      }
+      
+      .step-item {
+        flex-shrink: 0;
+        width: 200px;
+        min-width: 200px;
+      }
+      
+
+      
+      .step-title {
+        font-size: 12px;
+      }
+      
+      .step-subtitle {
+        font-size: 10px;
+      }
+    }
+    .glass-header {
+      margin-top: 30px;
+      margin-bottom: 24px;
+      padding: 24px 48px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.28);
+      text-align: center;
+      width: 100%;
+      height: 100px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      box-sizing: border-box;
+      padding: 0 24px;
+    }
+    .glass-header h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #d1d1f5;
+      margin: 0;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+    .main-mockup {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      align-items: stretch;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      padding: 0 16px;
+    }
+    .mock-card {
+      flex: 0 0 calc(50% - 8px);
+      min-width: 200px;
+      max-width: none;
+      background: 
+        linear-gradient(
+          135deg, 
+          rgba(74, 112, 217, 0.722) 100%, 
+          rgb(34, 34, 34) 100%
+        ),
+        rgba(255, 255, 255, 0.046);
+      border-radius: 20px;
+      box-shadow: 0 6px 24px 0 rgba(31,38,135,0.13);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 2px dashed rgba(120,120,120,0.17);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 20px 16px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: visible;
+      margin-bottom: 16px;
+    }
+    .mock-card:hover {
+      box-shadow: 0 10px 32px 0 rgba(31,38,135,0.22);
+      transform: translateY(-6px) scale(1.03);
+      border-color: #b5b5b5;
+    }
+    .mock-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 2px 6px rgba(219, 223, 229, 0.441));
+    }
+    .mock-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .mock-desc {
+      font-size: 0.9rem;
+      color: #eae3e3;
+      margin-bottom: 16px;
+      text-align: center;
+      min-height: 36px;
+    }
+
+    .entry-btn {
+      background: linear-gradient(90deg, #6ec1e4 0%, #bfe9ff 100%);
+      color: #222;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 24px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+    }
+    .entry-btn:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+    }
+
+    .back-btn {
+      background: linear-gradient(90deg, #6ec1e4 0%, #bfe9ff 100%);
+      color: #222;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 24px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      margin-left: 0;
+      margin-right: auto;
+      display: block;
+    }
+    .back-btn:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+    }
+    @media (max-width: 900px) {
+      .main-mockup {
+        padding: 0 16px;
+      }
+      .mock-card {
+        flex: 0 0 calc(50% - 12px);
+      }
+    }
+    @media (max-width: 768px) {
+      html, body {
+        height: auto;
+      }
+      body {
+        overflow-x: hidden;
+        padding-bottom: 40px;
+      }
+      .glass-header, .main-mockup, .back-btn {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .glass-header {
+        width: 90%;
+        padding: 20px;
+      }
+      .glass-header h1 {
+        font-size: 1.8rem;
+      }
+      .main-mockup {
+        width: 90%;
+      }
+      .mock-card {
+        flex: 0 0 100%;
+        margin-bottom: 20px;
+      }
+    }
+
+
+
+
+    /* 页签样式 */
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 2px solid rgba(106, 90, 205, 0.2);
+    }
+    .tab {
+      padding: 12px 25px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #666;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .tab:hover {
+      color: #6A5ACD;
+    }
+    .tab.active {
+      color: #6A5ACD;
+      font-weight: 600;
+    }
+    .tab.active:after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #6A5ACD;
+      border-radius: 3px 3px 0 0;
+    }
+    /* 页签数量徽标 */
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-left: 8px;
+      border-radius: 50%;
+      background: #E6F2FF; /* 浅蓝色背景 */
+      color: #000; /* 黑色文字 */
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* 状态标签样式 */
+    .status-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 50px;
+      font-weight: 500;
+    }
+    .status-incomplete {
+      background: rgba(255, 165, 0, 0.15);
+      color: #FF8C00;
+    }
+    .status-complete {
+      background: rgba(46, 204, 113, 0.15);
+      color: #27ae60;
+    }
+
+
+
+
+
+
+
+    /* 自定义滚动条样式 */
+    ::-webkit-scrollbar { 
+      width: 8px; 
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,0.5);
+    }
+    
+    body { 
+      scrollbar-width: thin; 
+      scrollbar-color: rgba(255,255,255,0.3) rgba(255,255,255,0.1);
+    }
+
+    /* Modal Styles */
+
+    
+    .modal-overlay {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      background-color: rgba(0, 0, 0, 0.7) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 9999 !important;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      pointer-events: none;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1 !important;
+      visibility: visible !important;
+      display: flex !important;
+      pointer-events: auto !important;
+      z-index: 9999 !important;
+      background-color: rgba(0, 0, 0, 0.7) !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1 !important;
+      visibility: visible !important;
+      display: flex !important;
+    }
+    
+    .modal-container {
+      background: linear-gradient(135deg, #ffffff, #f5f7fa);
+      border-radius: 16px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      margin-top: 120px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      margin-top: -20px;
+    }
+    
+    .modal-overlay.active .modal-container {
+      transform: scale(1);
+    }
+    
+    
+    .dialog-header {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #3373f2, #9381FF);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 16px 16px 0 0;
+    }
+
+
+    .modal-header {
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      padding: 1.5rem;
+      border-radius: 16px 16px 0 0;
+      position: relative;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+    
+    .modal-body {
+      padding: 2.5rem;
+    }
+    
+    .evaluation-item {
+      margin-bottom: 1.5rem;
+      border-left: 1px solid #3b82f6;
+      padding-left: 1.2rem;
+      transition: transform 0.2s ease;
+    }
+    
+    .evaluation-item:hover {
+      transform: translateX(5px);
+    }
+    
+    .highlight-yellow {
+      background: linear-gradient(transparent 60%, rgba(253, 224, 71, 0.5) 40%);
+    }
+    
+    .highlight-purple {
+      background: linear-gradient(transparent 60%, rgba(167, 139, 250, 0.5) 40%);
+    }
+    
+    .highlight-pink {
+      background: linear-gradient(transparent 60%, rgba(244, 114, 182, 0.5) 40%);
+    }
+    
+    .progress-container {
+      background-color: #e5e7eb;
+      border-radius: 9999px;
+      height: 0.25rem;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      transition: width 1s ease-in-out;
+    }
+    
+    /* Framework diagram styles */
+    .framework-diagram {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .framework-node {
+      fill: #f0f4f8;
+      stroke: #94a3b8;
+      stroke-width: 1.5;
+      rx: 4;
+      ry: 4;
+    }
+    
+    .framework-header {
+      fill: #cbd5e1;
+      stroke: #64748b;
+      stroke-width: 1.5;
+      stroke-dasharray: 4;
+      rx: 4;
+      ry: 4;
+    }
+    
+    .framework-text {
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      font-size: 12px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    
+    .framework-header-text {
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    
+    .framework-line {
+      stroke: #94a3b8;
+      stroke-width: 1;
+    }
+    
+    .framework-legend {
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      font-size: 11px;
+      fill: #64748b;
+    }
+    
+    /* Two-column layout */
+    .two-column-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    
+    @media (max-width: 768px) {
+      .two-column-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .modal-body {
+        padding: 1.5rem;
+      }
+      
+      .modal-container {
+        width: 95%;
+        max-height: 95vh;
+      }
+      
+      .evaluation-item {
+        padding-left: 1rem;
+        margin-bottom: 1.2rem;
+      }
+    }
+
+    /* 文件上传样式 */
+    .file-upload-area {
+      width: 100%;
+      height: 180px;
+      border: 1px dashed #d1d5db;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+
+    .file-upload-area:hover {
+      border-color: #3b82f6;
+      background: #f0f9ff;
+    }
+
+    .file-upload-area.dragover {
+      border-color: #3b82f6;
+      background: #dbeafe;
+    }
+
+    .file-upload-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      opacity: 0.6;
+    }
+
+    .upload-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #374151;
+      margin: 0;
+    }
+
+    .upload-hint {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .file-preview {
+      width: 100%;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f3f4f6;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .file-icon {
+      width: 32px;
+      height: 32px;
+      opacity: 0.7;
+    }
+
+    .file-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .file-name {
+      font-weight: 500;
+      color: #374151;
+      font-size: 0.95rem;
+    }
+
+    .file-size {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .file-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .file-remove:hover {
+      background: #fee2e2;
+    }
+
+    .file-remove img {
+      width: 16px;
+      height: 16px;
+      opacity: 0.6;
+    }
+
+    /* 响应式文件上传 */
+    @media (max-width: 768px) {
+      .file-upload-area {
+        padding: 1.5rem;
+      }
+
+      .upload-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .upload-text {
+        font-size: 1rem;
+      }
+
+      .upload-hint {
+        font-size: 0.85rem;
+      }
+
+      .file-info {
+        padding: 0.75rem;
+        gap: 0.75rem;
+      }
+
+      .file-icon {
+        width: 28px;
+        height: 28px;
+      }
+
+      .file-name {
+        font-size: 0.9rem;
+      }
+
+      .file-size {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* 表单行布局样式 */
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group-inline {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group-inline .form-label {
+      margin-bottom: 0.5rem;
+      margin-top: -20px;
+    }
+
+    .form-group-inline .form-input {
+      width: 100%;
+    }
+
+    /* 移动端响应式 */
+    @media (max-width: 640px) {
+      .form-row {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .form-group-inline {
+        flex: none;
+      }
+    }
+
+    /* 解析表样式 */
+    .analysis-table-container {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+
+    .analysis-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .analysis-table thead {
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    }
+
+    .analysis-table th {
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      color: #1976d2;
+      border-bottom: 2px solid #e3f2fd;
+      font-size: 0.95rem;
+    }
+
+    .analysis-table td {
+      padding: 0.8rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid #f5f5f5;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .analysis-table tbody tr:hover {
+      background-color: #f8f9fa;
+      transition: background-color 0.2s ease;
+    }
+
+    .analysis-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 分页信息样式 */
+    .pagination-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-top: 1px solid #eee;
+      margin-top: 1rem;
+    }
+
+    .pagination-left {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .pagination-right {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .pagination-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      background: white;
+      color: #666;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+      background: #f0f0f0;
+      border-color: #ccc;
+    }
+
+    .pagination-btn.active {
+      background: #1976d2;
+      color: white;
+      border-color: #1976d2;
+    }
+
+    .pagination-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* 响应式解析表 */
+    @media (max-width: 768px) {
+      .analysis-table th,
+      .analysis-table td {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.8rem;
+      }
+
+      .pagination-info {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+
+      .pagination-right {
+        align-self: flex-end;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .analysis-table th,
+      .analysis-table td {
+        padding: 0.4rem 0.3rem;
+        font-size: 0.75rem;
+      }
+
+      .pagination-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* 考试成绩表上传样式 */
+    .template-download-section,
+    /* .file-upload-section {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border: 1px solid #e9ecef;
+    } */
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+    }
+
+    .section-icon {
+      width: 20px;
+      height: 20px;
+      opacity: 0.7;
+    }
+
+    .section-title h4 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .template-desc {
+      margin-top: 15px;
+      margin-left: 10px;
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .template-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-left: 80px;
+    }
+
+    .template-actions .btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .action-icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.8;
+    }
+
+    .score-file-upload-area {
+      width: 100%;
+      height: 180px;
+      border: 1px dashed #d1d5db;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+
+    .score-file-upload-area:hover {
+      border-color: #3b82f6;
+      background: #f0f9ff;
+    }
+
+    .score-file-upload-area.dragover {
+      border-color: #3b82f6;
+      background: #dbeafe;
+    }
+
+    .score-file-upload-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .score-file-preview {
+      width: 100%;
+    }
+
+    /* 响应式考试成绩表上传 */
+    @media (max-width: 768px) {
+      .template-download-section,
+      .file-upload-section {
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .template-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .template-actions .btn {
+        justify-content: center;
+      }
+
+      .score-file-upload-area {
+        height: 150px;
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section-title h4 {
+        font-size: 1rem;
+      }
+
+      .template-desc {
+        font-size: 0.85rem;
+      }
+
+      .score-file-upload-area {
+        height: 120px;
+        padding: 1rem;
+      }
+
+      .upload-text {
+        font-size: 0.9rem;
+      }
+
+      .upload-hint {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* 上传成功页面样式 */
+    .upload-success-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      min-height: 400px;
+    }
+
+    .success-icon {
+      margin-bottom: 1.5rem;
+    }
+
+    .success-icon-img {
+      width: 80px;
+      height: 80px;
+      color: #10b981;
+      filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);
+    }
+
+    .success-message {
+      margin-bottom: 2rem;
+    }
+
+    .success-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .success-desc {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .success-actions {
+      margin-top: auto;
+    }
+
+    .success-btn {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: none;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .success-btn:hover {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    .success-btn:active {
+      transform: translateY(0);
+    }
+
+    /* 响应式成功页面 */
+    @media (max-width: 768px) {
+      .upload-success-content {
+        padding: 1.5rem;
+        min-height: 350px;
+      }
+
+      .success-icon-img {
+        width: 60px;
+        height: 60px;
+      }
+
+      .success-title {
+        font-size: 1.3rem;
+      }
+
+      .success-desc {
+        font-size: 0.95rem;
+      }
+
+      .success-btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .upload-success-content {
+        padding: 1rem;
+        min-height: 300px;
+      }
+
+      .success-icon-img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .success-title {
+        font-size: 1.2rem;
+      }
+
+      .success-desc {
+        font-size: 0.9rem;
+      }
+
+      .success-btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* 数据上传成功弹层样式 */
+    .data-success-container {
+      max-width: 500px;
+      width: 90%;
+    }
+
+    .data-success-header {
+      background: linear-gradient(90deg, #10b981, #059669);
+    }
+
+    .data-success-body {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .data-success-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .data-success-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+
+    .data-success-icon-img {
+      width: 40px;
+      height: 40px;
+      filter: brightness(0) invert(1);
+    }
+
+    .data-success-message {
+      text-align: center;
+    }
+
+    .data-success-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+
+    .data-success-desc {
+      font-size: 1rem;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    .data-success-actions {
+      margin-top: 1rem;
+    }
+
+    .data-success-btn {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .data-success-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    .data-success-btn:active {
+      transform: translateY(0);
+    }
+
+    /* 确保弹层在最上层 */
+    #data-success-modal {
+      z-index: 9999 !important;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .data-success-container {
+        width: 95%;
+        margin: 1rem;
+      }
+
+      .data-success-body {
+        padding: 2rem 1.5rem;
+      }
+
+      .data-success-icon {
+        width: 60px;
+        height: 60px;
+      }
+
+      .data-success-icon-img {
+        width: 30px;
+        height: 30px;
+      }
+
+      .data-success-title {
+        font-size: 1.25rem;
+      }
+
+      .data-success-desc {
+        font-size: 0.9rem;
+      }
+
+      .data-success-btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  
+    
+
+     <!-- 学生报告列表 | mockup 边框分隔，横向排列，互不影响 -->
+
+    <!-- 页面标题 -->
+    <div class="flex items-center mb-6" style="margin-left: -850px;">
+        <button class="back-btn mr-4" onclick="location.href='07Ace_index.html'">返回</button>
+        <h2 class="text-2xl md:text-xl text-gray-300 mt-2">学情评价分析报告</h2>
+    </div>
+
+
+    <style>
+        :root {
+            --primary-color: #3f51b5;
+            --secondary-color: #8e99f3;
+            --accent-color: #536dfe;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --background-image: url('../images/bg3_1.png');
+            --background-white: #dde1e9;
+            --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+/* 
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--background-light);
+            overflow: hidden;
+        } */
+
+        .container {
+            display: flex;
+            width: 200%;
+            height: 100vh;
+            overflow: hidden;
+            margin-left: -180px;
+        }
+
+        /* Left sidebar styles */
+        .sidebar {
+            width: 15%;
+            height: 100%;
+            background-color: var(--background-white);
+            box-shadow: var(--shadow-light);
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo img {
+            height: 36px;
+            width: auto;
+            margin-right: 0.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .menu-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-section h2 {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0.5rem;
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            margin-bottom: 0.3rem;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(63, 81, 181, 0.05);
+        }
+
+        .menu-item.active {
+            background-color: rgba(63, 81, 181, 0.1);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .menu-item img {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.8rem;
+        }
+
+        /* Main content area */
+        .main-content {
+            width: 100%;
+            height: 100%;
+            margin: 0 auto;
+            overflow-y: auto;
+            padding: 1.5rem 2rem;
+            background-color: var(--background-light);
+            margin-top: -20px;
+            margin-left: 150px;
+          
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--background-white);
+            border-radius: var(--border-radius);
+            padding: 0.5rem 1rem;
+            box-shadow: var(--shadow-light);
+            width: 320px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 0.3rem;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .search-bar img {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.5rem;
+            opacity: 0.7;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background-color: var(--background-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-medium);
+            transform: translateY(-2px);
+        }
+
+        
+
+        /* 按钮样式 */
+        .btn {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #4056d4;
+        }
+
+        .btn-secondary {
+            background-color: #f1f3f5;
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+
+        .btn-secondary1 {
+            background-color: #4056d4;
+            color: white;
+        }
+
+        .btn-secondary1:hover {
+            background-color: #7fa0e9;
+            color: black;
+        }
+
+
+
+        .btn-success {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #3d8b40;
+        }
+
+        .btn img {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.5rem;
+        }
+
+        /* 入驻流程样式 */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 150px;
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 30px;
+            right: -40px;
+            width: 80px;
+            height: 2px;
+            background-color: #e0e0e0;
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-icon img {
+            width: 30px;
+            height: 30px;
+            filter: brightness(0) invert(1);
+        }
+
+        .step-title {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* 状态标签 */
+        .status-badge {
+            width: 60px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+
+        .status-active {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .status-pending {
+            background-color: #fff8e1;
+            color: #f57c00;
+        }
+
+        .status-rejected {
+            background-color: #ffebee;
+            color: #d32f2f;
+        }
+
+        /* 玻璃态卡片 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .stat-card {
+            background-color: var(--background-white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-medium);
+            transform: translateY(-2px);
+        }
+
+        .stat-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .stat-title img {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.5rem;
+            opacity: 0.7;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .stat-description {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: auto;
+        }
+
+        /* 报告筛选区样式 弃用 */
+        /* .filter-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        } */
+
+        .filter-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(106, 90, 205, 0.1);
+            padding-bottom: 0.75rem;
+        }
+
+        .filter-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .filter-content {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: white;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+        }
+
+        .filter-select:hover {
+            border-color: #cbd5e1;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            color: #9ca3af;
+            pointer-events: none;
+        }
+
+        .filter-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: white;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+        }
+
+        .filter-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.75rem;
+            align-items: end;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            min-width: 100px;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .filter-row {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filter-section {
+                padding: 1rem;
+            }
+
+            
+            .filter-content {
+                padding: 1rem;
+            }
+            
+            .filter-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .filter-btn {
+                width: 100%;
+            }
+        }
+
+        /* 筛选消息样式 */
+        .filter-message {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 10;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .filter-message-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .filter-message-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .filter-message-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* 模态窗口样式 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background-color: var(--background-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            transform: translateY(-20px);
+            transition: var(--transition);
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            padding: 0.3rem;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        /* 气泡提示 */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #4caf50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+        }
+
+        .toast-icon {
+            margin-right: 12px;
+        }
+
+        .toast-icon img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+
+        .toast-message {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left sidebar -->
+        <!-- <div class="sidebar">
+            <div class="logo">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTQ1IDc5LjE2MzQ5OSwgMjAxOC8wOC8xMy0xNjo0MDoyMiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTkgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOkNCQTMzNTREMDRGRDExRUVBOTAzODQwOThFMDc2NUZGIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOkNCQTMzNTRFMDRGRDExRUVBOTAzODQwOThFMDc2NUZGIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6Q0JBMzM1NEIwNEZEMTFFRUE5MDM4NDA5OEUwNzY1RkYiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6Q0JBMzM1NEMwNEZEMTFFRUE5MDM4NDA5OEUwNzY1RkYiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz7t5gTSAAAKyUlEQVR42uxaa4xdVRVea5/HvXPn0ZlpB6QjU9KhSGtgCtYxWJNCE1FErEp4Wo2mGNFAqYXSVqw8LBCg0KoUUQRjlSYoCBFaDdHQGBEh4KNgUBuI8i4tMwyd6cy995y9/PbjnHtnOi0t/CP3zqw5++6zz97r2+tbj30yLCL03vgoeo98GkAaQBpAGkAaQBpA3s0nzBoX/GMs7wyYCL/ETCXFPBftcyBt+P6ICtQf42L06ujQ3vLA/3bTQ5f9jOKWonvQPKQUsWLiIMjnq3R1uIYpIioJUTUhTlIirSESQ45B+9MkcjIHqjtob6Zi7+Fpc//RO+Puzsd0NXmIEv1PPD9qK5G6auSZRT3jgUz4GJXmQVZDPgfZhkkuDovhM0OvDJAua7r3Gz+iuCmeBhBNuA+taBAyeogbOQOyFPI17FqzxZoIVV99k8r/3UUjTz1PHYvmndrcP+vbWlfupVRuwJC/+y2Z3CJ1H7OVXwCS9bh2aqFH0V5cLBVefvPFXbRlxSYaHRwuRE3x2SoMlmDMbMgeyBbI7ZBnDxLExyC3QvrstlkUhgpCHAcURCGlQ6M0+Ku/aNVUUE3H95yj95QXYtQlkHsgelIfkRrML+L6E+1AlPF9o4rUy7t3vEJbV/6CqqNVLrQ1XRrE4SbcWwA5DLvZC8HO8mbMctxBgJhHiu8CDfsMFdG2PLbasCcE6KOaYkr2jPGeP/0rlZExDYBduHkn5DynsOwLJEUnfk7EFOtwO9IO8n8AZnvYEtGjt/3OWIKCQgBFeQ3JpKFjLhT6HlpTDwDicIzZIIpnOeW5BiSXzN9wCQMG1bjy2pBQpIxPGSrfAhAnoD1p1CpAvpOSTE0xwAN5PREZhG9S3NpEoJIx22m4Fdec24tVwDi6OgXtKz1F3a7lDgrHZroWVpjvLFFvDUXjgCmFB/hx9L2ux6pBOlxWTik712FG11yPcUCEThRNZ2QgBQ1IS6J1qZyiDUXYmb4dIllY81xwkSpDx3QhGl82CnEMNyxEsHFoxl9EgVpCISZCVJNAkRgAQQbKA3NqXW1oDk0uVQG/pCLEUgsi8w75DOSEfYBokkXafBdDMyewxgcTLb0amlWHx0hMJ/NTGBZkqAwYNm27PmchOEL7OrTnW6UNiCD4FPrXOBD1itcByNoB/xzh+Dq9Z3SHHhp9IJza+rews4UE1BDsNokN2wqXRfs6u9BJAIM46kWMUAu2fvHet0ZbZ134SYqmNFMyWv0tnvqzw8BWcut4Wrg+NkHgNkzVgclnov+HANCeKx3UxFkmp9QTkujlqq1U7VqykFpPntPTNLv7A6qtiUAxq6h4wZ+TJrEIdWlvCXv1dEy1PqtaSb5a6u5UfVefR2EpHpEkXQpl38gBcAbAgct2F+3jQZ07AOAOCrnH0MkY014zy5g2Z221C4t+neNo99Qz+yl6XzuVPjTzjOLcGbP0aAUU0c7XvAOj3bUvEJHA3RPTtuKtUhDm76Zj1VOL01pp7rWLEbli0IuW51TKwQTeaVXuPmln2+cpjhbaeybqWPGATPAI6gApvgQh9q9dZ3+EguaCySmnxIe1rTaRiypVD0IctZxFosnySNkC8JZw1YMHL1LCre+n1fTYqKOZgmJkOn8JRW/C4pLRyf6Yq3J5QE+dQroTlY25D6Vt2ZL5R24R2xZQbC2e+TUDpCoVkOH1TMgG0ekUSlOvt9TAGAVdnpuYR+gFXefoaWYRbcRQTGbpVK+rlJOpM791FgVtpTFJ9Y0It1s547cJuFCMzUTtLZROn+Z2PaxRia3iXAPkwDyApdarYlzu/EQfSaXSAUVvhMLHS8Z17WozG00zP9Hy4iTOLn/QOWBnmRQm1HVUg5yOcatUMQx7VnyWwo7W3TrRK6DQc3nUMYuVYkpnHI6wGzuAkbcArhJ5Hwk8xUKFkoZXBq3FgY4Fs2E5FWKnL8VyZ5LfWWyYZZMD5GniMvu2SXyEtkDRkST3DclCMHwMIs7X0LwMN84Pm4t05AWnoh4aeRZ8WoadHjK7AEVI93aTTGlxIMLQU8qIb4cqk0EAWpZWqjva+3pIRTbhno1prrB0Sn2o9TSRfKetIiMY++BkPvIcgNzqnN1Hr4xWGcXMFTcwz82wRH8CPQvHdJN+a+QhLidrWWRIeo8gmd7h/N9QySe/3D+MrxiJwiGE3Kswz8PxlFK2YD9kgwGRhU+xAHTutJZqzhq3Q3ZMVmuZIesx9klLIw/CXHVGN535jEyD42/UraXp7ecuoOhElE3HHrlB5hz1e33UEVlSc9TJolTW9mBgrPsLIf+g2BxT28wuBDF+v07SjZi8iyyVMuV1XeTR3k/009hwBALjOBOA+Ai6E+OXQtGXDAhLK5dLrGhIYsXSbR4OSTdwU6wKp/eTmj/nWJ7TczTDL2ymjyK788pbwFkCtEOWN4wrpdUZzSFPb53WDNxcRHRahwXmiYsszi8ysQxLM3CvwRJLschLLsZPAFKBxkaw649BzzVadFVnNPOWSDJ6eWDoOx+7uJqGRz/MiV4PhfpUFmozPwicJdg6egSDCBXLZVz5FB2o6zFHLxRcjcnPQbi1imvvCw5EzRJYEPFHrsK4bYKTppF9DlaJrxbZhbC7AeI4dC0HoDzLa8mo5miGZxTuX4Gd+QoH3Mva+ISrJ82hgC2dTThObJWJqo8Ke8dwRoCCcWQoeC7yzlxMdjThWesX7ERY+xpO+wrV7LlshBF+ap0kkclPiDz+oFvFWtdC2dnY+dMsEF3zkdxXXFBosgerQNWFRq6d+EwHB1axaGiY4rGKD8G2zjKZ+bgstLLSzpHNxEZx5a92HkaNx9cY8uyr8IHfogxgX1aBStt16qyQiOSWEamdKt06dcVgyDm12Fe/4d4KFQBE8N0UiXkNw7W4KXmUcsDqsvl2dK5C7xvv9HXQdsxzJcDsTF0mrdVh5LOrByJm41Rd2RF4MOb8XQGIXQO1TO6rZltgZkdWf3WK66xiNdZ5FffWGF0O6nXQ7pHy/sY8gOlnYd61htk5e/za7ItGyapeoDK+Ymhh/SRJh8LXBiLGAc2eS7wVhOt3kf0JknMzu+RHY8xyEwD9xkYzSkje1Qs6TTdh4s1u7vGW0JIfF2tH1qyWCtQY6q4lqpJcjvCbumOxtwR58BmtqFatutOprXA3QdZP9IcDWuTAHzbKrwSljsEaH83fulgQWR7yitmo40+Oim8GsPsACAkk7QeKL+UFJvtZMjAyoU38CBqrDvmVKfPbCNHrWPebAPRi7vDmRzkA9qr8Gdw6vXoQD15PJXOuYA1YlwPEk+5MXkfJundRkpfo8hy+XYJFB99WsYkWKVf1ftGKz+6wyBNor8aCd6ErlvylWs0qNgco9W9os8wWdjp/Y7YT4y6C3AdQ3dk7H67njZtwL/6sQPtpU6WKIOmlfPDUGi5XD0Cs/O2I+UWypD6zmIXOkr/Zs4lQqQE49jJ0PT9uJxxdHmdhJFD6MSS2zzrakrEZBfb7DRh8P/k3N1StxYGDopbCbu5PXKgcN9c1sM7dlDu9OMdnARVoJboeHrcIopV5LeT9Y7NLbFwhT0/HEBty78ScN9JEvqtDoNYhfoYhF0Oegh4fhyqtUOkFzHwPtHlw4ktmm09sorHdxvQ4IpMZfyba3egehE5b0Ub5QWPvRCFu/MNAA0gDSANIA0gDSAMI0f8FGAB2Oy0WzaD/twAAAABJRU5ErkJggg==" alt="Logo">
+                <h1>管理后台</h1>
+            </div>
+            
+            <div class="menu-section">
+                <h2>评价应用管理</h2>
+                <a href="../index-admin.html" class="menu-item">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/layers.svg" alt="应用中心">
+                    <span>应用中心</span>
+                </a>
+                <a href="../index-admin-api.html" class="menu-item">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/server.svg" alt="API服务管理">
+                    <span>API服务管理</span>
+                </a>
+            </div>
+            
+            <div class="menu-section">
+                <h2>API服务管理</h2>
+                <a href="api-partner-main.html" class="menu-item">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/building.svg" alt="机构入驻">
+                    <span>机构入驻</span>
+                </a>
+               
+                <a href="api-partner-management.html" class="menu-item">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/settings.svg" alt="合作方管理">
+                    <span>机构管理</span>
+                </a>
+                <a href="api-integration.html" class="menu-item active">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/link.svg" alt="API对接管理">
+                    <span>API对接管理</span>
+                </a>
+            </div>
+        </div> -->
+
+        <!-- Main content area -->
+        <div class="main-content">
+            
+       
+            
+            <!-- 评价分析报告列表 -->
+            <div class="card">
+             
+
+                 <!-- 页签导航 -->
+                   <div class="tabs">
+                   <div class="tab active" data-tab="pending">学生报告 <span class="tab-badge" id="badge-student">3</span></div>
+                   <div class="tab" data-tab="completed">班级报告 <span class="tab-badge" id="badge-class">10</span></div>
+                   <div class="tab" data-tab="grade">年级报告 <span class="tab-badge" id="badge-grade">5</span></div>
+                   </div>
+
+
+
+
+                    <!-- 学生报告页签内容 -->
+                        <div id="pending-tab" class="tab-content active">
+                
+                <!-- 学生报告筛选区 开始 -->
+                <section class="filter-section">
+                    <div class="filter-row" style="display: flex; align-items: center; gap: 1rem; flex-wrap: nowrap; margin-top: -5px; margin-bottom: -10px;">
+                        <label class="form-label" style="margin-bottom: 0; white-space: nowrap;margin-left: 20px;">选择年级</label>
+                        <select 
+                            id="grade-select" 
+                            class="form-input" 
+                            style="height: 2rem; min-height: 2rem; font-size: 0.95rem; padding: 0 0.5rem; width: 12rem; min-width: 12rem;"
+                            onchange="updateSubjects()" 
+                            required
+                            aria-label="年级"
+                        >
+                            <option value="">请选择</option>
+                            <optgroup label="小学">
+                                <option value="grade1">一年级</option>
+                                <option value="grade2">二年级</option>
+                                <option value="grade3">三年级</option>
+                                <option value="grade4">四年级</option>
+                                <option value="grade5">五年级</option>
+                                <option value="grade6">六年级</option>
+                            </optgroup>
+                            <optgroup label="初中">
+                                <option value="grade7">七年级</option>
+                                <option value="grade8">八年级</option>
+                                <option value="grade9">九年级</option>
+                            </optgroup>
+                            <optgroup label="高中">
+                                <option value="grade10">高一</option>
+                                <option value="grade11">高二</option>
+                                <option value="grade12">高三</option>
+                            </optgroup>
+                        </select>
+
+                        <label for="subject-select" class="form-label" style="margin-bottom: 0; margin-left: 10px; white-space: nowrap;">选择科目</label>
+                        <select 
+                            id="subject-select" 
+                            class="form-input" 
+                            required
+                            style="height: 2rem; min-height: 2rem; font-size: 0.95rem; padding: 0 0.5rem; width: 12rem; min-width: 12rem; display: inline-block; vertical-align: middle;"
+                            aria-label="科目"
+                        >
+                            <option value="">请选择</option>
+                            <option value="grade10">语文</option>
+                            <option value="grade11">数学</option>
+                            <option value="grade12">英语</option>
+                            <option value="grade13">物理</option>
+                            <option value="grade14">化学</option>
+                            <option value="grade15">生物</option>
+                            <option value="grade16">历史</option>
+                            <option value="grade17">地理</option>
+                            <option value="grade18">政治</option>
+                        </select>
+
+                        <button class="btn btn-primary filter-btn" id="search-btn" style="height: 2rem; padding: 0 1rem; font-size: 0.9rem; min-width: 80px; margin-top: 6px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;" >
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                            查询
+                        </button>
+                    </div>
+                </section>
+                <!-- 学生报告筛选区结束 -->
+                
+                <!-- 学生报告表列内容区 开始 -->
+                <div class="card-content" style="overflow-x: auto;">
+                    <div style="width: 100%; overflow-x: auto;">
+                    <table style="min-width: 1100px; border-collapse: separate; border-spacing: 0; margin-top: 1rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 40px; width: 70px; color: var(--text-secondary); background: #fff;">序号</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 200px; width: 220px; color: var(--text-secondary); background: #fff;">测评名称</th>
+                                <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 60px; width: 100px; color: var(--text-secondary); background: #fff;">年级</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 60px; width: 100px; color: var(--text-secondary); background: #fff;">科目</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 120px; width: 120px; color: var(--text-secondary); background: #fff;">班级</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 140px; width: 180px; color: var(--text-secondary); background: #fff;">报告生成日期</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 180px; width: 220px; color: var(--text-secondary); background: #fff;">试卷编号</th>
+                                <th style="text-align: center; padding: 0.8rem; min-width: 120px; width: 140px; color: var(--text-secondary); background: #fff; position: sticky; right: 0; z-index: 3;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 0; z-index: 1;">1</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 60px; z-index: 1;">四年级语文下学期期末考试试卷1</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 100px; z-index: 1;">四年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 100px; z-index: 1;">语文</td>
+                                <td style="padding: 0.8rem; text-align: center; min-width: 90px; width: 120px; font-size: 0.8rem; margin-right: 5px; background-color: #fff;"><button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">2班</button> <span style="font-size: 0.75rem; color: #888;">共48人</span></td>
+
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2023-07-24 17:50:33</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">471ccf73-f4b8-4a0f-ac51-7973d4fd4d5b</td>
+                                <td style="padding: 0.8rem; text-align: center; min-width: 120px; width: 140px; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">查看学生报告</button>
+                                </td>
+                            </tr>
+
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 0; z-index: 1;">2</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 60px; z-index: 1;">四年级语文下学期期末考试试卷2</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 100px; z-index: 1;">四年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 100px; z-index: 1;">语文</td>
+                                <td style="padding: 0.8rem; text-align: center; min-width: 90px; width: 120px; font-size: 0.8rem; margin-right: 5px; background-color: #fff;"><button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">1班</button> <span style="font-size: 0.75rem; color: #888;">共40人</span></td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2023-07-24 17:50:33</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">471ccf73-f4b8-4a0f-ac51-7973d4fd4d5b</td>
+                                <td style="padding: 0.8rem; text-align: center; min-width: 120px; width: 140px; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">查看学生报告</button>
+                                </td>
+                            </tr>
+
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 0; z-index: 1;">3</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 60px; z-index: 1;">四年级语文下学期期末考试试卷2</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 100px; z-index: 1;">四年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 100px; z-index: 1;">语文</td>
+                                <td style="padding: 0.8rem; text-align: center; min-width: 90px; width: 120px; font-size: 0.8rem; margin-right: 5px; background-color: #fff;"><button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">10班</button> <span style="font-size: 0.75rem; color: #888;">共45人</span></td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2023-07-24 17:50:33</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">471ccf73-f4b8-4a0f-ac51-7973d4fd4d5b</td>
+                                <td style="padding: 0.8rem; text-align: center; min-width: 120px; width: 140px; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">查看学生报告</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">
+                                共 3 条，每页显示
+                                <select style="font-size: 0.9rem; padding: 2px 6px; border-radius: 4px; border: 1px solid #ccc; margin: 0 4px;" aria-label="每页显示条数">
+                                    <option value="10" selected>10</option>
+                                    <option value="20">20</option>
+                                    <option value="30">30</option>
+                                </select>
+                                条
+                            </span>
+                        </div>
+                        <div class="pagination" style="display: flex; gap: 5px;">
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" disabled>上一页</button>
+                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;">1</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">2</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">3</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">4</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">5</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">下一页</button>
+                        </div>
+                    </div>
+
+                    
+                    </div>
+                    <style>
+                    .card-content { overflow-x: auto; }
+                    table::-webkit-scrollbar { height: 8px; }
+                    table::-webkit-scrollbar-thumb { background: #e0e7ef; border-radius: 4px; }
+                    </style>
+                </div>
+            </div>
+            
+           
+
+
+
+            <!-- 班级报告页签内容 -->
+            <div id="completed-tab" class="tab-content">
+
+                <!-- 班级报告筛选区 -->
+                <section class="filter-section">
+                    <div class="filter-row" style="display: flex; align-items: center; gap: 1rem; flex-wrap: nowrap; margin-top: -5px; margin-bottom: -10px;">
+                        <label class="form-label" style="margin-bottom: 0; white-space: nowrap;margin-left: 20px;">选择年级</label>
+                        <select 
+                            id="class-grade-select" 
+                            class="form-input" 
+                            style="height: 2rem; min-height: 2rem; font-size: 0.95rem; padding: 0 0.5rem; width: 12rem; min-width: 12rem;"
+                            onchange="updateClassSubjects()" 
+                            required
+                            aria-label="年级"
+                        >
+                            <option value="">请选择</option>
+                            <optgroup label="小学">
+                                <option value="grade1">一年级</option>
+                                <option value="grade2">二年级</option>
+                                <option value="grade3">三年级</option>
+                                <option value="grade4">四年级</option>
+                                <option value="grade5">五年级</option>
+                                <option value="grade6">六年级</option>
+                            </optgroup>
+                            <optgroup label="初中">
+                                <option value="grade7">七年级</option>
+                                <option value="grade8">八年级</option>
+                                <option value="grade9">九年级</option>
+                            </optgroup>
+                            <optgroup label="高中">
+                                <option value="grade10">高一</option>
+                                <option value="grade11">高二</option>
+                                <option value="grade12">高三</option>
+                            </optgroup>
+                        </select>
+
+                        <label for="class-subject-select" class="form-label" style="margin-bottom: 0; margin-left: 10px; white-space: nowrap;">选择科目</label>
+                        <select 
+                            id="class-subject-select" 
+                            class="form-input" 
+                            required
+                            style="height: 2rem; min-height: 2rem; font-size: 0.95rem; padding: 0 0.5rem; width: 12rem; min-width: 12rem; display: inline-block; vertical-align: middle;"
+                            aria-label="科目"
+                        >
+                            <option value="">请选择</option>
+                            <option value="chinese">语文</option>
+                            <option value="math">数学</option>
+                            <option value="english">英语</option>
+                            <option value="physics">物理</option>
+                            <option value="chemistry">化学</option>
+                            <option value="biology">生物</option>
+                            <option value="history">历史</option>
+                            <option value="geography">地理</option>
+                            <option value="politics">政治</option>
+                        </select>
+
+                        <button class="btn btn-primary filter-btn" id="class-search-btn" style="height: 2rem; padding: 0 1rem; font-size: 0.9rem; min-width: 80px; margin-top: 6px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;" >
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                            查询
+                        </button>
+                    </div>
+                </section>
+                <!-- 班级报告筛选区结束 -->
+
+                <div class="card-content" style="overflow-x: auto;">
+                    <div style="width: 100%; overflow-x: auto;">
+                    <table style="min-width: 1200px; border-collapse: separate; border-spacing: 0; margin-top: 1rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 30px; width: 50px; color: var(--text-secondary); background: #fff;">序号</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 150px; width: 150px; color: var(--text-secondary); background: #fff;">测评名称</th>
+                                <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 40px; width: 60px; color: var(--text-secondary); background: #fff;">年级</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 50px; color: var(--text-secondary); background: #fff;">科目</th>
+                                <th style="text-align: center; padding: 0.8rem; min-width: 20px; width: 20px; color: var(--text-secondary); background: #fff; position: sticky; right: 0; z-index: 3; text-align: center;">班级</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 80px; width: 120px; color: var(--text-secondary); background: #fff;">报告生成日期</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 100px; width: 100px; color: var(--text-secondary); background: #fff;">试卷编号</th>
+                                <th style="text-align: center; padding: 0.8rem; min-width: 100px; width: 100px; color: var(--text-secondary); background: #fff; position: sticky; right: 0; z-index: 3;">操作</th>
+                            </tr>
+                        </thead>
+
+                                              <tbody>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">1</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">六年级数学上学期期中考试</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">六年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">数学</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">1班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共42人</span>
+                                    </div>
+                                </td>
+
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-11-15 14:30:22</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">98f9614d-5bef-4af5-91d0-d59b77b47613</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('六年级', '1班', '数学')">查看本班报告</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">五年级语文下学期期末考试</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">五年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">语文</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">3班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共38人</span>
+                                    </div>
+                                </td>
+
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-12-20 09:15:45</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">7ea151bf-7f96-48fa-85ed-a35f6e0c3ec6	</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('五年级', '3班', '语文')">查看本班报告</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">3</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">八年级英语期中测评</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">八年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">英语</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">2班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共45人</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-10-28 16:45:12</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">bd838ee1-0cc5-416a-9b49-b5ee0df10074	</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('八年级', '2班', '英语')">查看本班报告</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">4</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">九年级物理月考测评</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">九年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">物理</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">4班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共40人</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-11-08 11:20:33</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">9d9f3b54-ca60-44eb-b589-2d7bc8c8f144	</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('九年级', '4班', '物理')">查看本班报告</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">5</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">四年级数学单元测试</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">四年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">数学</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">5班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共35人</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-12-05 13:55:18</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">MATH-2024-005</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('四年级', '5班', '数学')">查看本班报告</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">6</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">七年级语文期中考试</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">七年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">语文</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">1班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共48人</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-10-15 10:30:45</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">CHN-2024-006</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('七年级', '1班', '语文')">查看本班报告</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">7</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">高二化学期末考试</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">高二</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">化学</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">3班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共42人</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-12-25 15:40:22</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">CHEM-2024-007</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('高二', '3班', '化学')">查看本班报告</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">8</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">三年级英语单元测评</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">三年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">英语</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">2班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共36人</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-11-30 09:25:15</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">ENG-2024-008</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('三年级', '2班', '英语')">查看本班报告</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">9</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">高一生物期中考试</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">高一</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">生物</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">4班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共45人</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-11-30 09:25:15</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">ENG-2024-008</td>
+
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('高一', '4班', '生物')">查看本班报告</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">10</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">六年级语文期末测评</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">六年级</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">语文</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <div style="display: flex; align-items: center;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; color: #2b3fd7; font-weight: bold;">6班</button>
+                                        <span style="font-size: 0.75rem; color: #888; margin-top: -8px;">共41人</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-12-28 11:50:40</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff;">CHN-2024-010</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;" onclick="viewClassReport('六年级', '6班', '语文')">查看本班报告</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                  </table>
+
+                  <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                      <div>
+                          <span style="color: var(--text-secondary); font-size: 0.9rem;">
+                              共 10 条，每页显示
+                              <select style="font-size: 0.9rem; padding: 2px 6px; border-radius: 4px; border: 1px solid #ccc; margin: 0 4px;" aria-label="每页显示条数">
+                                  <option value="10" selected>10</option>
+                                  <option value="20">20</option>
+                                  <option value="30">30</option>
+                              </select>
+                              条
+                          </span>
+                      </div>
+                      <div class="pagination" style="display: flex; gap: 5px;">
+                          <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" disabled>上一页</button>
+                          <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;">1</button>
+                          <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" disabled>下一页</button>
+                      </div>
+                  </div>
+
+                  
+                  </div>
+                  <style>
+                  .card-content { overflow-x: auto; }
+                  table::-webkit-scrollbar { height: 8px; }
+                  table::-webkit-scrollbar-thumb { background: #e0e7ef; border-radius: 4px; }
+                  </style>
+              </div>
+          </div>
+
+          <!-- 年级报告页签内容（与班级报告同级容器内） -->
+          <div id="grade-tab" class="tab-content">
+              
+              <!-- 年级报告筛选区：支持按年级、科目筛选（与班级报告结构一致） -->
+              <section class="filter-section">
+                  <div class="filter-row" style="display: flex; align-items: center; gap: 1rem; flex-wrap: nowrap; margin-top: -5px; margin-bottom: -10px;">
+                      <label class="form-label" style="margin-bottom: 0; white-space: nowrap;margin-left: 20px;">选择年级</label>
+                      <select 
+                          id="grade-grade-select" 
+                          class="form-input" 
+                          style="height: 2rem; min-height: 2rem; font-size: 0.95rem; padding: 0 0.5rem; width: 6.5rem; min-width: 9.5rem;"
+                          onchange="updateGradeSubjects()" 
+                          required
+                          aria-label="年级"
+                      >
+                          <option value="">请选择</option>
+                          <optgroup label="小学">
+                              <option value="grade1">一年级</option>
+                              <option value="grade2">二年级</option>
+                              <option value="grade3">三年级</option>
+                              <option value="grade4">四年级</option>
+                              <option value="grade5">五年级</option>
+                              <option value="grade6">六年级</option>
+                          </optgroup>
+                          <optgroup label="初中">
+                              <option value="grade7">七年级</option>
+                              <option value="grade8">八年级</option>
+                              <option value="grade9">九年级</option>
+                          </optgroup>
+                          <optgroup label="高中">
+                              <option value="grade10">高一</option>
+                              <option value="grade11">高二</option>
+                              <option value="grade12">高三</option>
+                          </optgroup>
+                      </select>
+
+                      <label for="grade-subject-select" class="form-label" style="margin-bottom: 0; margin-left: 10px; white-space: nowrap;">选择科目</label>
+                      <select 
+                          id="grade-subject-select" 
+                          class="form-input" 
+                          required
+                          style="height: 2rem; min-height: 2rem; font-size: 0.95rem; padding: 0 0.5rem; width: 8.5rem; min-width: 10.5rem; display: inline-block; vertical-align: middle;"
+                          aria-label="科目"
+                      >
+                          <option value="">请选择</option>
+                          <option value="语文">语文</option>
+                          <option value="数学">数学</option>
+                          <option value="英语">英语</option>
+                          <option value="物理">物理</option>
+                          <option value="化学">化学</option>
+                          <option value="生物">生物</option>
+                          <option value="历史">历史</option>
+                          <option value="地理">地理</option>
+                          <option value="政治">政治</option>
+                      </select>
+
+                      <button class="btn btn-primary filter-btn" id="grade-search-btn" style="height: 2rem; padding: 0 1rem; font-size: 0.9rem; min-width: 80px; margin-top: 6px;">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;" >
+                              <circle cx="11" cy="11" r="8"/>
+                              <path d="m21 21-4.35-4.35"/>
+                          </svg>
+                          查询
+                      </button>
+                  </div>
+              </section>
+              <!-- 年级报告筛选区结束 -->
+
+              <!-- 年级报告数据表：参照班级报告字段定义 -->
+              <div class="card-content" style="overflow-x: auto;">
+                  <div style="width: 100%; overflow-x: auto;">
+                  <table style="min-width: 1200px; border-collapse: separate; border-spacing: 0; margin-top: 1rem;">
+                      <thead>
+                          <tr style="border-bottom: 1px solid #eee;">
+                              <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 30px; width: 50px; color: var(--text-secondary); background: #fff;">序号</th>
+                              <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 150px; width: 200px; color: var(--text-secondary); background: #fff;">测评名称</th>
+                              <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 60px; width: 80px; color: var(--text-secondary); background: #fff;">年级</th>
+                              <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 60px; width: 80px; color: var(--text-secondary); background: #fff;">科目</th>
+
+                              <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 120px; width: 160px; color: var(--text-secondary); background: #fff;">报告生成日期</th>
+                              <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 140px; width: 220px; color: var(--text-secondary); background: #fff;">试卷编号</th>
+                              <th style="text-align: center; padding: 0.8rem; min-width: 120px; width: 140px; color: var(--text-secondary); background: #fff; position: sticky; right: 0; z-index: 3;">操作</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          <tr style="border-bottom: 1px solid #f5f5f5;">
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">1</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">六年级数学期中考试</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">六年级</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">数学</td>
+
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-11-12 10:20:11</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">G-MATH-2024-6A-001</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; background-color: #4caf50; color: #fff; border: none;" onclick="viewGradeReport('六年级','数学')">查看年级报告</button>
+                              </td>
+                          </tr>
+                          <tr style="border-bottom: 1px solid #f5f5f5;">
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">2</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">五年级语文期末测评</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">五年级</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">语文</td>
+
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-12-22 09:35:42</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">G-CHN-2024-5B-002</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; background-color: #4caf50; color: #fff; border: none;" onclick="viewGradeReport('五年级','语文')">查看年级报告</button>
+                              </td>
+                          </tr>
+                          <tr style="border-bottom: 1px solid #f5f5f5;">
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">3</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">八年级英语质量检测</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">八年级</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">英语</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-10-30 16:05:31</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">G-ENG-2024-8A-003</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; background-color: #4caf50; color: #fff; border: none;" onclick="viewGradeReport('八年级','英语')">查看年级报告</button>
+                              </td>
+                          </tr>
+                          <tr style="border-bottom: 1px solid #f5f5f5;">
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">4</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">九年级物理月考测评</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">九年级</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">物理</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-11-06 11:28:12</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">G-PHY-2024-9A-004</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; background-color: #4caf50; color: #fff; border: none;" onclick="viewGradeReport('九年级','物理')">查看年级报告</button>
+                              </td>
+                          </tr>
+                          <tr style="border-bottom: 1px solid #f5f5f5;">
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">5</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">高一年级生物期中考试</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">高一</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">生物</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">2024-10-24 14:40:26</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff;">G-BIO-2024-10A-005</td>
+                              <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; right: 0; z-index: 3;">
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; background-color: #4caf50; color: #fff; border: none;" onclick="viewGradeReport('高一','生物')">查看年级报告</button>
+                              </td>
+                          </tr>
+                          
+                      </tbody>
+                  </table>
+
+                  <!-- 简易分页占位，默认仅一页（与班级报告对齐） -->
+                  <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                      <div>
+                          <span style="color: var(--text-secondary); font-size: 0.9rem;">
+                              共 5 条，每页显示
+                              <select style="font-size: 0.9rem; padding: 2px 6px; border-radius: 4px; border: 1px solid #ccc; margin: 0 4px;" aria-label="每页显示条数">
+                                  <option value="10" selected>10</option>
+                                  <option value="20">20</option>
+                                  <option value="30">30</option>
+                              </select>
+                              条
+                          </span>
+                      </div>
+                      <div class="pagination" style="display: flex; gap: 5px;">
+                          <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" disabled>上一页</button>
+                          <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;">1</button>
+                          <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" disabled>下一页</button>
+                      </div>
+                  </div>
+
+                  
+                  </div>
+                  <style>
+                  .card-content { overflow-x: auto; }
+                  table::-webkit-scrollbar { height: 8px; }
+                  table::-webkit-scrollbar-thumb { background: #e0e7ef; border-radius: 4px; }
+                  </style>
+              </div>
+          </div>
+
+        </div>
+    </div>
+
+
+
+    
+    
+    
+    <!-- 学生报告演示模块 | mockup 边框分隔，横向排列，互不影响 -->
+    <!-- 模块容器（横向排列） -->
+    <div id="eva-modules-row" style="position: fixed; top: 16px; right: 16px; display: flex; gap: 16px; align-items: flex-start; z-index: 2147482000; max-width: 590px;">
+        <!-- 说明（仅做开发说明，不影响原有页面） -->
+        <section aria-label="学生报告弹层说明" style="border: 2px dashed #d0d7de; border-radius: 10px; padding: 12px; background: #fff; max-width: 390px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <img src="https://unpkg.com/lucide-static@latest/icons/info.svg" alt="info" width="18" height="18" />
+                <strong style="color:#ee099d;">学生报告规则：点击"查看学生报告"，出现弹层</strong>
+            </div>
+            <div id="eva-desc-container" style="position: relative; overflow: hidden; transition: max-height 0.3s;">
+                <ul id="eva-desc-list" style="margin:0; padding-left: 1.2em; color:#475569; font-size: 13px; line-height: 1.5; list-style: disc;">
+                    <li> 弹窗左上角标题：是上一页面中的{年级}+{班级}，标题全称是：{X年级}{X班}学生报告，{}符号不用显示</li>
+                    <li> 本页面筛选区：年级和科目是级联查询，小学1-6年级可选，科目有语文、数学、英语。初高中1-3年级可选，科目有语文、数学、英语、物理、化学、历史、地理，生物、政治。</li>
+                    <li> 点击本页面【操作】列表中“查看学生报告”按钮，出现弹层。</li>
+                    <li> 弹层中列表字段从左到右：序号、学号、姓名、班级、年级、科目、报告类型、操作。</li>
+                    <li> 弹层中操作列点击“查看报告内容”：是加载爱测返回的pdf报告，点击后在新窗口打开PDF。</li>
+                    <li> 弹层中的表列排序：与导入【学生成绩表】excel行数据保持一致。</li>
+                    <li> 弹层中的查询：支持姓名、学号的单字段或组合字段模糊查询。</li>
+                </ul>
+                <div id="eva-desc-gradient" style="display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5em; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 90%); pointer-events: none;"></div>
+            </div>
+            <button id="eva-desc-toggle-btn" type="button" style="margin-top: 6px; background: none; border: none; background-color: #f226b8; color: #fff; font-size: 13px; cursor: pointer; padding: 0 4px; display: none;">展开更多</button>
+            <script>
+                (function() {
+                    // 配置
+                    var maxLines = 3;
+                    var descContainer = document.getElementById('eva-desc-container');
+                    var descList = document.getElementById('eva-desc-list');
+                    var toggleBtn = document.getElementById('eva-desc-toggle-btn');
+                    var gradient = document.getElementById('eva-desc-gradient');
+                    var liNodes = descList.querySelectorAll('li');
+                    var totalLines = liNodes.length;
+
+                    function setCollapsed(collapsed) {
+                        if (collapsed) {
+                            // 只显示前3行
+                            for (var i = 0; i < liNodes.length; i++) {
+                                liNodes[i].style.display = (i < maxLines) ? '' : 'none';
+                            }
+                            descContainer.style.maxHeight = '';
+                            toggleBtn.textContent = '展开更多 ▾';
+                            gradient.style.display = (totalLines > maxLines) ? '' : 'none';
+                        } else {
+                            // 显示全部
+                            for (var i = 0; i < liNodes.length; i++) {
+                                liNodes[i].style.display = '';
+                            }
+                            descContainer.style.maxHeight = '';
+                            toggleBtn.textContent = '收起 ▴';
+                            gradient.style.display = 'none';
+                        }
+                    }
+
+                    function updateToggleBtn() {
+                        if (totalLines > maxLines) {
+                            toggleBtn.style.display = '';
+                            setCollapsed(true);
+                        } else {
+                            toggleBtn.style.display = 'none';
+                            gradient.style.display = 'none';
+                        }
+                    }
+
+                    var collapsed = true;
+                    toggleBtn.addEventListener('click', function() {
+                        collapsed = !collapsed;
+                        setCollapsed(collapsed);
+                    });
+
+                    // 初始化
+                    updateToggleBtn();
+                })();
+            </script>
+        </section>
+
+        <!-- 学生报告内容弹层（固定定位，默认隐藏，不影响布局） -->
+        <div id="eva-student-modal" role="dialog" aria-modal="true" aria-labelledby="eva-modal-title" style="position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; z-index: 9999; display: none; align-items: center; justify-content: center;">
+            <div style="width: min(920px, 92vw); max-height: 90vh; background: #ffffff; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.25); display: flex; flex-direction: column; overflow: hidden;">
+                <!-- 顶部横幅（Unsplash 图片） -->
+                <div style="position: relative; height: 120px; overflow: hidden; background: #0ea5e9;">
+                    <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1600&q=60" alt="header banner" style="width: 100%; height: 100%; object-fit: cover; opacity: .25;" />
+                    <div style="position: absolute; inset: 0; display:flex; align-items:center; justify-content: space-between; padding: 16px 20px;">
+                        <div style="display:flex; align-items:center; gap:10px; color:#ffffff;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="report" width="22" height="22" />
+                            <h2 id="eva-modal-title" style="margin:0; font-size: 18px; font-weight:600; letter-spacing:.2px; color: #000;">四年级2班学生报告</h2>
+                        </div>
+                    
+                    </div>
+
+                    <!-- 修复关闭按钮功能，调用学生报告弹层的关闭方法 -->
+                    <button type="button" class="modal-close" id="eva-modal-x-close" aria-label="关闭">
+                      <i class="fas fa-times"></i>
+                    </button>
+                    <script>
+                      // 保证关闭按钮可用
+                      document.addEventListener('DOMContentLoaded', function() {
+                        const closeBtn = document.getElementById('eva-modal-x-close');
+                        const evaModal = document.getElementById('eva-student-modal');
+                        if (closeBtn && evaModal) {
+                          closeBtn.addEventListener('click', function() {
+                            evaModal.style.display = 'none';
+                            document.body.style.overflow = '';
+                          });
+                        }
+                      });
+                    </script>
+
+                </div>
+
+                <!-- 内容区：筛选功能 -->
+                <div style="padding: 16px 18px 8px 18px;">
+                    <div style="background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                            <!-- 姓名输入框 -->
+                            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 120px;">
+                                <input type="text" id="student-name-filter" placeholder="请输入姓名" style="padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; outline: none; transition: border-color 0.2s;" />
+                            </div>
+                            
+                            <!-- 学号输入框 -->
+                            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 120px;">
+                                <input type="text" id="student-id-filter" placeholder="请输入学号" style="padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; outline: none; transition: border-color 0.2s;" />
+                            </div>
+                            
+                            <!-- 查询按钮 -->
+                            <div style="display: flex; flex-direction: column; gap: 4px;">
+                                <button type="button" id="search-student-btn" style="padding: 8px 16px; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.2s; display: flex; align-items: center; gap: 6px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.35-4.35"></path>
+                                    </svg>
+                                    查询
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 内容区：数据表格 -->
+                <div style="padding: 0 18px 16px 18px; overflow: auto;">
+                    <div style="border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 4px 14px rgba(2,6,23,.06); overflow: hidden;">
+                        <table style="width:100%; border-collapse: collapse; font-size: 14px;">
+                            <thead>
+                                <tr style="background: #f8fafc; color:#0f172a;">
+                                    <th style="text-align:center; padding: 10px 12px; width:64px;">序号</th>
+                                    <th style="text-align:center; padding: 10px 12px; width:140px;">学号</th>
+                                    <th style="text-align:center; padding: 10px 12px; width:160px;">姓名</th>
+                                    <th style="text-align:center; padding: 10px 12px; width:120px;">班级</th>
+                                    <th style="text-align:center; padding: 10px 12px; width:120px;">年级</th>
+                                    <th style="text-align:center; padding: 10px 12px; width:120px;">科目</th>
+                                    <th style="text-align:center; padding: 10px 12px; width:140px;">报告类型</th>
+                                    <th style="text-align:center; padding: 10px 12px; width:160px;">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eva-student-tbody"></tbody>
+                        </table>
+                        <!-- 分页（弹层内，独立，不影响全局） -->
+                        <div id="eva-pager" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 4px; border-top:1px solid #eef2f7; margin-top:4px;">
+                            
+
+                            <div>
+                              <span style="color: var(--text-secondary); font-size: 0.9rem;">
+                                  共 48 条，每页显示
+                                  <select style="font-size: 0.9rem; padding: 2px 6px; border-radius: 4px; border: 1px solid #ccc; margin: 0 4px;" aria-label="每页显示条数">
+                                      <option value="10" selected>10</option>
+                                      <option value="20">20</option>
+                                      <option value="30">30</option>
+                                  </select>
+                                  条
+                              </span>
+                          </div>
+                                <div class="pagination" style="display: flex; gap: 5px;">
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" disabled>上一页</button>
+                                  <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;">1</button>
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">2</button>
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">3</button>
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">4</button>
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">5</button>
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">下一页</button>
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+           
+
+            
+    
+
+    
+    <!-- 弹层模块（独立，不影响全局） -->
+    <style>
+        /* hover 与行边界，仅作用于本模块 */
+        #eva-student-modal table tbody tr { border-top: 1px solid #eef2f7;}
+        #eva-student-modal table tbody tr:hover { background: #f9fbff; }
+        .eva-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius: 8px; border: 1px solid #dbe4fd; background:#2563eb; color:#fff; cursor:pointer; }
+        .eva-btn:hover { background:#1e4fd9; }
+        .eva-tag { display:inline-block; padding: 2px 8px; font-size:12px; border-radius: 999px; color:#0f766e; background:#ccfbf1; border:1px solid #99f6e4; }
+    </style>
+
+    <!-- 功能脚本（独立，不影响原有脚本） -->
+    <script>
+
+
+        (function () {
+            const pdfTarget = 'file:///Users/hh101/Desktop/2025HTML/Cursor/0411A-ing/07AceXueyejiance/report-pdf/01%E5%AD%A6%E7%94%9F%E6%8A%A5%E5%91%8A/2%E7%8F%AD102978%E8%B5%B5%E9%9B%A8%E8%BE%B0%EF%BC%88%E6%95%B0%E5%AD%A6%EF%BC%89%E5%AD%A6%E4%B8%9A%E8%AF%84%E4%BB%B7%E6%8A%A5%E5%91%8A.pdf';
+
+            // 数据：严格按照要求的列顺序填充（首3条固定，后续模拟至48条）
+            const rows = [];
+            rows.push(
+                { 序号: 1, 学号: 'S102978', 姓名: '赵雨辰', 年级: '四年级', 班级: '2班', 科目: '语文', 测评类型: '学生报告' },
+                { 序号: 2, 学号: 'S102977', 姓名: '刘同学', 年级: '四年级', 班级: '2班', 科目: '语文', 测评类型: '学生报告' },
+                { 序号: 3, 学号: 'S102976', 姓名: '李同学', 年级: '四年级', 班级: '2班', 科目: '语文', 测评类型: '学生报告' }
+            );
+            const baseId = 102975;
+            const sampleNames = ['王同学','张同学','陈同学','周同学','吴同学','郑同学','孙同学','赵同学','杨同学','黄同学'];
+            for (let i = 4; i <= 48; i++) {
+                const idNum = baseId - (i - 4);
+                const name = sampleNames[(i - 4) % sampleNames.length];
+                rows.push({ 序号: i, 学号: 'S' + idNum, 姓名: name, 年级: '四年级', 班级: (i % 3 === 0 ? '3班' : i % 2 === 0 ? '1班' : '2班'), 科目: '语文', 测评类型: '学生报告' });
+            }
+
+            const modal = document.getElementById('eva-student-modal');
+            const closeBtn = document.getElementById('eva-modal-close');
+            const tbody = document.getElementById('eva-student-tbody');
+            const pagerInfo = document.getElementById('eva-pager-info');
+            const pagerNav = document.getElementById('eva-page-nav');
+            const pageSizeSelect = document.getElementById('eva-page-size');
+            let pageSize = parseInt(pageSizeSelect ? pageSizeSelect.value : '10', 10);
+            let currentPage = 1;
+
+            function openModal() {
+                if (!modal) return;
+                modal.style.display = 'flex';
+            }
+
+            function closeModal() {
+                if (!modal) return;
+                modal.style.display = 'none';
+            }
+
+            function openPdf() {
+                window.open(pdfTarget, '_blank', 'noopener');
+            }
+
+            function renderRows() {
+                if (!tbody) return;
+                tbody.innerHTML = '';
+                const start = (currentPage - 1) * pageSize;
+                const end = start + pageSize;
+                rows.slice(start, end).forEach((r) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="padding:10px 12px;">${r.序号}</td>
+                        <td style="padding:10px 12px;">${r.学号}</td>
+                        <td style="padding:10px 12px; display:flex; align-items:center; gap:8px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="user" width="16" height="16"/>
+                            ${r.姓名}
+                        </td>
+                        <td style="padding:10px 12px;">${r.年级}</td>
+                        <td style="padding:10px 12px;">${r.班级}</td>
+                        <td style="padding:10px 12px;">${r.科目}</td>
+                        <td style="padding:10px 12px;"><span class="eva-tag">${r.测评类型}</span></td>
+                        <td style="padding:10px 12px;">
+                            <button type="button" class="eva-btn" onclick="(function(){ window.open('${pdfTarget}', '_blank', 'noopener'); })()" style="background-color: #4caf50; color: #fff; border: none;">
+                                查看报告内容
+                            </button>
+                        </td>`;
+                    tbody.appendChild(tr);
+                });
+                renderPager();
+            }
+
+            function renderPager() {
+                if (!pagerInfo || !pagerNav) return;
+                const total = rows.length;
+                const pages = Math.max(1, Math.ceil(total / pageSize));
+                currentPage = Math.min(Math.max(1, currentPage), pages);
+                pagerInfo.textContent = `共 ${total} 条`;
+                pagerNav.innerHTML = '';
+
+                function btn(label, disabled, cb) {
+                    const b = document.createElement('button');
+                    b.textContent = label;
+                    b.disabled = !!disabled;
+                    b.style.cssText = 'padding:6px 10px; border:1px solid #dbe4fd; background:#fff; border-radius:8px; font-size:12px; cursor:pointer;';
+                    if (cb) b.addEventListener('click', cb);
+                    return b;
+                }
+
+                pagerNav.appendChild(btn('上一页', currentPage === 1, function(){ currentPage--; renderRows(); }));
+
+                const windowSize = 7;
+                let start = Math.max(1, currentPage - Math.floor(windowSize/2));
+                let end = Math.min(pages, start + windowSize - 1);
+                start = Math.max(1, end - windowSize + 1);
+                if (start > 1) pagerNav.appendChild(btn('1', false, function(){ currentPage = 1; renderRows(); }));
+                if (start > 2) pagerNav.appendChild(btn('...', true));
+                for (let p = start; p <= end; p++) {
+                    const b = btn(String(p), false, function(){ currentPage = p; renderRows(); });
+                    if (p === currentPage) b.style.background = '#e8efff';
+                    pagerNav.appendChild(b);
+                }
+                if (end < pages - 1) pagerNav.appendChild(btn('...', true));
+                if (end < pages) pagerNav.appendChild(btn(String(pages), false, function(){ currentPage = pages; renderRows(); }));
+
+                pagerNav.appendChild(btn('下一页', currentPage === pages, function(){ currentPage++; renderRows(); }));
+            }
+
+            if (pageSizeSelect) {
+                pageSizeSelect.addEventListener('change', function(){
+                    pageSize = parseInt(this.value, 10) || 10;
+                    currentPage = 1;
+                    renderRows();
+                });
+            }
+
+            // 点击遮罩关闭
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+            }
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+            // 首次渲染
+            renderRows();
+
+            // 给现有“查看学生报告”按钮加事件（不改动原HTML）
+            function bindOpenToExistingButtons() {
+                const btns = Array.from(document.querySelectorAll('button'))
+                    .filter(b => (b.textContent || '').trim() === '查看学生报告');
+                btns.forEach(b => {
+                    b.addEventListener('click', function (evt) {
+                        try { evt.preventDefault(); } catch (_) {}
+                        openModal();
+                    }, { passive: true });
+                });
+            }
+            // DOM 就绪后绑定
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bindOpenToExistingButtons);
+            } else {
+                bindOpenToExistingButtons();
+            }
+        })();
+
+        // 班级报告相关函数
+        function updateClassSubjects() {
+            const gradeSelect = document.getElementById('class-grade-select');
+            const subjectSelect = document.getElementById('class-subject-select');
+            
+            if (!gradeSelect || !subjectSelect) return;
+            
+            // 重置科目选择
+            subjectSelect.innerHTML = '<option value="">请选择</option>';
+            
+            const selectedGrade = gradeSelect.value;
+            if (!selectedGrade) return;
+            
+            // 根据年级设置科目选项
+            const subjects = {
+                'grade1': ['语文', '数学', '英语'],
+                'grade2': ['语文', '数学', '英语'],
+                'grade3': ['语文', '数学', '英语'],
+                'grade4': ['语文', '数学', '英语'],
+                'grade5': ['语文', '数学', '英语'],
+                'grade6': ['语文', '数学', '英语'],
+                'grade7': ['语文', '数学', '英语', '物理', '化学', '生物', '历史', '地理', '政治'],
+                'grade8': ['语文', '数学', '英语', '物理', '化学', '生物', '历史', '地理', '政治'],
+                'grade9': ['语文', '数学', '英语', '物理', '化学', '生物', '历史', '地理', '政治'],
+                'grade10': ['语文', '数学', '英语', '物理', '化学', '生物', '历史', '地理', '政治'],
+                'grade11': ['语文', '数学', '英语', '物理', '化学', '生物', '历史', '地理', '政治'],
+                'grade12': ['语文', '数学', '英语', '物理', '化学', '生物', '历史', '地理', '政治']
+            };
+            
+            const gradeSubjects = subjects[selectedGrade] || [];
+            gradeSubjects.forEach(subject => {
+                const option = document.createElement('option');
+                option.value = subject;
+                option.textContent = subject;
+                subjectSelect.appendChild(option);
+            });
+        }
+
+        // 查看班级报告函数
+        function viewClassReport(grade, className, subject) {
+            // 打开指定的PDF文件
+            const pdfPath = './report-pdf/班级报告4.0_XX学校_6年级数学_1班1_1.pdf';
+            window.open(pdfPath, '_blank', 'noopener,noreferrer');
+        }
+
+        // 班级报告筛选查询函数
+        function searchClassReports() {
+            const gradeSelect = document.getElementById('class-grade-select');
+            const subjectSelect = document.getElementById('class-subject-select');
+            
+            const selectedGrade = gradeSelect ? gradeSelect.value : '';
+            const selectedSubject = subjectSelect ? subjectSelect.value : '';
+            
+            // 这里可以添加实际的筛选逻辑
+            console.log('班级报告筛选:', { grade: selectedGrade, subject: selectedSubject });
+            
+            // 显示筛选结果提示
+            const message = `正在查询${selectedGrade ? '年级: ' + selectedGrade : ''}${selectedSubject ? ' 科目: ' + selectedSubject : ''}的班级报告`;
+            alert(message);
+        }
+
+        // 绑定班级报告筛选按钮事件
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchBtn = document.getElementById('class-search-btn');
+            if (searchBtn) {
+                searchBtn.addEventListener('click', searchClassReports);
+            }
+        });
+
+        
+
+        // 点击弹层外部关闭
+scoreUploadModal.addEventListener('click', function(e) {
+    if (e.target === scoreUploadModal) {
+      closeScoreUploadModal();
+    }
+  });
+
+
+    </script>
+
+    <!-- 页签导航切换脚本（独立且最小侵入） -->
+    <script>
+        (function () {
+            // 年级报告：年级-科目联动（与班级报告相同逻辑）
+            // 说明：根据选择的年级动态填充可选科目，保障小学/初中/高中不同学段的学科范围
+            // 年级报告：年级-科目联动
+            window.updateGradeSubjects = function() {
+                var gradeSelect = document.getElementById('grade-grade-select');
+                var subjectSelect = document.getElementById('grade-subject-select');
+                if (!gradeSelect || !subjectSelect) return;
+                subjectSelect.innerHTML = '<option value="">请选择</option>';
+                var selectedGrade = gradeSelect.value;
+                if (!selectedGrade) return;
+                var subjects = {
+                    'grade1': ['语文','数学','英语'],
+                    'grade2': ['语文','数学','英语'],
+                    'grade3': ['语文','数学','英语'],
+                    'grade4': ['语文','数学','英语'],
+                    'grade5': ['语文','数学','英语'],
+                    'grade6': ['语文','数学','英语'],
+                    'grade7': ['语文','数学','英语','物理','化学','生物','历史','地理','政治'],
+                    'grade8': ['语文','数学','英语','物理','化学','生物','历史','地理','政治'],
+                    'grade9': ['语文','数学','英语','物理','化学','生物','历史','地理','政治'],
+                    'grade10': ['语文','数学','英语','物理','化学','生物','历史','地理','政治'],
+                    'grade11': ['语文','数学','英语','物理','化学','生物','历史','地理','政治'],
+                    'grade12': ['语文','数学','英语','物理','化学','生物','历史','地理','政治']
+                };
+                var gradeSubjects = subjects[selectedGrade] || [];
+                gradeSubjects.forEach(function(sub){
+                    var opt = document.createElement('option');
+                    opt.value = sub;
+                    opt.textContent = sub;
+                    subjectSelect.appendChild(opt);
+                });
+            };
+
+            // 年级报告：打开PDF
+            // 说明：固定打开“年级报告5.0__XX学校_6年级数学_.pdf”，以便演示交互
+            window.viewGradeReport = function(grade, subject) {
+                var pdfPath = './report-pdf/年级报告5.0__XX学校_6年级数学_.pdf';
+                window.open(pdfPath, '_blank', 'noopener,noreferrer');
+            };
+
+            // 年级报告：筛选按钮事件
+            // 说明：当前为示例占位实现，仅打印筛选条件并弹出提示。后端接入时可在此触发请求并刷新表格。
+            function bindGradeSearch() {
+                var btn = document.getElementById('grade-search-btn');
+                if (!btn) return;
+                btn.addEventListener('click', function(){
+                    var g = (document.getElementById('grade-grade-select')||{}).value || '';
+                    var s = (document.getElementById('grade-subject-select')||{}).value || '';
+                    console.log('年级报告筛选:', { grade: g, subject: s });
+                    alert('正在查询' + (g?(' 年级: '+g):'') + (s?(' 科目: '+s):'') + ' 的年级报告');
+                });
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bindGradeSearch);
+            } else {
+                bindGradeSearch();
+            }
+            function activateTab(targetKey) {
+                var tabs = document.querySelectorAll('.tabs .tab');
+                tabs.forEach(function (t) { t.classList.remove('active'); });
+
+                var contents = document.querySelectorAll('.tab-content');
+                contents.forEach(function (c) { c.classList.remove('active'); });
+
+                // 规则：data-tab="X" -> 对应内容区 id="X-tab"
+                var targetId = targetKey + '-tab';
+                var targetContent = document.getElementById(targetId);
+                if (!targetContent) {
+                    // 回退：若不存在对应区块，且有 completed-tab 则显示它（兼容“班级/年级报告”共用同一结构）
+                    targetContent = document.getElementById('completed-tab') || document.getElementById('pending-tab');
+                }
+                if (targetContent) targetContent.classList.add('active');
+
+                // 同步激活对应 tab
+                var activeTab = Array.from(tabs).find(function (t) { return t.getAttribute('data-tab') === targetKey; });
+                if (activeTab) activeTab.classList.add('active');
+            }
+
+            function bindTabClicks() {
+                var tabs = document.querySelectorAll('.tabs .tab');
+                if (!tabs.length) return;
+                tabs.forEach(function (tab) {
+                    tab.addEventListener('click', function () {
+                        var key = tab.getAttribute('data-tab');
+                        if (!key) return;
+                        activateTab(key);
+                        // 统计徽标：切到年级报告时，确保徽标 id="badge-grade" 显示 10（与模拟数据一致）
+                        if (key === 'grade') {
+                            var badge = document.getElementById('badge-grade');
+                            if (badge) badge.textContent = '5';
+                        }
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bindTabClicks);
+            } else {
+                bindTabClicks();
+            }
+        })();
+    </script>
+
+</body>
+</html> 
+

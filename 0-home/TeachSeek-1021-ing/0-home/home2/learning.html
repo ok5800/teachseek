@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习中心 - TeachSeek</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            margin-right: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .filter-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .filter-tab:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* Course Grid */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .course-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-category {
+            background: #f0f9ff;
+            color: #0369a1;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .course-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .course-duration {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .course-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: #f59e0b;
+        }
+
+        .course-progress {
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 1px solid #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Learning Path */
+        .learning-path {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .path-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .path-title {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .path-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .path-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .path-step.completed {
+            background: #f0fdf4;
+            border-color: #22c55e;
+        }
+
+        .path-step.current {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .path-step.completed .step-icon {
+            background: #22c55e;
+        }
+
+        .path-step.current .step-icon {
+            background: #f59e0b;
+        }
+
+        .path-step.pending .step-icon {
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+
+        .step-content h4 {
+            margin-bottom: 0.25rem;
+            color: #333;
+        }
+
+        .step-content p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Recommended Courses */
+        .recommended {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .recommended-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .recommended-title {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .recommended-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .recommended-card {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .recommended-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+        }
+
+        .recommended-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .recommended-content {
+            flex: 1;
+        }
+
+        .recommended-title-card {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .recommended-description {
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommended-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .filter-tabs {
+                justify-content: center;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .path-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .recommended-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index_home2.html" class="logo">
+                    <div class="logo-icon">T</div>
+                    TeachSeek
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index_home2.html">首页</a></li>
+                    <li><a href="assessment.html">智能测评</a></li>
+                    <li><a href="learning.html" style="color: #667eea;">学习中心</a></li>
+                    <li><a href="profile.html">成长档案</a></li>
+                    <li><a href="community.html">交流社区</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">学习中心</h1>
+                <p class="page-subtitle">个性化学习资源推荐，在线课程学习，学习进度跟踪，为教师提供持续的专业发展支持</p>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <div class="search-bar">
+                    <input type="text" class="search-input" placeholder="搜索课程、讲师或关键词...">
+                    <button class="search-btn">搜索</button>
+                </div>
+                <div class="filter-tabs">
+                    <div class="filter-tab active">全部课程</div>
+                    <div class="filter-tab">教学技能</div>
+                    <div class="filter-tab">学科知识</div>
+                    <div class="filter-tab">教育技术</div>
+                    <div class="filter-tab">教育管理</div>
+                    <div class="filter-tab">我的学习</div>
+                </div>
+            </div>
+
+            <!-- Learning Path -->
+            <div class="learning-path">
+                <div class="path-header">
+                    <h2 class="path-title">我的学习路径</h2>
+                </div>
+                <div class="path-steps">
+                    <div class="path-step completed">
+                        <div class="step-icon">✓</div>
+                        <div class="step-content">
+                            <h4>基础教学技能</h4>
+                            <p>掌握基本教学方法和技巧</p>
+                        </div>
+                    </div>
+                    <div class="path-step completed">
+                        <div class="step-icon">✓</div>
+                        <div class="step-content">
+                            <h4>课堂管理</h4>
+                            <p>学习有效的课堂管理策略</p>
+                        </div>
+                    </div>
+                    <div class="path-step current">
+                        <div class="step-icon">●</div>
+                        <div class="step-content">
+                            <h4>教育技术应用</h4>
+                            <p>掌握现代教育技术工具</p>
+                        </div>
+                    </div>
+                    <div class="path-step pending">
+                        <div class="step-icon">○</div>
+                        <div class="step-content">
+                            <h4>创新教学方法</h4>
+                            <p>探索创新的教学方式</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="course-grid">
+                <div class="course-card fade-in-up">
+                    <div class="course-image">📚</div>
+                    <div class="course-content">
+                        <div class="course-category">教学技能</div>
+                        <h3 class="course-title">高效课堂管理策略</h3>
+                        <p class="course-description">学习如何建立积极的课堂环境，管理学生行为，提高教学效果。</p>
+                        <div class="course-meta">
+                            <span class="course-duration">⏱️ 2小时</span>
+                            <div class="course-rating">⭐⭐⭐⭐⭐ 4.8</div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <div class="progress-text">已完成 75%</div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary">继续学习</button>
+                            <button class="btn btn-outline">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in-up">
+                    <div class="course-image">💻</div>
+                    <div class="course-content">
+                        <div class="course-category">教育技术</div>
+                        <h3 class="course-title">数字化教学工具应用</h3>
+                        <p class="course-description">掌握各种数字化教学工具的使用方法，提升教学效率。</p>
+                        <div class="course-meta">
+                            <span class="course-duration">⏱️ 3小时</span>
+                            <div class="course-rating">⭐⭐⭐⭐⭐ 4.9</div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                            <div class="progress-text">已完成 30%</div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary">继续学习</button>
+                            <button class="btn btn-outline">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in-up">
+                    <div class="course-image">🎯</div>
+                    <div class="course-content">
+                        <div class="course-category">学科知识</div>
+                        <h3 class="course-title">核心素养导向的教学设计</h3>
+                        <p class="course-description">学习如何设计符合核心素养要求的教学活动。</p>
+                        <div class="course-meta">
+                            <span class="course-duration">⏱️ 4小时</span>
+                            <div class="course-rating">⭐⭐⭐⭐ 4.6</div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text">未开始</div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary">开始学习</button>
+                            <button class="btn btn-outline">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in-up">
+                    <div class="course-image">🤝</div>
+                    <div class="course-content">
+                        <div class="course-category">教育管理</div>
+                        <h3 class="course-title">家校沟通与合作</h3>
+                        <p class="course-description">学习如何与家长建立良好的沟通关系，促进家校合作。</p>
+                        <div class="course-meta">
+                            <span class="course-duration">⏱️ 1.5小时</span>
+                            <div class="course-rating">⭐⭐⭐⭐⭐ 4.7</div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="progress-text">已完成</div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary">查看证书</button>
+                            <button class="btn btn-outline">重新学习</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in-up">
+                    <div class="course-image">🧠</div>
+                    <div class="course-content">
+                        <div class="course-category">心理学</div>
+                        <h3 class="course-title">学生心理发展与教育</h3>
+                        <p class="course-description">了解学生心理发展规律，掌握心理教育方法。</p>
+                        <div class="course-meta">
+                            <span class="course-duration">⏱️ 2.5小时</span>
+                            <div class="course-rating">⭐⭐⭐⭐ 4.5</div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text">未开始</div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary">开始学习</button>
+                            <button class="btn btn-outline">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in-up">
+                    <div class="course-image">📊</div>
+                    <div class="course-content">
+                        <div class="course-category">数据分析</div>
+                        <h3 class="course-title">教育数据驱动决策</h3>
+                        <p class="course-description">学习如何利用教育数据进行教学决策和改进。</p>
+                        <div class="course-meta">
+                            <span class="course-duration">⏱️ 3.5小时</span>
+                            <div class="course-rating">⭐⭐⭐⭐⭐ 4.8</div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text">未开始</div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary">开始学习</button>
+                            <button class="btn btn-outline">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Courses -->
+            <div class="recommended">
+                <div class="recommended-header">
+                    <h2 class="recommended-title">为您推荐</h2>
+                </div>
+                <div class="recommended-grid">
+                    <div class="recommended-card">
+                        <div class="recommended-image">🎨</div>
+                        <div class="recommended-content">
+                            <h4 class="recommended-title-card">创意教学方法</h4>
+                            <p class="recommended-description">探索创新的教学方式，激发学生学习兴趣</p>
+                            <div class="recommended-meta">
+                                <span>2小时</span>
+                                <span>⭐⭐⭐⭐ 4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recommended-card">
+                        <div class="recommended-image">🔬</div>
+                        <div class="recommended-content">
+                            <h4 class="recommended-title-card">STEM教育实践</h4>
+                            <p class="recommended-description">学习STEM教育理念和实践方法</p>
+                            <div class="recommended-meta">
+                                <span>3小时</span>
+                                <span>⭐⭐⭐⭐⭐ 4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recommended-card">
+                        <div class="recommended-image">🌱</div>
+                        <div class="recommended-content">
+                            <h4 class="recommended-title-card">可持续发展教育</h4>
+                            <p class="recommended-description">将可持续发展理念融入教学</p>
+                            <div class="recommended-meta">
+                                <span>1.5小时</span>
+                                <span>⭐⭐⭐⭐ 4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Filter tabs functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Simulate filtering
+                const courseCards = document.querySelectorAll('.course-card');
+                courseCards.forEach(card => {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeInUp 0.6s ease-out';
+                });
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const searchInput = document.querySelector('.search-input');
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            if (searchTerm) {
+                alert(`搜索关键词: ${searchTerm}`);
+            }
+        });
+
+        // Course action buttons
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.includes('继续学习') || this.textContent.includes('开始学习')) {
+                    this.innerHTML = '<span style="display: inline-block; width: 16px; height: 16px; border: 2px solid #f3f3f3; border-top: 2px solid #667eea; border-radius: 50%; animation: spin 1s linear infinite;"></span> 加载中...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        alert('正在进入学习页面...');
+                        this.innerHTML = this.textContent.includes('继续学习') ? '继续学习' : '开始学习';
+                        this.disabled = false;
+                    }, 2000);
+                }
+            });
+        });
+
+        // Add spin animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all course cards
+        document.querySelectorAll('.course-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

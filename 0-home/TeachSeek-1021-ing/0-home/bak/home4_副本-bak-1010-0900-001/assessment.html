@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>能力评测 - TeachSeek数智化平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="top-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <h2></h2>
+                <img src="logo_teachseek3.png" alt="Logo" style="width: 120px; height: auto;">
+            </div>
+            <div class="nav-menu">
+                <a href="index_home4.html" class="nav-link">首页</a>
+                <a href="assessment.html" class="nav-link active">智能测评</a>
+                <a href="learning.html" class="nav-link">精准培训</a>
+                <a href="services.html" class="nav-link">评价分析</a>
+                <a href="contact.html" class="nav-link">成长档案</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-info" id="userInfo">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='8' r='5' fill='%23007bff'/><path d='M12 14c-6 0-8 4-8 6v2h16v-2c0-2-2-6-8-6z' fill='%23007bff'/></svg>" alt="用户头像" class="user-avatar">
+                    <span class="user-name">赵老师</span>
+                    <i class="fas fa-chevron-down user-arrow"></i>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="profile.html"><i class="fas fa-user"></i> 我的个人资料</a>
+                    <a href="档案.html"><i class="fas fa-folder"></i> 我的成长档案</a>
+                    <a href="report.html"><i class="fas fa-chart-bar"></i> 我的报告</a>
+                    <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> 退出</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 顶部Hero区域 -->
+    <!-- <header class="hero-section">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="container">
+                <div class="hero-text">
+                    <h1 class="hero-title">教师能力评测</h1>
+                    <p class="hero-subtitle">全面评估您的专业能力，获取个性化发展建议</p>
+                </div>
+            </div>
+        </div>
+    </header> -->
+    <div class="hero-scroll"></div>
+
+    <!-- 主导航标签 -->
+    <nav class="main-nav-cp">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="assessment-intro">评测体系</button>
+                <button class="nav-tab" data-tab="assessment-types">评测类型</button>
+                <button class="nav-tab" data-tab="assessment-process">评测流程</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 评测体系介绍部分 -->
+        <section id="assessment-intro" class="content-section active">
+            <div class="container">
+                <div class="content-grid">
+                    <div class="content-text">
+                        <h2>评测体系介绍</h2>
+                        <p>TeachSeek平台基于教师专业标准，构建了全面的能力评测体系。我们的评测体系覆盖教学设计、课堂教学、教学评价等多个维度，通过科学的测评工具和AI分析，帮助教师全面了解自身专业能力现状，明确发展方向。</p>
+                        <p>评测结果将生成个性化能力画像和发展建议，并推荐针对性的学习资源和成长路径。</p>
+                    </div>
+                    <div class="content-diagram">
+                        <div class="cycle-diagram">
+                            <div class="cycle-node assess">
+                                <span>基础<br>测评</span>
+                            </div>
+                            <div class="cycle-arrow arrow-1">→</div>
+                            <div class="cycle-node train">
+                                <span>专业<br>诊断</span>
+                            </div>
+                            <div class="cycle-arrow arrow-2">→</div>
+                            <div class="cycle-node evaluate">
+                                <span>能力<br>画像</span>
+                            </div>
+                            <div class="cycle-arrow arrow-3">→</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 评测类型部分 -->
+        <section id="assessment-types" class="content-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>评测类型</h2>
+                    <p>根据您的需求选择适合的评测类型</p>
+                </div>
+                <div class="types-grid">
+                    <div class="type-card">
+                        <div class="type-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>基础能力评测</h3>
+                        <p>评估教师基本教学能力，包括教学设计、课堂组织、教学评价等方面</p>
+                        <a href="#" class="btn btn-outline">开始评测</a>
+                    </div>
+                    <div class="type-card">
+                        <div class="type-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>学科专业评测</h3>
+                        <p>针对特定学科的专业知识和教学能力进行深入评估</p>
+                        <a href="#" class="btn btn-outline">开始评测</a>
+                    </div>
+                    <div class="type-card">
+                        <div class="type-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>团队协作评测</h3>
+                        <p>评估教师在团队中的协作能力、沟通能力和领导力</p>
+                        <a href="#" class="btn btn-outline">开始评测</a>
+                    </div>
+                    <div class="type-card">
+                        <div class="type-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>成长轨迹评测</h3>
+                        <p>追踪教师专业发展历程，分析成长趋势和未来发展方向</p>
+                        <a href="#" class="btn btn-outline">开始评测</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 评测流程部分 -->
+        <section id="assessment-process" class="content-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>评测流程</h2>
+                    <p>简单四步，开启您的专业成长之旅</p>
+                </div>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3>选择评测类型</h3>
+                        <p>根据您的需求选择适合的评测类型</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3>完成评测问卷</h3>
+                        <p>回答专业设计的评测问题，展示您的教学实践</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3>获取评测报告</h3>
+                        <p>系统生成详细的能力画像和发展建议</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3>制定成长计划</h3>
+                        <p>基于评测结果，规划个性化的专业发展路径</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 行动召唤 -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>立即开始您的能力评测</h2>
+                <p>了解自己的专业水平，发现成长机会</p>
+                <a href="#" class="btn btn-primary">免费开始评测</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TeachSeek数智化平台</h3>
+                    <p>数字化赋能教育，教育点亮未来</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index_home4.html">首页</a></li>
+                        <li><a href="assessment.html">能力评测</a></li>
+                        <li><a href="learning.html">学习中心</a></li>
+                        <li><a href="#">资源库</a></li>
+                        <li><a href="#">教师社区</a></li>
+                        <li><a href="#">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p>电话：00-812-1228</p>
+                    <p>邮箱：info@teacher.com.cn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 全国中小学教师继续教育网. TeachSeek数智化教育平台，保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

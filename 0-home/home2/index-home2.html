@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>TeachSeek 平台首页</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+	<link href="assets/styles.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" defer></script>
+	<script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+</head>
+<body>
+	<header class="navbar navbar-expand-lg bg-white border-bottom fixed-top">
+		<div class="container">
+			<a class="navbar-brand fw-bold" href="index-home2.html">TeachSeek</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbars" aria-controls="navbars" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<nav class="collapse navbar-collapse" id="navbars" aria-label="主导航">
+				<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+					<li class="nav-item"><a class="nav-link" href="evaluation-center.html">测评中心</a></li>
+					<li class="nav-item"><a class="nav-link" href="resource-center.html">资源中心</a></li>
+					<li class="nav-item"><a class="nav-link" href="growth-archive.html">成长档案</a></li>
+					<li class="nav-item"><a class="nav-link" href="admin-dashboard.html">管理后台</a></li>
+				</ul>
+				<a class="btn btn-primary" href="evaluation-center.html">开始测评</a>
+			</nav>
+		</div>
+	</header>
+	<div class="nav-spacer"></div>
+
+	<main class="container container-narrow py-4">
+		<section class="hero card mb-4">
+			<div class="card__body">
+				<h1 class="h3 mb-2">中小学教师专业发展 · 数智化平台</h1>
+				<p class="text-secondary mb-0">测评 → AI 分析 → 精准推送 → 研修 → 复评，闭环提升教师专业力。</p>
+			</div>
+		</section>
+
+		<section class="mb-4">
+			<div class="ts-grid ts-grid--4">
+				<div class="kpi">
+					<img class="kpi__icon" src="https://unpkg.com/lucide-static@latest/icons/clipboard-check.svg" alt="测评">
+					<div>
+						<div class="kpi__title">已参与测评</div>
+						<div class="kpi__value">1,284</div>
+					</div>
+				</div>
+				<div class="kpi">
+					<img class="kpi__icon" src="https://unpkg.com/lucide-static@latest/icons/line-chart.svg" alt="得分">
+					<div>
+						<div class="kpi__title">平均综合得分</div>
+						<div class="kpi__value">82.6</div>
+					</div>
+				</div>
+				<div class="kpi">
+					<img class="kpi__icon" src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="培训">
+					<div>
+						<div class="kpi__title">已完成培训</div>
+						<div class="kpi__value">468</div>
+					</div>
+				</div>
+				<div class="kpi">
+					<img class="kpi__icon" src="https://unpkg.com/lucide-static@latest/icons/activity.svg" alt="活跃度">
+					<div>
+						<div class="kpi__title">平台活跃度</div>
+						<div class="kpi__value">73%</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="card mb-4">
+			<div class="card__header"><h2 class="h5 m-0">快捷入口</h2></div>
+			<div class="card__body">
+				<div class="row g-3">
+					<div class="col-12 col-md-3">
+						<a class="btn btn-outline-primary w-100" href="evaluation-center.html">参与测评</a>
+					</div>
+					<div class="col-12 col-md-3">
+						<a class="btn btn-outline-secondary w-100" href="evaluation-center.html#reports">查看报告</a>
+					</div>
+					<div class="col-12 col-md-3">
+						<a class="btn btn-outline-success w-100" href="resource-center.html">资源推荐</a>
+					</div>
+					<div class="col-12 col-md-3">
+						<a class="btn btn-outline-info w-100" href="resource-center.html#assistant">AI 小助手</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="card card--dashed mb-4">
+			<div class="card__header"><h2 class="h5 m-0">测评培业务模式画像</h2></div>
+			<div class="card__body">
+				<div class="ts-grid ts-grid--5 ts-grid--2">
+					<div class="mock text-center">
+						<img src="https://unpkg.com/lucide-static@latest/icons/clipboard-list.svg" width="40" height="40" alt="测评">
+						<p class="mt-2 mb-0">测评</p>
+					</div>
+					<div class="mock text-center">
+						<img src="https://unpkg.com/lucide-static@latest/icons/brain-circuit.svg" width="40" height="40" alt="分析">
+						<p class="mt-2 mb-0">AI 分析</p>
+					</div>
+					<div class="mock text-center">
+						<img src="https://unpkg.com/lucide-static@latest/icons/send.svg" width="40" height="40" alt="推送">
+						<p class="mt-2 mb-0">精准推送</p>
+					</div>
+					<div class="mock text-center">
+						<img src="https://unpkg.com/lucide-static@latest/icons/graduation-cap.svg" width="40" height="40" alt="研修">
+						<p class="mt-2 mb-0">研修培训</p>
+					</div>
+					<div class="mock text-center">
+						<img src="https://unpkg.com/lucide-static@latest/icons/refresh-cw.svg" width="40" height="40" alt="复评">
+						<p class="mt-2 mb-0">复评与跟踪</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="card mb-4">
+			<div class="card__header"><h2 class="h5 m-0">用户角色与核心需求</h2></div>
+			<div class="card__body">
+				<div class="row g-3">
+					<div class="col-12 col-lg-4">
+						<div class="mock h-100">
+							<h3 class="h6 mb-2">教师用户</h3>
+							<ul class="mb-3">
+								<li>专业能力自评与发展规划</li>
+								<li>获取个性化学习资源与培训推荐</li>
+								<li>查看个人成长轨迹与教学对比报告</li>
+								<li>使用 AI 小助手进行自主教研支持</li>
+							</ul>
+							<div class="d-flex flex-wrap gap-2">
+								<a class="btn btn-sm btn-primary" href="teacher-portal.html">进入教师工作台</a>
+								<a class="btn btn-sm btn-outline-primary" href="evaluation-center.html">去测评</a>
+								<a class="btn btn-sm btn-outline-success" href="resource-center.html">看资源</a>
+								<a class="btn btn-sm btn-outline-info" href="resource-center.html#assistant">AI 小助手</a>
+								<a class="btn btn-sm btn-outline-secondary" href="growth-archive.html">看成长档案</a>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-lg-4">
+						<div class="mock h-100">
+							<h3 class="h6 mb-2">学校/区域管理者</h3>
+							<ul class="mb-3">
+								<li>查看教师整体发展水平与分层统计</li>
+								<li>组织线下靶向培训与教研活动</li>
+								<li>获取学情诊断与教师发展建议报告</li>
+							</ul>
+							<div class="d-flex flex-wrap gap-2">
+								<a class="btn btn-sm btn-primary" href="manager-portal.html">进入管理驾驶舱</a>
+								<a class="btn btn-sm btn-outline-primary" href="admin-dashboard.html#analytics">看数据驾驶舱</a>
+								<a class="btn btn-sm btn-outline-success" href="resource-center.html#activities">组织研修活动</a>
+								<a class="btn btn-sm btn-outline-secondary" href="evaluation-center.html#reports">查看对比报告</a>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-lg-4">
+						<div class="mock h-100">
+							<h3 class="h6 mb-2">系统管理员</h3>
+							<ul class="mb-3">
+								<li>管理测评题库、课程资源、用户权限</li>
+								<li>配置 AI 分析模型与推送策略</li>
+							</ul>
+							<div class="d-flex flex-wrap gap-2">
+								<a class="btn btn-sm btn-primary" href="admin-dashboard.html">进入管理后台</a>
+								<a class="btn btn-sm btn-outline-primary" href="admin-dashboard.html#evaluations">测评管理</a>
+								<a class="btn btn-sm btn-outline-success" href="admin-dashboard.html#resources">资源管理</a>
+								<a class="btn btn-sm btn-outline-secondary" href="admin-dashboard.html#models">模型与指标</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="container py-4 footer">
+		<div class="d-flex justify-content-between flex-wrap gap-2">
+			<span>© 2025 TeachSeek</span>
+			<nav class="d-flex gap-3">
+				<a href="index-home2.html">首页</a>
+				<a href="evaluation-center.html">测评中心</a>
+				<a href="resource-center.html">资源中心</a>
+				<a href="growth-archive.html">成长档案</a>
+				<a href="admin-dashboard.html">管理后台</a>
+			</nav>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

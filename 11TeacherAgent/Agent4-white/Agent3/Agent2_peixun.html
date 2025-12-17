@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI生成培训方案 - TeachSeek智能体</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --ai-bg: #f8f9fa;
+            --user-bg: #e9f5ff;
+            --bg-color: #ffffff;
+            --text-color: #333;
+            --border-color: #dee2e6;
+        }
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            /* 将背景颜色减淡 */
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* 玻璃拟态效果 */
+        .glass {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .navbar-brand:hover i {
+            color: var(--primary-color);
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--dark-color);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--primary-color);
+        }
+
+        /* 智能体头部信息 */
+        .agent-header {
+            padding: 2rem 0;
+            color: var(--dark-color);
+        }
+
+        .agent-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .agent-identity {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .agent-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: var(--shadow-heavy);
+            flex-shrink: 0;
+        }
+
+        .name-wrap {
+            text-align: left;
+        }
+
+        .agent-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .agent-title {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+            color: var(--dark-color);
+        }
+
+        .agent-stats {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--dark-color);
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 70vh; /* 调整高度以适应新头部 */
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+            overflow-y: auto; /* 允许垂直滚动，以便看到完整的输入区域 */
+        }
+        .chat-header {
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background-color: transparent;
+        }
+        .message {
+            display: flex;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message.ai .avatar {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        .message.user .avatar {
+            background-color: #6c757d;
+            color: white;
+            margin-right: 0;
+            margin-left: 1rem;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        .message-content {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 1rem;
+            border-radius: 12px;
+            max-width: 95%;
+            color: var(--dark-color);
+        }
+        /* 培训主题表单的特殊样式 */
+        .message-content.theme-form-content {
+            max-width: 98% !important; /* 几乎占满整个聊天区域宽度 */
+        }
+        /* 培训主题输入框的特殊样式 */
+        .training-theme-input {
+            width: 100% !important; /* 输入框占满表单宽度 */
+            max-width: none !important; /* 移除默认最大宽度限制 */
+        }
+        /* 填写信息智能生成方案的特殊样式 */
+        .message.ai.detail-form-message,
+        .message.ai.theme-form-message {
+            max-width: 100% !important; /* 消息容器占满整个聊天区域宽度 */
+            width: 100% !important;
+        }
+        .message-content.detail-form-content {
+            max-width: 98% !important; /* 消息内容几乎占满整个聊天区域宽度 */
+            width: 100% !important;
+        }
+        /* 详细信息表单的特殊样式 */
+        .detail-info-form {
+            width: 100% !important; /* 表单占满消息内容宽度 */
+            max-width: none !important;
+        }
+        /* 表单内所有输入控件的特殊样式 */
+        .detail-info-form .form-control,
+        .detail-info-form .form-select {
+            width: 100% !important; /* 输入控件占满表单宽度 */
+            max-width: none !important; /* 移除默认最大宽度限制 */
+        }
+        .message.user .message-content {
+            background-color: rgba(37, 99, 235, 0.1);
+            border-bottom-right-radius: 4px;
+            border-bottom-left-radius: 12px;
+            border-top-right-radius: 12px;
+            border-top-left-radius: 12px;
+        }
+        .chat-input-area {
+            padding: 1rem 1rem 2.9rem;
+            margin-bottom: 1rem;
+            border-top: 1px solid var(--glass-border);
+            background-color: transparent;
+        }
+        .chat-input-form {
+            display: flex;
+        }
+        #userInput {
+            flex-grow: 1;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: var(--dark-color);
+        }
+        #userInput::placeholder {
+            color: #999;
+        }
+        #userInput:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.5);
+        }
+        .send-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        .send-btn:hover {
+            background-color: #0891b2;
+        }
+
+        .typing-indicator-container {
+            display: flex;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            background-color: var(--ai-bg);
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .typing-indicator span {
+            height: 8px;
+            width: 8px;
+            margin: 0 2px;
+            background-color: #999;
+            border-radius: 50%;
+            display: inline-block;
+            animation: bounce 1.4s infinite both;
+        }
+
+        .typing-indicator span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1.0);
+            }
+        }
+
+        /* 表单样式调整 */
+        form .form-control, form .form-select {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-color);
+            color: var(--dark-color);
+        }
+
+        form .form-control::placeholder {
+            color: #999;
+        }
+
+        form .form-control:focus, form .form-select:focus {
+            background-color: white;
+            border-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+
+        form .form-label {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+     <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="navbar-brand">
+                <!-- <i class="fas fa-robot"></i> <font color="grey">TeachSeek 优师汇智能体</font> -->
+            </a>
+            <a href="Agent2.html" class="back-btn"><i class="fas fa-arrow-left me-2"></i>返回</a>
+        </div>
+    </nav>
+
+    <div class="bg-animation"></div>
+    <div class="container">
+        <div class="bg-overlay"></div>
+        <header class="agent-header">
+            <div class="agent-header-content">
+                <div class="agent-identity">
+                    <img src="../images/icon-great2.svg" alt="智能体头像" class="agent-avatar-large">
+                    <div class="name-wrap">
+                        <h1 class="agent-name">AI生成培训方案</h1>
+                        <p class="agent-title">智能、高效、个性化的培训方案生成工具</p>
+                    </div>
+                </div>
+                <div class="agent-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">已生成方案</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">满意度</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+    <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+            <!-- 对话消息将在这里动态插入 -->
+        </div>
+        <div class="chat-input-area">
+            <form class="chat-input-form" id="chat-form">
+                <input type="text" id="userInput" class="form-control" placeholder="请输入您想说的...">
+                <button type="submit" class="send-btn" title="发送消息">
+                    <i class="fas fa-paper-plane"></i>
+                    <span class="sr-only">发送消息</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const chatForm = document.getElementById('chat-form');
+            const userInput = document.getElementById('userInput');
+            
+            // 挂载到window对象上，以便在全局作用域中访问
+            window.chatMessages = chatMessages;
+            window.userInput = userInput;
+
+            function showTypingIndicator() {
+                const typingIndicatorHTML = `
+                    <div class="message ai" id="typing-indicator">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="typing-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += typingIndicatorHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                userInput.disabled = true;
+                chatForm.querySelector('button').disabled = true;
+            }
+
+            function hideTypingIndicator() {
+                const indicator = document.getElementById('typing-indicator');
+                if (indicator) {
+                    indicator.remove();
+                }
+                userInput.disabled = false;
+                chatForm.querySelector('button').disabled = false;
+                userInput.focus();
+            }
+
+            // 欢迎消息
+            function welcomeMessage() {
+                const aiMessageHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>您好！我是您的AI培训方案生成助手，很高兴为您服务。</p>
+                            <p>请选择以下方式开始生成培训方案：</p>
+                            <div class="mt-2 d-flex flex-wrap gap-2">
+                                <button class="btn btn-outline-primary rounded-pill theme-btn">我已设定培训主题生成培训方案</button>
+                                <button class="btn btn-outline-primary rounded-pill form-btn">填写信息智能生成方案</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += aiMessageHTML;
+                
+                // 为按钮添加事件监听器
+                document.querySelector('.theme-btn').addEventListener('click', generateWithTheme);
+                document.querySelector('.form-btn').addEventListener('click', generateWithForm);
+            }
+
+            // 标签按钮：我已设定培训主题生成培训方案
+            function generateWithTheme() {
+                console.log('generateWithTheme called');
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const themeFormHTML = `
+                        <div class="message ai theme-form-message">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content theme-form-content">
+                                <p>请输入您已经设定好的培训主题：</p>
+                                <form id="theme-form" class="w-100">
+                                    <div class="mb-3">
+                                        <label class="form-label">培训主题</label>
+                                        <input type="text" class="form-control training-theme-input" id="trainingTheme" placeholder="例如：2025年中小学新教师数字素养能力提升培训">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">生成培训方案</button>
+                                </form>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += themeFormHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    // 为主题表单添加提交事件
+                    const themeForm = document.getElementById('theme-form');
+                    themeForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const theme = document.getElementById('trainingTheme').value;
+                        if (theme) {
+                            showTypingIndicator();
+                            setTimeout(() => {
+                                hideTypingIndicator();
+                                generateTrainingPlan(theme);
+                            }, 2000);
+                        }
+                    });
+                }, 1000);
+            }
+
+            // 标签按钮：填写信息智能生成方案
+            function generateWithForm() {
+                console.log('generateWithForm called');
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const detailFormHTML = `
+                        <div class="message ai detail-form-message">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content detail-form-content">
+                                <p>请填写以下信息，我将为您生成个性化的培训方案：</p>
+                                <form id="detail-form" class="detail-info-form">
+                                    <div class="mb-3">
+                                        <label class="form-label">培训主题</label>
+                                        <input type="text" class="form-control" id="detailTheme" placeholder="例如：中小学教师数字素养能力提升培训">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">培训级别</label>
+                                        <select class="form-select" id="trainingLevel">
+                                            <option selected>请选择培训级别</option>
+                                            <option>国培</option>
+                                            <option>省培</option>
+                                            <option>市县培</option>
+                                            <option>校本研修</option>
+                                            <option>其它</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">培训类型</label>
+                                        <select class="form-select" id="trainingType">
+                                            <option selected>请选择培训类型</option>
+                                            <option>校(园)长</option>
+                                            <option>班主任</option>
+                                            <option>学科培训</option>
+                                            <option>幼儿培训</option>
+                                            <option>专题培训</option>
+                                            <option>校本培训</option>
+                                            <option>院校跟进</option>
+                                            <option>信息技术</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">学段</label>
+                                        <select class="form-select" id="educationLevel">
+                                            <option selected>请选择学段</option>
+                                            <option>小学</option>
+                                            <option>初中</option>
+                                            <option>高中</option>
+                                            <option>幼儿教育</option>
+                                            <option>职业教育</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">学科</label>
+                                        <select class="form-select" id="subject">
+                                            <option selected>请选择学科</option>
+                                            <option>语文</option>
+                                            <option>数学</option>
+                                            <option>英语</option>
+                                            <option>物理</option>
+                                            <option>化学</option>
+                                            <option>生物</option>
+                                            <option>历史</option>
+                                            <option>地理</option>
+                                            <option>政治</option>
+                                            <option>音乐</option>
+                                            <option>美术</option>
+                                            <option>体育</option>
+                                            <option>信息技术</option>
+                                            <option>综合实践</option>
+                                            <option>通用技术</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">学时要求</label>
+                                        <select class="form-select" id="hourRequirement">
+                                            <option selected>请选择学时要求</option>
+                                            <option>本期培训学时满足12学时</option>
+                                            <option>每年不少于20学时</option>
+                                            <option>每5年不少于150学时</option>
+                                            <option>自定义</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3" id="customHourDiv" style="display: none;">
+                                        <label class="form-label">自定义学时</label>
+                                        <input type="number" class="form-control" id="customHour" min="1" placeholder="请输入自定义学时">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">生成培训方案</button>
+                                </form>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += detailFormHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    // 监听学时要求变化
+                    const hourRequirement = document.getElementById('hourRequirement');
+                    const customHourDiv = document.getElementById('customHourDiv');
+                    hourRequirement.addEventListener('change', function() {
+                        if (this.value === '自定义') {
+                            customHourDiv.style.display = 'block';
+                        } else {
+                            customHourDiv.style.display = 'none';
+                        }
+                    });
+
+                    // 为详细表单添加提交事件
+                    const detailForm = document.getElementById('detail-form');
+                    detailForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const theme = document.getElementById('detailTheme').value;
+                        const level = document.getElementById('trainingLevel').value;
+                        const type = document.getElementById('trainingType').value;
+                        const educationLevel = document.getElementById('educationLevel').value;
+                        const subject = document.getElementById('subject').value;
+                        const hourRequirement = document.getElementById('hourRequirement').value;
+                        const customHour = document.getElementById('customHour').value;
+
+                        if (theme && level !== '请选择培训级别' && type !== '请选择培训类型') {
+                            showTypingIndicator();
+                            setTimeout(() => {
+                                hideTypingIndicator();
+                                generateDetailedTrainingPlan(theme, level, type, educationLevel, subject, hourRequirement, customHour);
+                            }, 2000);
+                        } else {
+                            alert('请填写必要的信息');
+                        }
+                    });
+                }, 1000);
+            }
+
+            // 生成培训方案
+            function generateTrainingPlan(theme) {
+                let planContent;
+                
+                // 判断是否为特定主题
+                if (theme.includes('2025') && theme.includes('新教师') && theme.includes('数字素养')) {
+                    planContent = generateSpecificTrainingPlan();
+                } else {
+                    planContent = getDefaultTrainingPlan();
+                }
+                
+                // 保存当前生成的方案到window对象
+                window.currentTrainingPlan = planContent;
+                
+                // 模拟生成培训方案
+                const planHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h4>${theme}</h4>
+                            ${planContent}
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += planHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // 生成详细培训方案
+            function generateDetailedTrainingPlan(theme, level, type, educationLevel, subject, hourRequirement, customHour) {
+                // 模拟生成详细培训方案
+                let hourText = '';
+                if (hourRequirement === '自定义') {
+                    hourText = customHour + '学时';
+                } else {
+                    hourText = hourRequirement;
+                }
+
+                const planContent = getDefaultTrainingPlan();
+                // 保存当前生成的方案到window对象
+                window.currentTrainingPlan = planContent;
+                
+                const planHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h4>${theme}</h4>
+                            <p><strong>培训级别：</strong>${level}</p>
+                            <p><strong>培训类型：</strong>${type}</p>
+                            <p><strong>学段：</strong>${educationLevel || '不限'}</p>
+                            <p><strong>学科：</strong>${subject || '不限'}</p>
+                            <p><strong>学时要求：</strong>${hourText}</p>
+                            <hr style="border-color: rgba(255, 255, 255, 0.3);">
+                            ${planContent}
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += planHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // 默认培训方案内容 - 使用docx文件转换后的内容
+            function getDefaultTrainingPlan() {
+                return `
+                    <div class="training-plan-content">
+                        <h5 style="color: #2563eb; font-weight: bold; margin-top: 20px; margin-bottom: 15px;">中小学新教师数字素养能力提升国培计划培训方案</h5>
+                        
+                        <h6 style="color: #4b5563; font-weight: 600; margin-top: 20px; margin-bottom: 10px;">一、培训基本信息</h6>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">培训名称：</strong>中小学新教师数字素养能力提升培训</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">培训类型：</strong>国培计划 - 骨干教师培训</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">培训对象：</strong>全国中小学入职 1-3 年新教师（分小学、初中、高中三个学段，覆盖语文、数学、英语、科学、信息技术等主要学科）</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">培训时间：</strong>2025 年 9 月 15 日 - 2025 年 11 月 15 日（共 8 周，合计 60 学时）</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">培训方式：</strong>混合式研修（线上异步学习 + 线上同步直播 + 线下集中研修 + 校本实践应用）</p>
+                        
+                        <h6 style="color: #4b5563; font-weight: 600; margin-top: 20px; margin-bottom: 10px;">培训目标：</h6>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">知识目标：</strong>掌握数字教育政策法规、数字教学核心技术、数字资源开发标准，理解数字素养与学科教学融合的底层逻辑。</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">能力目标：</strong>具备数字化教学设计、数字教学工具实操、个性化教学实施、数字资源整合与创作能力，能解决教学中的数字化应用痛点。</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">素养目标：</strong>树立 "技术赋能教育" 理念，提升数字伦理意识、数据驱动教学意识，形成可持续的数字素养发展能力。</p>
+                        
+                        <h6 style="color: #4b5563; font-weight: 600; margin-top: 20px; margin-bottom: 10px;">二、培训组织架构</h6>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">主办单位：</strong>教育部教师工作司</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">承办单位：</strong>XX 师范大学教师教育学院（或省级教师发展中心）</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">协作单位：</strong>一线数字化示范学校、全国中小学教师继续教育网</p>
+                        
+                        <h6 style="color: #4b5563; font-weight: 600; margin-top: 15px; margin-bottom: 10px;">师资团队：</h6>
+                        <ul style="list-style-type: disc; margin-left: 20px; margin-bottom: 15px;">
+                            <li style="margin-bottom: 5px;">高校专家：数字教育、教师教育领域教授（占比 30%）</li>
+                            <li style="margin-bottom: 5px;">一线名师：国家级 / 省级数字化教学骨干教师（占比 40%）</li>
+                            <li style="margin-bottom: 5px;">技术专家：教育科技企业资深培训师、平台运营专家（占比 20%）</li>
+                            <li style="margin-bottom: 5px;">班主任：每 50 名学员配备 1 名专职班主任，负责日常管理与答疑</li>
+                            <li style="margin-bottom: 5px;">学科导师：按学科分组，每组配备 1 名学科数字化教学带头人，指导校本实践</li>
+                        </ul>
+                        
+                        <h6 style="color: #4b5563; font-weight: 600; margin-top: 20px; margin-bottom: 10px;">三、培训模块与内容安排</h6>
+                        
+                        <h7 style="color: #6b7280; font-weight: 600; margin-top: 15px; margin-bottom: 8px; display: block;">（一）模块一：数字素养基础与政策引领（8 学时）</h7>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border: 1px solid #e5e7eb;">
+                            <thead>
+                                <tr style="background-color: #f3f4f6;">
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">学习形式</th>
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">内容主题</th>
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">具体安排</th>
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">学时</th>
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">考核要求</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">线上异步</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">数字教育政策解读</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">学习《教师数字素养》框架、《义务教育数字教育指导意见》等政策文件，观看专家解读视频</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">2</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">提交 1 份政策学习心得（500 字）</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">线上同步</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">数字素养核心内涵与发展趋势</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">专家直播讲座：新教师数字素养提升路径、国内外数字化教学案例分析</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">2</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">参与直播互动（至少 3 次提问 / 留言）</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">线下研讨</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">学科数字素养需求分析</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">分组研讨本学科教学中的数字化应用痛点与提升需求，形成小组报告</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">4</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">提交小组需求分析报告（1000 字）</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <h7 style="color: #6b7280; font-weight: 600; margin-top: 15px; margin-bottom: 8px; display: block;">（二）模块二：数字教学技术与工具实操（16 学时）</h7>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border: 1px solid #e5e7eb;">
+                            <thead>
+                                <tr style="background-color: #f3f4f6;">
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">学习形式</th>
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">内容主题</th>
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">具体安排</th>
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">学时</th>
+                                    <th style="border: 1px solid #e5e7eb; padding: 8px; text-align: left; color: #1f2937;">考核要求</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">线上异步</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">基础数字教学工具应用</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">自学国家中小学智慧教育平台、希沃白板、问卷星、思维导图工具（XMind）等常用工具，完成平台实操任务</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">6</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">提交工具实操截图（每个工具至少 2 张）</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">线上同步</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">专项技术技能直播培训</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">分学段 / 学科开展：在线互动课堂搭建、教学视频剪辑（剪映）、数字化评价工具使用（如学习通评分功能）</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">4</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">完成直播配套实操作业（如制作 1 个互动课件）</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">线下实操</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">技术融合教学演练</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">分组进行数字工具实操演练，专家现场指导；开展 "工具应用闯关" 活动（如快速制作微课、设计在线测试）</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">6</td>
+                                    <td style="border: 1px solid #e5e7eb; padding: 8px;">通过实操闯关考核，提交演练成果</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <h6 style="color: #4b5563; font-weight: 600; margin-top: 20px; margin-bottom: 10px;">四、考核评价体系（总分 100 分）</h6>
+                        <h7 style="color: #6b7280; font-weight: 600; margin-top: 15px; margin-bottom: 8px; display: block;">（一）过程性考核（60 分）</h7>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">线上学习表现（20 分）：</strong>线上课程完成率（10 分）、直播互动参与度（5 分）、异步作业完成质量（5 分）</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">线下研修表现（20 分）：</strong>线下考勤（5 分）、研讨发言与实操参与度（8 分）、小组协作贡献（7 分）</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">校本实践表现（20 分）：</strong>实战课完成质量（10 分）、教学反思深度（5 分）、学校教研组长评价（5 分）</p>
+                        
+                        <h7 style="color: #6b7280; font-weight: 600; margin-top: 15px; margin-bottom: 8px; display: block;">（二）终结性考核（40 分）</h7>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">核心成果提交（30 分）：</strong>数字化教学设计终稿（8 分）、微课作品（7 分）、学科数字资源包（7 分）、教学视频（8 分）</p>
+                        <p style="margin-bottom: 8px;"><strong style="color: #1f2937;">综合能力测试（10 分）：</strong>数字化教学理论与实操综合测试（闭卷，涵盖政策、技术、设计等内容）</p>
+                        
+                        <h7 style="color: #6b7280; font-weight: 600; margin-top: 15px; margin-bottom: 8px; display: block;">（三）考核结果应用</h7>
+                        <ul style="list-style-type: disc; margin-left: 20px; margin-bottom: 15px;">
+                            <li style="margin-bottom: 5px;">总分≥80 分：颁发《国培计划 - 中小学新教师数字素养能力提升培训结业证书》（骨干教师级别）</li>
+                            <li style="margin-bottom: 5px;">总分前 10%：评为 "优秀学员"，优先推荐参与国家级数字化教学展示活动</li>
+                            <li style="margin-bottom: 5px;">未达标学员：提供 1 个月补修机会，补修合格后颁发结业证书</li>
+                        </ul>
+                        
+                        <h6 style="color: #4b5563; font-weight: 600; margin-top: 20px; margin-bottom: 10px;">五、培训保障</h6>
+                        <ul style="list-style-type: disc; margin-left: 20px; margin-bottom: 15px;">
+                            <li style="margin-bottom: 5px;"><strong style="color: #1f2937;">师资保障：</strong>组建 "高校专家 + 一线名师 + 技术专家" 三位一体师资团队，所有师资需具备 5 年以上数字教育相关经验，且有国培 / 省培授课经历</li>
+                            <li style="margin-bottom: 5px;"><strong style="color: #1f2937;">技术保障：</strong>线上平台选用稳定的研修平台，线下配备多媒体教室、数字教学实训室，设立专职技术团队提供支持</li>
+                            <li style="margin-bottom: 5px;"><strong style="color: #1f2937;">经费保障：</strong>国培计划专项经费，严格按照《国培计划项目经费管理办法》执行</li>
+                            <li style="margin-bottom: 5px;"><strong style="color: #1f2937;">管理保障：</strong>按学段 + 学科分组，班主任每周发布学习进度提醒，定期反馈学员表现</li>
+                            <li style="margin-bottom: 5px;"><strong style="color: #1f2937;">成果转化保障：</strong>建立学员数字资源共享平台，要求学员所在学校开展数字化教学教研活动</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 操作按钮 -->
+                    <div class="training-plan-actions" style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-outline-primary" onclick="previewPlan()" style="padding: 10px 20px; border-radius: 8px; font-weight: 500;">
+                            <i class="fas fa-eye"></i> 预览方案
+                        </button>
+                        <button class="btn btn-primary" onclick="exportPlan()" style="padding: 10px 20px; border-radius: 8px; font-weight: 500;">
+                            <i class="fas fa-download"></i> 导出方案
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="continueImproving()" style="padding: 10px 20px; border-radius: 8px; font-weight: 500;">
+                            <i class="fas fa-edit"></i> 继续完善方案
+                        </button>
+                    </div>`;
+            }
+            
+            // 生成特定的"2025年中小学新教师数字素养能力提升培训"方案 - 使用docx文件内容
+            function generateSpecificTrainingPlan() {
+                return getDefaultTrainingPlan();
+            }
+
+            // 处理用户输入
+            chatForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const userText = userInput.value.trim();
+                if (userText) {
+                    // 显示用户消息
+                    const userMessageHTML = `
+                        <div class="message user">
+                            <div class="message-content"><p>${userText}</p></div>
+                            <div class="avatar"><i class="fas fa-user"></i></div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += userMessageHTML;
+                    userInput.value = '';
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    // 模拟AI回应
+                    showTypingIndicator();
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        
+                        // 检查是否包含关键词
+                        const keywords = ['方案', '培训', '培训方案', '教师'];
+                        const containsKeyword = keywords.some(keyword => userText.includes(keyword));
+                        
+                        if (containsKeyword) {
+                            // 显示默认培训方案
+                            generateTrainingPlan('中小学新教师数字素养能力提升国培计划培训方案');
+                        } else {
+                            // 生成围绕智能体的对话
+                            const aiResponseHTML = `
+                                <div class="message ai">
+                                    <div class="avatar"><i class="fas fa-robot"></i></div>
+                                    <div class="message-content">
+                                        <p>您好！我是TeachSeek智能体，一个智能、高效、个性化的培训方案生成工具。</p>
+                                        <p>我可以帮助您生成各类教师培训方案，无论是国培、省培还是校本培训，都能根据您的需求提供定制化的方案内容。</p>
+                                        <p>您可以告诉我您需要的培训主题、类型、级别等信息，我会为您生成详细的培训方案。</p>
+                                        <p>或者，您也可以直接使用我提供的默认培训方案模板，再根据实际需求进行修改完善。</p>
+                                        <p>如果您有任何关于培训方案的问题或需求，随时可以告诉我！</p>
+                                    </div>
+                                </div>
+                            `;
+                            chatMessages.innerHTML += aiResponseHTML;
+                            chatMessages.scrollTop = chatMessages.scrollHeight;
+                        }
+                    }, 1000);
+                }
+            });
+            
+            // 保存当前生成的培训方案内容 - 挂载到window对象上
+            window.currentTrainingPlan = '';
+            
+            // 操作按钮功能 - 挂载到window对象上
+            window.previewPlan = function() {
+                // 检查是否有生成的方案
+                if (!window.currentTrainingPlan) {
+                    alert('请先生成培训方案！');
+                    return;
+                }
+                
+                // 创建预览模态框
+                const previewModalHTML = `
+                    <div id="previewModal" class="modal fade" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header" style="background-color: #2563eb; color: white;">
+                                    <h5 class="modal-title" id="previewModalLabel">培训方案预览</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1);"></button>
+                                </div>
+                                <div class="modal-body">
+                                    ${window.currentTrainingPlan.replace('<div class="training-plan-actions" style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">', '<div class="training-plan-actions" style="margin-top: 30px; display: none;">')}
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                                    <button type="button" class="btn btn-primary" onclick="window.exportPlan()">导出方案</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 添加模态框到页面
+                document.body.innerHTML += previewModalHTML;
+                
+                // 显示模态框
+                const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
+                previewModal.show();
+                
+                // 模态框关闭后移除
+                document.getElementById('previewModal').addEventListener('hidden.bs.modal', function () {
+                    this.remove();
+                });
+            };
+            
+            window.exportPlan = function() {
+                // 检查是否有生成的方案
+                if (!window.currentTrainingPlan) {
+                    alert('请先生成培训方案！');
+                    return;
+                }
+                
+                // 由于浏览器限制，我们使用一种简单的方法导出为HTML文件
+                const planContent = window.currentTrainingPlan;
+                const htmlContent = `
+                    <!DOCTYPE html>
+                    <html lang="zh-CN">
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>中小学新教师数字素养能力提升国培计划培训方案</title>
+                        <style>
+                            body {
+                                font-family: 'Microsoft YaHei', Arial, sans-serif;
+                                line-height: 1.6;
+                                color: #333;
+                                max-width: 900px;
+                                margin: 0 auto;
+                                padding: 30px;
+                                background-color: #f9f9f9;
+                            }
+                            h1, h2, h3, h4, h5, h6 {
+                                color: #2563eb;
+                                margin-top: 25px;
+                                margin-bottom: 15px;
+                            }
+                            h5 {
+                                font-size: 1.5rem;
+                                text-align: center;
+                                margin-bottom: 25px;
+                            }
+                            table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 25px;
+                                border: 1px solid #e5e7eb;
+                                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                            }
+                            th {
+                                background-color: #2563eb;
+                                color: white;
+                                font-weight: bold;
+                                border: 1px solid #1d4ed8;
+                                padding: 10px;
+                                text-align: left;
+                            }
+                            td {
+                                border: 1px solid #e5e7eb;
+                                padding: 10px;
+                                text-align: left;
+                                background-color: white;
+                            }
+                            tr:nth-child(even) td {
+                                background-color: #f8fafc;
+                            }
+                            ul {
+                                list-style-type: disc;
+                                margin-left: 25px;
+                                margin-bottom: 20px;
+                            }
+                            li {
+                                margin-bottom: 8px;
+                            }
+                            strong {
+                                color: #1f2937;
+                            }
+                            .training-plan-content {
+                                background-color: white;
+                                padding: 30px;
+                                border-radius: 8px;
+                                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="training-plan-content">
+                            ${planContent.replace('<div class="training-plan-actions" style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">', '<div class="training-plan-actions" style="margin-top: 30px; display: none;">')}
+                        </div>
+                    </body>
+                    </html>
+                `;
+                
+                // 创建下载链接
+                const blob = new Blob([htmlContent], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '中小学新教师数字素养能力提升国培计划培训方案.html';
+                document.body.appendChild(a);
+                a.click();
+                
+                // 清理
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+            };
+            
+            // 打字机效果函数 - 挂载到window对象上
+            window.typewriterEffect = function(text, element, speed = 30) {
+                let i = 0;
+                element.innerHTML = '';
+                const typeInterval = setInterval(() => {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        // 滚动到底部以显示最新内容
+                        window.chatMessages.scrollTop = window.chatMessages.scrollHeight;
+                    } else {
+                        clearInterval(typeInterval);
+                    }
+                }, speed);
+            }
+            
+            window.continueImproving = function() {
+                // 检查是否有生成的方案
+                if (!window.currentTrainingPlan) {
+                    alert('请先生成培训方案！');
+                    return;
+                }
+                
+                // 直接显示对话消息，不使用打字机效果
+                const messageText = '请问您对当前方案哪些地方不太满意，有哪些实现目标，请输入具体的完善要求，我将为您继续优化方案内容。';
+                
+                // 创建消息容器
+                const improveMessageHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>${messageText}</p>
+                        </div>
+                    </div>
+                `;
+                window.chatMessages.innerHTML += improveMessageHTML;
+                window.chatMessages.scrollTop = window.chatMessages.scrollHeight;
+                
+                // 清空输入框并聚焦
+                window.userInput.value = '';
+                window.userInput.focus();
+            };
+
+            // 初始化欢迎消息
+            welcomeMessage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师数字素养测评报告</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #06b6d4;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        .report-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .report-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1d4ed8 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .teacher-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .score-overview {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .score-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .score-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .dimension-analysis {
+            padding: 2rem;
+        }
+
+        .dimension-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .dimension-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .dimension-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .dimension-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .dimension-score {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .score-excellent { color: var(--success-color); }
+        .score-good { color: var(--info-color); }
+        .score-average { color: var(--warning-color); }
+        .score-poor { color: var(--danger-color); }
+
+        .progress-bar-custom {
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+
+        .progress-excellent { background: linear-gradient(90deg, var(--success-color), #34d399); }
+        .progress-good { background: linear-gradient(90deg, var(--info-color), #22d3ee); }
+        .progress-average { background: linear-gradient(90deg, var(--warning-color), #fbbf24); }
+        .progress-poor { background: linear-gradient(90deg, var(--danger-color), #f87171); }
+
+        .analysis-section {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+
+        .analysis-weakness {
+            background: #fef2f2;
+            border-left-color: var(--danger-color);
+        }
+
+        .analysis-strength {
+            background: #f0fdf4;
+            border-left-color: var(--success-color);
+        }
+
+        .analysis-normal {
+            background: #f8fafc;
+            border-left-color: var(--info-color);
+        }
+
+        .recommendations {
+            background: var(--light-bg);
+            padding: 2rem;
+        }
+
+        .recommendation-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .course-tag {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin: 0.25rem 0.25rem 0.25rem 0;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 0.5rem;
+        }
+
+        .badge-custom {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .badge-weakness {
+            background: #fef2f2;
+            color: var(--danger-color);
+            border: 1px solid #fecaca;
+        }
+
+        .badge-strength {
+            background: #f0fdf4;
+            color: var(--success-color);
+            border: 1px solid #bbf7d0;
+        }
+
+        .badge-normal {
+            background: #f8fafc;
+            color: var(--info-color);
+            border: 1px solid #cbd5e1;
+        }
+
+        /* 规则说明悬浮层样式 */
+        .rules-tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .rules-tooltip .tooltip-content {
+            visibility: hidden;
+            width: 320px;
+            background-color: #1e293b;
+            color: white;
+            text-align: left;
+            border-radius: 8px;
+            padding: 1rem;
+            position: absolute;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -160px;
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .rules-tooltip .tooltip-content::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1e293b transparent transparent transparent;
+        }
+
+        .rules-tooltip:hover .tooltip-content {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .rules-icon {
+            color: var(--info-color);
+            font-size: 1rem;
+            margin-left: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .rules-icon:hover {
+            color: var(--primary-color);
+        }
+
+        .tooltip-section {
+            margin-bottom: 0.75rem;
+        }
+
+        .tooltip-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .tooltip-section-title {
+            font-weight: 600;
+            color: #fbbf24;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .tooltip-list {
+            margin: 0;
+            padding-left: 1rem;
+        }
+
+        .tooltip-list li {
+            margin-bottom: 0.25rem;
+            font-size: 0.8rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .report-container {
+                margin: 1rem;
+                border-radius: 15px;
+            }
+
+            .report-header {
+                padding: 2rem 1rem;
+            }
+
+            .teacher-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+
+            .score-number {
+                font-size: 2rem;
+            }
+
+            .dimension-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .dimension-score {
+                font-size: 1.25rem;
+            }
+
+            .score-overview,
+            .dimension-analysis,
+            .recommendations {
+                padding: 1rem;
+            }
+
+            /* 移动端悬浮层样式调整 */
+            .rules-tooltip .tooltip-content {
+                width: 280px;
+                margin-left: -140px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .report-header {
+                padding: 1.5rem 1rem;
+            }
+
+            .teacher-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .score-card {
+                padding: 1rem;
+            }
+
+            .dimension-card {
+                padding: 1rem;
+            }
+
+            /* 小屏幕悬浮层样式调整 */
+            .rules-tooltip .tooltip-content {
+                width: 250px;
+                margin-left: -125px;
+                font-size: 0.75rem;
+                padding: 0.75rem;
+            }
+        }
+
+        /* 打印样式 */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .report-container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="report-container">
+            <!-- 报告头部 -->
+            <div class="report-header">
+                <div class="d-flex align-items-center justify-content-start mb-3" style="gap: 1rem; margin-left: 2ch;">
+                    <div class="teacher-avatar me-2 mb-0">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h1 class="h2 mb-0">教师数字素养测评报告</h1>
+                </div>
+                <div class="row" style="margin-top: 30px;">
+                    <div class="col-md-4">
+                        <h5><i class="fas fa-map-marker-alt me-2"></i>姓名：赵老师</h5>
+                    </div>
+                    <div class="col-md-4">
+                        <h5><i class="fas fa-user me-2"></i>性别：男</h5>
+                    </div>
+                    <div class="col-md-4">
+                        <h5><i class="fas fa-map-marker-alt me-2"></i>所属：北京市海淀区 信沃学校</h5>
+                    </div>
+                   
+                    <!-- <div class="col-md-4">
+                        <h5><i class="fas fa-calendar-alt me-2"></i>年龄组：30~39岁</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- 总分概览 -->
+            <div class="score-overview">
+                <div class="row">
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="score-card text-center">
+                            <div class="score-number text-warning">良好</div>
+                            <div class="text-muted">等级评定</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="score-card text-center">
+                            <div class="score-number">72.28</div>
+                            <div class="text-muted">
+                                总分
+                                <span class="rules-tooltip">
+                                    <i class="fas fa-info-circle rules-icon"></i>
+                                    <div class="tooltip-content">
+                                        <div class="tooltip-section">
+                                            <div class="tooltip-section-title">一、得分标准参考标准</div>
+                                            <ul class="tooltip-list">
+                                                <li>优秀：个人总得分在81分以上</li>
+                                                <li>良好：个人总得分在61-80区间</li>
+                                                <li>中等：个人总得分在41-60区间</li>
+                                                <li>中下：个人总得分在40以下</li>
+                                                <li>差：个人总得分在0-40区间</li>
+                                            </ul>
+                                        </div>
+                                        <div class="tooltip-section">
+                                            <div class="tooltip-section-title">二、主要影响条件</div>
+                                            <p style="margin: 0; font-size: 0.8rem;">年龄、性别、所在省份、区域分类（城市/县镇/农村三级分类）</p>
+                                        </div>
+                                    </div>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="score-card text-center">
+                            <div class="score-number text-info">P50</div>
+                            <div class="text-muted">百分位排名</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="score-card text-center">
+                            <div class="score-number text-success">3</div>
+                            <div class="text-muted">优势项数量</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 维度分析 -->
+            <div class="dimension-analysis">
+                <h3 class="mb-4"><i class="fas fa-chart-bar me-2"></i>维度分析</h3>
+                
+                <!-- 信息意识 -->
+                <div class="dimension-card">
+                    <div class="dimension-header">
+                        <div class="dimension-title">
+                            <i class="fas fa-lightbulb me-2 text-warning"></i>信息意识
+                        </div>
+                        <div class="dimension-score score-excellent">78.44</div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill progress-excellent" style="width: 78.44%"></div>
+                    </div>
+                    <div class="analysis-section analysis-strength">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge-custom badge-strength me-2">优势项</span>
+                            <small class="text-muted">超过同组P75=75.89</small>
+                        </div>
+                        <p class="mb-0">您在信息意识方面表现优异，具备良好的信息敏感性和辨别能力，能够有效识别和利用优质教学资源。</p>
+                    </div>
+                </div>
+
+                <!-- 信息知识 -->
+                <div class="dimension-card">
+                    <div class="dimension-header">
+                        <div class="dimension-title">
+                            <i class="fas fa-book me-2 text-info"></i>信息知识
+                        </div>
+                        <div class="dimension-score score-average">69.59</div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill progress-average" style="width: 69.59%"></div>
+                    </div>
+                    <div class="analysis-section analysis-normal">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge-custom badge-normal me-2">达标</span>
+                            <small class="text-muted">接近同组均值</small>
+                        </div>
+                        <p class="mb-0">您的信息知识基础扎实，在信息技术应用方面表现良好，建议继续深入学习新兴技术。</p>
+                    </div>
+                </div>
+
+                <!-- 信息应用 -->
+                <div class="dimension-card">
+                    <div class="dimension-header">
+                        <div class="dimension-title">
+                            <i class="fas fa-laptop-code me-2 text-primary"></i>信息应用
+                        </div>
+                        <div class="dimension-score score-poor">69.58</div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill progress-poor" style="width: 69.58%"></div>
+                    </div>
+                    <div class="analysis-section analysis-weakness">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge-custom badge-weakness me-2">薄弱项</span>
+                            <small class="text-muted">低于同组均值14分，P25=70.22</small>
+                        </div>
+                        <p class="mb-0">在信息应用方面需要重点提升，特别是在教学模式创新和信息化教学实践方面。建议参与相关培训课程。</p>
+                    </div>
+                </div>
+
+                <!-- 信息伦理安全 -->
+                <div class="dimension-card">
+                    <div class="dimension-header">
+                        <div class="dimension-title">
+                            <i class="fas fa-shield-alt me-2 text-success"></i>信息伦理安全
+                        </div>
+                        <div class="dimension-score score-excellent">81.85</div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill progress-excellent" style="width: 81.85%"></div>
+                    </div>
+                    <div class="analysis-section analysis-strength">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge-custom badge-strength me-2">优势项</span>
+                            <small class="text-muted">超过同组P90</small>
+                        </div>
+                        <p class="mb-0">您在信息伦理与安全方面表现卓越，具备良好的数据保护意识和知识产权保护能力，可作为示范案例推广。</p>
+                    </div>
+                </div>
+
+                <!-- 专业发展 -->
+                <div class="dimension-card">
+                    <div class="dimension-header">
+                        <div class="dimension-title">
+                            <i class="fas fa-graduation-cap me-2 text-secondary"></i>专业发展
+                        </div>
+                        <div class="dimension-score score-average">70.28</div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill progress-average" style="width: 70.28%"></div>
+                    </div>
+                    <div class="analysis-section analysis-normal">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge-custom badge-normal me-2">达标</span>
+                            <small class="text-muted">符合同组平均水平</small>
+                        </div>
+                        <p class="mb-0">您的专业发展水平良好，建议加强协同教研和持续学习，参与更多专业发展活动。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 提升建议 -->
+            <div class="recommendations">
+                <h3 class="mb-4"><i class="fas fa-lightbulb me-2"></i>个性化提升建议</h3>
+                
+                <div class="recommendation-card">
+                    <h5 class="text-danger mb-3">
+                        <i class="fas fa-exclamation-triangle me-2"></i>重点提升领域
+                    </h5>
+                    <div class="mb-3">
+                        <h6>信息应用能力提升</h6>
+                        <p class="text-muted">基于您的薄弱项分析，建议重点提升以下方面：</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-arrow-right text-primary me-2"></i>
+                                <strong>教学模式创新：</strong>尝试翻转课堂、混合式教学等新型教学模式
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-arrow-right text-primary me-2"></i>
+                                <strong>信息化教学实践：</strong>加强多媒体教学工具的应用能力
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <h5 class="text-success mb-3">
+                        <i class="fas fa-star me-2"></i>优势保持与分享
+                    </h5>
+                    <div class="mb-3">
+                        <h6>信息意识与伦理安全</h6>
+                        <p class="text-muted">您在以下方面表现优异，建议保持并分享经验：</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>信息敏感性：</strong>可作为信息甄别培训的讲师
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>数据安全保护：</strong>分享数据备份和安全管理经验
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <h5 class="text-info mb-3">
+                        <i class="fas fa-book-open me-2"></i>推荐培训课程
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6>核心课程</h6>
+                            <span class="course-tag">《信息化教学创新设计》</span>
+                            <span class="course-tag">《教学模式创新工作坊》</span>
+                            <span class="course-tag">《数字化教学工具应用》</span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>实践课程</h6>
+                            <span class="course-tag">《翻转课堂实践指导》</span>
+                            <span class="course-tag">《混合式教学设计》</span>
+                            <span class="course-tag">《教师学习共同体构建》</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <h5 class="text-warning mb-3">
+                        <i class="fas fa-calendar-check me-2"></i>学习计划建议
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center p-3 border rounded">
+                                <h6 class="text-primary">短期目标</h6>
+                                <p class="small text-muted">1-3个月</p>
+                                <p class="small">完成《信息化教学创新设计》课程学习</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center p-3 border rounded">
+                                <h6 class="text-info">中期目标</h6>
+                                <p class="small text-muted">3-6个月</p>
+                                <p class="small">参与区级信息化教学案例研讨</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center p-3 border rounded">
+                                <h6 class="text-success">长期目标</h6>
+                                <p class="small text-muted">6-12个月</p>
+                                <p class="small">成为信息化教学示范教师</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 页脚 -->
+            <div class="text-center py-4 border-top">
+                <p class="text-muted mb-0">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    报告生成时间：2024年1月15日 | 
+                    <i class="fas fa-shield-alt me-2"></i>
+                    数据来源：教师数字素养测评系统
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 添加页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            // 进度条动画
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+
+            // 卡片悬停效果
+            const cards = document.querySelectorAll('.dimension-card, .score-card, .recommendation-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+
+        // 打印功能
+        function printReport() {
+            window.print();
+        }
+
+        // 导出PDF功能（需要后端支持）
+        function exportPDF() {
+            alert('PDF导出功能需要后端支持，请联系系统管理员');
+        }
+    </script>
+</body>
+</html>

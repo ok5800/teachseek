@@ -1,0 +1,29 @@
+:root{
+  --ts-bg:#f6fafe;
+  --ts-primary:#4c7cf3;
+  --ts-border:#e7eef7;
+  --ts-dashed:4px;
+}
+
+html{font-size:16px}
+body{background:var(--ts-bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2328}
+
+.ts-card{border:1px solid var(--ts-border);border-radius:12px}
+.border-dashed{border-style:dashed}
+.ts-header{backdrop-filter:saturate(180%) blur(8px)}
+
+/* 入口项 */
+.ts-entry{display:flex;align-items:center;gap:.5rem;padding:.6rem .75rem;border:1px dashed var(--ts-border);border-radius:10px;background:#fff;box-shadow:0 0 0 rgba(0,0,0,0);transition:.2s box-shadow}
+.ts-entry:hover{box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.ts-entry img{opacity:.8}
+.ts-entry span{font-size:.875rem}
+
+/* 图片裁切适配 */
+.object-fit-cover{object-fit:cover}
+
+/* 响应式优化 */
+@media (max-width: 576px){
+  .ts-entry{padding:.5rem}
+}
+
+

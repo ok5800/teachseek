@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>资源中心 - TeachSeek</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/styles.css" rel="stylesheet">
+	<script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+</head>
+<body>
+	<header class="navbar navbar-expand-lg bg-white border-bottom fixed-top">
+		<div class="container">
+			<a class="navbar-brand fw-bold" href="index-home2.html">TeachSeek</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbars" aria-controls="navbars" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<nav class="collapse navbar-collapse" id="navbars" aria-label="主导航">
+				<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+					<li class="nav-item"><a class="nav-link" href="evaluation-center.html">测评中心</a></li>
+					<li class="nav-item"><a class="nav-link active" href="resource-center.html">资源中心</a></li>
+					<li class="nav-item"><a class="nav-link" href="growth-archive.html">成长档案</a></li>
+					<li class="nav-item"><a class="nav-link" href="admin-dashboard.html">管理后台</a></li>
+				</ul>
+				<a class="btn btn-outline-primary" href="index-home2.html">返回首页</a>
+			</nav>
+		</div>
+	</header>
+	<div class="nav-spacer"></div>
+
+	<main class="container py-4">
+		<section class="card mb-4">
+			<div class="card__header"><h1 class="h5 m-0">资源中心</h1></div>
+			<div class="card__body">
+				<ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+					<li class="nav-item" role="presentation"><button class="nav-link active" id="courses-tab" data-bs-toggle="pill" data-bs-target="#courses" type="button" role="tab">课程库</button></li>
+					<li class="nav-item" role="presentation"><button class="nav-link" id="tools-tab" data-bs-toggle="pill" data-bs-target="#tools" type="button" role="tab">教研工具</button></li>
+					<li class="nav-item" role="presentation"><button class="nav-link" id="activities-tab" data-bs-toggle="pill" data-bs-target="#activities" type="button" role="tab">研修活动</button></li>
+					<li class="nav-item" role="presentation"><button class="nav-link" id="agents-tab" data-bs-toggle="pill" data-bs-target="#agents" type="button" role="tab">名师智能体</button></li>
+					<li class="nav-item" role="presentation"><button class="nav-link" id="assistant-tab" data-bs-toggle="pill" data-bs-target="#assistant" type="button" role="tab">AI 小助手</button></li>
+				</ul>
+				<div class="tab-content">
+					<div class="tab-pane fade show active" id="courses" role="tabpanel" aria-labelledby="courses-tab">
+						<div class="row g-3">
+							<div class="col-12 col-md-4">
+								<div class="card h-100">
+									<img class="img-fluid img-fallback" src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1200&auto=format&fit=crop" alt="课程图">
+									<div class="card-body">
+										<h3 class="h6">课堂管理提升</h3>
+										<p class="text-secondary">聚焦班级秩序、互动策略与反馈。</p>
+										<button class="btn btn-sm btn-primary">加入学习</button>
+									</div>
+								</div>
+							</div>
+							<div class="col-12 col-md-4">
+								<div class="card h-100">
+									<img class="img-fluid img-fallback" src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop" alt="课程图">
+									<div class="card-body">
+										<h3 class="h6">数据素养与评估</h3>
+										<p class="text-secondary">用数据驱动教学改进。</p>
+										<button class="btn btn-sm btn-primary">加入学习</button>
+									</div>
+								</div>
+							</div>
+							<div class="col-12 col-md-4">
+								<div class="card h-100">
+									<img class="img-fluid img-fallback" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80&w=1200&auto=format&fit=crop" alt="课程图">
+									<div class="card-body">
+										<h3 class="h6">AI 助力教学设计</h3>
+										<p class="text-secondary">用大模型优化目标-活动-评价对齐。</p>
+										<button class="btn btn-sm btn-primary">加入学习</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="tab-pane fade" id="tools" role="tabpanel" aria-labelledby="tools-tab">
+						<div class="mock">教研工具占位：题库组卷、观察表单、同伴互评。</div>
+					</div>
+					<div class="tab-pane fade" id="activities" role="tabpanel" aria-labelledby="activities-tab">
+						<div class="row g-3">
+							<div class="col-12 col-md-6">
+								<div class="mock h-100">
+									<h3 class="h6">课堂提问策略训练营</h3>
+									<p class="text-secondary">线下 / 4 次工作坊 / 分层组织</p>
+									<button class="btn btn-outline-success btn-sm">报名</button>
+								</div>
+							</div>
+							<div class="col-12 col-md-6">
+								<div class="mock h-100">
+									<h3 class="h6">项目化学习设计实战</h3>
+									<p class="text-secondary">线上 + 线下 / 6 周</p>
+									<button class="btn btn-outline-success btn-sm">报名</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="tab-pane fade" id="agents" role="tabpanel" aria-labelledby="agents-tab">
+						<div class="mock">名师智能体：按学科查询、关注、调用资料。</div>
+					</div>
+
+					<div class="tab-pane fade" id="assistant" role="tabpanel" aria-labelledby="assistant-tab">
+						<div class="mock">
+							<label for="ask" class="form-label">AI 小助手</label>
+							<div class="input-group">
+								<input id="ask" type="text" class="form-control" placeholder="例如：生成七年级上册函数导入活动...">
+								<button class="btn btn-primary" type="button" hx-get="#" hx-target="#assistant-resp" hx-swap="innerHTML">提问</button>
+							</div>
+							<div id="assistant-resp" class="mt-3 text-secondary">示例占位：待接入后端。</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="container py-4 footer">
+		<div class="d-flex justify-content-between flex-wrap gap-2">
+			<span>© 2025 TeachSeek</span>
+			<nav class="d-flex gap-3">
+				<a href="index-home2.html">首页</a>
+				<a href="evaluation-center.html">测评中心</a>
+				<a href="growth-archive.html">成长档案</a>
+				<a href="admin-dashboard.html">管理后台</a>
+			</nav>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

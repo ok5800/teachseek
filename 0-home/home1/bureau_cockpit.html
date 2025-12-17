@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>局管驾驶舱 - TeachSeek</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="区域学情、教师发展、资源运营与可观测合规的总览驾驶舱。">
+  </head>
+  <body>
+    <header class="header" role="banner">
+      <div class="header__inner container">
+        <div class="header__brand">
+          <div class="header__logo" aria-hidden="true"></div>
+          <span>TeachSeek</span>
+        </div>
+        <nav class="header__nav" aria-label="主导航">
+          <a class="header__link" href="ai_classroom_observation.html">课堂观察</a>
+          <a class="header__link" href="bureau_cockpit.html" aria-current="page">局管驾驶舱</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" role="main">
+      <section class="section" aria-labelledby="cockpit-title">
+        <h1 id="cockpit-title" class="section__title">局管驾驶舱</h1>
+        <p class="section__desc">区域总览：学情、教师发展、资源运营、可观测与合规。</p>
+
+        <div class="grid grid--cards">
+          <article class="card card--mock" aria-label="学情总览">
+            <div class="card__body">
+              <h2 class="card__title">学情总览</h2>
+              <div class="chart" role="img" aria-label="学情雷达占位"></div>
+            </div>
+          </article>
+
+          <article class="card" aria-label="教师发展">
+            <div class="card__body">
+              <h2 class="card__title">教师发展</h2>
+              <p class="card__meta">测评完成率、培训进度、复测达标率。</p>
+              <div class="chart" role="img" aria-label="指标折线图占位"></div>
+            </div>
+          </article>
+
+          <article class="card" aria-label="资源运营">
+            <div class="card__body">
+              <h2 class="card__title">资源运营</h2>
+              <p class="card__meta">曝光、点击、使用、学习成效与归因。</p>
+              <div class="chart" role="img" aria-label="漏斗图占位"></div>
+            </div>
+          </article>
+
+          <article class="card" aria-label="可观测与合规">
+            <div class="card__body">
+              <h2 class="card__title">可观测与合规</h2>
+              <p class="card__meta">QPS/RT/错误率/安全审计。</p>
+              <div class="alert">告警样例：测评服务 P99 超阈值 800ms。</div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner container">
+        <span>© 2025 TeachSeek</span>
+        <span>数据出湖：支持 ODPS 映射；浏览器：麒麟/统信/360 兼容</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

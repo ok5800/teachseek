@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师智能助理 - 优师汇智能体</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #6b40e0 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* 玻璃拟态效果 */
+        .glass {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .navbar-brand:hover i {
+            color: white;
+        }
+        
+        
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        /* 智能体头部信息 */
+        .agent-header {
+            padding: 2rem 0;
+            color: white;
+        }
+
+        .agent-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .agent-identity {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .agent-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: var(--shadow-heavy);
+            flex-shrink: 0;
+        }
+
+        .name-wrap {
+            text-align: left;
+        }
+
+        .agent-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .agent-title {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        .agent-stats {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .content-tabs {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+        }
+
+        .tab-btn:hover {
+            background: var(--glass-bg);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 预设问题区域 - 紧凑样式 */
+        .preset-questions-compact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            padding: 0 1rem;
+        }
+
+        .question-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            white-space: nowrap;
+            flex: 0.9;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .question-item:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+        .question-item i {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+        .question-item span {
+            font-weight: 500;
+        }
+
+        /* 对话区域 */
+        .chat-container {
+            height: 600px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 0.75rem;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .message-content p {
+            margin: 0;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .message.agent .message-content {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 打字机效果 */
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid var(--accent-color);
+            white-space: nowrap;
+            animation: typewriter 0.1s steps(1, end);
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* 输入区域 */
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .chat-input input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 教学工具区域 */
+        .teaching-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .tool-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* 教育资源区域 */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .resource-thumbnail {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .agent-header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            
+            .agent-identity {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .name-wrap {
+                text-align: center;
+            }
+            
+            .agent-name {
+                font-size: 1.75rem;
+            }
+            
+            .agent-stats {
+                flex-direction: row;
+                gap: 1.5rem;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .chat-container {
+                height: 500px;
+            }
+            
+            .preset-questions-compact {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .question-item {
+                min-width: auto;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .teaching-tools,
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .agent-header {
+                padding: 1.5rem 0;
+            }
+            
+            .agent-avatar-large {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .agent-name {
+                font-size: 1.5rem;
+            }
+            
+            .agent-stats {
+                gap: 1rem;
+            }
+            
+            .content-tabs {
+                padding: 1rem;
+            }
+            
+            .chat-container {
+                height: 450px;
+            }
+            
+            .preset-questions-compact {
+                padding: 0 0.5rem;
+            }
+            
+            .question-item {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景动画 -->
+    <div class="bg-animation"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="Agent2.html">
+                <i class="fas fa-robot me-2"></i>
+                优师汇智能体
+            </a>
+            <a href="Agent2.html" class="back-btn">
+                <i class="fas fa-arrow-left me-2"></i>
+                返回主页
+            </a>
+        </div>
+    </nav>
+
+    <!-- 智能体头部信息 -->
+    <section class="agent-header">
+        <div class="container">
+            <div class="agent-header-content">
+                <div class="agent-identity">
+                    <img src="https://smart.qky.com/assets/kwy-DDI2MSmI.gif" alt="教师智能助理" class="agent-avatar-large">
+                    <div class="name-wrap">
+                        <h1 class="agent-name">教师智能助理</h1>
+                        <p class="agent-title">擅长教育百科问答，提供教学活动和日常工作的智能小工具</p>
+                    </div>
+                </div>
+                <!--智能体统计信息-->
+                <div class="agent-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">2,580</div>
+                        <div class="stat-label">智能问答</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">600</div>
+                        <div class="stat-label">关注数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">813</div>
+                        <div class="stat-label">人气值</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 智能体主要区域 -->
+    <section class="main-content">
+        <div class="container">
+            <div class="content-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('chat')">
+                        <i class="fas fa-comments me-2"></i>
+                        智能问答
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('tools')">
+                        <i class="fas fa-tools me-2"></i>
+                        教学工具
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('resources')">
+                        <i class="fas fa-book me-2"></i>
+                        教育资源
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('activities')">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        活动设计
+                    </button>
+                </div>
+
+                <!-- 智能问答标签页 -->
+                <div id="chatTab" class="tab-content active">
+                    <div class="chat-container" id="chatContainer">
+                        <div class="message agent">
+                            <img src="https://smart.qky.com/assets/kwy-DDI2MSmI.gif" alt="教师智能助理" class="message-avatar">
+                            <div class="message-content">
+                                <p>您好！我是您的专属教师智能助理，我可以帮助您解决教学中的各种问题，包括教学方法、学生管理、课程设计等。请点击下方预设问题或直接输入您的问题开始对话！</p>
+                                <div class="message-time">刚刚</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 预设问题区域 - 紧凑样式 -->
+                        <div class="preset-questions-compact">
+                            <div class="question-item" onclick="askPresetQuestion(1)">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>激发学习兴趣的教学方法</span>
+                            </div>
+                            <div class="question-item" onclick="askPresetQuestion(2)">
+                                <i class="fas fa-comments"></i>
+                                <span>了解学生学习情况的方法</span>
+                            </div>
+                            <div class="question-item" onclick="askPresetQuestion(3)">
+                                <i class="fas fa-chart-line"></i>
+                                <span>提高学习成绩的有效方法</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="输入您的教学问题..." onkeypress="handleKeyPress(event)">
+                        <button class="send-btn" onclick="sendMessage()" aria-label="发送消息">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 教学工具标签页 -->
+                <div id="toolsTab" class="tab-content">
+                    <div class="teaching-tools">
+                        <div class="tool-card" onclick="openTool('lesson-planner')">
+                            <div class="tool-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3 class="tool-title">课程规划器</h3>
+                            <p class="tool-description">智能生成课程计划，包括教学目标、教学内容和评估方式</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('quiz-generator')">
+                            <div class="tool-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3 class="tool-title">试题生成器</h3>
+                            <p class="tool-description">根据知识点自动生成选择题、填空题、简答题等各类试题</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('grade-calculator')">
+                            <div class="tool-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3 class="tool-title">成绩分析器</h3>
+                            <p class="tool-description">分析学生成绩数据，生成学习报告和改进建议</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('parent-communication')">
+                            <div class="tool-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="tool-title">家校沟通助手</h3>
+                            <p class="tool-description">生成家长会发言稿、学生评语和家长沟通模板</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('classroom-management')">
+                            <div class="tool-icon">
+                                <i class="fas fa-chalkboard"></i>
+                            </div>
+                            <h3 class="tool-title">课堂管理工具</h3>
+                            <p class="tool-description">提供课堂纪律管理、学生分组和活动组织建议</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('professional-development')">
+                            <div class="tool-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="tool-title">专业发展指导</h3>
+                            <p class="tool-description">制定个人专业发展计划，推荐学习资源和培训课程</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教育资源标签页 -->
+                <div id="resourcesTab" class="tab-content">
+                    <div class="resource-grid">
+                        <div class="resource-card" onclick="openResource('teaching-methods')">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=200&fit=crop" alt="教学方法" class="resource-thumbnail">
+                            <h3 class="resource-title">现代教学方法指南</h3>
+                            <p class="resource-description">涵盖项目式学习、翻转课堂、合作学习等现代教学方法的实践指南</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock me-1"></i>3小时</span>
+                                <span><i class="fas fa-download me-1"></i>1,250次下载</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card" onclick="openResource('classroom-activities')">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=200&fit=crop" alt="课堂活动" class="resource-thumbnail">
+                            <h3 class="resource-title">创意课堂活动库</h3>
+                            <p class="resource-description">包含各学科、各年级的创意课堂活动设计，激发学生学习兴趣</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock me-1"></i>2.5小时</span>
+                                <span><i class="fas fa-download me-1"></i>980次下载</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card" onclick="openResource('assessment-tools')">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=200&fit=crop" alt="评估工具" class="resource-thumbnail">
+                            <h3 class="resource-title">多元化评估工具</h3>
+                            <p class="resource-description">提供各种评估方法和工具，帮助教师全面了解学生学习情况</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock me-1"></i>2小时</span>
+                                <span><i class="fas fa-download me-1"></i>1,100次下载</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 活动设计标签页 -->
+                <div id="activitiesTab" class="tab-content">
+                    <div class="teaching-tools">
+                        <div class="tool-card" onclick="designActivity('ice-breaker')">
+                            <div class="tool-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3 class="tool-title">破冰活动设计</h3>
+                            <p class="tool-description">为新学期、新班级设计有趣的破冰活动，帮助学生快速融入集体</p>
+                        </div>
+
+                        <div class="tool-card" onclick="designActivity('group-work')">
+                            <div class="tool-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="tool-title">小组合作活动</h3>
+                            <p class="tool-description">设计促进团队合作和沟通能力的小组活动方案</p>
+                        </div>
+
+                        <div class="tool-card" onclick="designActivity('project-based')">
+                            <div class="tool-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h3 class="tool-title">项目式学习</h3>
+                            <p class="tool-description">设计跨学科的项目式学习活动，培养学生的综合能力</p>
+                        </div>
+
+                        <div class="tool-card" onclick="designActivity('review-game')">
+                            <div class="tool-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <h3 class="tool-title">复习游戏设计</h3>
+                            <p class="tool-description">将复习内容设计成有趣的游戏，提高学习效果和参与度</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 预设问题和回答
+        const presetQuestions = {
+            1: {
+                question: "列举一些在教学活动中可以激发学生学习兴趣的教学方法?",
+                answer: "激发学生学习兴趣的教学方法有很多，我为您推荐以下几种有效的方法：\n\n1. **游戏化教学**：将学习内容设计成游戏形式，如知识竞赛、角色扮演等。这种方法能够让学生在轻松愉快的氛围中学习，提高参与度。可以设计积分系统、排行榜等元素，激发学生的竞争意识和成就感。例如，在数学课上可以设计'数学大冒险'游戏，让学生在解决数学问题的过程中获得奖励。\n\n2. **项目式学习**：让学生参与真实项目，解决实际问题。这种方法能够培养学生的综合能力和创新思维。教师可以设计跨学科的项目，如'环保校园'项目，让学生运用科学、数学、语文等多学科知识来解决实际问题。项目完成后，学生会有强烈的成就感和学习动力。\n\n3. **多媒体教学**：运用视频、动画、VR等现代技术。这些技术能够将抽象的概念具象化，让学习更加生动有趣。例如，在历史课上使用VR技术让学生'穿越'到古代，亲身体验历史事件；在生物课上使用3D动画展示细胞结构，让学生更直观地理解微观世界。\n\n4. **互动式教学**：采用讨论、辩论、小组合作等方式。这种方法能够培养学生的批判性思维和沟通能力。教师可以设计'课堂辩论赛'，让学生就某个话题展开辩论，在辩论过程中深入思考问题，提高分析能力。\n\n5. **情境化教学**：创设真实情境，让学生身临其境。这种方法能够让学生更好地理解知识的实际应用价值。例如，在英语课上创设'机场安检'情境，让学生扮演旅客和安检员，在真实情境中练习英语对话。\n\n6. **个性化学习**：根据学生特点调整教学策略。每个学生都有不同的学习风格和能力水平，教师需要因材施教。可以通过学习风格测试了解学生的特点，然后采用相应的教学方法。例如，对于视觉型学习者，可以多使用图表、图像等视觉元素。\n\n7. **实践体验**：通过实验、实地考察等动手操作。这种方法能够让学生通过亲身体验来理解知识。例如，在物理课上让学生自己动手制作简单的电路，在化学课上让学生观察化学反应的现象，在地理课上组织学生进行实地考察。\n\n8. **故事化教学**：用故事串联知识点，增强记忆。故事能够激发学生的想象力和情感共鸣，让学习更加有趣。教师可以创编与教学内容相关的故事，或者让学生自己创编故事来巩固知识。例如，在语文课上让学生创编童话故事，在历史课上让学生创编历史小说。\n\n这些方法可以单独使用，也可以组合使用，关键是要根据学生的年龄特点和学科特点来选择合适的方法。同时，教师还需要注意观察学生的反应，及时调整教学策略，确保教学效果。"
+            },
+            2: {
+                question: "如何通过与学生的沟通交流了解他们的学习情况和需求?",
+                answer: "了解学生的学习情况和需求是教学成功的关键，以下是一些有效的沟通方法：\n\n**日常观察法：**\n- 观察学生在课堂上的表现、参与度和专注力。注意学生是否主动举手发言，是否认真听讲，是否与同学积极互动。通过观察可以了解学生的学习状态和性格特点。\n- 注意学生的作业完成情况和质量。作业是了解学生学习情况的重要窗口，通过分析作业的完成度、正确率和创新性，可以判断学生的学习能力和态度。\n- 观察学生之间的互动关系。学生在小组活动中的表现能够反映他们的合作能力和社交技能，这对于了解学生的全面发展很重要。\n\n**主动沟通法：**\n- 定期与学生进行一对一谈话。可以设置'谈心时间'，每周安排15-20分钟与不同学生单独交流，了解他们的学习困难、兴趣爱好和未来规划。谈话时要营造轻松的氛围，让学生愿意敞开心扉。\n- 组织班级座谈会，了解整体情况。可以定期组织主题班会，如'我的学习心得分享会'、'学习方法交流会'等，让学生在集体中分享经验，互相学习。\n- 通过问卷调查收集反馈。设计科学合理的问卷，了解学生对课程内容、教学方法的意见和建议，以及他们的学习目标和期望。\n\n**间接了解法：**\n- 与家长保持沟通，了解学生在家情况。定期与家长进行电话或面对面交流，了解学生的家庭环境、学习习惯和性格特点。家长是了解学生的重要信息来源。\n- 与其他任课教师交流学生表现。不同学科的教师可以从不同角度观察学生，通过交流可以获得更全面的学生信息。\n- 查看学生的作业、考试和作品。这些材料能够客观反映学生的学习水平和能力发展，是了解学生的重要依据。\n\n**建立信任关系：**\n- 创造轻松愉快的沟通环境。在教室布置上可以增加一些温馨的元素，如学生作品展示区、读书角等，让学生感受到归属感。\n- 倾听学生的想法和感受。当学生表达意见时，要认真倾听，不要急于打断或否定，让学生感受到被尊重和理解。\n- 尊重学生的隐私和个性。每个学生都有自己的隐私空间和个性特点，教师要尊重这些差异，不要强迫学生改变。\n- 及时给予鼓励和指导。当学生取得进步时，要及时给予肯定和鼓励；当学生遇到困难时，要耐心指导，帮助学生找到解决问题的方法。\n\n记住，沟通是双向的，要让学生感受到您的关心和支持。同时，沟通技巧也很重要，要学会用学生能够接受的方式表达关心，用学生能够理解的语言进行交流。"
+            },
+            3: {
+                question: "有哪些有效的方法可以帮助学生提高学习成绩?",
+                answer: "帮助学生提高学习成绩需要多方面的努力，以下是一些有效的方法：\n\n**学习方法指导：**\n- 教授有效的学习策略，如思维导图、记忆技巧。思维导图能够帮助学生建立知识体系，提高记忆效率。可以教授学生使用颜色、符号、关键词等元素来制作思维导图，让学习更加生动有趣。记忆技巧包括联想记忆、口诀记忆、图像记忆等，这些方法能够帮助学生更好地记住知识点。\n- 帮助学生制定学习计划和目标。学习计划要具体、可操作，包括每日、每周、每月的学习安排。目标要SMART化（具体、可衡量、可达成、相关、有时限），让学生有明确的学习方向。\n- 培养良好的学习习惯和时间管理能力。良好的学习习惯包括预习、复习、做笔记、独立思考等。时间管理能力包括制定优先级、合理分配时间、避免拖延等。可以通过时间管理工具如番茄工作法来帮助学生提高学习效率。\n\n**个性化教学：**\n- 根据学生特点调整教学方式。每个学生都有不同的学习风格和能力水平，教师要因材施教。可以通过学习风格测试了解学生的特点，然后采用相应的教学方法。例如，对于听觉型学习者，可以多使用音频材料；对于动觉型学习者，可以多安排实践活动。\n- 提供分层教学和个性化辅导。根据学生的学习水平将学生分为不同层次，为每个层次设计相应的教学内容和难度。对于学习困难的学生，要提供额外的辅导和支持；对于学习优秀的学生，可以提供更有挑战性的学习任务。\n- 关注每个学生的学习进度。定期检查学生的学习进度，及时发现和解决问题。可以通过学习档案、成长记录等方式跟踪学生的发展变化。\n\n**激发学习动机：**\n- 设置合理的学习目标和期望。目标要符合学生的实际能力，既要有挑战性，又要有可达成性。期望要适当，不要过高或过低，要让学生感受到成功的可能性。\n- 及时给予正面反馈和鼓励。当学生取得进步时，要及时给予肯定和鼓励，让学生感受到成就感。反馈要具体、及时、有针对性，帮助学生了解自己的优势和不足。\n- 创造成功体验，增强自信心。可以通过设置小目标、提供展示机会等方式让学生体验成功，增强自信心。成功体验能够激发学生的学习动力，形成良性循环。\n\n**家校合作：**\n- 与家长保持密切沟通。定期与家长交流学生的学习情况，了解学生在家的学习状态和家庭环境。家长是教育的重要合作伙伴，要充分发挥家长的作用。\n- 提供家庭教育指导。向家长传授科学的教育理念和方法，帮助家长更好地教育孩子。可以组织家长会、家庭教育讲座等活动，提高家长的教育水平。\n- 建立家校协同教育机制。建立家校沟通平台，如微信群、家长群等，及时分享学生的学习情况和教育信息。家校协同能够形成教育合力，提高教育效果。\n\n**环境营造：**\n- 创造积极的学习氛围。在教室布置上要体现学习氛围，如张贴学习标语、展示学生作品等。在班级管理上要营造积极向上的氛围，鼓励学生互相学习、互相帮助。\n- 建立良好的师生关系。师生关系是教育成功的基础，教师要关心学生、理解学生、尊重学生。良好的师生关系能够让学生感受到温暖和支持，提高学习积极性。\n- 鼓励同伴互助学习。同伴互助学习能够促进学生之间的交流与合作，提高学习效果。可以组织学习小组、结对帮扶等活动，让学生在学习中互相帮助、共同进步。\n\n**持续关注：**\n- 定期评估学习效果。通过考试、作业、课堂表现等方式定期评估学生的学习效果，及时发现问题并采取措施。评估要全面、客观、公正，既要关注学习成绩，也要关注学习过程。\n- 及时调整教学策略。根据评估结果及时调整教学策略，采用更适合学生的教学方法。教学策略要灵活多样，能够适应不同学生的需求。\n- 关注学生的心理健康。学习成绩的提高离不开健康的心理状态，教师要关注学生的心理健康，及时发现和解决心理问题。可以通过心理健康教育、心理咨询等方式帮助学生保持健康的心理状态。\n\n记住，提高成绩不是唯一目标，更重要的是培养学生的综合素质和学习能力。教育要面向全体学生，关注每个学生的发展，让每个学生都能在原有基础上得到提高。"
+            }
+        };
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 页面加载完成后的初始化工作
+        });
+
+        // 切换标签页
+        function switchTab(tabName) {
+            // 隐藏所有标签页内容
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 移除所有按钮的激活状态
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 显示选中的标签页
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // 激活对应的按钮
+            event.target.classList.add('active');
+            
+            // 如果切换到智能问答标签页，重置对话状态
+            if (tabName === 'chat') {
+                resetChatState();
+            }
+        }
+        
+        // 重置对话状态
+        function resetChatState() {
+            const chatContainer = document.getElementById('chatContainer');
+            const presetQuestions = document.querySelector('.preset-questions-compact');
+            
+            // 只保留初始的智能体欢迎消息
+            const messages = chatContainer.querySelectorAll('.message');
+            for (let i = 1; i < messages.length; i++) {
+                messages[i].remove();
+            }
+            
+            // 显示预设问题
+            if (presetQuestions) {
+                presetQuestions.style.display = 'flex';
+            }
+        }
+
+        // 询问预设问题
+        function askPresetQuestion(questionId) {
+            const questionData = presetQuestions[questionId];
+            if (questionData) {
+                // 隐藏预设问题区域
+                const presetQuestions = document.querySelector('.preset-questions-compact');
+                if (presetQuestions) {
+                    presetQuestions.style.display = 'none';
+                }
+                
+                // 添加用户问题到聊天区域
+                addMessage(questionData.question, 'user');
+                
+                // 显示正在输入指示器
+                showTypingIndicator();
+                
+                // 模拟AI回复，使用打字机效果
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    addMessageWithTypewriter(questionData.answer, 'agent');
+                }, 1500);
+            }
+        }
+
+        // 发送消息
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                // 隐藏预设问题区域
+                const presetQuestions = document.querySelector('.preset-questions-compact');
+                if (presetQuestions) {
+                    presetQuestions.style.display = 'none';
+                }
+                
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // 显示正在输入指示器
+                showTypingIndicator();
+                
+                // 模拟AI回复
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    addMessageWithTypewriter(getAIResponse(message), 'agent');
+                }, 1500);
+            }
+        }
+
+        // 处理回车键发送
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // 添加消息到聊天容器
+        function addMessage(content, sender) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' 
+                ? 'https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500'
+                : 'https://smart.qky.com/assets/kwy-DDI2MSmI.gif';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            
+            // 处理换行符
+            const formattedContent = content.replace(/\\n/g, '\n');
+            
+            messageDiv.innerHTML = `
+                <img src="${avatar}" alt="${sender}" class="message-avatar">
+                <div class="message-content">
+                    <p>${formattedContent}</p>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 添加带打字机效果的消息
+        function addMessageWithTypewriter(content, sender) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' 
+                ? 'https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500'
+                : 'https://smart.qky.com/assets/kwy-DDI2MSmI.gif';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            
+            // 处理换行符
+            const formattedContent = content.replace(/\\n/g, '\n');
+            
+            messageDiv.innerHTML = `
+                <img src="${avatar}" alt="${sender}" class="message-avatar">
+                <div class="message-content">
+                    <p class="typewriter-text">${formattedContent}</p>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // 打字机效果
+            const textElement = messageDiv.querySelector('.typewriter-text');
+            const text = textElement.textContent;
+            textElement.textContent = '';
+            
+            let i = 0;
+            const typewriterInterval = setInterval(() => {
+                if (i < text.length) {
+                    textElement.textContent += text.charAt(i);
+                    i++;
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                } else {
+                    clearInterval(typewriterInterval);
+                }
+            }, 30); // 调整打字速度
+        }
+
+        // 显示正在输入指示器
+        function showTypingIndicator() {
+            const chatContainer = document.getElementById('chatContainer');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message agent';
+            typingDiv.id = 'typingIndicator';
+            
+            typingDiv.innerHTML = `
+                <img src="https://smart.qky.com/assets/kwy-DDI2MSmI.gif" alt="教师智能助理" class="message-avatar">
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <span>正在思考</span>
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(typingDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 隐藏正在输入指示器
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // 获取AI回复
+        function getAIResponse(userMessage) {
+            const responses = [
+                "这是一个很好的教学问题！让我为您详细解答。\n\n针对您的疑问，其实不同年龄层的学生，其需求和兴趣点会有明显差异。\n 在实际教学过程中，教师可以结合学生的具体情况进行分析，比如课前通过问卷或者小组讨论的方式，了解他们对知识的兴趣点或疑惑，从而有针对性地调整教学内容和方法。\n 此外，可以多借助多媒体教学、案例引入等方式调动课堂气氛，帮助学生更好地融入学习过程，提升他们的主动性和参与度。",
+                "根据我的教学经验，我建议您可以尝试多样化的教学方法。\n\n 例如将传统的讲授方式与小组讨论、角色扮演等方式相结合，这样能有效激发学生的思维与表达能力。\n 同时，定期组织班级座谈或让学生匿名写下自己的疑问与建议，都有助于教师了解学生的真实想法，及时调整教学策略。坚持这样做，双方的交流将变得更加顺畅，课堂氛围也会更加活跃，学生的积极性会明显提升。",
+                "这个问题涉及到教学的核心要素，让我来帮您分析。\n\n 首先，教师需要具备敏锐的观察力，从学生的表现中发现潜在的问题和需求。\n 其次，合理利用评价与反馈机制，不论是课后作业、小测验还是即时的课堂提问，都能帮助您更准确地把握学生的学习状况。\n 另外，关注学生心理健康、鼓励他们表达自我，也是促进学生全面发展的关键环节，建议您建立良好、信任的师生关系作为基础。",
+                "您提到的这个点很重要，我们可以从以下几个方面来考虑。\n\n 比如，如何激发学生兴趣、提升课堂互动、以及个性化辅导。教师可以因材施教，关注不同学生的特点和差异，适当调整教学难度。\n 此外，通过组织多样的课堂活动、建立互助小组，还可以培养学生的合作精神和主动学习意识。\n 建议您试着将这些理念融入到实际教学设计中，长期坚持将有大的成效。",
+                "基于最新的教育理念，我推荐您采用差异化教学和项目式学习等方法。\n\n 通过分层教学，针对不同层次学生制定个性化目标和评价标准，使每位学生都能在适合自己的节奏下成长。同时，项目式学习能将知识与实际生活相结合，大大增强学生的学习动力和综合能力。\n 另外，鼓励学生自主探究与协作交流，也是当前教育改革的重要方向，值得您在教学实践中尝试应用。",
+                "这是一个常见的教学挑战，我的建议是多关注学生的多样化需求。\n\n 一方面，教师可以通过科学的学情分析和数据评估，及时发现学生的薄弱环节；\n 另一方面，要善于设计互动性强的课堂内容，如小游戏、小组探讨或以学生为中心的任务驱动型活动，再配合及时的正向激励，更能帮助学生建立信心和归属感。与此同时，家校沟通也不可或缺，共同形成教育合力。",
+                "让我为您提供一个具体的解决方案。\n\n 您可以定期与学生进行一对一谈话，深入了解他们在学习中的困惑和需求。\n 其次，利用多种教学工具，比如智能课堂管理系统，对学生表现进行记录与分析，及时调整教学计划。\n 此外，鼓励学生自主表达和总结学习体会，通过展示与分享增强课堂交流。只有不断地根据学生的反馈与成长调整教学策略，才能保障教学效果持久提升。",
+                "您的问题很有价值，这需要我们深入思考。\n\n 建议您关注学生的学习差异，采用多样化教学手段，既要有整体规划，也要有个体关怀。\n 可以设置分层作业、灵活的小组任务，让每个人都有适合的成长路径。\n 另外，不断更新教学理念，及时接受专业培训，也是教师自我提升的必要途径。\n 长期坚持，相信一定能够帮助学生在学习上取得更显著的进步。",
+                "作为教师智能助理，我建议您结合课堂观察和数据分析，动态调整教学内容。\n\n 此外，建议多运用激励机制，如阶段性奖励、成长记录卡等，增强学习的仪式感和成就感。课余时间可鼓励学生自发结成互帮小组，形成积极的学习氛围。\n 同时，保持与家长沟通，了解学生在家学习情况，形成家校共育的良好局面，有助于促进学生全面发展。",
+                "这个问题需要结合学生的实际情况来解决。\n\n 首先要经过细致的学情调研，了解学生的知识基础与兴趣爱好，然后根据不同学生的特点设计教学活动。可以通过课前测试、平时观察以及家访等多种方式获取一手信息。\n 再将获得的情况反映到教学目标和实施中，形成有机整体，做到因材施教，实现个性化教学目标。\n 这样的循环改进，会让您的教学更加高效而富有针对性。"
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // 教学工具相关函数
+        function openTool(toolType) {
+            const toolMessages = {
+                'lesson-planner': '正在为您打开课程规划器，请稍候...',
+                'quiz-generator': '正在为您打开试题生成器，请稍候...',
+                'grade-calculator': '正在为您打开成绩分析器，请稍候...',
+                'parent-communication': '正在为您打开家校沟通助手，请稍候...',
+                'classroom-management': '正在为您打开课堂管理工具，请稍候...',
+                'professional-development': '正在为您打开专业发展指导，请稍候...'
+            };
+            
+            alert(toolMessages[toolType] || '功能开发中，敬请期待...');
+        }
+
+        // 教育资源相关函数
+        function openResource(resourceType) {
+            const resourceMessages = {
+                'teaching-methods': '正在为您打开现代教学方法指南...',
+                'classroom-activities': '正在为您打开创意课堂活动库...',
+                'assessment-tools': '正在为您打开多元化评估工具...'
+            };
+            
+            alert(resourceMessages[resourceType] || '资源加载中，请稍候...');
+        }
+
+        // 活动设计相关函数
+        function designActivity(activityType) {
+            const activityMessages = {
+                'ice-breaker': '正在为您设计破冰活动方案...',
+                'group-work': '正在为您设计小组合作活动...',
+                'project-based': '正在为您设计项目式学习活动...',
+                'review-game': '正在为您设计复习游戏...'
+            };
+            
+            alert(activityMessages[activityType] || '活动设计功能开发中...');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>按钮测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-btn {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .test-btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>按钮点击测试</h1>
+    <button class="test-btn" onclick="openExamModal('四年级语文期中测评')">测试查看试题001</button>
+    <button class="test-btn" onclick="testFunction()">测试普通函数</button>
+    
+    <script>
+        // 测试函数
+        function testFunction() {
+            alert('普通函数调用成功！');
+        }
+        
+        // 模拟openExamModal函数
+        function openExamModal(title) {
+            alert('openExamModal函数调用成功！\n标题: ' + title);
+        }
+        
+        // 确保函数在全局作用域可用
+        window.openExamModal = openExamModal;
+        window.testFunction = testFunction;
+    </script>
+</body>
+</html>

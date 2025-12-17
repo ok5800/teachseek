@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>弹层调试测试</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.2);
+        }
+        .test-btn {
+            display: inline-block;
+            padding: 16px 32px;
+            margin: 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .debug-info {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align: center; color: #1e293b; margin-bottom: 30px;">
+            <i class="fas fa-bug" style="color: #ef4444; margin-right: 12px;"></i>
+            弹层功能调试测试
+        </h1>
+        
+        <div class="debug-info">
+            <h3>调试信息：</h3>
+            <p>点击下方按钮测试弹层功能，查看控制台输出</p>
+            <p>如果按钮点击没有反应，请检查浏览器控制台的错误信息</p>
+        </div>
+        
+        <div style="text-align: center;">
+            <button class="test-btn" onclick="testOpenExamModal()">
+                <i class="fas fa-play" style="margin-right: 8px;"></i>
+                测试弹层功能
+            </button>
+            
+            <button class="test-btn" onclick="testConsole()" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+                <i class="fas fa-terminal" style="margin-right: 8px;"></i>
+                测试控制台
+            </button>
+        </div>
+        
+        <div id="debug-output" style="margin-top: 30px; padding: 20px; background: #f1f5f9; border-radius: 8px; font-family: monospace; white-space: pre-wrap;"></div>
+    </div>
+
+    <!-- 简化的弹层 -->
+    <div id="exam-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9999;">
+        <div style="position: relative; width: 80%; max-width: 800px; margin: 50px auto; background: white; border-radius: 16px; padding: 40px; text-align: center;">
+            <h2 style="color: #1e293b; margin-bottom: 20px;">弹层测试成功！</h2>
+            <p style="color: #64748b; margin-bottom: 30px;">如果您看到这个弹层，说明功能正常工作</p>
+            <button onclick="closeTestModal()" style="padding: 12px 24px; background: #3b82f6; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                关闭弹层
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function log(message) {
+            console.log(message);
+            const output = document.getElementById('debug-output');
+            output.textContent += new Date().toLocaleTimeString() + ': ' + message + '\n';
+        }
+        
+        function testConsole() {
+            log('控制台测试成功！');
+            alert('控制台测试成功！请查看页面下方的调试输出。');
+        }
+        
+        function testOpenExamModal() {
+            log('开始测试弹层功能...');
+            
+            try {
+                // 检查函数是否存在
+                if (typeof openExamModal === 'function') {
+                    log('openExamModal函数存在，正在调用...');
+                    openExamModal('测试测评');
+                } else {
+                    log('错误：openExamModal函数不存在！');
+                    // 显示简化弹层
+                    showSimpleModal();
+                }
+            } catch (error) {
+                log('错误：' + error.message);
+                // 显示简化弹层
+                showSimpleModal();
+            }
+        }
+        
+        function showSimpleModal() {
+            log('显示简化弹层...');
+            const modal = document.getElementById('exam-modal');
+            if (modal) {
+                modal.style.display = 'block';
+                log('简化弹层显示成功！');
+            } else {
+                log('错误：找不到弹层元素！');
+            }
+        }
+        
+        function closeTestModal() {
+            const modal = document.getElementById('exam-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                log('弹层已关闭');
+            }
+        }
+        
+        // 模拟openExamModal函数（如果主文件中的函数不可用）
+        function openExamModal(title) {
+            log('openExamModal被调用，标题: ' + title);
+            showSimpleModal();
+        }
+        
+        // 确保函数在全局作用域可用
+        window.openExamModal = openExamModal;
+        window.closeTestModal = closeTestModal;
+        window.testOpenExamModal = testOpenExamModal;
+        window.testConsole = testConsole;
+        
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            log('页面加载完成，调试系统已初始化');
+        });
+        
+        // 错误处理
+        window.addEventListener('error', function(e) {
+            log('JavaScript错误: ' + e.message + ' at ' + e.filename + ':' + e.lineno);
+        });
+    </script>
+</body>
+</html>

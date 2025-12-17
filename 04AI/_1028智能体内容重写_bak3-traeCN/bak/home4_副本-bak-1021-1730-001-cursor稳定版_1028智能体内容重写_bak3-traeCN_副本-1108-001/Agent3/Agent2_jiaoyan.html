@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教研记录智能分析 - 优师汇智能体</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #6b40e0 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* 玻璃拟态效果 */
+        .glass {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+
+        .navbar-brand:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .navbar-brand:hover i {
+            color: white;
+        }
+        
+
+        
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        /* 智能体头部信息 */
+        .agent-header {
+            padding: 2rem 0;
+            color: white;
+        }
+
+        .agent-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .agent-identity {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .agent-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: var(--shadow-heavy);
+            flex-shrink: 0;
+        }
+
+        .name-wrap {
+            text-align: left;
+        }
+
+        .agent-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .agent-title {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        .agent-stats {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .content-tabs {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* 页面滚动时的按钮悬停效果 */
+        .tab-buttons.scrolled {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.9);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1rem 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .tab-buttons.scrolled .tab-btn {
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .tab-buttons.scrolled .tab-btn:hover {
+            transform: scale(1.05);
+            background: var(--glass-bg);
+        }
+
+        /* 连接线 */
+        /* .tab-buttons::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translateY(-50%);
+            width: calc(100% - 120px);
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--accent-color) 20%, 
+                var(--primary-color) 50%, 
+                var(--accent-color) 80%, 
+                transparent 100%);
+            z-index: 1;
+        } */
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 120px;
+            overflow: visible;
+        }
+
+        /* 序号角标 */
+        .step-number {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            width: 24px;
+            height: 20px;
+            background: var(--accent-color:none);
+            border-radius: 50% 0 50% 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 0.6rem;
+            transition: all 0.3s ease;
+            z-index: 3;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 序号角标三角形背景 */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 12px solid rgba(16, 185, 129, 0.6);
+            z-index: -1;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+        }
+
+        .tab-btn.active .step-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        .tab-btn.active .step-number::before {
+            border-bottom-color: rgba(37, 99, 235, 0.6);
+        }
+
+        .tab-btn:hover {
+            background: var(--glass-bg);
+        }
+
+        .tab-btn:hover .step-number {
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .tab-btn:hover .step-number::before {
+            border-bottom-color: rgba(16, 185, 129, 0.8);
+        }
+
+        /* 角标动画效果 */
+        .step-number {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+            }
+            50% {
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3), 0 0 0 4px rgba(16, 185, 129, 0.1);
+            }
+            100% {
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+            }
+        }
+
+        .tab-btn.active .step-number {
+            animation: activePulse 1.5s infinite;
+        }
+
+        @keyframes activePulse {
+            0% {
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4), 0 0 0 6px rgba(37, 99, 235, 0.1);
+            }
+            100% {
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+            }
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 对话区域 */
+        .chat-container {
+            height: 500px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 0.75rem;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .message.agent .message-content {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 输入区域 */
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .chat-input input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 学习路径 */
+        .learning-path {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .path-item {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .path-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .path-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .path-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .path-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .path-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .path-progress {
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        /* 课程资源 */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .course-thumbnail {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* 评价反馈 */
+        .evaluation-form {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        /* 日期输入容器 */
+        .date-input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .date-picker-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .date-picker-btn:hover {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--primary-color);
+        }
+
+        /* 日期选择器容器 */
+        .date-picker-container {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(15, 23, 42, 0.95);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-top: 0.25rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            display: none;
+            width: 240px;
+        }
+
+        .date-picker-container.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        /* 日期选择器遮罩背景 */
+        .date-picker-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.4) 0%, 
+                rgba(15, 23, 42, 0.3) 50%, 
+                rgba(0, 0, 0, 0.4) 100%);
+            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(2px);
+            z-index: 999;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .date-picker-overlay.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 日期选择器头部 */
+        .date-picker-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .date-picker-nav {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .date-picker-nav:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .date-picker-month {
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* 日期选择器主体 */
+        .date-picker-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.125rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .weekday {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.25rem 0;
+        }
+
+        .date-picker-dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.125rem;
+        }
+
+        .date-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 0.75rem;
+            min-height: 24px;
+        }
+
+        .date-cell:hover {
+            background: var(--accent-color);
+        }
+
+        .date-cell.selected {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .date-cell.other-month {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .date-cell.today {
+            background: rgba(6, 182, 212, 0.2);
+            border: 1px solid var(--accent-color);
+        }
+
+        /* 时间选择 */
+        .date-picker-time {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .date-picker-time label {
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .time-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+            flex: 1;
+        }
+
+        /* 操作按钮 */
+        .date-picker-actions {
+            display: flex;
+            gap: 0.25rem;
+            justify-content: flex-end;
+            margin-top: 0.5rem;
+        }
+
+        .btn-cancel, .btn-confirm {
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-confirm {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            background: var(--secondary-color);
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .star.active {
+            color: var(--warning-color);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+        /* AI评价与诊断 */
+        .ai-diagnosis {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.25rem;
+        }
+        .upload-area {
+            border: 1px dashed rgba(255, 255, 255, 0.35);
+            border-radius: 12px;
+            padding: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .btn-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* 查看报告按钮美化 */
+        .btn-report {
+            position: relative;
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(6, 182, 212, 0.5);
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            overflow: hidden;
+        }
+        .btn-report::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                    mask-composite: exclude;
+            pointer-events: none;
+        }
+        .btn-report:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+            border-color: rgba(6, 182, 212, 0.8);
+        }
+        .btn-report i {
+            color: var(--accent-color);
+        }
+
+        /* 上传区域样式 */
+        .upload-section {
+            padding: 2rem 0;
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-color);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .upload-content {
+            color: white;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .upload-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 状态显示样式 */
+        .upload-status, .transcription-status {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 1rem;
+        }
+
+        /* 上传成功样式 - 居中显示，减少宽度 */
+        .upload-success {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem auto;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .status-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-icon, .success-icon {
+            font-size: 2rem;
+            color: #3b82f6;
+        }
+
+        .status-text, .success-text h5 {
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .status-text p, .success-text p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+        }
+
+        .success-text {
+            text-align: center;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, var(--success-color), var(--accent-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 表单样式 */
+        .form-section {
+            padding: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .research-form {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass-bg);
+        }
+
+        /* AI生成样式 */
+        .ai-generation-section {
+            padding: 2rem 0;
+        }
+
+        .ai-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .ai-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .ai-description {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .ai-process {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .process-step:last-child {
+            border-bottom: none;
+        }
+
+        .process-step.active {
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h5 {
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-content p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+        }
+
+        .step-status {
+            color: #95b709;
+            font-size: 1.2rem;
+        }
+
+        .ai-result {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .result-header h4 {
+            color: white;
+            margin: 0;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .result-content {
+            color: #000);
+        }
+
+        .result-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .result-section h5 {
+            color: var(--accent-color:#06b6d4);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-section p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+
+        /* 导出样式 */
+        .export-section {
+            padding: 2rem 0;
+        }
+
+        .export-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .export-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .export-description {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .export-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .export-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--accent-color);
+        }
+
+        .export-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .export-content {
+            flex: 1;
+        }
+
+        .export-content h5 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .export-content p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .export-action {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .export-preview {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .preview-header h4 {
+            color: white;
+            margin: 0;
+        }
+
+        .btn-close {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .preview-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            color: #333;
+        }
+
+        .preview-document h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .document-meta {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .document-meta p {
+            margin-bottom: 0.5rem;
+        }
+
+        .document-content h3 {
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .export-success {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .agent-header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            
+            .agent-identity {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .name-wrap {
+                text-align: center;
+            }
+            
+            .agent-name {
+                font-size: 1.75rem;
+            }
+            
+            .agent-stats {
+                flex-direction: row;
+                gap: 1.5rem;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .tab-buttons::before {
+                display: none;
+            }
+            
+            .tab-btn {
+                min-width: auto;
+                width: 100%;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .research-form {
+                max-width: 100%;
+                padding: 1.5rem;
+            }
+            
+            .export-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .export-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .preview-actions {
+                flex-direction: column;
+            }
+            
+            .success-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .agent-header {
+                padding: 1.5rem 0;
+            }
+            
+            .agent-avatar-large {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .agent-name {
+                font-size: 1.5rem;
+            }
+            
+            .agent-stats {
+                gap: 1rem;
+            }
+            
+            .content-tabs {
+                padding: 1rem;
+            }
+            
+            .upload-area {
+                padding: 2rem 1rem;
+            }
+            
+            .upload-icon {
+                font-size: 2rem;
+            }
+            
+            .upload-title {
+                font-size: 1.2rem;
+            }
+            
+            .research-form {
+                padding: 1.5rem;
+            }
+            
+            .ai-process {
+                padding: 1.5rem;
+            }
+            
+            .process-step {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            
+            .export-section {
+                padding: 1rem 0;
+            }
+            
+            .export-card {
+                padding: 1.5rem;
+            }
+            
+            .preview-content {
+                padding: 1rem;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景动画 -->
+    <div class="bg-animation"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="Agent2.html">
+                <i class="fas fa-robot me-2"></i>
+                优师汇智能体
+            </a>
+            <a href="Agent2.html" class="back-btn">
+                <i class="fas fa-arrow-left me-2"></i>
+                返回主页
+            </a>
+        </div>
+    </nav>
+
+    <!-- 智能体头部信息 -->
+    <section class="agent-header">
+        <div class="container">
+            <div class="agent-header-content">
+                <div class="agent-identity">
+                    <img id="agentAvatar" src="" alt="智能体头像" class="agent-avatar-large">
+                    <div class="name-wrap">
+                        <h1 id="agentName" class="agent-name">智能体名称</h1>
+                        <p id="agentTitle" class="agent-title">智能体标题</p>
+                    </div>
+                </div>
+                <!--智能体统计信息-->
+                <div class="agent-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="studentCount">0</div>
+                        <div class="stat-label">智能问答</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="courseCount">0</div>
+                        <div class="stat-label">关注数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="ratingScore">0</div>
+                        <div class="stat-label">人气值</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模拟报告页面（占位，可后续替换为真实报告） -->
+    <!-- 轻量占位说明：此文件将在首次点击“查看报告”时打开，如需替换真实报告，请创建相应HTML并修改 viewReport 跳转路径。 -->
+    <!-- 智能体主要区域 -->
+    <section class="main-content">
+        <div class="container">
+            <div class="content-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('upload')">
+                        <div class="step-number" style="margin-right: 0.5em;">1</div>
+                        <i class="fas fa-upload me-2"></i>
+                        文件上传
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('form')">
+                        <div class="step-number" style="margin-right: 0.5em;">2</div>
+                        <i class="fas fa-edit me-2"></i>
+                        记录填写
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('ai')">
+                        <div class="step-number" style="margin-right: 0.5em;">3</div>
+                        <i class="fas fa-robot me-2"></i>
+                        AI生成
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('export')">
+                        <div class="step-number" style="margin-right: 0.5em;">4</div>
+                        <i class="fas fa-download me-2"></i>
+                        导出报告
+                    </button>
+                </div>
+
+                <!-- 文件上传标签页 -->
+                <div id="uploadTab" class="tab-content active">
+                    <div class="upload-section">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <h4 class="upload-title">上传教研录音文件</h4>
+                                <p class="upload-description">支持 MP3、WAV、M4A 格式，文件大小不超过 1 GB</p>
+                                <input type="file" id="audioFile" accept="audio/*" style="display: none;" onchange="handleFileUpload(event)">
+                                <button class="upload-btn" onclick="document.getElementById('audioFile').click()">
+                                    <i class="fas fa-plus me-2"></i>
+                                    选择文件
+                                </button>
+                            </div>
+                </div>
+
+                        <div class="upload-status" id="uploadStatus" style="display: none;">
+                            <div class="status-content">
+                                <div class="status-icon">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                                <div class="status-text">
+                                    <h5>正在上传文件...</h5>
+                                    <p>请稍候，文件正在上传到服务器</p>
+                        </div>
+                    </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="uploadProgress"></div>
+                    </div>
+                </div>
+
+                        <div class="transcription-status" id="transcriptionStatus" style="display: none;">
+                            <div class="status-content">
+                                <div class="status-icon">
+                                    <i class="fas fa-microphone"></i>
+                                </div>
+                                <div class="status-text">
+                                    <h5>正在进行语音转码...</h5>
+                                    <p>AI正在将您的录音转换为文字，这可能需要几分钟时间</p>
+                                </div>
+                            </div>
+                                <div class="progress-bar">
+                                <div class="progress-fill" id="transcriptionProgress"></div>
+                                </div>
+                        </div>
+
+                        <div class="upload-success" id="uploadSuccess" style="display: none;">
+                            <div class="success-content">
+                                <div class="success-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="success-text">
+                                    <h5>文件上传成功！</h5>
+                                    <p>语音转码已完成，请继续填写教研记录信息</p>
+                                </div>
+                            </div>
+                            <button class="next-btn" onclick="switchTab('form')">
+                                <i class="fas fa-arrow-right me-2"></i>
+                                继续填写记录
+                            </button>
+                        </div>
+                            </div>
+                        </div>
+
+                <!-- 记录填写标签页 -->
+                <div id="formTab" class="tab-content">
+                    <div class="form-section">
+                        <h3 class="form-title">教研记录信息填写</h3>
+                        <form id="researchForm" class="research-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">教研主题 <span style="color: red;">*</span></label>
+                                    <input type="text" class="form-control" id="researchTopic" placeholder="请输入教研主题" required>
+                                </div>
+                                
+                                </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">教研日期 <span style="color: red;">*</span></label>
+                                    <div class="date-input-container">
+                                        <input type="text" class="form-control" id="researchTime" placeholder="YYYY/MM/DD HH:MM" pattern="\d{4}/\d{2}/\d{2} \d{2}:\d{2}" title="请输入格式：YYYY/MM/DD HH:MM" required>
+                                        <button type="button" class="date-picker-btn" onclick="toggleDatePicker()" id="datePickerBtn">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </button>
+                                        <div class="date-picker-overlay" id="datePickerOverlay"></div>
+                                        <div class="date-picker-container" id="datePickerContainer">
+                                            <div class="date-picker-header">
+                                                <button type="button" class="date-picker-nav" onclick="changeMonth(-1)">
+                                                    <i class="fas fa-chevron-left"></i>
+                                                </button>
+                                                <span class="date-picker-month" id="currentMonth"></span>
+                                                <button type="button" class="date-picker-nav" onclick="changeMonth(1)">
+                                                    <i class="fas fa-chevron-right"></i>
+                                                </button>
+                            </div>
+                                            <div class="date-picker-body">
+                                                <div class="date-picker-weekdays">
+                                                    <div class="weekday">日</div>
+                                                    <div class="weekday">一</div>
+                                                    <div class="weekday">二</div>
+                                                    <div class="weekday">三</div>
+                                                    <div class="weekday">四</div>
+                                                    <div class="weekday">五</div>
+                                                    <div class="weekday">六</div>
+                                </div>
+                                                <div class="date-picker-dates" id="datePickerDates"></div>
+                                            </div>
+                                            <div class="date-picker-time">
+                                                <label>时间：</label>
+                                                <input type="time" id="timePicker" class="time-input">
+                                            </div>
+                                            <div class="date-picker-actions">
+                                                <button type="button" class="btn-cancel" onclick="closeDatePicker()">取消</button>
+                                                <button type="button" class="btn-confirm" onclick="confirmDate()">确定</button>
+                                            </div>
+                                        </div>
+                            </div>
+                        </div>
+
+                                </div>
+
+                            <div class="form-row">
+                             
+                                <div class="form-group">
+                                    <label class="form-label">教研地点</label>
+                                    <input type="text" class="form-control" id="researchLocation" placeholder="请输入教研地点（可选）">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                             
+                                <div class="form-group">
+                                    <label class="form-label">记录人</label>
+                                    <input type="text" class="form-control" id="researchRecorder" placeholder="请输入记录人（可选）">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">教研人员</label>
+                                    <textarea class="form-control" id="researchParticipants" rows="3" placeholder="请输入教研人员（可选）"></textarea>
+                        </div>
+                                </div>
+
+
+                           
+
+
+                            <div class="form-actions d-flex justify-content-center">
+                                <button type="button" class="btn-secondary me-3" onclick="switchTab('upload')">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    返回
+                                </button>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-robot me-2"></i>
+                                    生成教研记录表
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- AI生成标签页 -->
+                <div id="aiTab" class="tab-content">
+                    <div class="ai-generation-section">
+                        <div class="ai-header">
+                            <h3 class="ai-title">AI智能分析生成</h3>
+                            <p class="ai-description">基于您的录音和填写信息，AI将生成专业的教研记录报告</p>
+                </div>
+
+                        <div class="ai-process" id="aiProcess">
+                            <div class="process-step active" id="step1">
+                                <div class="step-icon">
+                                    <i class="fas fa-file-audio"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h5>音频分析</h5>
+                                    <p>正在分析录音内容，提取关键信息...</p>
+                                </div>
+                                <div class="step-status">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+
+                            <div class="process-step" id="step2">
+                                <div class="step-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h5>智能理解</h5>
+                                    <p>AI正在理解教研内容，识别讨论要点...</p>
+                                </div>
+                                <div class="step-status">
+                                    <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+
+                            <div class="process-step" id="step3">
+                                <div class="step-icon">
+                                    <i class="fas fa-edit"></i>
+                            </div>
+                                <div class="step-content">
+                                    <h5>内容生成</h5>
+                                    <p>正在生成结构化的教研记录...</p>
+                        </div>
+                                <div class="step-status">
+                                    <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+
+                            <div class="process-step" id="step4">
+                                <div class="step-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h5>完成生成</h5>
+                                    <p>教研记录已生成完成，可以查看和导出</p>
+                            </div>
+                                <div class="step-status">
+                                    <i class="fas fa-clock"></i>
+                            </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-result" id="aiResult" style="display: none;">
+                            <div class="result-header">
+                                <h4>教研记录报告</h4>
+                                <div class="result-actions">
+                                    <button class="btn-secondary" onclick="regenerateContent()">
+                                        <i class="fas fa-redo me-2"></i>
+                                        重新生成
+                            </button>
+                                    <button class="btn-primary" onclick="switchTab('export')">
+                                        <i class="fas fa-download me-2"></i>
+                                        导出报告
+                                    </button>
+                    </div>
+                </div>
+                
+                            <div class="result-content">
+                                <div class="result-section">
+                                    <h5>教研主题</h5>
+                                    <p id="generatedTopic">新授课、复习课教学研讨课总结</p>
+                            </div>
+
+                            <div class="result-section">
+                                <h5>教研时间</h5>
+                                <p id="generatedTopic">2025年10月17日 14:00-16:00</p>
+                            </div>
+                            
+
+                                
+                                <div class="result-section">
+                                    <h5>一、教研目标</h5>
+                                    <p id="generatedTopic">
+                                        根据语文科的特点，本着发挥语文教师在课堂教学中的主导作用，体现学生主体地位的目的，研讨高中语文课堂的四种基本课型（新授课、复习课、习题课、卷评课），重点围绕新授课和复习课展开教学经验总结与优化建议。
+                                    </p>
+                        </div>
+
+
+
+                                  
+                            <div class="result-section">
+                                <h5>二、教研内容与过程</h5>
+                                <p id="generatedTopic">
+                                    <span style="color: #1c1c1c;">1. 新授课教学研讨总结<br>
+                                    主讲人： 赵老师</span><br><br>
+
+                                    <b>主要内容：</b><br>
+                                    新授课的特点与目标<br>
+                                    以新课标为指导，注重知识点的引入与讲解。<br>
+                                    强调学生对新知识的理解与初步运用能力。<br>
+                                    通过情境创设、问题引导等方式激发学生的学习兴趣。<br><br>
+                                
+                                    <b>教学策略分享：</b><br>
+                                    案例1： 赵老师以《荷塘月色》为例，展示了如何通过多媒体辅助教学（如配乐朗读、画面展示）帮助学生理解散文的意境美。<br>
+                                    案例2： 张老师提出“问题链”设计法，通过层层递进的问题引导学生主动思考（如《赤壁赋》中“苏轼的情感变化”分析）。<br><br>
+                                
+                                    <b>讨论与建议：</b><br>
+                                    共识： 新授课需避免“满堂灌”，应留出学生自主思考与表达的空间。<br>
+                                    改进方向： 加强预习任务的针对性，如设计导学案或思维导图任务。<br><br>
+                                    
+                                </p>
+
+                                <p id="generatedTopic">
+                                <span style="color: #1c1c1c;">2. 复习课教学研讨总结<br>
+                                主讲人： 赵老师</span><br><br>
+                                <b>主要内容：</b><br>
+
+                                <b>复习课的功能定位：</b><br>
+                                帮助学生梳理知识体系，强化重难点。<br>
+                                提升学生综合运用能力（如阅读与写作的迁移）。<br><br>
+                            
+                                <b>有效做法分享：</b><br>
+                                方法1： 专题复习法（如“古诗鉴赏中的意象分析”专题），通过真题归类突破难点。<br>
+                                方法2： 学生自主构建知识框架，教师以“思维导图”形式展示并补充。<br><br>
+
+                                <b>存在问题与对策：</b><br>
+                                问题： 部分复习课流于“重复讲解”，学生参与度低。<br>
+                                对策： 增加互动环节（如小组互评、限时训练），结合学情分层设计复习内容。<br><br>
+
+                            </p>
+                        </div>
+
+
+
+
+
+                <div class="result-section">
+                    <h5>三、教研成果与后续计划</h5>
+                    <p id="generatedTopic">
+                   
+                        <b>成果总结：</b><br>
+                        明确了新授课与复习课的教学侧重点及优化方向。<br>
+                        提炼出“情境导入”“问题链设计”“专题复习”等可推广的教学策略。<br><br>
+
+                        <b>后续计划：</b><br>
+                        任务1： 各备课组结合研讨成果，设计一节代表性课例（新授课/复习课）。<br>
+                        任务2： 计划在下月教研中观摩XXX老师的《XXX》复习课，进一步实践验证。<br>
+                    </p>
+        </div>
+
+
+                             
+                            </div>
+                        </div>
+                    </div>
+                        </div>
+
+                <!-- 导出报告标签页 -->
+                <div id="exportTab" class="tab-content">
+                    <div class="export-section">
+                        <div class="export-header">
+                            <h3 class="export-title">导出教研记录报告</h3>
+                            <p class="export-description">选择导出格式，生成专业的教研记录文档</p>
+                        </div>
+
+                        <div class="export-options">
+                            <div class="export-card" onclick="exportToWord()">
+                                <div class="export-icon">
+                                    <i class="fas fa-file-word"></i>
+                                </div>
+                                <div class="export-content">
+                                    <h5>Word文档</h5>
+                                    <p>生成可编辑的Word文档，便于后续修改和分享</p>
+                                </div>
+                                <div class="export-action">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                            </div>
+
+                            <div class="export-card" onclick="exportToPDF()">
+                                <div class="export-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div class="export-content">
+                                    <h5>PDF文档</h5>
+                                    <p>生成标准格式的PDF文档，适合正式提交和存档</p>
+                                </div>
+                                <div class="export-action">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                            </div>
+
+                            <div class="export-card" onclick="exportToExcel()">
+                                <div class="export-icon">
+                                    <i class="fas fa-file-excel"></i>
+                                </div>
+                                <div class="export-content">
+                                    <h5>Excel表格</h5>
+                                    <p>生成结构化数据表格，便于数据分析和统计</p>
+                                </div>
+                                <div class="export-action">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="export-preview" id="exportPreview" style="display: none;">
+                            <div class="preview-header">
+                                <h4>报告预览</h4>
+                                <button class="btn-close" onclick="closePreview()">
+                                    <i class="fas fa-times"></i>
+                            </button>
+                            </div>
+                            <div class="preview-content">
+                                <div class="preview-document">
+                                    <h2>教研记录报告</h2>
+                                    <div class="document-meta">
+                                        <p><strong>教研主题：</strong>新授课、复习课教学研讨课总结</p>
+                                        <p><strong>参与人员：</strong>语文教研组全体成员</p>
+                                        <p><strong>教研时间：</strong>2025年10月17日 14:00-16:00</p>
+                                        <p><strong>教研地点：</strong>学校大会议室</p>
+                                    </div>
+                                    <div class="document-content">
+                                        <h3>一、教研目标</h3>
+                                        <p>根据语文科的特点，本着发挥语文教师在课堂教学中的主导作用，体现学生主体地位的目的，研讨高中语文课堂的四种基本课型（新授课、复习课、习题课、卷评课），重点围绕新授课和复习课展开教学经验总结与优化建议。</p>
+                                        
+                                        <h3>二、教研内容与过程</h3>
+                                            <span style="color: #1c1c1c;"><b>1. 新授课教学研讨总结<br></b></span>
+                                            主讲人： 赵老师</span><br><br>
+        
+                                            <b>主要内容：</b><br>
+                                            新授课的特点与目标<br>
+                                            以新课标为指导，注重知识点的引入与讲解。<br>
+                                            强调学生对新知识的理解与初步运用能力。<br>
+                                            通过情境创设、问题引导等方式激发学生的学习兴趣。<br><br>
+                                        
+                                            <b>教学策略分享：</b><br>
+                                            案例1： 赵老师以《荷塘月色》为例，展示了如何通过多媒体辅助教学（如配乐朗读、画面展示）帮助学生理解散文的意境美。<br>
+                                            案例2： 张老师提出“问题链”设计法，通过层层递进的问题引导学生主动思考（如《赤壁赋》中“苏轼的情感变化”分析）。<br><br>
+                                        
+                                            <b>讨论与建议：</b><br>
+                                            共识： 新授课需避免“满堂灌”，应留出学生自主思考与表达的空间。<br>
+                                            改进方向： 加强预习任务的针对性，如设计导学案或思维导图任务。<br><br>
+                                            
+                                        
+        
+                                        
+                                            <span style="color: #1c1c1c;"><b>2. 复习课教学研讨总结<br></b></span>
+                                        主讲人： 赵老师</span><br><br>
+                                        <b>主要内容：</b><br>
+        
+                                        <b>复习课的功能定位：</b><br>
+                                        帮助学生梳理知识体系，强化重难点。<br>
+                                        提升学生综合运用能力（如阅读与写作的迁移）。<br><br>
+                                    
+                                        <b>有效做法分享：</b><br>
+                                        方法1： 专题复习法（如“古诗鉴赏中的意象分析”专题），通过真题归类突破难点。<br>
+                                        方法2： 学生自主构建知识框架，教师以“思维导图”形式展示并补充。<br><br>
+        
+                                        <b>存在问题与对策：</b><br>
+                                        问题： 部分复习课流于“重复讲解”，学生参与度低。<br>
+                                        对策： 增加互动环节（如小组互评、限时训练），结合学情分层设计复习内容。<br><br>
+        
+                                    
+                                     
+                                        <h3>三、教研成果与后续计划</h3>
+                                        <ol>
+                                            <li><b>成果总结</b><br>
+
+                                                明确了新授课与复习课的教学侧重点及优化方向。<br>
+                                                提炼出“情境导入”“问题链设计”“专题复习”等可推广的教学策略。<br>
+                                                <li><b>后续计划：</b><br>
+
+                                                    任务1： 各备课组结合研讨成果，设计一节代表性课例（新授课/复习课）。<br>
+                                                    任务2： 计划在下月教研中观摩XXX老师的《XXX》复习课，进一步实践验证。<br>
+                                                </li>
+                                                
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-actions">
+                                <button class="btn-secondary" onclick="closePreview()">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    返回
+                                </button>
+                                <button class="btn-primary" onclick="confirmExport()">
+                                    <i class="fas fa-download me-2"></i>
+                                    确认导出
+                            </button>
+                        </div>
+                    </div>
+
+                        <div class="export-success" id="exportSuccess" style="display: none;">
+                            <div class="success-content">
+                                <div class="success-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="success-text">
+                                    <h5>导出成功！</h5>
+                                    <p>教研记录报告已成功导出，文件已保存到您的下载文件夹</p>
+                                </div>
+                            </div>
+                            <div class="success-actions">
+                                <button class="btn-secondary" onclick="startNewRecord()">
+                                    <i class="fas fa-plus me-2"></i>
+                                    新建记录
+                                </button>
+                                <button class="btn-primary" onclick="viewExportedFile()">
+                                    <i class="fas fa-eye me-2"></i>
+                                    查看文件
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 智能体数据
+        const agentData = {
+            1: {
+                name: "教研记录智能分析",
+                title: "AI驱动的教研记录分析智能体，助力教研活动高效进行",
+                avatar: "../images/icon-jiaoyan.png",
+                stats: {
+                    students: 2000,
+                    courses: 45,
+                    rating: 99
+                }
+            }
+        };
+
+        // 全局状态
+        let currentStep = 1;
+        let uploadedFile = null;
+        let formData = {};
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAgentData();
+            initializeForm();
+            
+            // 设置默认时间为当前时间
+            const now = new Date();
+            const timeString = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const timePicker = document.getElementById('timePicker');
+            if (timePicker) {
+                timePicker.value = timeString;
+            }
+        });
+
+        // 加载智能体数据
+        function loadAgentData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const agentId = urlParams.get('id') || '1';
+            const agentName = urlParams.get('name') || '张晓明工作室';
+            
+            const agent = agentData[agentId] || agentData[1];
+            
+            document.getElementById('agentAvatar').src = agent.avatar;
+            document.getElementById('agentName').textContent = agent.name;
+            document.getElementById('agentTitle').textContent = agent.title;
+            document.getElementById('studentCount').textContent = agent.stats.students;
+            document.getElementById('courseCount').textContent = agent.stats.courses;
+            document.getElementById('ratingScore').textContent = agent.stats.rating;
+        }
+
+        // 切换标签页
+        function switchTab(tabName) {
+            // 隐藏所有标签页内容
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 移除所有按钮的激活状态
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 显示选中的标签页
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // 激活对应的按钮
+            const targetButton = document.querySelector(`[onclick="switchTab('${tabName}')"]`);
+            if (targetButton) {
+                targetButton.classList.add('active');
+            }
+        }
+
+        // 日期选择器相关变量
+        let currentDate = new Date();
+        let selectedDate = null;
+        let datePickerVisible = false;
+
+        // 切换日期选择器显示
+        function toggleDatePicker() {
+            const container = document.getElementById('datePickerContainer');
+            
+            if (container) {
+                if (datePickerVisible) {
+                    closeDatePicker();
+                } else {
+                    openDatePicker();
+                }
+            }
+        }
+
+        // 打开日期选择器
+        function openDatePicker() {
+            const container = document.getElementById('datePickerContainer');
+            const overlay = document.getElementById('datePickerOverlay');
+            
+            if (container && overlay) {
+                overlay.classList.add('show');
+                container.classList.add('show');
+                datePickerVisible = true;
+                renderCalendar();
+                
+                // 点击遮罩关闭
+                overlay.addEventListener('click', closeDatePicker);
+                
+                // 点击外部关闭
+            setTimeout(() => {
+                    document.addEventListener('click', handleOutsideClick);
+                }, 100);
+            }
+        }
+
+        // 关闭日期选择器
+        function closeDatePicker() {
+            const container = document.getElementById('datePickerContainer');
+            const overlay = document.getElementById('datePickerOverlay');
+            
+            if (container && overlay) {
+                overlay.classList.remove('show');
+                container.classList.remove('show');
+                datePickerVisible = false;
+                document.removeEventListener('click', handleOutsideClick);
+            }
+        }
+
+        // 处理外部点击
+        function handleOutsideClick(event) {
+            const container = document.getElementById('datePickerContainer');
+            const button = document.querySelector('.date-picker-btn');
+            const overlay = document.getElementById('datePickerOverlay');
+            
+            if (!container.contains(event.target) && 
+                !button.contains(event.target) && 
+                !overlay.contains(event.target)) {
+                closeDatePicker();
+            }
+        }
+
+        // 改变月份
+        function changeMonth(direction) {
+            currentDate.setMonth(currentDate.getMonth() + direction);
+            renderCalendar();
+        }
+
+        // 渲染日历
+        function renderCalendar() {
+            const monthNames = ['一月', '二月', '三月', '四月', '五月', '六月', 
+                              '七月', '八月', '九月', '十月', '十一月', '十二月'];
+            
+            // 更新月份显示
+            document.getElementById('currentMonth').textContent = 
+                `${currentDate.getFullYear()}年${monthNames[currentDate.getMonth()]}`;
+            
+            // 清空日期容器
+            const datesContainer = document.getElementById('datePickerDates');
+            datesContainer.innerHTML = '';
+            
+            // 获取当月第一天和最后一天
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            const lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+            const startDate = new Date(firstDay);
+            startDate.setDate(startDate.getDate() - firstDay.getDay());
+            
+            // 生成42个日期格子（6周）
+            for (let i = 0; i < 42; i++) {
+                const cellDate = new Date(startDate);
+                cellDate.setDate(startDate.getDate() + i);
+                
+                const cell = document.createElement('div');
+                cell.className = 'date-cell';
+                cell.textContent = cellDate.getDate();
+                
+                // 判断是否为当月
+                if (cellDate.getMonth() !== currentDate.getMonth()) {
+                    cell.classList.add('other-month');
+                }
+                
+                // 判断是否为今天
+                const today = new Date();
+                if (cellDate.toDateString() === today.toDateString()) {
+                    cell.classList.add('today');
+                }
+                
+                // 判断是否为选中日期
+                if (selectedDate && cellDate.toDateString() === selectedDate.toDateString()) {
+                    cell.classList.add('selected');
+                }
+                
+                // 添加点击事件
+                cell.addEventListener('click', () => selectDate(cellDate));
+                
+                datesContainer.appendChild(cell);
+            }
+        }
+
+        // 选择日期
+        function selectDate(date) {
+            selectedDate = new Date(date);
+            renderCalendar();
+            
+            // 自动确认选择并关闭选择器
+                setTimeout(() => {
+                confirmDate();
+            }, 200); // 给用户一点时间看到选中效果
+        }
+
+        // 确认日期选择
+        function confirmDate() {
+            console.log('confirmDate called, selectedDate:', selectedDate);
+            
+            if (selectedDate) {
+                const timeInput = document.getElementById('timePicker');
+                const time = timeInput ? timeInput.value : '09:00';
+                console.log('Time input value:', time);
+                
+                const [hours, minutes] = time.split(':');
+                
+                // 创建新的日期对象，避免修改原始日期
+                const finalDate = new Date(selectedDate);
+                finalDate.setHours(parseInt(hours), parseInt(minutes));
+                
+                // 格式化日期为 YYYY/MM/DD HH:MM
+                const year = finalDate.getFullYear();
+                const month = String(finalDate.getMonth() + 1).padStart(2, '0');
+                const day = String(finalDate.getDate()).padStart(2, '0');
+                const formattedTime = `${hours}:${minutes}`;
+                
+                const formattedDate = `${year}/${month}/${day} ${formattedTime}`;
+                console.log('Formatted date:', formattedDate);
+                
+                // 更新输入框
+                const researchTimeInput = document.getElementById('researchTime');
+                if (researchTimeInput) {
+                    researchTimeInput.value = formattedDate;
+                    console.log('日期已回显到输入框:', formattedDate);
+                } else {
+                    console.error('researchTime input not found!');
+                }
+                
+                closeDatePicker();
+            } else {
+                console.log('No date selected');
+                alert('请先选择一个日期');
+            }
+        }
+
+        // 处理文件上传
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // 检查文件类型
+            const allowedTypes = ['audio/mpeg', 'audio/wav', 'audio/mp4', 'audio/m4a'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('请选择音频文件（MP3、WAV、M4A格式）');
+                return;
+            }
+
+            // 检查文件大小（100MB）
+            if (file.size > 100 * 1024 * 1024) {
+                alert('文件大小不能超过100MB');
+                return;
+            }
+
+            uploadedFile = file;
+            startUploadProcess();
+        }
+
+        // 开始上传流程
+        function startUploadProcess() {
+            // 隐藏上传区域，显示上传状态
+            document.getElementById('uploadArea').style.display = 'none';
+            document.getElementById('uploadStatus').style.display = 'block';
+            
+            // 模拟上传进度
+            simulateUploadProgress();
+        }
+
+        // 模拟上传进度
+        function simulateUploadProgress() {
+            const progressBar = document.getElementById('uploadProgress');
+            let progress = 0;
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    startTranscription();
+                }
+                progressBar.style.width = progress + '%';
+            }, 200);
+        }
+
+        // 开始语音转码
+        function startTranscription() {
+            // 隐藏上传状态，显示转码状态
+            document.getElementById('uploadStatus').style.display = 'none';
+            document.getElementById('transcriptionStatus').style.display = 'block';
+            
+            // 模拟转码进度
+            simulateTranscriptionProgress();
+        }
+
+        // 模拟转码进度
+        function simulateTranscriptionProgress() {
+            const progressBar = document.getElementById('transcriptionProgress');
+            let progress = 0;
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    showUploadSuccess();
+                }
+                progressBar.style.width = progress + '%';
+            }, 300);
+        }
+
+        // 显示上传成功
+        function showUploadSuccess() {
+            document.getElementById('transcriptionStatus').style.display = 'none';
+            document.getElementById('uploadSuccess').style.display = 'block';
+        }
+
+        // 初始化表单
+        function initializeForm() {
+            const form = document.getElementById('researchForm');
+            if (form) {
+                form.addEventListener('submit', handleFormSubmit);
+            }
+        }
+
+        // 处理表单提交
+        function handleFormSubmit(event) {
+            console.log('handleFormSubmit called');
+            event.preventDefault();
+            
+            // 收集表单数据
+            formData = {
+                topic: document.getElementById('researchTopic').value,
+                participants: document.getElementById('researchParticipants').value,
+                recorder: document.getElementById('researchRecorder').value,
+                time: document.getElementById('researchTime').value,
+                // location: document.getElementById('researchLocation').value,
+                // goal: document.getElementById('researchGoal').value,
+                // content: document.getElementById('researchContent').value,
+                // results: document.getElementById('researchResults').value,
+                // plan: document.getElementById('followUpPlan').value
+            };
+
+            console.log('Form data collected:', formData);
+
+            // 切换到AI生成标签页
+            console.log('Switching to AI tab');
+            switchTab('ai');
+            startAIGeneration();
+        }
+
+        // 开始AI生成
+        function startAIGeneration() {
+            const steps = document.querySelectorAll('.process-step');
+            let currentStepIndex = 0;
+
+            const processStep = () => {
+                if (currentStepIndex < steps.length) {
+                    // 激活当前步骤
+                    steps[currentStepIndex].classList.add('active');
+                    steps[currentStepIndex].querySelector('.step-status i').className = 'fas fa-spinner fa-spin';
+                    
+                    // 模拟处理时间
+                    setTimeout(() => {
+                        steps[currentStepIndex].querySelector('.step-status i').className = 'fas fa-check';
+                        currentStepIndex++;
+                        processStep();
+                    }, 2000);
+                } else {
+                    // 显示结果
+                    setTimeout(() => {
+                        document.getElementById('aiProcess').style.display = 'none';
+                        document.getElementById('aiResult').style.display = 'block';
+                    }, 1000);
+                }
+            };
+
+            processStep();
+        }
+
+        // 重新生成内容
+        function regenerateContent() {
+            document.getElementById('aiResult').style.display = 'none';
+            document.getElementById('aiProcess').style.display = 'block';
+            
+            // 重置所有步骤
+            document.querySelectorAll('.process-step').forEach(step => {
+                step.classList.remove('active');
+                step.querySelector('.step-status i').className = 'fas fa-clock';
+            });
+            
+            startAIGeneration();
+        }
+
+        // 导出到Word
+        function exportToWord() {
+            showExportPreview('word');
+        }
+
+        // 导出到PDF
+        function exportToPDF() {
+            showExportPreview('pdf');
+        }
+
+        // 导出到Excel
+        function exportToExcel() {
+            showExportPreview('excel');
+        }
+
+        // 显示导出预览
+        function showExportPreview(format) {
+            document.getElementById('exportPreview').style.display = 'block';
+            // 这里可以根据格式调整预览内容
+        }
+
+        // 关闭预览
+        function closePreview() {
+            document.getElementById('exportPreview').style.display = 'none';
+        }
+
+        // 确认导出
+        function confirmExport() {
+            // 模拟导出过程
+            document.getElementById('exportPreview').style.display = 'none';
+            document.getElementById('exportSuccess').style.display = 'block';
+            
+            // 模拟文件下载
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = 'data:text/plain;charset=utf-8,教研记录报告内容';
+                link.download = '教研记录报告.docx';
+                link.click();
+            }, 1000);
+        }
+
+        // 开始新记录
+        function startNewRecord() {
+            // 重置所有状态
+            currentStep = 1;
+            uploadedFile = null;
+            formData = {};
+            
+            // 重置表单
+            document.getElementById('researchForm').reset();
+            
+            // 重置显示状态
+            document.getElementById('uploadArea').style.display = 'block';
+            document.getElementById('uploadStatus').style.display = 'none';
+            document.getElementById('transcriptionStatus').style.display = 'none';
+            document.getElementById('uploadSuccess').style.display = 'none';
+            document.getElementById('aiProcess').style.display = 'block';
+            document.getElementById('aiResult').style.display = 'none';
+            document.getElementById('exportPreview').style.display = 'none';
+            document.getElementById('exportSuccess').style.display = 'none';
+            
+            // 切换到上传标签页
+            switchTab('upload');
+        }
+
+        // 查看导出文件
+        function viewExportedFile() {
+            alert('文件已在您的下载文件夹中，请查看！');
+        }
+
+    </script>
+</body>
+</html>

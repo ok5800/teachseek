@@ -1,0 +1,512 @@
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    initializeNavigation();
+    initializeSubNavigation();
+    initializeAnimations();
+    initializeScrollEffects();
+    initializeUserDropdown();
+    handleTopNavVisibility();
+    handleMainNavScroll();
+});
+
+// 主导航功能
+function initializeNavigation() {
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const contentSections = document.querySelectorAll('.content-section');
+    
+    navTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const targetTab = this.getAttribute('data-tab');
+            
+            // 移除所有活动状态
+            navTabs.forEach(t => t.classList.remove('active'));
+            contentSections.forEach(section => section.classList.remove('active'));
+            
+            // 添加活动状态
+            this.classList.add('active');
+            const targetSection = document.getElementById(targetTab);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                // 平滑滚动到内容区域
+                setTimeout(() => {
+                    targetSection.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 100);
+            }
+        });
+    });
+}
+
+// 子导航功能
+function initializeSubNavigation() {
+    const subNavTabs = document.querySelectorAll('.sub-nav-tab');
+    
+    subNavTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const targetSubTab = this.getAttribute('data-sub-tab');
+            const parentSection = this.closest('.content-section');
+            
+            // 移除同级别所有活动状态
+            const siblingTabs = parentSection.querySelectorAll('.sub-nav-tab');
+            const siblingContents = parentSection.querySelectorAll('.sub-content');
+            
+            // 先隐藏所有内容，添加淡出效果
+            siblingContents.forEach(content => {
+                content.style.opacity = '0';
+                content.style.transition = 'opacity 0.3s ease';
+            });
+            
+            siblingTabs.forEach(t => t.classList.remove('active'));
+            
+            // 添加活动状态
+            this.classList.add('active');
+            const targetContent = document.getElementById(targetSubTab);
+            if (targetContent) {
+                // 延迟显示目标内容，实现淡入效果
+                setTimeout(() => {
+                    siblingContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    targetContent.classList.add('active');
+                    // 触发重排，确保动画效果
+                    targetContent.offsetHeight;
+                    targetContent.style.opacity = '1';
+                }, 150);
+            }
+        });
+    });
+}
+
+// 初始化动画效果
+function initializeAnimations() {
+    // 为生态系统项目添加悬停效果
+    const ecosystemItems = document.querySelectorAll('.ecosystem-item');
+    ecosystemItems.forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.1)';
+            this.style.zIndex = '10';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+            this.style.zIndex = '1';
+        });
+    });
+    
+    // 为特性卡片添加悬停效果
+    const featureCards = document.querySelectorAll('.feature-card');
+    featureCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px)';
+            this.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.2)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+        });
+    });
+}
+
+// 滚动效果
+function initializeScrollEffects() {
+    // 平滑滚动到锚点
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    anchorLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    }
+
+// 顶部导航可见性控制
+function handleTopNavVisibility() {
+    const topNav = document.querySelector('.top-nav');
+    const heroSection = document.querySelector('.hero-section');
+    const heroHeight = heroSection.offsetHeight;
+    
+    window.addEventListener('scroll', function() {
+        const scrollPosition = window.scrollY;
+        
+        // 当滚动位置超过hero区域高度时，隐藏顶部导航
+        if (scrollPosition > heroHeight - 100) {
+            topNav.classList.add('scrolled');
+        } else {
+            topNav.classList.remove('scrolled');
+        }
+    });
+}
+
+// 用户下拉菜单功能
+function initializeUserDropdown() {
+    const userInfo = document.getElementById('userInfo');
+    const userDropdown = document.getElementById('userDropdown');
+    const logoutLink = document.getElementById('logoutLink');
+    
+    // 切换下拉菜单显示/隐藏
+    userInfo.addEventListener('click', function(e) {
+        e.stopPropagation();
+        userDropdown.classList.toggle('show');
+        const arrow = this.querySelector('.user-arrow');
+        if (userDropdown.classList.contains('show')) {
+            arrow.style.transform = 'rotate(180deg)';
+        } else {
+            arrow.style.transform = 'rotate(0deg)';
+        }
+    });
+    
+    // 点击页面其他地方隐藏下拉菜单
+    document.addEventListener('click', function() {
+        userDropdown.classList.remove('show');
+        const arrow = userInfo.querySelector('.user-arrow');
+        arrow.style.transform = 'rotate(0deg)';
+    });
+    
+    // 退出登录功能
+    logoutLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (confirm('确定要退出登录吗？')) {
+            // 这里可以添加实际的退出逻辑
+            alert('您已退出登录');
+            // 模拟跳转到登录页面
+            // window.location.href = 'login.html';
+        }
+    });
+}
+
+// 按钮点击事件
+document.addEventListener('click', function(e) {
+    // 关于我们按钮
+    if (e.target.textContent === '关于我们') {
+        showModal('关于我们', `
+            <h3>TeachSeek数智化平台</h3>
+            <p>我们致力于通过数字化技术赋能教育，为教师提供精准的专业发展支持。</p>
+            <p>平台采用数据驱动的闭环模式，通过智能诊断、个性化培训、动态评价等方式，促进每一位教师的专业成长。</p>
+        `);
+    }
+    
+    // 联系我们按钮
+    if (e.target.textContent === '联系我们') {
+        showModal('联系我们', `
+            <h3>联系方式</h3>
+            <p><strong>电话：</strong>400-123-4567</p>
+            <p><strong>邮箱：</strong>contact@teachseek.com</p>
+            <p><strong>地址：</strong>北京市海淀区中关村软件园</p>
+            <p><strong>工作时间：</strong>周一至周五 9:00-18:00</p>
+        `);
+    }
+    
+    // 服务角色按钮
+    if (e.target.textContent === '服务角色') {
+        showModal('服务角色', `
+           
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: #007bff; margin-bottom: 10px;"></i>
+                    <h4>教师</h4>
+                    <p>专业成长伙伴</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <i class="fas fa-graduation-cap" style="font-size: 2rem; color: #007bff; margin-bottom: 10px;"></i>
+                    <h4>学生</h4>
+                    <p>个性化发展支持</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <i class="fas fa-school" style="font-size: 2rem; color: #007bff; margin-bottom: 10px;"></i>
+                    <h4>学校</h4>
+                    <p>数智化管理引擎</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <i class="fas fa-globe" style="font-size: 2rem; color: #007bff; margin-bottom: 10px;"></i>
+                    <h4>区域</h4>
+                    <p>教育治理新范式</p>
+                </div>
+            </div>
+        `);
+    }
+});
+
+// 模态框功能
+function showModal(title, content) {
+    // 创建模态框
+    const modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.innerHTML = `
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>${title}</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                ${content}
+            </div>
+        </div>
+    `;
+    
+    // 添加样式
+    const style = document.createElement('style');
+    style.textContent = `
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.show {
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.show .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            margin: 0;
+            color: #333;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: #333;
+            background-color: #f0f0f0;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+    `;
+    
+    // 添加到页面
+    document.body.appendChild(modal);
+    document.head.appendChild(style);
+    
+    // 触发显示动画
+    setTimeout(() => {
+        modal.classList.add('show');
+    }, 10);
+    
+    // 关闭模态框事件
+    const closeBtn = modal.querySelector('.modal-close');
+    closeBtn.addEventListener('click', function() {
+        closeModal(modal, style);
+    });
+    
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModal(modal, style);
+        }
+    });
+    
+    // ESC键关闭模态框
+    document.addEventListener('keydown', function closeOnEscape(e) {
+        if (e.key === 'Escape') {
+            closeModal(modal, style);
+            document.removeEventListener('keydown', closeOnEscape);
+        }
+    });
+}
+
+// 关闭模态框函数
+function closeModal(modal, style) {
+    modal.classList.remove('show');
+    setTimeout(() => {
+        document.body.removeChild(modal);
+        document.head.removeChild(style);
+    }, 300);
+}
+
+// 主导航滚动悬停效果
+function handleMainNavScroll() {
+    const mainNav = document.querySelector('.main-nav');
+    const navTop = mainNav.offsetTop;
+    
+    window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (scrollTop >= navTop) {
+            mainNav.classList.add('scrolled');
+        } else {
+            mainNav.classList.remove('scrolled');
+        }
+    });
+}
+
+// 页面加载动画
+window.addEventListener('load', function() {
+    // 为页面元素添加加载动画
+    const elements = document.querySelectorAll('.content-section, .hero-content, .nav-tabs');
+    elements.forEach((element, index) => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(30px)';
+        
+        setTimeout(() => {
+            element.style.transition = 'all 0.6s ease';
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+
+// 响应式导航菜单（移动端）
+function createMobileMenu() {
+    if (window.innerWidth <= 768) {
+        const navTabs = document.querySelector('.nav-tabs');
+        if (navTabs && !navTabs.querySelector('.mobile-menu-toggle')) {
+            const toggle = document.createElement('button');
+            toggle.className = 'mobile-menu-toggle';
+            toggle.innerHTML = '<i class="fas fa-bars"></i>';
+            toggle.style.cssText = `
+                display: block;
+                background: #007bff;
+                color: white;
+                border: none;
+                padding: 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                margin: 10px auto;
+            `;
+            
+            navTabs.insertBefore(toggle, navTabs.firstChild);
+            
+            toggle.addEventListener('click', function() {
+                const tabs = navTabs.querySelectorAll('.nav-tab');
+                tabs.forEach(tab => {
+                    tab.style.display = tab.style.display === 'none' ? 'block' : 'none';
+                });
+            });
+        }
+    }
+}
+
+// 窗口大小改变时重新初始化
+window.addEventListener('resize', function() {
+    createMobileMenu();
+});
+
+// 初始化移动端菜单
+createMobileMenu();
+
+// 添加键盘导航支持
+document.addEventListener('keydown', function(e) {
+    // ESC键关闭模态框
+    if (e.key === 'Escape') {
+        const modal = document.querySelector('.modal-overlay');
+        if (modal) {
+            modal.querySelector('.modal-close').click();
+        }
+    }
+    
+    // Tab键导航
+    if (e.key === 'Tab') {
+        const focusableElements = document.querySelectorAll('button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const focusedElement = document.activeElement;
+        const focusedIndex = Array.from(focusableElements).indexOf(focusedElement);
+        
+        if (e.shiftKey) {
+            // Shift + Tab (向后导航)
+            if (focusedIndex === 0) {
+                e.preventDefault();
+                focusableElements[focusableElements.length - 1].focus();
+            }
+        } else {
+            // Tab (向前导航)
+            if (focusedIndex === focusableElements.length - 1) {
+                e.preventDefault();
+                focusableElements[0].focus();
+            }
+        }
+    }
+});
+
+// 添加页面可见性API支持
+document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+        // 页面隐藏时暂停动画
+        document.body.style.animationPlayState = 'paused';
+    } else {
+        // 页面显示时恢复动画
+        document.body.style.animationPlayState = 'running';
+    }
+});
+
+// 性能优化：防抖函数
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// 使用防抖优化滚动事件
+const debouncedScrollHandler = debounce(function() {
+    // 滚动处理逻辑
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    // 添加滚动指示器
+    if (scrollTop > 100) {
+        document.body.classList.add('scrolled');
+    } else {
+        document.body.classList.remove('scrolled');
+    }
+}, 10);
+
+window.addEventListener('scroll', debouncedScrollHandler);

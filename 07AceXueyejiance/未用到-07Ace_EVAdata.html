@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生评价数据管理</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #f39c12;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .filter-section {
+            background-color: #fff;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin: 15px 0;
+            box-shadow: var(--box-shadow);
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-group label {
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: var(--gray-color);
+        }
+
+        .filter-group select, .filter-group input {
+            padding: 8px 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            height: 36px;
+        }
+
+        .filter-group select:focus, .filter-group input:focus {
+            border-color: var(--primary-color);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            align-self: flex-end;
+        }
+        
+        @media (max-width: 992px) {
+            .filter-row {
+                flex-wrap: wrap;
+            }
+            
+            .filter-group {
+                flex-basis: calc(50% - 10px);
+                min-width: 150px;
+            }
+            
+            .filter-buttons {
+                flex-basis: 100%;
+                justify-content: flex-end;
+                margin-top: 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .filter-group {
+                flex-basis: 100%;
+            }
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--gray-color);
+            color: var(--gray-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-gray);
+        }
+
+        .data-section {
+            background-color: #fff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .data-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .data-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .data-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        th {
+            font-weight: 500;
+            color: var(--gray-color);
+            background-color: var(--light-color);
+        }
+
+        tbody tr:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-complete {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-incomplete {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger-color);
+        }
+
+        .status-partial {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--accent-color);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-color);
+            font-size: 14px;
+            padding: 4px;
+        }
+
+        .action-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 5px;
+        }
+
+        .page-item {
+            display: inline-block;
+            min-width: 32px;
+            height: 32px;
+            line-height: 32px;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-item:hover {
+            background-color: var(--light-gray);
+        }
+
+        .page-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            font-size: 14px;
+            color: var(--gray-color);
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            height: 200px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .filter-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .filter-group {
+                width: 100%;
+            }
+            
+            .buttons {
+                justify-content: stretch;
+            }
+            
+            .btn {
+                flex: 1;
+            }
+            
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 1px 4px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 2px;
+        }
+
+        .badge-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .score {
+            font-weight: 500;
+        }
+
+        .score-high {
+            color: var(--success-color);
+        }
+
+        .score-medium {
+            color: var(--accent-color);
+        }
+
+        .score-low {
+            color: var(--danger-color);
+        }
+        
+        /* Tab styles */
+        .tabs-container {
+            margin-top: 25px;
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 15px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+            font-size: 18px;
+            transition: all 0.2s;
+            color: var(--gray-color);
+            position: relative;
+        }
+        
+        .tab:hover {
+            color: var(--primary-color);
+            color: #051d6b;
+        }
+        
+        .tab.active {
+            color: var(--primary-color);
+            color: #051d6b;
+            border-bottom-color: #051d6b;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-header {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--light-gray);
+        }
+        
+        .tab-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .tab-summary {
+            font-size: 14px;
+            color: var(--gray-color);
+        }
+        
+        /* Responsive tabs */
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+                border-bottom: none;
+            }
+            
+            .tab {
+                padding: 10px;
+                border: 1px solid var(--light-gray);
+                margin-bottom: 5px;
+                border-radius: 4px;
+                text-align: center;
+            }
+            
+            .tab.active {
+                border-color: var(--primary-color);
+                background-color: rgba(52, 152, 219, 0.1);
+            }
+        }
+        
+        /* Improved table styles */
+        table {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        tbody tr {
+            transition: all 0.2s;
+        }
+        
+        tbody tr:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+            transform: translateY(-1px);
+        }
+        
+        /* Stats card styles */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: #fff;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .stat-icon.blue {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .stat-icon.green {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--success-color);
+        }
+        
+        .stat-icon.orange {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--accent-color);
+        }
+        
+        .stat-icon.red {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .stat-content {
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray-color);
+        }
+
+        .back-btn {
+      background: linear-gradient(90deg, #abc8d4 0%, #bdd1db 100%);
+      color: #222;
+      height: 26px;
+      margin-left: -720px;
+      font-weight: 500;
+      border: none;
+      border-radius: 12px;
+      padding: 0px 25px;
+      font-size: 1rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+      margin-top: 1px;
+      margin-bottom: 2px;
+    }
+    .back-btn:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+    }
+
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>评价分析报告</h1>
+            
+            <!-- 返回按钮 -->
+            <button class="back-btn" style="margin-left: -620px;margin-top: 7px;" onclick="location.href='07Ace_index.html'">返回</button>
+         
+            <div class="user-info" style="display: flex; align-items: center; margin-left: -32px;">
+                <img src="https://img1.baidu.com/it/u=3177203332,1299138918&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500" alt="用户头像" class="user-avatar">
+                <span style="margin-left: 8px;">李明</span>
+                <button style="margin-left: 8px; font-size: 10px; padding: 2px 10px; border: 1.5px solid #ff9800; background: none; color: #217a3a; border-radius: 8px; font-weight: 500; cursor: default; line-height: 1.2;">教师/年级组长/学科组长</button>
+            </div>
+        </header>
+
+        <section class="data-section">
+            <div class="data-header">
+                <div class="data-title">评价结果数据 <span class="badge badge-primary">42</span></div>
+                <div class="data-actions">
+                    <button class="btn btn-outline" id="export-btn">导出数据</button>
+                    <button class="btn btn-outline" id="print-btn">打印报告</button>
+                </div>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="学生" width="20" height="20">
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">42</div>
+                        <div class="stat-label">学生总数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="完成" width="20" height="20">
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">28</div>
+                        <div class="stat-label">已完成评价</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/circle-x.svg" alt="部分完成" width="20" height="20">
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">未完成评价</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/circle.svg" alt="未完成" width="20" height="20">
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">9</div>
+                        <div class="stat-label">待评价学生</div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- 指标筛选区 -->
+ <!-- <section class="filter-section">
+    <div class="filter-row">
+        <div class="filter-group">
+            <label for="observation-point">指标范围</label>
+            <select id="observation-point">
+                <option value="all">全部指标</option>
+                <option value="kimbt">自我认知指导 - 自我认识</option>
+                <option value="participation">自我认知指导 - 个性特点</option>
+                <option value="career-recognition">自我认知指导 - 增强自信</option>
+                <option value="subject-selection">社会理解指导 - 社会关系</option>
+                <option value="subject-selection">社会理解指导 - 社会责任</option>
+                <option value="subject-selection">社会理解指导 - 社会工作</option>
+                <option value="subject-selection">学业发展指导 - 课程指导</option>
+                <option value="subject-selection">学业发展指导 - 选课咨询</option>
+                <option value="subject-selection">学业发展指导 - 学习习惯</option>
+                <option value="subject-selection">健康生活 - 健康意识</option>
+                <option value="subject-selection">健康生活 - 健康行为</option>
+                <option value="subject-selection">生涯规划 - 职业规划</option>
+                <option value="subject-selection">生涯规划 - 职业认知</option>
+                <option value="subject-selection">生涯规划 - 职业选择</option>
+                <option value="subject-selection">生涯规划 - 职业发展</option>
+                <option value="subject-selection">生涯规划 - 职业规划</option>
+                <option value="subject-selection">生涯规划 - 职业认知</option>
+                <option value="subject-selection">生涯规划 - 职业选择</option>
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label for="observation-point">观测点</label>
+            <select id="observation-point">
+                <option value="all">全部观测点</option>
+                <option value="kimbt">KIMBT</option>
+                <option value="participation">参与度测试</option>
+                <option value="career-recognition">职业认知测试</option>
+                <option value="subject-selection">选课咨询</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="evaluation-method">评价方式</label>
+            <select id="evaluation-method">
+                <option value="all">全部评价方式</option>
+                <option value="survey">问卷调查</option>
+                <option value="observation">观察记录</option>
+                <option value="test">测试成绩</option>
+                <option value="portfolio">成长档案</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="class-select">班级选择</label>
+            <select id="class-select">
+                <option value="class1">高一(1)班</option>
+                <option value="class2">高一(2)班</option>
+                <option value="class3">高一(3)班</option>
+                <option value="class4">高一(4)班</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="completion-status">完成情况</label>
+            <select id="completion-status">
+                <option value="all">全部状态</option>
+                <option value="complete">已完成</option>
+                <option value="incomplete">未完成</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="search">学生姓名搜索</label>
+            <input type="text" id="search" placeholder="输入学生姓名">
+        </div>
+        <div class="filter-buttons">
+            <button class="btn btn-outline" id="reset-btn">重置</button>
+            <button class="btn btn-primary" id="search-btn">查询</button>
+        </div>
+    </div>
+</section> -->
+
+
+
+
+
+            <div class="tabs-container">
+                <div class="tabs">
+                    <div class="tab active" data-tab="self">自我认知指导 <span class="badge badge-primary">12</span></div>
+                    <div class="tab" data-tab="social">社会理解指导 <span class="badge badge-primary">8</span></div>
+                    <div class="tab" data-tab="academic">学业发展指导 <span class="badge badge-primary">10</span></div>
+                    <div class="tab" data-tab="health">健康生活指导 <span class="badge badge-primary">7</span></div>
+                    <div class="tab" data-tab="career">生涯规划指导 <span class="badge badge-primary">5</span></div>
+                </div>
+
+                  <!-- 自我认知指导描述 -->
+                  <div class="tab-content active" id="self-tab">
+                    <!-- <div class="tab-header">
+                        <div class="tab-title"> 自我认知指导<span class="badge badge-primary">共 12 条数据</span></div>
+                        <div class="tab-summary">包含自我认识、个性特点、增强自信等方面的评价数据</div>
+                    </div> -->
+                
+                <!-- 指标筛选区 -->
+                <section class="filter-section">
+                    <div class="filter-title">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="observation-point">指标范围</label>
+                            <select id="observation-point">
+                                <option value="all">全部指标</option>
+                                <option value="kimbt">自我认知指导 - 自我认识</option>
+                                <option value="participation">自我认知指导 - 个性特点</option>
+                                <option value="career-recognition">自我认知指导 - 增强自信</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="evaluation-method">评价方式</label>
+                            <select id="evaluation-method">
+                                <option value="all">全部评价方式</option>
+                                <option value="survey">问卷调查</option>
+                                <option value="observation">观察记录</option>
+                                <option value="test">测试成绩</option>
+                                <option value="portfolio">成长档案</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="class-select">班级选择</label>
+                            <select id="class-select">
+                                <option value="class1">高一(1)班</option>
+                                <option value="class2">高一(2)班</option>
+                                <option value="class3">高一(3)班</option>
+                                <option value="class4">高一(4)班</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="completion-status">完成情况</label>
+                            <select id="completion-status">
+                                <option value="all">全部状态</option>
+                                <option value="complete">已完成</option>
+                                <option value="incomplete">未完成</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="search">学生姓名搜索</label>
+                            <input type="text" id="search" placeholder="输入学生姓名">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="btn btn-outline" id="reset-btn">重置</button>
+                            <button class="btn btn-primary" id="search-btn">查询</button>
+                        </div>
+                    </div>
+                </section>
+
+              
+
+                      <!-- 页签表格 -->
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>用户名</th>
+                                    <th>学生姓名</th>
+                                    <th>所属学校</th>
+                                    <th>所属班级</th>
+                                    <th>完成情况</th>
+                                    <th>分值</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>student01</td>
+                                    <td>赵小军</td>
+                                    <td>信沃好学校 高中部</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-complete">已完成</span></td>
+                                    <td><span class="score score-high">92</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="2" data-tab="self">查看详情</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>student02</td>
+                                    <td>王芳</td>
+                                    <td>信沃好学校 高中部</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-complete">已完成</span></td>
+                                    <td><span class="score score-high">88</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="2" data-tab="self">查看详情</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>student05</td>
+                                    <td>陈晓</td>
+                                    <td>第一中学</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-incomplete">未完成</span></td>
+                                    <td><span class="score score-high">95</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="5" data-tab="self">查看详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="social-tab">
+                    <!-- <div class="tab-header">
+                        <div class="tab-title">社会理解指导 <span class="badge badge-primary">8条</span></div>
+                        <div class="tab-summary">包含社会关系、社会责任、社会工作等方面的评价数据</div>
+                    </div> -->
+
+
+ 
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>用户名</th>
+                                    <th>学生姓名</th>
+                                    <th>所属学校</th>
+                                    <th>所属班级</th>
+                                    <th>完成情况</th>
+                                    <th>分值</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>student06</td>
+                                    <td>赵静</td>
+                                    <td>第一中学</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-complete">已完成</span></td>
+                                    <td><span class="score score-medium">78</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="6" data-tab="social">查看详情</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>student08</td>
+                                    <td>周雪</td>
+                                    <td>第一中学</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-complete">已完成</span></td>
+                                    <td><span class="score score-high">90</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="8" data-tab="social">查看详情</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>student10</td>
+                                    <td>吴婷</td>
+                                    <td>第一中学</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-complete">已完成</span></td>
+                                    <td><span class="score score-high">86</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="10" data-tab="social">查看详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="academic-tab">
+                    <!-- <div class="tab-header">
+                        <div class="tab-title">学业发展指导 <span class="badge badge-primary">10条</span></div>
+                        <div class="tab-summary">包含课程指导、选课咨询、学习习惯等方面的评价数据</div>
+                    </div> -->
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>用户名</th>
+                                    <th>学生姓名</th>
+                                    <th>所属学校</th>
+                                    <th>所属班级</th>
+                                    <th>完成情况</th>
+                                    <th>分值</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>student03</td>
+                                    <td>张伟</td>
+                                    <td>信沃好学校 高中部</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-incomplete">未完成</span></td>
+                                    <td><span class="score score-medium">75</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="3" data-tab="academic">查看详情</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>student07</td>
+                                    <td>杨帆</td>
+                                    <td>第一中学</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-incomplete">未完成</span></td>
+
+                                    <!-- <td><span class="score score-medium">82</span></td> -->
+                                    <td>
+                                        <button class="action-btn view-details" data-id="7" data-tab="academic">查看详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="health-tab">
+                    <!-- <div class="tab-header">
+                        <div class="tab-title">健康生活指导 <span class="badge badge-primary">7条</span></div>
+                        <div class="tab-summary">包含生活方式、人际关系、心理品格等方面的评价数据</div>
+                    </div> -->
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>用户名</th>
+                                    <th>学生姓名</th>
+                                    <th>所属学校</th>
+                                    <th>所属班级</th>
+                                    <th>完成情况</th>
+                                    <th>分值</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>student04</td>
+                                    <td>刘洋</td>
+                                    <td>信沃好学校 高中部</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-incomplete">未完成</span></td>
+                                    <td><span class="score score-low">--</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="4" data-tab="health">查看详情</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>student09</td>
+                                    <td>孙宇</td>
+                                    <td>第一中学</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-incomplete">未完成</span></td>
+                                    <td><span class="score score-low">--</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="9" data-tab="health">查看详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="career-tab">
+                    <!-- <div class="tab-header">
+                        <div class="tab-title">生涯规划指导 <span class="badge badge-primary">5条</span></div>
+                        <div class="tab-summary">包含高考升学、理想职业等方面的评价数据</div>
+                    </div> -->
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>用户名</th>
+                                    <th>学生姓名</th>
+                                    <th>所属学校</th>
+                                    <th>所属班级</th>
+                                    <th>完成情况</th>
+                                    <th>分值</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>student01</td>
+                                    <td>赵小军</td>
+                                    <td>信沃好学校 高中部</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-complete">已完成</span></td>
+                                    <td><span class="score score-high">90</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="1" data-tab="career">查看详情</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>student05</td>
+                                    <td>陈晓</td>
+                                    <td>第一中学</td>
+                                    <td>高一(1)班</td>
+                                    <td><span class="status status-complete">已完成</span></td>
+                                    <td><span class="score score-high">88</span></td>
+                                    <td>
+                                        <button class="action-btn view-details" data-id="5" data-tab="career">查看详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <div class="page-item">«</div>
+                <div class="page-item active">1</div>
+                <div class="page-item">2</div>
+                <div class="page-item">3</div>
+                <div class="page-item">4</div>
+                <div class="page-item">5</div>
+                <div class="page-item">»</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 学生详情弹窗 -->
+    <div class="modal" id="student-detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">学生评价详情</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">用户名</div>
+                        <div class="detail-value">student01</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">学生姓名</div>
+                        <div class="detail-value">赵小军</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">学号</div>
+                        <div class="detail-value">20230101</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">所属学校</div>
+                        <div class="detail-value">第一中学</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">所属班级</div>
+                        <div class="detail-value">高一(1)班</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">指标范围</div>
+                        <div class="detail-value">自我认知指导</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">观测点</div>
+                        <div class="detail-value">KIMBT</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">评价方式</div>
+                        <div class="detail-value">问卷调查</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">完成时间</div>
+                        <div class="detail-value">2023-04-15</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">评价结果</div>
+                    <div class="detail-value">
+                        根据KIMBT测试结果，李明在自我认知方面表现良好，具有较强的自我意识和自我评价能力。在人际交往中展现出较强的同理心和沟通技巧，能够理解他人的情感和需求。在学习方面，具有较强的自主学习能力和问题解决能力。建议进一步加强职业规划意识，提升自我管理能力。
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="评价图表" style="max-width: 100%; max-height: 100%; border-radius: 8px;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="close-modal-btn">关闭</button>
+                <button class="btn btn-primary" id="edit-evaluation-btn">编辑评价</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页签切换功能
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有页签的活动状态
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                // 添加当前页签的活动状态
+                this.classList.add('active');
+                
+                // 获取页签对应的内容ID
+                const tabId = this.getAttribute('data-tab');
+                
+                // 隐藏所有页签内容
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // 显示当前页签内容
+                document.getElementById(tabId + '-tab').classList.add('active');
+            });
+        });
+
+        // 显示学生详情弹窗
+        document.querySelectorAll('.view-details').forEach(button => {
+            button.addEventListener('click', function() {
+                const studentId = this.getAttribute('data-id');
+                const tabType = this.getAttribute('data-tab');
+                
+                // 根据学生ID和页签类型获取详细信息
+                updateStudentModalContent(studentId, tabType);
+                
+                // 显示弹窗
+                document.getElementById('student-detail-modal').classList.add('show');
+            });
+        });
+
+        // 更新学生详情弹窗内容
+        function updateStudentModalContent(studentId, tabType) {
+            // 这里可以根据学生ID和页签类型获取详细信息
+            // 模拟数据，实际应用中应该从服务器获取
+            const studentData = {
+                '1': {
+                    'self': {
+                        name: '赵小军',
+                        userId: 'student01',
+                        school: '信沃好学校 高中部',
+                        class: '高一(1)班',
+                        category: '自我认知指导',
+                        observation: 'KIMBT',
+                        method: '问卷调查',
+                        date: '2025-06-18',
+                        result: '根据KIMBT测试结果，赵小军在自我认知方面表现良好，具有较强的自我意识和自我评价能力。在人际交往中展现出较强的同理心和沟通技巧，能够理解他人的情感和需求。在学习方面，具有较强的自主学习能力和问题解决能力。建议进一步加强职业规划意识，提升自我管理能力。',
+                        chartUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'
+                    },
+                    'career': {
+                        name: '赵小军',
+                        userId: 'student01',
+                        school: '信沃好学校 高中部',
+                        class: '高一(1)班',
+                        category: '生涯规划指导',
+                        observation: '模拟填报志愿',
+                        method: '职业倾向测试',
+                        date: '2025-06-18',
+                        result: '赵小军对科学研究和技术领域表现出较强兴趣，职业倾向测试显示其在理工类专业具有较高的适应性。建议向计算机科学、电子工程或生物技术等方向发展。在高考志愿填报模拟中，表现出对985、211高校的工科专业有明确的目标定位。',
+                        chartUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'
+                    }
+                }
+            };
+            
+            // 获取对应的学生数据
+            const data = studentData[studentId] ? studentData[studentId][tabType] : null;
+            
+            if (data) {
+                // 更新弹窗内容
+                document.querySelector('.modal-title').textContent = data.category + '评价详情';
+                document.querySelector('.detail-value:nth-of-type(1)').textContent = data.userId;
+                document.querySelector('.detail-value:nth-of-type(2)').textContent = data.name;
+                document.querySelector('.detail-value:nth-of-type(3)').textContent = data.school;
+                document.querySelector('.detail-value:nth-of-type(4)').textContent = data.class;
+                document.querySelector('.detail-value:nth-of-type(5)').textContent = data.category;
+                document.querySelector('.detail-value:nth-of-type(6)').textContent = data.observation;
+                document.querySelector('.detail-value:nth-of-type(7)').textContent = data.method;
+                document.querySelector('.detail-value:nth-of-type(8)').textContent = data.date;
+                document.querySelector('.detail-value:nth-of-type(9)').textContent = data.result;
+                document.querySelector('.chart-container img').src = data.chartUrl;
+            }
+        }
+
+        // 关闭弹窗
+        document.querySelector('.modal-close').addEventListener('click', function() {
+            document.getElementById('student-detail-modal').classList.remove('show');
+        });
+
+        document.getElementById('close-modal-btn').addEventListener('click', function() {
+            document.getElementById('student-detail-modal').classList.remove('show');
+        });
+
+        // 编辑评价按钮
+        document.getElementById('edit-evaluation-btn').addEventListener('click', function() {
+            alert('进入评价编辑模式');
+            // 这里可以跳转到评价编辑页面或显示编辑表单
+        });
+
+        // 重置按钮
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            document.querySelectorAll('select').forEach(select => {
+                select.selectedIndex = 0;
+            });
+            document.getElementById('search').value = '';
+        });
+
+        // 查询按钮
+        document.getElementById('search-btn').addEventListener('click', function() {
+            // 获取筛选条件
+            const observationPoint = document.getElementById('observation-point').value;
+            const evaluationMethod = document.getElementById('evaluation-method').value;
+            const classSelect = document.getElementById('class-select').value;
+            const completionStatus = document.getElementById('completion-status').value;
+            const searchText = document.getElementById('search').value;
+            
+            // 获取当前活动的页签（指标范围）
+            const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+            
+            // 显示查询参数
+            alert(`执行查询操作，参数：\n指标范围: ${document.querySelector('.tab.active').textContent}\n观测点: ${observationPoint}\n评价方式: ${evaluationMethod}\n班级: ${classSelect}\n完成情况: ${completionStatus}\n搜索文本: ${searchText}`);
+            
+            // 这里可以根据筛选条件和当前页签类型获取数据
+        });
+
+        // 导出数据按钮
+        document.getElementById('export-btn').addEventListener('click', function() {
+            // 获取当前活动的页签
+            const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+            alert(`导出${document.querySelector('.tab.active').textContent}数据到Excel`);
+        });
+
+        // 打印报告按钮
+        document.getElementById('print-btn').addEventListener('click', function() {
+            // 获取当前活动的页签
+            const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+            alert(`准备打印${document.querySelector('.tab.active').textContent}报告`);
+        });
+
+        // 分页功能
+        document.querySelectorAll('.page-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelector('.page-item.active').classList.remove('active');
+                if (this.textContent !== '«' && this.textContent !== '»') {
+                    this.classList.add('active');
+                }
+                
+                // 获取当前活动的页签
+                const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+                // 这里可以根据页码和页签类型获取对应页的数据
+            });
+        });
+    </script>
+</body>
+</html>

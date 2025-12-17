@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程库 - TeachSeek 数智化教育平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="resources.css">
+    <link rel="stylesheet" href="course-library.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="../../images/logo_teachseek3.png" alt="TeachSeek" class="brand-icon" style="width:220px; height:50px; max-width:none; max-height:none;">
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index-z.html" class="nav-link">首页</a>
+                <a href="assessment.html" class="nav-link">智能测评</a>
+                <a href="resources.html" class="nav-link active">精准培训</a>
+                <a href="analysis.html" class="nav-link">评价分析</a>
+                <a href="portfolio.html" class="nav-link">成长档案</a>
+                <a href="admin.html" class="nav-link">管理后台</a>
+            </nav>
+            
+            <div class="nav-user">
+                <div class="user-info">
+                    <img src="../../images/avatar-default.png" alt="用户头像" class="user-avatar">
+                    <span class="user-name">张教师</span>
+                    <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="下拉" class="dropdown-icon">
+                </div>
+                <div class="user-dropdown">
+                    <a href="#" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="">
+                        我的个人资料
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/folder.svg" alt="">
+                        我的空间
+                    </a>
+                    <a href="portfolio.html" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/chart-line.svg" alt="">
+                        我的成长档案
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/log-out.svg" alt="">
+                        退出登录
+                    </a>
+                </div>
+            </div>
+            
+            <div class="nav-mobile-toggle">
+                <img src="https://unpkg.com/lucide-static@latest/icons/menu.svg" alt="菜单">
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 页面标题区域 -->
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <div class="page-title-section">
+                        <h1 class="page-title">课程库</h1>
+                        <p class="page-description">中小学教师专业发展课程资源库，助力教师专业成长与能力提升</p>
+                    </div>
+                    <div class="page-actions">
+                        <div class="search-box">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/search.svg" alt="搜索" class="search-icon">
+                            <input type="text" placeholder="搜索课程名称、关键词..." id="courseSearch">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 课程库介绍区域 -->
+        <section class="course-library-intro">
+            <div class="container">
+                <div class="intro-card">
+                    <div class="intro-content">
+                        <div class="intro-text">
+                            <h2>中小学教师专业发展课程库</h2>
+                            <p>汇聚优质教育资源，涵盖教学设计、课堂管理、教育技术、学科专业等多个维度，为中小学教师提供系统化、个性化的专业发展支持。</p>
+                            <div class="intro-features">
+                                <div class="intro-feature">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="">
+                                    <span>系统化课程体系</span>
+                                </div>
+                                <div class="intro-feature">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="">
+                                    <span>个性化学习路径</span>
+                                </div>
+                                <div class="intro-feature">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/award.svg" alt="">
+                                    <span>权威认证证书</span>
+                                </div>
+                                <div class="intro-feature">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" alt="">
+                                    <span>持续更新优化</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="intro-stats">
+                            <div class="stat-item">
+                                <div class="stat-number1">500+</div>
+                                <div class="stat-label1">精品课程</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number1">50+</div>
+                                <div class="stat-label1">专业领域</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number1">10k+</div>
+                                <div class="stat-label1">教师学员</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number1">95%</div>
+                                <div class="stat-label1">满意度</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 课程知识图谱 -->
+        <section class="knowledge-graph-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>课程知识图谱</h2>
+                    <p>探索教师专业发展的知识体系结构</p>
+                </div>
+                <div class="knowledge-graph-container">
+                    <div class="knowledge-graph" id="knowledgeGraph">
+                        <!-- 知识图谱节点将通过JavaScript动态生成 -->
+                    </div>
+                    <div class="graph-legend">
+                        <div class="legend-item">
+                            <div class="legend-color core-node"></div>
+                            <span>核心能力</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color skill-node"></div>
+                            <span>专业技能</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color tool-node"></div>
+                            <span>工具应用</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color practice-node"></div>
+                            <span>实践应用</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 课程筛选区域 -->
+        <section class="course-filters">
+            <div class="container">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label>课程分类：</label>
+                        <div class="filter-buttons" id="categoryFilters">
+                            <button class="filter-btn active" data-filter="all">全部课程</button>
+                            <button class="filter-btn" data-filter="teaching-design">教学设计</button>
+                            <button class="filter-btn" data-filter="classroom-management">课堂管理</button>
+                            <button class="filter-btn" data-filter="educational-tech">教育技术</button>
+                            <button class="filter-btn" data-filter="subject-professional">学科专业</button>
+                            <button class="filter-btn" data-filter="assessment-evaluation">评价评估</button>
+                            <button class="filter-btn" data-filter="teacher-development">教师发展</button>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>难度等级：</label>
+                        <div class="filter-buttons" id="levelFilters">
+                            <button class="filter-btn active" data-filter="all">全部等级</button>
+                            <button class="filter-btn" data-filter="beginner">初级</button>
+                            <button class="filter-btn" data-filter="intermediate">中级</button>
+                            <button class="filter-btn" data-filter="advanced">高级</button>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>课程时长：</label>
+                        <div class="filter-buttons" id="durationFilters">
+                            <button class="filter-btn active" data-filter="all">全部时长</button>
+                            <button class="filter-btn" data-filter="short">1-5课时</button>
+                            <button class="filter-btn" data-filter="medium">6-15课时</button>
+                            <button class="filter-btn" data-filter="long">16课时以上</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 课程列表区域 -->
+        <section class="course-list-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>精品课程推荐</h2>
+                    <div class="sort-options">
+                        <label for="sortSelect" class="visually-hidden">课程排序方式</label>
+                        <select id="sortSelect" title="选择课程排序方式">
+                            <option value="popular">最受欢迎</option>
+                            <option value="newest">最新发布</option>
+                            <option value="rating">评分最高</option>
+                            <option value="duration">课程时长</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="course-grid" id="courseGrid">
+                    <!-- 课程卡片将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="load-more-container">
+                    <button class="btn btn-outline" id="loadMoreBtn">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/refresh-cw.svg" alt="">
+                        加载更多课程
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>TeachSeek 数智化教育平台致力于为中小学教师提供专业发展支持。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index-z.html">首页</a></li>
+                        <li><a href="resources.html">资源中心</a></li>
+                        <li><a href="assessment.html">智能测评</a></li>
+                        <li><a href="portfolio.html">成长档案</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱：contact@teachseek.com</p>
+                    <p>电话：400-123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TeachSeek. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 悬浮AI助手按钮 -->
+    <div class="ai-float-button" id="aiFloatButton">
+        <div class="ai-float-icon">
+            <img src="images/aitools.svg" alt="AI助手">
+        </div>
+        <div class="ai-float-pulse"></div>
+        <div class="ai-float-tooltip">AI智能助手</div>
+    </div>
+
+    <!-- AI聊天模态框 -->
+    <div class="ai-chat-modal" id="aiChatModal">
+        <div class="ai-chat-container">
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                    <img src="images/aitools.svg" alt="AI">
+                    <span>AI智能助手</span>
+                </div>
+                <button class="ai-chat-close" id="closeAiChat">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/x.svg" alt="关闭">
+                </button>
+            </div>
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="ai-message">
+                    <div class="ai-avatar">
+                        <img src="images/aitools.svg" alt="AI">
+                    </div>
+                    <div class="ai-message-content">
+                        <p>您好！我是您的AI教育助手，可以为您推荐合适的课程、解答教学问题、制定学习计划等。有什么可以帮助您的吗？</p>
+                        <div class="ai-message-time">刚刚</div>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-chat-input-container">
+                <div class="ai-chat-input-box">
+                    <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="输入您的问题...">
+                    <button class="ai-chat-send" id="aiSendBtn">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/send.svg" alt="发送">
+                    </button>
+                </div>
+                <div class="ai-chat-quick-actions">
+                    <button class="quick-action" data-action="recommend">推荐课程</button>
+                    <button class="quick-action" data-action="plan">学习计划</button>
+                    <button class="quick-action" data-action="analysis">能力分析</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="course-library.js"></script>
+</body>
+</html>

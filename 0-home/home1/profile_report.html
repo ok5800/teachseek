@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>个人画像报告 - TeachSeek</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="教师个人画像报告与AI建议，含复测对比与成长档案。">
+  </head>
+  <body>
+    <header class="header" role="banner">
+      <div class="header__inner container">
+        <div class="header__brand">
+          <div class="header__logo" aria-hidden="true"></div>
+          <span>TeachSeek</span>
+        </div>
+        <nav class="header__nav" aria-label="主导航">
+          <a class="header__link" href="teacher_assessment_hall.html">测评大厅</a>
+          <a class="header__link" href="profile_report.html" aria-current="page">画像报告</a>
+          <a class="header__link" href="ai_classroom_observation.html">课堂观察</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" role="main">
+      <section class="section" aria-labelledby="profile-title">
+        <h1 id="profile-title" class="section__title">个人画像报告</h1>
+        <p class="section__desc">以下为 mock 组件：雷达图、建议卡、目标设定、复测对比与成长档案。</p>
+
+        <div class="grid grid--cards">
+          <article class="card card--mock" aria-label="能力雷达">
+            <div class="card__body">
+              <h2 class="card__title">能力雷达</h2>
+              <div class="chart" role="img" aria-label="教师能力维度雷达图占位"></div>
+            </div>
+          </article>
+
+          <article class="card" aria-label="AI 建议">
+            <div class="card__body">
+              <h2 class="card__title">AI 建议</h2>
+              <p class="card__meta">基于能力缺口生成的个性化训练计划。</p>
+              <div class="alert">示例：建议优先补强“课堂管理”，推荐 3 门课程与 2 次观摩课。</div>
+              <div style="margin-top:.5rem; display:flex; gap:.5rem;">
+                <button class="btn">重新生成</button>
+                <button class="btn btn--ghost">保存为计划</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--mock" aria-label="复测对比">
+            <div class="card__body">
+              <h2 class="card__title">复测对比</h2>
+              <div class="chart" role="img" aria-label="复测对比折线图占位"></div>
+            </div>
+          </article>
+
+          <article class="card" aria-label="目标与提醒">
+            <div class="card__body">
+              <h2 class="card__title">目标与提醒</h2>
+              <div class="form">
+                <div class="form__row">
+                  <label class="form__label" for="goal">季度目标</label>
+                  <input class="form__input" id="goal" placeholder="例如：完成 2 次观课与 1 次公开课" aria-describedby="goal-help">
+                  <div id="goal-help" class="form__help">设置提醒周期与截止日期。</div>
+                </div>
+                <div class="form__row">
+                  <button class="btn">保存目标</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" aria-label="成长档案">
+            <div class="card__body">
+              <h2 class="card__title">成长档案</h2>
+              <p class="card__meta">证书、课程、课堂片段自动沉淀，可导出 ODPS。</p>
+              <div style="display:flex; gap:.5rem;">
+                <button class="btn btn--ghost">导出 PDF</button>
+                <button class="btn">导出 ODPS</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner container">
+        <span>© 2025 TeachSeek</span>
+        <span>无障碍：语义标签、键盘可达；国产化浏览器兼容</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

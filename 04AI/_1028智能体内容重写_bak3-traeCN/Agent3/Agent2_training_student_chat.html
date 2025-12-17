@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>区域参训学员智能遴选与派训 - AI对话模式</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --ai-bg: #f8f9fa;
+            --user-bg: #e9f5ff;
+            --bg-color: #ffffff;
+            --text-color: #333;
+            --border-color: #dee2e6;
+        }
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #6b40e0 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* 玻璃拟态效果 */
+        .glass {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .navbar-brand:hover i {
+            color: white;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        /* 智能体头部信息 */
+        .agent-header {
+            padding: 2rem 0;
+            color: white;
+        }
+
+        .agent-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .agent-identity {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .agent-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: var(--shadow-heavy);
+            flex-shrink: 0;
+        }
+
+        .name-wrap {
+            text-align: left;
+        }
+
+        .agent-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .agent-title {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        .agent-stats {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 70vh; /* 调整高度以适应新头部 */
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+            overflow: hidden; /* 隐藏子元素的溢出 */
+        }
+        .chat-header {
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background-color: transparent;
+        }
+        .message {
+            display: flex;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message.ai .avatar {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .message.user .avatar {
+            background-color: #6c757d;
+            color: white;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        .message-content {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 12px;
+            max-width: 85%;
+            color: white;
+        }
+        .message.user .message-content {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        .chat-input-area {
+            padding: 1rem;
+            border-top: 1px solid var(--glass-border);
+            background-color: transparent;
+        }
+        .chat-input-form {
+            display: flex;
+        }
+        #userInput {
+            flex-grow: 1;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        #userInput::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        #userInput:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.5);
+        }
+        .send-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        .send-btn:hover {
+            background-color: #0891b2;
+        }
+
+        .typing-indicator-container {
+            display: flex;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            background-color: var(--ai-bg);
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .typing-indicator span {
+            height: 8px;
+            width: 8px;
+            margin: 0 2px;
+            background-color: #999;
+            border-radius: 50%;
+            display: inline-block;
+            animation: bounce 1.4s infinite both;
+        }
+
+        .typing-indicator span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1.0);
+            }
+        }
+    </style>
+</head>
+<body>
+     <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="navbar-brand">
+                <i class="fas fa-robot me-2"></i> TeachSeek 优师汇智能体
+            </a>
+            <a href="Agent2.html" class="back-btn"><i class="fas fa-arrow-left me-2"></i>返回</a>
+        </div>
+    </nav>
+
+    <div class="bg-animation"></div>
+    <div class="container">
+        <div class="bg-overlay"></div>
+        <header class="agent-header">
+            <div class="agent-header-content">
+                <div class="agent-identity">
+                    <img src="user_icon1.png" alt="智能体头像" class="agent-avatar-large">
+                    <div class="name-wrap">
+                        <h1 class="agent-name">区域参训学员智能遴选与派训</h1>
+                        <p class="agent-title">精准、高效、智能的学员遴选与派训解决方案</p>
+                    </div>
+                </div>
+                <div class="agent-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">128</div>
+                        <div class="stat-label">已完成任务</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">遴选准确率</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+    <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+            <!-- 对话消息将在这里动态插入 -->
+        </div>
+        <div class="chat-input-area">
+            <form class="chat-input-form" id="chat-form">
+                <input type="text" id="userInput" class="form-control" placeholder="请输入您想说的...">
+                <button type="submit" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const chatForm = document.getElementById('chat-form');
+            const userInput = document.getElementById('userInput');
+
+            function showTypingIndicator() {
+                const typingIndicatorHTML = `
+                    <div class="message ai" id="typing-indicator">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="typing-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += typingIndicatorHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                userInput.disabled = true;
+                chatForm.querySelector('button').disabled = true;
+            }
+
+            function hideTypingIndicator() {
+                const indicator = document.getElementById('typing-indicator');
+                if (indicator) {
+                    indicator.remove();
+                }
+                userInput.disabled = false;
+                chatForm.querySelector('button').disabled = false;
+                userInput.focus();
+            }
+
+            // 欢迎消息
+            function welcomeMessage() {
+                const aiMessageHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>您好！我是您的智能助手，很高兴能协助您完成“区域参训学员智能遴选与派训”任务。</p>
+                            <p>我们可以从第一步“设定遴选任务”开始。请问现在就启动吗？</p>
+                            <div class="mt-2">
+                                <button class="btn btn-outline-primary btn-sm rounded-pill me-2" onclick="startSelectionQuick()">点此启动遴选</button>
+                                <button class="btn btn-outline-primary btn-sm rounded-pill me-2" onclick="showSetGoalOptions()">先设定遴选目标</button>
+                                <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="queryTeacherInfo()">查询在职教师信息</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += aiMessageHTML;
+            }
+
+            // 标签按钮：快速启动遴选，相当于用户输入“开始”的流程
+            function startSelectionQuick() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    showStep1Form();
+                }, 1000);
+            }
+
+            // 标签按钮：先设定遴选目标（占位：提示后进入任务创建表单）
+            function showSetGoalOptions() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const tipHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content"><p>好的，我们可以先明确遴选目标与标准。请在下方表单中填写任务名称、类型与遴选标准。</p></div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += tipHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    showStep1Form();
+                }, 800);
+            }
+
+            // 标签按钮：查询在职教师信息（占位：展示提示信息）
+            function queryTeacherInfo() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const infoHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content"><p>查询在职教师信息功能即将上线，后续将接入校级/区级数据源进行实时查询。当前可先通过遴选标准筛选目标学员。</p></div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += infoHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 800);
+            }
+
+            // 处理用户输入
+            chatForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const userText = userInput.value.trim();
+                if (userText) {
+                    // 显示用户消息
+                    const userMessageHTML = `
+                        <div class="message user">
+                            <div class="message-content"><p>${userText}</p></div>
+                            <div class="avatar"><i class="fas fa-user"></i></div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += userMessageHTML;
+                    userInput.value = '';
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    // 模拟AI回应
+                    showTypingIndicator();
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        if (userText.includes('开始') || userText.includes('创建')) {
+                            showStep1Form();
+                        } else {
+                            const sorryMessage = `
+                                <div class="message ai">
+                                    <div class="avatar"><i class="fas fa-robot"></i></div>
+                                    <div class="message-content"><p>抱歉，我不太理解您的意思。您可以说“开始”来创建任务。</p></div>
+                                </div>
+                            `;
+                            chatMessages.innerHTML += sorryMessage;
+                            chatMessages.scrollTop = chatMessages.scrollHeight;
+                        }
+                    }, 1000);
+                }
+            });
+
+            function showStep1Form() {
+                const formHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>我们这就开始第一步。请您填写下面的任务信息，也可以启用AI自动填写：</p>
+                            <form id="step1-form">
+                                <div class="mb-3">
+                                    <label class="form-label">任务名称</label>
+                                    <input type="text" class="form-control" placeholder="例如：2025年骨干教师培训遴选">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">选择培训类型</label>
+                                    <select class="form-select" id="trainingTypeSelect">
+                                        <option selected>国培计划-骨干教师</option>
+                                        <option>省培计划-青年教师</option>
+                                        <option>市培计划-新教师</option>
+                                        <option>区县研修-教研组长</option>
+                                        <option>校本培训-数字化素养提升</option>
+                                        <option>专题培训-课堂观察与反馈</option>
+                                        <option>混合式培训-线上线下结合</option>
+                                        <option>名师引领-课堂创新设计</option>
+                                        <option>教研共同体-协作与反思</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">培训主题</label>
+                                    <input type="text" class="form-control" id="trainingTopic" placeholder="例如：数字化教学能力提升专题">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">目标人数</label>
+                                    <input type="number" class="form-control" id="targetCount" min="1" placeholder="例如：30">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">学分要求</label>
+                                    <input type="number" class="form-control" id="creditRequirement" min="0" step="0.5" placeholder="例如：2 或 2.0">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">计划周期</label>
+                                    <select class="form-select" id="planDuration">
+                                        <option selected>1个月</option>
+                                        <option>3个月</option>
+                                        <option>6个月</option>
+                                        <option>12个月</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">输入遴选标准</label>
+                                    <textarea class="form-control" rows="3" placeholder="请输入详细的遴选标准，以便我更精准地为您服务..."></textarea>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="enableAISelection">
+                                    <label class="form-check-label" for="enableAISelection" style="background-color: green;">启用AI智能遴选</label>
+                                    <div class="form-text">注：AI智能遴选功能为可选，选中后，只需要输入培训主题，AI智能体会自动筛选符合条件的学员。</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">创建任务</button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += formHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // 为动态添加的表单添加提交事件
+                const step1Form = document.getElementById('step1-form');
+                if (step1Form) {
+                    step1Form.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        
+                        showTypingIndicator();
+                        setTimeout(() => {
+                            hideTypingIndicator();
+                            const thinkingMessage = `
+                                <div class="message ai">
+                                    <div class="avatar"><i class="fas fa-robot"></i></div>
+                                    <div class="message-content"><p>任务创建成功！我正在为您生成任务详情，请稍候...</p></div>
+                                </div>
+                            `;
+                            chatMessages.innerHTML += thinkingMessage;
+                            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                            showTypingIndicator();
+                            setTimeout(() => {
+                                hideTypingIndicator();
+                                showStep2Details();
+                            }, 1500);
+                        }, 500);
+                    });
+                }
+            }
+
+            function showStep2Details() {
+                const rows = [];
+                let selectedCount = 0;
+                let pendingCount = 0;
+                for (let i = 1; i <= 20; i++) {
+                    const name = `教师${i}`;
+                    const school = `第${i}中学`;
+                    const score = 95 - ((i * 3) % 20); // 75–95 区间
+                    const isSelected = i % 4 !== 0; // 大多数已遴选，部分待审核
+                    const statusText = isSelected ? '已遴选' : '待审核';
+                    const badgeClass = isSelected ? 'bg-success' : 'bg-warning';
+                    if (isSelected) selectedCount++; else pendingCount++;
+                    rows.push(`<tr><td>${name}</td><td>${school}</td><td>${score}</td><td><span class="badge ${badgeClass}">${statusText}</span></td><td><button class="btn btn-sm btn-outline-primary" onclick="viewTeacherDetail('${name}','${school}',${score},'${statusText}')">查看</button></td></tr>`);
+                }
+                const teacherRowsStr = rows.join('');
+
+                const detailsHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h5 class="text-white mb-3">第二步：任务详情来啦！</h5>
+                            <div class="task-details mb-4">
+                                <p><strong>培训主题：</strong>数字化教学能力提升专题</p>
+                                <p><strong>培训类型：</strong>国培计划-骨干教师</p>
+                                <p><strong>计划周期：</strong>3个月</p>
+                                <p><strong>学分要求：</strong>8学分</p>
+                                <p><strong>目标人数：</strong>50人</p>
+                                <p><strong>AI智能遴选：</strong><span class="badge bg-success">已启用</span></p>
+                            </div>
+                            <div class="card bg-light mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">2025年骨干教师培训遴选</h6>
+                                    <p><strong>任务ID:</strong> SL20251015001<br>
+                                    <strong>状态:</strong> <span class="badge bg-success">进行中</span></p>
+                                </div>
+                            </div>
+                            <div class="card bg-light mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">数据概览</h6>
+                                    <p>总人数：<strong>20</strong>；已遴选：<strong>${selectedCount}</strong>；待审核：<strong>${pendingCount}</strong></p>
+                                </div>
+                            </div>
+                            <h6>遴选教师名单（20人）</h6>
+                            <table class="table table-sm table-striped">
+                                <thead><tr><th>姓名</th><th>学校</th><th>评分</th><th>状态</th><th>操作</th></tr></thead>
+                                <tbody>
+                                    ${teacherRowsStr}
+                                </tbody>
+                            </table>
+                            <p>接下来，您可以选择<a href="#">预览并导出方案</a>，或者进行下一步操作。</p>
+                            <div class="mt-3">
+                                <button class="btn btn-outline-primary btn-sm me-2" onclick="handleStep3Choice('export')">导出结果</button>
+                                <button class="btn btn-outline-primary btn-sm me-2" onclick="handleStep3Choice('publish')">发布公示</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="goBackToStep1()">返回上一步</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += detailsHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function handleStep3Choice(choice) {
+                let responseHTML;
+                if (choice === 'export') {
+                    responseHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <h5>第三步：导出结果</h5>
+                                <p>好的，请选择您希望导出的文件格式：</p>
+                                <button class="btn btn-success btn-sm me-2"><i class="fas fa-file-excel"></i> Excel</button>
+                                <button class="btn btn-danger btn-sm me-2"><i class="fas fa-file-pdf"></i> PDF</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="goBackToStep2()">返回上一步</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    responseHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <h5>第三步：发布公示</h5>
+                                <p>没问题，我将为您生成公示预览。确认无误后，即可一键发布。</p>
+                                <button class="btn btn-primary btn-sm me-2" onclick="previewAnnouncement()">预览公示</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="goBackToStep2()">返回上一步</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                chatMessages.innerHTML += responseHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // 自动推进到第四步的提问
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const askForStep4 = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <p>操作已完成。接下来，需要我为您进行参训师的专业知识和专业能力进行分析，并提供精准的培训支持吗？</p>
+                                <button class="btn btn-primary btn-sm" onclick="handleStep4Choice(true)">当然，开始分析</button>
+                                <button class="btn btn-secondary btn-sm" onclick="handleStep4Choice(false)">暂时不用，谢谢</button>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += askForStep4;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1500);
+            }
+
+            // 查看教师详情交互
+            function viewTeacherDetail(name, school, score, status) {
+                const detailHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h6>教师详情</h6>
+                            <div class="card bg-light mb-3">
+                                <div class="card-body">
+                                    <p><strong>姓名：</strong>${name}</p>
+                                    <p><strong>学校：</strong>${school}</p>
+                                    <p><strong>评分：</strong>${score}</p>
+                                    <p><strong>状态：</strong>${status}</p>
+                                    <p><strong>职称：</strong>中学高级教师</p>
+                                    <p><strong>学科：</strong>数学</p>
+                                    <p><strong>执教年限：</strong>12年</p>
+                                    <p><strong>擅长领域：</strong>数字化教学、课堂评价</p>
+                                    <p><strong>近一年考核：</strong>优秀</p>
+                                    <p><strong>近三年培训记录：</strong>2次市级、1次区级</p>
+                                    <p><strong>联系方式：</strong>已脱敏</p>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <a href="https://www.teacher.com.cn/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm me-2">查看综合档案</a>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="goBackToStep2()">返回名单</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += detailHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            window.viewTeacherDetail = viewTeacherDetail;
+
+            // 预览公示功能
+            function previewAnnouncement() {
+                const announcementHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h5><i class="fas fa-bullhorn"></i> 培训遴选结果公示</h5>
+                            <div class="card border-primary mb-3">
+                                <div class="card-header bg-primary text-white">
+                                    <h6 class="mb-0">2025年骨干教师培训遴选结果公示</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <p><strong>培训主题：</strong>数字化教学能力提升专题</p>
+                                            <p><strong>培训类型：</strong>国培计划-骨干教师</p>
+                                            <p><strong>计划周期：</strong>3个月</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p><strong>学分要求：</strong>8学分</p>
+                                            <p><strong>目标人数：</strong>50人</p>
+                                            <p><strong>遴选方式：</strong>AI智能遴选 <span class="badge bg-success">已启用</span></p>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <h6>遴选结果统计</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-bordered">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>项目</th>
+                                                    <th>数量</th>
+                                                    <th>占比</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>推荐参训</td>
+                                                    <td>15人</td>
+                                                    <td>75%</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>备选人员</td>
+                                                    <td>3人</td>
+                                                    <td>15%</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>待审核</td>
+                                                    <td>2人</td>
+                                                    <td>10%</td>
+                                                </tr>
+                                                <tr class="table-info">
+                                                    <td><strong>总计</strong></td>
+                                                    <td><strong>20人</strong></td>
+                                                    <td><strong>100%</strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <hr>
+                                    <h6>遴选标准说明</h6>
+                                    <ul class="small">
+                                        <li><strong>评分标准：</strong>综合考量教学能力(30%)、专业发展(25%)、培训经历(20%)、学校推荐(15%)、个人意愿(10%)</li>
+                                        <li><strong>AI遴选：</strong>采用智能算法，结合历史培训数据、教学成果等多维度评估</li>
+                                        <li><strong>公平公正：</strong>全程可追溯，遴选过程透明公开</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="alert alert-info">
+                                <h6><i class="fas fa-info-circle"></i> 公示说明</h6>
+                                <p class="mb-2">1. 公示期：2024年10月15日 - 2024年10月21日（5个工作日）</p>
+                                <p class="mb-2">2. 如对遴选结果有异议，请在公示期内向培训组织方反映</p>
+                                <p class="mb-0">3. 公示期满无异议，将正式发布培训通知</p>
+                            </div>
+                            <div class="mt-3">
+                                <button class="btn btn-success btn-sm me-2" onclick="confirmPublish()">
+                                    <i class="fas fa-check"></i> 确认发布
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="editAnnouncement()">
+                                    <i class="fas fa-edit"></i> 编辑内容
+                                </button>
+                                <button class="btn btn-outline-primary btn-sm" onclick="exportAnnouncement()">
+                                    <i class="fas fa-download"></i> 导出公示
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm" onclick="cancelAnnouncement()">
+                                    <i class="fas fa-times"></i> 取消
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm ms-2" onclick="goBackToStep3()">
+                                    <i class="fas fa-arrow-left"></i> 返回上一步
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += announcementHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            window.previewAnnouncement = previewAnnouncement;
+
+            // 公示相关交互函数
+            function confirmPublish() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const successHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <div class="alert alert-success">
+                                    <h6><i class="fas fa-check-circle"></i> 公示发布成功！</h6>
+                                    <p>培训遴选结果公示已成功发布，公示期为 2024年10月15日 - 2024年10月21日。</p>
+                                    <p class="mb-0">系统已自动通知相关人员，并生成公示编号：<strong>GS20241015001</strong></p>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-primary btn-sm me-2" onclick="viewPublishedAnnouncement()">
+                                        <i class="fas fa-eye"></i> 查看已发布公示
+                                    </button>
+                                    <button class="btn btn-outline-primary btn-sm me-2" onclick="generateNotification()">
+                                        <i class="fas fa-bell"></i> 生成培训通知
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="continueToNextStep()">
+                                        <i class="fas fa-arrow-right"></i> 继续下一步
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += successHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1500);
+            }
+
+            function editAnnouncement() {
+                const editHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h6><i class="fas fa-edit"></i> 编辑公示内容</h6>
+                            <div class="card bg-light mb-3">
+                                <div class="card-body">
+                                    <form id="announcementForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">公示标题</label>
+                                            <input type="text" class="form-control form-control-sm" value="2025年骨干教师培训遴选结果公示" id="announcementTitle">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">公示期（天）</label>
+                                            <input type="number" class="form-control form-control-sm" value="5" id="announcementPeriod">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">遴选标准说明</label>
+                                            <textarea class="form-control form-control-sm" rows="3" id="selectionCriteria">综合考量教学能力(30%)、专业发展(25%)、培训经历(20%)、学校推荐(15%)、个人意愿(10%)</textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">备注信息</label>
+                                            <textarea class="form-control form-control-sm" rows="2" id="announcementNotes">如有异议，请在公示期内向培训组织方反映</textarea>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button class="btn btn-primary btn-sm me-2" onclick="saveAnnouncementEdit()">
+                                    <i class="fas fa-save"></i> 保存修改
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="cancelEdit()">
+                                    <i class="fas fa-undo"></i> 取消编辑
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += editHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function exportAnnouncement() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const exportHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <h6><i class="fas fa-download"></i> 导出公示</h6>
+                                <p>请选择导出格式：</p>
+                                <div class="btn-group mb-3" role="group">
+                                    <button class="btn btn-outline-primary btn-sm" onclick="exportAsPDF()">
+                                        <i class="fas fa-file-pdf"></i> PDF格式
+                                    </button>
+                                    <button class="btn btn-outline-success btn-sm" onclick="exportAsWord()">
+                                        <i class="fas fa-file-word"></i> Word格式
+                                    </button>
+                                    <button class="btn btn-outline-info btn-sm" onclick="exportAsHTML()">
+                                        <i class="fas fa-file-code"></i> HTML格式
+                                    </button>
+                                </div>
+                                <div class="alert alert-light">
+                                    <small><strong>导出提示：</strong></small>
+                                    <ul class="small mb-0">
+                                        <li>PDF格式：适合打印和正式存档</li>
+                                        <li>Word格式：便于后续编辑修改</li>
+                                        <li>HTML格式：适合网页发布和分享</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += exportHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+
+            function cancelAnnouncement() {
+                const cancelHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <div class="alert alert-warning">
+                                <h6><i class="fas fa-exclamation-triangle"></i> 取消公示</h6>
+                                <p>您确定要取消公示发布吗？当前编辑的内容将不会被保存。</p>
+                                <div class="mt-3">
+                                    <button class="btn btn-danger btn-sm me-2" onclick="confirmCancel()">
+                                        <i class="fas fa-check"></i> 确定取消
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="continueEditing()">
+                                        <i class="fas fa-undo"></i> 继续编辑
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += cancelHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // 辅助函数
+            function saveAnnouncementEdit() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const successHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <div class="alert alert-success">
+                                    <h6><i class="fas fa-check-circle"></i> 修改已保存</h6>
+                                    <p class="mb-0">公示内容已成功更新，您可以继续预览或发布。</p>
+                                </div>
+                                <button class="btn btn-primary btn-sm" onclick="previewAnnouncement()">
+                                    <i class="fas fa-eye"></i> 重新预览
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += successHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+
+            function cancelEdit() {
+                const cancelHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>已取消编辑，返回公示预览。</p>
+                            <button class="btn btn-primary btn-sm" onclick="previewAnnouncement()">
+                                <i class="fas fa-eye"></i> 重新预览
+                            </button>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += cancelHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function confirmCancel() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const cancelHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <div class="alert alert-info">
+                                    <h6><i class="fas fa-info-circle"></i> 公示已取消</h6>
+                                    <p class="mb-0">您已取消公示发布，返回任务详情页面。</p>
+                                </div>
+                                <button class="btn btn-primary btn-sm" onclick="goBackToStep2()">
+                                    <i class="fas fa-arrow-left"></i> 返回任务详情
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += cancelHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 500);
+            }
+
+            function continueEditing() {
+                previewAnnouncement();
+            }
+
+            function viewPublishedAnnouncement() {
+                const viewHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h6><i class="fas fa-eye"></i> 查看已发布公示</h6>
+                            <div class="alert alert-success">
+                                <p><strong>公示状态：</strong> <span class="badge bg-success">已发布</span></p>
+                                <p><strong>公示编号：</strong> GS20241015001</p>
+                                <p><strong>发布时间：</strong> 2024年10月15日 14:30</p>
+                                <p><strong>公示期：</strong> 2024年10月15日 - 2024年10月21日</p>
+                                <p><strong>查看次数：</strong> 156次</p>
+                            </div>
+                            <div class="mt-3">
+                                <button class="btn btn-outline-primary btn-sm me-2" onclick="generateQRCode()">
+                                    <i class="fas fa-qrcode"></i> 生成二维码
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="continueToNextStep()">
+                                    <i class="fas fa-arrow-right"></i> 继续
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += viewHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function generateNotification() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const notificationHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <h6><i class="fas fa-bell"></i> 培训通知已生成</h6>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <h6>关于举办2025年骨干教师培训的通知</h6>
+                                        <p class="small">各相关单位：</p>
+                                        <p class="small">根据遴选结果公示，现确定以下教师参加2025年骨干教师培训...</p>
+                                        <p class="small mb-0"><strong>培训时间：</strong>2024年11月1日-2025年1月31日</p>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-primary btn-sm me-2" onclick="sendNotification()">
+                                        <i class="fas fa-paper-plane"></i> 发送通知
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="continueToNextStep()">
+                                        <i class="fas fa-arrow-right"></i> 继续下一步
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += notificationHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1500);
+            }
+
+            function continueToNextStep() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const nextHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <h6><i class="fas fa-check-circle"></i> 流程继续</h6>
+                                <p>培训遴选与公示流程已完成，接下来需要我为您进行参训师的专业知识和专业能力分析吗？</p>
+                                <button class="btn btn-primary btn-sm me-2" onclick="handleStep4Choice(true)">
+                                    <i class="fas fa-chart-line"></i> 开始分析
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="handleStep4Choice(false)">
+                                    <i class="fas fa-times"></i> 暂不需要
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += nextHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+
+            function handleStep4Choice(shouldShow) {
+                if (shouldShow) {
+                    showTypingIndicator();
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        showStep4();
+                    }, 1000);
+                } else {
+                    showTypingIndicator();
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        const endMessage = `
+                            <div class="message ai">
+                                <div class="avatar"><i class="fas fa-robot"></i></div>
+                                <div class="message-content"><p>好的，非常乐意。如果您后续有任何需要，随时都可以再次向我提问。祝您有美好的一天！</p></div>
+                            </div>
+                        `;
+                        chatMessages.innerHTML += endMessage;
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                    }, 500);
+                }
+            }
+
+            function showStep4() {
+                const step4HTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h5>第四步：精准培训支持</h5>
+                            <p>分析完成！根据遴选结果，我为您生成了学员的整体能力分析：</p>
+                            <canvas id="abilityRadarChart" width="400" height="300"></canvas>
+                            <h6 class="mt-3">核心待提升能力</h6>
+                            <ul>
+                                <li><strong>教学评价能力:</strong> 建议加强相关培训，提升评估的准确性和有效性。</li>
+                                <li><strong>数字化教学能力:</strong> 建议组织专题工作坊，进行分组针对性指导。</li>
+                            </ul>
+                            <p>需要我为您生成更详细的培训方案吗？</p>
+                            <button class="btn btn-primary btn-sm mt-2 me-2" onclick="generateDetailedPlan()">生成详细培训方案</button>
+                            <button class="btn btn-outline-secondary btn-sm mt-2" onclick="goBackToStep3()">返回上一步</button>
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += step4HTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // 初始化雷达图
+                const radarCtx = document.getElementById('abilityRadarChart').getContext('2d');
+                new Chart(radarCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['教学设计', '课堂教学', '教学评价', '班级管理', '教研科研', '数字化教学'],
+                        datasets: [{
+                            label: '学员平均能力',
+                            data: [85, 90, 68, 75, 82, 88],
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            r: { suggestedMin: 50, suggestedMax: 100 }
+                        }
+                    }
+                });
+            }
+
+            // 生成详细培训方案（生成式对话）
+            function generateDetailedPlan() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const planHTML = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <h5><i class="fas fa-scroll"></i> 详细培训方案（AI生成）</h5>
+                                <div id="trainingPlanContent" class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <h6>一、目标与成果</h6>
+                                        <ul>
+                                            <li>总体目标：聚焦“数字化教学与教学评价”，建立可推广的课堂改进模型。</li>
+                                            <li>学习成果：形成不少于2份课堂评价案例与个人改进行动计划。</li>
+                                        </ul>
+                                        <h6 class="mt-3">二、对象画像</h6>
+                                        <ul>
+                                            <li>参训对象：骨干教师20人，学科以数学/语文为主。</li>
+                                            <li>能力短板：教学评价与数字化教学应用的稳定性与有效性。</li>
+                                        </ul>
+                                        <h6 class="mt-3">三、能力提升路径</h6>
+                                        <ol>
+                                            <li>认知建构：专题讲座+案例解析，厘清核心概念与评价框架。</li>
+                                            <li>技能训练：任务驱动式工作坊，以校本问题为任务进行实操。</li>
+                                            <li>应用转化：课堂观摩与微格教学，输出个人改进方案。</li>
+                                            <li>同伴互助：教研共同体复盘与互评，固化持续改进机制。</li>
+                                        </ol>
+                                        <h6 class="mt-3">四、培训安排</h6>
+                                        <ul>
+                                            <li>周期：3个月（每月2次集中+校内研修）</li>
+                                            <li>形式：线下工作坊+线上辅学+校内跟进</li>
+                                            <li>频次：共6次集中培训，校内研修滚动进行</li>
+                                        </ul>
+                                        <h6 class="mt-3">五、课程清单（示例）</h6>
+                                        <ul>
+                                            <li>数字化教学工具的教学设计与应用</li>
+                                            <li>课堂评价的指标体系构建与案例分析</li>
+                                            <li>微格教学：以任务为导向的教学改进</li>
+                                            <li>数据驱动的教学反馈与学生发展支持</li>
+                                        </ul>
+                                        <h6 class="mt-3">六、评估与激励</h6>
+                                        <ul>
+                                            <li>过程性：出勤、作业、课堂展示与同伴互评</li>
+                                            <li>结果性：个人行动计划与课堂案例质量</li>
+                                            <li>激励：授予“改进实践徽章”，纳入校内评价体系</li>
+                                        </ul>
+                                        <h6 class="mt-3">七、风险与替代方案</h6>
+                                        <ul>
+                                            <li>时间冲突：提供异步线上补学与滚动微课</li>
+                                            <li>实践落地：设置导师跟进与同伴督导机制</li>
+                                        </ul>
+                                        <h6 class="mt-3">八、落地支持</h6>
+                                        <ul>
+                                            <li>资料包：评价工具模板、课堂观察表、任务清单</li>
+                                            <li>社区：组建学科社群，分享案例与经验</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <button class="btn btn-outline-primary btn-sm me-2" onclick="copyPlanToClipboard()">
+                                        <i class="fas fa-copy"></i> 复制方案
+                                    </button>
+                                    <button class="btn btn-outline-success btn-sm me-2" onclick="exportPlan('pdf')">
+                                        <i class="fas fa-file-pdf"></i> 导出方案（PDF）
+                                    </button>
+                                    <button class="btn btn-outline-info btn-sm me-2" onclick="exportPlan('word')">
+                                        <i class="fas fa-file-word"></i> 导出方案（Word）
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="showCourseRecommendations()">
+                                        <i class="fas fa-lightbulb"></i> 推荐培训主题课程
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += planHTML;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1200);
+            }
+
+            function copyPlanToClipboard() {
+                const planEl = document.getElementById('trainingPlanContent');
+                if (!planEl) return;
+                const text = planEl.innerText || planEl.textContent;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        const ok = `
+                            <div class="message ai">
+                                <div class="avatar"><i class="fas fa-robot"></i></div>
+                                <div class="message-content"><div class="alert alert-success mb-0"><i class="fas fa-check-circle"></i> 已复制方案到剪贴板</div></div>
+                            </div>`;
+                        chatMessages.innerHTML += ok;
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                    });
+                } else {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    const ok = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content"><div class="alert alert-success mb-0"><i class="fas fa-check-circle"></i> 已复制方案到剪贴板</div></div>
+                        </div>`;
+                    chatMessages.innerHTML += ok;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }
+            }
+
+            function exportPlan(format) {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const tip = format === 'pdf' ? 'PDF' : (format === 'word' ? 'Word' : 'HTML');
+                    const html = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <h6><i class="fas fa-download"></i> 导出方案</h6>
+                                <p>已准备好${tip}导出。您可以选择下载或发送到邮箱。</p>
+                                <div class="mt-2">
+                                    <button class="btn btn-primary btn-sm me-2"><i class="fas fa-file-export"></i> 下载${tip}</button>
+                                    <button class="btn btn-outline-secondary btn-sm"><i class="fas fa-envelope"></i> 发送到邮箱</button>
+                                </div>
+                            </div>
+                        </div>`;
+                    chatMessages.innerHTML += html;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 800);
+            }
+
+            function showCourseRecommendations() {
+                const recHTML = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h6><i class="fas fa-lightbulb"></i> 推荐培训主题课程</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card mb-2">
+                                        <div class="card-body">
+                                            <strong>课堂评价体系构建与实操</strong>
+                                            <p class="small mb-2">评价指标、工具应用、案例解析</p>
+                                            <button class="btn btn-outline-primary btn-sm me-2" onclick="viewCourseOutline('课堂评价体系构建与实操')">查看课程大纲</button>
+                                            <button class="btn btn-primary btn-sm" onclick="addCourseToPlan('课堂评价体系构建与实操')">加入方案</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card mb-2">
+                                        <div class="card-body">
+                                            <strong>数字化工具助力教学设计</strong>
+                                            <p class="small mb-2">任务化设计、工具选型、案例演练</p>
+                                            <button class="btn btn-outline-primary btn-sm me-2" onclick="viewCourseOutline('数字化工具助力教学设计')">查看课程大纲</button>
+                                            <button class="btn btn-primary btn-sm" onclick="addCourseToPlan('数字化工具助力教学设计')">加入方案</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                chatMessages.innerHTML += recHTML;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function viewCourseOutline(name) {
+                const outline = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <h6><i class="fas fa-list-ul"></i> 课程大纲：${name}</h6>
+                            <ol>
+                                <li>核心概念与框架梳理</li>
+                                <li>典型案例与问题拆解</li>
+                                <li>工具与方法实操演练</li>
+                                <li>课堂应用与作业任务</li>
+                                <li>成果展示与复盘互评</li>
+                            </ol>
+                        </div>
+                    </div>`;
+                chatMessages.innerHTML += outline;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function addCourseToPlan(name) {
+                const planEl = document.getElementById('trainingPlanContent');
+                if (!planEl) return;
+                const extraId = 'extraCoursesList';
+                let extra = planEl.querySelector(`#${extraId}`);
+                if (!extra) {
+                    const container = document.createElement('div');
+                    container.innerHTML = `<h6 class="mt-3">补充课程</h6><ul id="${extraId}"></ul>`;
+                    planEl.querySelector('.card-body').appendChild(container);
+                    extra = container.querySelector(`#${extraId}`);
+                }
+                const li = document.createElement('li');
+                li.textContent = name;
+                extra.appendChild(li);
+
+                const ok = `
+                    <div class="message ai">
+                        <div class="avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content"><div class="alert alert-success mb-0"><i class="fas fa-check-circle"></i> 已将“${name}”加入方案</div></div>
+                    </div>`;
+                chatMessages.innerHTML += ok;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function goBackToStep1() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const backMessage = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content"><p>好的，我们返回第一步，您可以重新设定任务。</p></div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += backMessage;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    showTypingIndicator();
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        showStep1Form();
+                    }, 1000);
+                }, 500);
+            }
+
+            function goBackToStep2() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const backMessage = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content"><p>好的，我们返回第二步，您可以查看任务详情。</p></div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += backMessage;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    showTypingIndicator();
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        showStep2Details();
+                    }, 1000);
+                }, 500);
+            }
+
+            function goBackToStep3() {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const backMessage = `
+                        <div class="message ai">
+                            <div class="avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content"><p>好的，我们返回第三步，您可以选择导出结果或发布公示。</p></div>
+                        </div>
+                    `;
+                    chatMessages.innerHTML += backMessage;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    showTypingIndicator();
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        handleStep3Choice('export'); // Default to showing export options
+                    }, 1000);
+                }, 500);
+            }
+
+            window.handleStep3Choice = handleStep3Choice; // 将函数暴露到全局作用域
+            window.handleStep4Choice = handleStep4Choice;
+            window.showStep4 = showStep4;
+            window.goBackToStep1 = goBackToStep1;
+            window.goBackToStep2 = goBackToStep2;
+            window.goBackToStep3 = goBackToStep3;
+            window.startSelectionQuick = startSelectionQuick;
+            window.showSetGoalOptions = showSetGoalOptions;
+            window.queryTeacherInfo = queryTeacherInfo;
+            // 新增：将详细培训方案相关函数暴露到全局，供内联 onclick 调用
+            window.generateDetailedPlan = generateDetailedPlan;
+            window.copyPlanToClipboard = copyPlanToClipboard;
+            window.exportPlan = exportPlan;
+            window.showCourseRecommendations = showCourseRecommendations;
+            window.viewCourseOutline = viewCourseOutline;
+            window.addCourseToPlan = addCourseToPlan;
+
+            // 初始化
+            welcomeMessage();
+        });
+
+        function initAIFieldsToggle() {
+            const checkbox = document.getElementById('enableAISelection');
+            if (!checkbox) return;
+
+            const fieldsToToggle = [
+                'trainingTypeGroup',
+                'targetCountGroup',
+                'creditReqGroup',
+                'planDurationGroup'
+            ];
+
+            function toggleFields() {
+                const isChecked = checkbox.checked;
+                fieldsToToggle.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.style.display = isChecked ? 'none' : '';
+                    }
+                });
+            }
+
+            checkbox.addEventListener('change', toggleFields);
+            toggleFields(); // Call once to set initial state
+        }
+    </script>
+</body>
+</html>

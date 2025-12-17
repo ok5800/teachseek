@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成长档案 - TeachSeek</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            margin-right: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Profile Overview */
+        .profile-overview {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .profile-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .profile-info p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        /* Ability Radar Chart */
+        .ability-chart {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 400px;
+        }
+
+        /* Growth Timeline */
+        .growth-timeline {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-content {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .timeline-date {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title-item {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .timeline-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .timeline-tag {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+
+        /* Achievements */
+        .achievements {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .achievements-title {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .achievement-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .achievement-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .achievement-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .achievement-description {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        /* Development Suggestions */
+        .suggestions {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .suggestions-title {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .suggestions-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .suggestion-card {
+            background: #f0f9ff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #0369a1;
+        }
+
+        .suggestion-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .suggestion-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .suggestion-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #0369a1;
+            border: 1px solid #0369a1;
+        }
+
+        .btn-outline:hover {
+            background: #0369a1;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .suggestions-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index_home2.html" class="logo">
+                    <div class="logo-icon">T</div>
+                    TeachSeek
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index_home2.html">首页</a></li>
+                    <li><a href="assessment.html">智能测评</a></li>
+                    <li><a href="learning.html">学习中心</a></li>
+                    <li><a href="profile.html" style="color: #667eea;">成长档案</a></li>
+                    <li><a href="community.html">交流社区</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">成长档案</h1>
+                <p class="page-subtitle">可视化成长轨迹，能力发展分析，成就证书管理，全面记录教师专业发展历程</p>
+            </div>
+
+            <!-- Profile Overview -->
+            <div class="profile-overview fade-in-up">
+                <div class="profile-header">
+                    <div class="profile-avatar">张</div>
+                    <div class="profile-info">
+                        <h2>张老师</h2>
+                        <p>小学数学教师 | 5年教龄</p>
+                        <p>北京市朝阳区实验小学</p>
+                        <p>加入TeachSeek平台 2年</p>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">85</div>
+                        <div class="stat-label">综合能力评分</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">完成课程数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">获得证书数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">学习时长(小时)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ability Radar Chart -->
+            <div class="ability-chart fade-in-up">
+                <h2 class="chart-title">能力雷达图</h2>
+                <div class="chart-container" id="abilityChart"></div>
+            </div>
+
+            <!-- Growth Timeline -->
+            <div class="growth-timeline fade-in-up">
+                <h2 class="timeline-title">成长轨迹</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2024年1月</div>
+                            <div class="timeline-title-item">完成数字化教学工具应用课程</div>
+                            <div class="timeline-description">掌握了多种数字化教学工具的使用方法，提升了教学效率。</div>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">教育技术</span>
+                                <span class="timeline-tag">数字化教学</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2023年12月</div>
+                            <div class="timeline-title-item">获得优秀教师认证</div>
+                            <div class="timeline-description">通过综合能力测评，获得平台优秀教师认证。</div>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">认证</span>
+                                <span class="timeline-tag">优秀教师</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2023年11月</div>
+                            <div class="timeline-title-item">参与创新教学方法研讨</div>
+                            <div class="timeline-description">与同行分享教学经验，学习新的教学方法。</div>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">创新教学</span>
+                                <span class="timeline-tag">经验分享</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2023年10月</div>
+                            <div class="timeline-title-item">完成课堂管理策略课程</div>
+                            <div class="timeline-description">学习了有效的课堂管理方法，提升了课堂管理能力。</div>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">课堂管理</span>
+                                <span class="timeline-tag">教学技能</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="achievements fade-in-up">
+                <h2 class="achievements-title">成就徽章</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-title">优秀教师</div>
+                        <div class="achievement-description">综合能力评分达到85分以上</div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📚</div>
+                        <div class="achievement-title">学习达人</div>
+                        <div class="achievement-description">完成10门以上课程学习</div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">💡</div>
+                        <div class="achievement-title">创新先锋</div>
+                        <div class="achievement-description">在创新教学方法方面表现突出</div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🤝</div>
+                        <div class="achievement-title">协作之星</div>
+                        <div class="achievement-description">积极参与社区交流与协作</div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-title">目标达成</div>
+                        <div class="achievement-description">完成年度学习目标</div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🌟</div>
+                        <div class="achievement-title">持续成长</div>
+                        <div class="achievement-description">连续6个月保持学习活跃度</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Development Suggestions -->
+            <div class="suggestions fade-in-up">
+                <h2 class="suggestions-title">发展建议</h2>
+                <div class="suggestions-list">
+                    <div class="suggestion-card">
+                        <div class="suggestion-title">提升创新能力</div>
+                        <div class="suggestion-description">建议学习更多创新教学方法，尝试将新技术融入课堂教学。</div>
+                        <div class="suggestion-actions">
+                            <button class="btn btn-primary">查看相关课程</button>
+                            <button class="btn btn-outline">制定学习计划</button>
+                        </div>
+                    </div>
+                    <div class="suggestion-card">
+                        <div class="suggestion-title">加强学科知识</div>
+                        <div class="suggestion-description">建议深入学习数学学科前沿知识，提升专业素养。</div>
+                        <div class="suggestion-actions">
+                            <button class="btn btn-primary">查看相关课程</button>
+                            <button class="btn btn-outline">制定学习计划</button>
+                        </div>
+                    </div>
+                    <div class="suggestion-card">
+                        <div class="suggestion-title">提升协作能力</div>
+                        <div class="suggestion-description">建议多参与团队协作项目，提升沟通和领导能力。</div>
+                        <div class="suggestion-actions">
+                            <button class="btn btn-primary">查看相关课程</button>
+                            <button class="btn btn-outline">制定学习计划</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize ECharts radar chart
+        function initAbilityChart() {
+            const chart = echarts.init(document.getElementById('abilityChart'));
+            
+            const option = {
+                title: {
+                    text: '能力评估',
+                    left: 'center',
+                    textStyle: {
+                        fontSize: 16,
+                        color: '#333'
+                    }
+                },
+                radar: {
+                    indicator: [
+                        { name: '教学能力', max: 100 },
+                        { name: '专业素养', max: 100 },
+                        { name: '创新能力', max: 100 },
+                        { name: '协作能力', max: 100 },
+                        { name: '技术应用', max: 100 },
+                        { name: '学习能力', max: 100 }
+                    ],
+                    center: ['50%', '50%'],
+                    radius: '70%',
+                    name: {
+                        textStyle: {
+                            color: '#666',
+                            fontSize: 12
+                        }
+                    }
+                },
+                series: [{
+                    name: '当前能力',
+                    type: 'radar',
+                    data: [{
+                        value: [85, 78, 65, 82, 88, 90],
+                        name: '当前能力',
+                        itemStyle: {
+                            color: '#667eea'
+                        },
+                        areaStyle: {
+                            color: 'rgba(102, 126, 234, 0.2)'
+                        }
+                    }]
+                }]
+            };
+            
+            chart.setOption(option);
+            
+            // Responsive chart
+            window.addEventListener('resize', function() {
+                chart.resize();
+            });
+        }
+
+        // Initialize chart when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initAbilityChart();
+        });
+
+        // Suggestion actions
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.includes('查看相关课程')) {
+                    this.innerHTML = '<span style="display: inline-block; width: 16px; height: 16px; border: 2px solid #f3f3f3; border-top: 2px solid #667eea; border-radius: 50%; animation: spin 1s linear infinite;"></span> 加载中...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        alert('正在跳转到相关课程页面...');
+                        this.innerHTML = '查看相关课程';
+                        this.disabled = false;
+                    }, 2000);
+                }
+            });
+        });
+
+        // Add spin animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.fade-in-up').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

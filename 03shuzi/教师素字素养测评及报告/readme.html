@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教师数字素养测评：薄弱项/优势项判定与建议</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --brand-primary: #0d6efd;
+      --brand-accent: #6610f2;
+    }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Helvetica, Arial, "Noto Sans CJK SC", sans-serif; }
+    .page-header { background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent)); color: #fff; }
+    .badge-scale { font-size: .85rem; }
+    .kpi { font-variation-settings: 'wght' 650; letter-spacing: .2px; }
+    .table thead th { white-space: nowrap; }
+    .table td, .table th { vertical-align: middle; }
+    code { font-size: .9rem; }
+  </style>
+  <meta name="description" content="依据全国常模（均数与标准差）与等级划分方案，对教师数字素养各维度给出薄弱/优势判定阈值与培训建议。">
+</head>
+<body>
+  <header class="page-header py-5 mb-4">
+    <div class="container">
+      <h1 class="h3 mb-2">教师数字素养测评：薄弱项/优势项判定与建议</h1>
+      <p class="mb-0">依据指标体系分析报告与等级划分标准，采用常模分档（方案4：x±S、±0.5S）给出可执行的判定与建议。</p>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-5">
+      <h2 class="h5 mb-3">判定依据与使用方式</h2>
+      <p class="mb-2">来源一：指标体系构建报告给出五个一级维度及其内涵；来源二：等级划分标准报告提供全国样本的常模与分档方法。对于各一级维度，采用全国常模的均数 M 与标准差 S，按“方案4”划分：</p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">分档规则（方案4）</h3>
+              <ul class="mb-0">
+                <li><span class="badge text-bg-danger badge-scale">差</span>：分数 < M − S</li>
+                <li><span class="badge text-bg-warning badge-scale">中下</span>：M − S ≤ 分数 < M − 0.5S</li>
+                <li><span class="badge text-bg-secondary badge-scale">中等</span>：M − 0.5S ≤ 分数 < M + 0.5S</li>
+                <li><span class="badge text-bg-info badge-scale">良好</span>：M + 0.5S ≤ 分数 < M + S</li>
+                <li><span class="badge text-bg-success badge-scale">优秀</span>：分数 ≥ M + S</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">总分的人群分层阈值</h3>
+              <p class="mb-2">若判定<strong>总分</strong>，可使用（区域×性别×年龄）分层阈值表（报告表14与附录4）。本页对<strong>各维度</strong>采用全国总体常模阈值。</p>
+              <p class="mb-0">建议：
+                <br>1）维度判定用全国常模；
+                <br>2）总分判定参考分层阈值；
+                <br>3）需要更细分时，可在系统内按区域/性别/年龄再做百分位解释。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="h5 mb-3">全国常模阈值（各一级维度，0–100分）</h2>
+      <p class="mb-3">下表基于全国样本的均数 M 与标准差 S（报告表2），按“方案4”给出各维度的数值阈值。数值四舍五入至两位小数；上界超过100的按100封顶。</p>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>维度</th>
+              <th>M</th>
+              <th>S</th>
+              <th>差<br><small>(分<M−S)</small></th>
+              <th>中下<br><small>[M−S, M−0.5S)</small></th>
+              <th>中等<br><small>[M−0.5S, M+0.5S)</small></th>
+              <th>良好<br><small>[M+0.5S, M+S)</small></th>
+              <th>优秀<br><small>(分≥M+S)</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>信息意识</td>
+              <td>78.44</td>
+              <td>21.70</td>
+              <td>&lt; 56.74</td>
+              <td>[56.74, 67.59)</td>
+              <td>[67.59, 89.29)</td>
+              <td>[89.29, 100.00)</td>
+              <td>≥ 100.00</td>
+            </tr>
+            <tr>
+              <td>信息知识</td>
+              <td>69.59</td>
+              <td>19.33</td>
+              <td>&lt; 50.26</td>
+              <td>[50.26, 59.93)</td>
+              <td>[59.93, 79.26)</td>
+              <td>[79.26, 88.92)</td>
+              <td>≥ 88.92</td>
+            </tr>
+            <tr>
+              <td>信息应用</td>
+              <td>69.58</td>
+              <td>19.15</td>
+              <td>&lt; 50.43</td>
+              <td>[50.43, 59.15)</td>
+              <td>[59.15, 80.01)</td>
+              <td>[80.01, 88.73)</td>
+              <td>≥ 88.73</td>
+            </tr>
+            <tr>
+              <td>信息伦理和安全</td>
+              <td>81.85</td>
+              <td>23.06</td>
+              <td>&lt; 58.79</td>
+              <td>[58.79, 70.32)</td>
+              <td>[70.32, 93.38)</td>
+              <td>[93.38, 100.00)</td>
+              <td>≥ 100.00</td>
+            </tr>
+            <tr>
+              <td>专业发展</td>
+              <td>70.28</td>
+              <td>19.87</td>
+              <td>&lt; 50.41</td>
+              <td>[50.41, 60.34)</td>
+              <td>[60.34, 80.21)</td>
+              <td>[80.21, 90.15)</td>
+              <td>≥ 90.15</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted mb-0"><small>数据来源：等级划分标准研制报告 表2（各维度 M、S），分档方法：方案4（报告第4章“划界常模方案探索”）。</small></p>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="h5 mb-3">快速判定流程与计算</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">步骤</h3>
+              <ol class="mb-0">
+                <li>选择维度，得到该维度全国常模的 M 与 S。</li>
+                <li>获取教师在该维度的得分（0–100）。</li>
+                <li>可选：计算 z 值：<code>z = (分数 − M) / S</code>；依据 z≈±1、±0.5 对应分档。</li>
+                <li>按上表阈值落档，标出薄弱项（差/中下）与优势项（良好/优秀）。</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">示例</h3>
+              <p class="mb-2">若某教师“信息意识”= 21.15 分，则 z ≈ (21.15 − 78.44) / 21.70 ≈ −2.64，远低于 M − S 阈值（56.74），判为<strong>差</strong>，为重点薄弱项。</p>
+              <p class="mb-0">注意：如果系统当前维度分值非 0–100，请先做线性映射到 0–100 或在量表计分环节即输出百分制分，以便与常模对齐。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="h5 mb-3">从薄弱项到培训建议的映射</h2>
+      <p class="mb-3">依据指标体系（一级→二级→三级）组织建议，薄弱维度直连可操作训练主题，利于精准培训课程指派。</p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">信息意识（薄弱示例）</h3>
+              <ul class="mb-0">
+                <li>信息辨别与判断：真伪性识别、有效性判断工作坊。</li>
+                <li>应用意识与观念：学科融合案例复盘（翻转课堂/数据驱动教学）。</li>
+                <li>意志与情感：信息化教学困难排障与同伴互助机制。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">信息知识（薄弱示例）</h3>
+              <ul class="mb-0">
+                <li>信息安全与产权：数据保护、版权合规微课。</li>
+                <li>工具与系统：白板/录播/资源平台/学科专用软件实操营。</li>
+                <li>资源处理：视频剪辑、图像处理、动画制作基础训练。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">信息应用（薄弱示例）</h3>
+              <ul class="mb-0">
+                <li>资源收集与甄别：高质量教育资源检索与评价。</li>
+                <li>教学优化与创新：策略调整、模式创新（双师/直播互动）。</li>
+                <li>学情评测与分析：形成性评价、学情诊断与数据解读。</li>
+                <li>沟通与交流：多场景沟通方式与工具应用。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">信息伦理和安全（薄弱示例）</h3>
+              <ul class="mb-0">
+                <li>知识产权与伦理：授权使用、拒绝有害信息的课堂规范。</li>
+                <li>隐私与安全：学生数据保护、病毒预防、备份策略。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">专业发展（薄弱示例）</h3>
+              <ul class="mb-0">
+                <li>持续获取：学科新知与信息化教学新范式学习路径。</li>
+                <li>协同教研：跨校/跨区共同体，在线研修与实践反思。</li>
+                <li>新兴技术：AI/数据/云工具的教学情境应用演练。</li>
+                <li>辐射影响：资源分享、微课共建与经验传播。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="h5 mb-3">实现说明</h2>
+      <p class="mb-1">1）题项计分建议输出百分制（0–100），确保与常模阈值直接对齐；2）维度报告按上表落档并标注薄弱项与优势项；3）总分报告可叠加人群分层阈值实现更公平的组内比较；4）生成个性化培训清单时，优先依据落档维度对应的二/三级指标主题。</p>
+      <p class="mb-0 text-muted"><small>参考：指标体系构建报告（2019）与等级划分标准研制报告（2019）。</small></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测评中心 - TeachSeek 数智化教育平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assessment.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 顶部导航栏样式 */
+        .top-nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10000;
+            transition: all 0.3s ease;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .top-nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .nav-brand h2 {
+            color: #007bff;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .nav-logo-img {
+            width: 180px;
+            height: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            padding: 20px 15px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #007bff;
+        }
+
+        .nav-link.active {
+            color: #007bff;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #007bff;
+        }
+
+        .nav-user {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-info:hover {
+            background-color: #f8f9fa;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .user-name {
+            color: #333;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+
+        .user-arrow {
+            color: #666;
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .user-info:hover .user-arrow {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            padding: 10px 0;
+            display: none;
+            z-index: 1001;
+            margin-top: 10px;
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #333;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-dropdown a:hover {
+            background-color: #f8f9fa;
+        }
+
+        .user-dropdown a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: #007bff;
+        }
+
+        .user-dropdown.show {
+            display: block;
+        }
+        
+        /* 为主要内容区域添加上边距，避免被固定导航栏遮挡 */
+        .main-content {
+            margin-top: 70px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="top-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <h2></h2>
+                <img src="images/logo_teachseek3.png" alt="Logo" class="nav-logo-img">
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">首页</a>
+                <a href="home1/assessment.html" class="nav-link active">智能测评</a>
+                <a href="../train.html" class="nav-link">精准培训</a>
+                <a href="../home4/services.html" class="nav-link">评价分析</a>
+                <a href="../home4/contact.html" class="nav-link">成长档案</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-info" id="userInfo">
+                    <img src="../images/avatar-default.png" alt="用户头像" class="user-avatar">
+                    <span class="user-name">赵老师</span>
+                    <i class="fas fa-chevron-down user-arrow"></i>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#"><i class="fas fa-user"></i> 我的个人资料</a>
+                    <a href="portfolio.html"><i class="fas fa-folder"></i> 我的成长档案</a>
+                    <a href="#"><i class="fas fa-chart-bar"></i> 我的报告</a>
+                    <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> 退出</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 页面标题区域 -->
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <div class="page-title-section">
+                        <h1 class="page-title">测评中心</h1>
+                        <p class="page-description">通过科学的测评体系，全面了解您的专业发展现状，获得个性化的成长建议</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline" id="viewReportsBtn">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="">
+                            查看历史报告
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 测评状态概览 -->
+        <!-- <section class="assessment-overview">
+            <div class="container">
+                <div class="overview-cards">
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-check.svg" alt="">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-number">5</h3>
+                            <p class="card-label">已完成测评</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-number">2</h3>
+                            <p class="card-label">进行中测评</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-number">78</h3>
+                            <p class="card-label">平均得分</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" alt="">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-number">+12%</h3>
+                            <p class="card-label">能力提升</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- 测评工具选择 -->
+        <section class="assessment-types">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/list.svg" alt="" class="section-title-icon" style="vertical-align:middle; width:32px; height:32px; margin-right:0.5em;margin-top: -6px;">
+                        测评工具箱
+                    </h2>
+                    <p class="section-description">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/info.svg" alt="" class="section-desc-icon" style="vertical-align:middle;width:1.2em;height:1.2em;margin-right:0.4em;">
+                        根据您的需求选择相应的测评，我们将为您提供专业的评估分析
+                    </p>
+                </div>
+                
+                
+                        
+                        <div class="assessment-items">
+                            <div class="assessment-item">
+                                <div class="item-header">
+                                    <div class="item-info">
+                                        <h4 class="item-title">教师数字素养测评</h4>
+                                        <p class="item-description">赋能教师数字素养提升的专业引擎</p>
+                                    </div>
+                                    <div class="item-status completed">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/check-circle.svg" alt="">
+                                        <span>已完成</span>
+                                    </div>
+                                </div>
+                                <div class="item-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 100%"></div>
+                                    </div>
+                                    <span class="progress-text">85分</span>
+                                </div>
+                                <div class="item-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="window.open('../index_shuzi02bg.html', '_blank')">查看报告</button>
+                                    <button class="btn btn-sm btn-outline" onclick="window.open('http://static-school.cewoo.cn/appstore', '_blank')">重新测评</button>
+                                </div>
+                            </div>
+                            
+
+                            <div class="assessment-item">
+                                <div class="item-header">
+                                    <div class="item-info">
+                                        <h4 class="item-title">AI课堂教学观察</h4>
+                                        <p class="item-description">基于AI技术的课堂教学行为智能分析</p>
+                                    </div>
+                                    <div class="item-status in-progress">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="">
+                                        <span>进行中</span>
+                                    </div>
+                                </div>
+                                <div class="item-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                    </div>
+                                    <span class="progress-text">60%</span>
+                                </div>
+                                <div class="item-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="window.open('http://static-school.cewoo.cn/appstore', '_blank')">继续测评</button>
+                                    <button class="btn btn-sm btn-outline">暂停</button>
+                                </div>
+                            </div>
+
+
+                            <div class="assessment-item">
+                                <div class="item-header">
+                                    <div class="item-info">
+                                        <h4 class="item-title">核心素养发展评价</h4>
+                                        <p class="item-description">数据驱动全面发展评估的智能中枢</p>
+                                    </div>
+                                    <div class="item-status not-started">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/circle.svg" alt="">
+                                        <span>未开始</span>
+                                    </div>
+                                </div>
+                                <div class="item-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span class="progress-text">0%</span>
+                                </div>
+                                <div class="item-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="window.open('http://static-school.cewoo.cn/appstore', '_blank')">开始测评</button>
+                                    <button class="btn btn-sm btn-outline">了解详情</button>
+                                </div>
+                            </div>
+
+                            <div class="assessment-item">
+                                <div class="item-header">
+                                    <div class="item-info">
+                                        <h4 class="item-title">学生发展规划（高中）</h4>
+                                        <p class="item-description">助力高中学生发展能力提升的数智测评</p>
+                                    </div>
+                                    <div class="item-status not-started">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/circle.svg" alt="">
+                                        <span>未开始</span>
+                                    </div>
+                                </div>
+                                <div class="item-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span class="progress-text">0%</span>
+                                </div>
+                                <div class="item-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="window.open('http://static-school.cewoo.cn/appstore', '_blank')">开始测评</button>
+                                    <button class="btn btn-sm btn-outline">了解详情</button>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+      
+
+        <!-- 历史报告快速查看 -->
+        <section class="recent-reports">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">最近测评报告</h2>
+                    <a href="#" class="view-all-link">
+                        查看全部报告
+                        <img src="https://unpkg.com/lucide-static@latest/icons/arrow-right.svg" alt="">
+                    </a>
+                </div>
+                
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-header">
+                            <div class="report-title-section">
+                                <h4 class="report-title">教师数字素养测评报告</h4>
+                                <p class="report-date">2025-10-15</p>
+                            </div>
+                            <div class="report-score">
+                                <!-- <span class="score-number">90</span>
+                                <span class="score-label">分</span> -->
+                            </div>
+                        </div>
+                        <div class="report-content">
+                            
+                            <div class="report-summary">
+                                <p>您在数字素养评测中表现良好，展现了较强的信息素养和技术运用能力。在教学设计和研究创新方面具有一定潜力，但需要进一步提升和完善。
+                                    建议关注专业发展和伦理规范领域的能力提升，参与相关培训和实践活动，进一步强化数字教学能力。</p>
+                            </div>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn btn-sm btn-primary" onclick="window.open('../index_shuzi02bg.html', '_blank')">查看详情</button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-header">
+                            <div class="report-title-section">
+                                <h4 class="report-title">AI课堂教学观察</h4>
+                                <p class="report-date">2025-9-12</p>
+                            </div>
+                            <div class="report-score">
+                               
+                            </div>
+                        </div>
+                        <div class="report-content">
+                            
+                            <div class="report-summary">
+                                <p>您本堂课学生总体参与度为88.00%，抬头度为62.00%。您可以结合课堂学习过程数据，观察学生的参与度和抬头度是否符合当下课堂教学活动。在课堂教学过程中，以学生为主体的课堂教学活动，参与度相对较高；以教师为主体的课堂教学活动，抬头度相对较高，此时学生的参与度数据仅供参考。</p>
+                            </div>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn btn-sm btn-primary" onclick="window.open('https://test.aijoycloud.com/99f0bab2c5ae10b7bd2519dc45eecaae/study_klass_report_index?lid=770df69885d86c9d9c6b56c478c1ad42efa82f38b67a7eb3176d0e937c32a576&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3NjAyNTE2NDcsInNjaF91c2VyIjp7InVzZXJfaWQiOiI5OWYwYmFiMmM1YWUxMGI3YmQyNTE5ZGM0NWVlY2FhZV9hZG1pbiIsInNjaG9vbF9pZCI6Ijk5ZjBiYWIyYzVhZTEwYjdiZDI1MTlkYzQ1ZWVjYWFlIiwic2Nob29sX25hbWUiOiLkv6HmsoPlrabmoKEiLCJyb2xlIjoic2NoX2FkbWluIiwicm9sZV9iYXNlNjQiOiJjMk5vWDJGa2JXbHUiLCJmdWxsX25hbWUiOiI1TCtoNXJLRDVhMm01cUNoNTY2aDU1Q0c1WkdZIiwicmVhbF91c2VyX2lkIjoiMjAyNTA5MDUxODA1NTFfMGIzMyIsInVwZ3JhZGVfbm90aWZpY2F0aW9uIjpmYWxzZSwidXBncmFkZV9kYXRhX25vdGlmaWNhdGlvbiI6dHJ1ZSwibWFya2V0X3R5cGUiOiLoh6rokKUifX0.TfMdIasKUxHQ6dXl9nev2WA6CqIGsSgvDIfkkkMPVRc', '_blank')">查看详情</button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-header">
+                            <div class="report-title-section">
+                                <h4 class="report-title">学业质量与能力素养评价-年级诊断报告</h4>
+                                <p class="report-date">2024-09-05</p>
+                            </div>
+                           
+                        </div>
+                        <div class="report-content">
+                            
+                            <div class="report-summary">
+                                <p>本次年级报告中教情方面，知识维度方面教研上需关注教师教学的方法策略；技能维度方面，教师的教学成效很好；能力素养维度方面教师要在如何提高整体逻辑思维的能力素养水平上下功夫。大多数高分组的学生具备提升潜力，老师可针对这部分学生采取适宜的方法重点提升。</p>
+                            </div>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn btn-sm btn-primary" onclick="window.open('https://mini.xuepingbao.cn/Report_wx/online/20250904/9320/%E5%B9%B4%E7%BA%A7/1%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6/%E4%BF%A1%E6%B2%83%E5%AD%A6%E6%A0%A119425%EF%BC%88%E6%95%B0%E5%AD%A6%EF%BC%89%E5%AD%A6%E4%B8%9A%E8%AF%84%E4%BB%B7%E6%8A%A5%E5%91%8A.pdf', '_blank')">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 测评对比分析 -->
+        <section class="comparison-analysis">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">测评对比分析</h2>
+                    <p class="section-description">通过对比分析了解您的优势与提升空间</p>
+                </div>
+                
+                <div class="analysis-tabs">
+                    <button class="tab-btn active" data-tab="personal">个人对比</button>
+                    <button class="tab-btn" data-tab="peer">同行对比</button>
+                    <button class="tab-btn" data-tab="standard">标准对比</button>
+                </div>
+                
+                <div class="analysis-content">
+                    <div class="tab-panel active" id="personal-tab">
+                        <div class="chart-container">
+                            <canvas id="personalChart" width="400" height="300"></canvas>
+                        </div>
+                        <div class="analysis-insights">
+                            <h4>个人成长趋势</h4>
+                            <ul>
+                                <li>教学设计能力较上月提升8分，进步明显</li>
+                                <li>教学评价能力保持稳定，需要新的突破</li>
+                                <li>数字素养整体呈上升趋势，建议持续学习</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="peer-tab">
+                        <div class="chart-container">
+                            <canvas id="peerChart" width="400" height="300"></canvas>
+                        </div>
+                        <div class="analysis-insights">
+                            <h4>同行对比分析</h4>
+                            <ul>
+                                <li>您的教学设计能力高于同行平均水平12%</li>
+                                <li>数字素养水平与同行基本持平</li>
+                                <li>课堂观察分析能力有较大提升空间</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="standard-tab">
+                        <div class="chart-container">
+                            <canvas id="standardChart" width="400" height="300"></canvas>
+                        </div>
+                        <div class="analysis-insights">
+                            <h4>标准达成情况</h4>
+                            <ul>
+                                <li>已达到高级教师专业发展标准</li>
+                                <li>数字素养达到优秀水平</li>
+                                <li>建议在创新教学方面加强实践</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 测评模态框 -->
+    <div class="modal" id="assessmentModal_temp">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">开始测评</h3>
+                <button class="modal-close">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/x.svg" alt="关闭">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="assessment-info">
+                    <h4 id="assessmentTitle">教学设计能力测评</h4>
+                    <p id="assessmentDescription">本测评将评估您的教学设计能力，包括目标制定、内容组织、活动设计等方面。</p>
+                    <div class="assessment-details">
+                        <div class="detail-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="">
+                            <span>预计用时：30分钟</span>
+                        </div>
+                        <div class="detail-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/help-circle.svg" alt="">
+                            <span>题目数量：25题</span>
+                        </div>
+                        <div class="detail-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/award.svg" alt="">
+                            <span>通过标准：60分</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="assessment-preparation">
+                    <h5>测评前准备</h5>
+                    <ul>
+                        <li>请确保网络连接稳定</li>
+                        <li>选择一个安静的环境</li>
+                        <li>准备好相关的教学资料</li>
+                        <li>测评过程中请勿中断</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelAssessment">取消</button>
+                <button class="btn btn-primary" id="startAssessment">开始测评</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer" style="background: #2d3748; padding: 48px 0; font-family: Inter, sans-serif; color: #e2e8f0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+            <div class="footer-content" style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+                <div class="footer-section" style="flex: 1; min-width: 200px;">
+                    <div class="footer-brand" style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                        <img src="images/icon-01-new02.png" alt="TeachSeek" style="width: 32px; height: 32px; filter: brightness(0) invert(1);">
+                        <span style="font-size: 1.25rem; font-weight: 600; color: #fff;">TeachSeek</span>
+                    </div>
+                    <p class="footer-description" style="color: #cbd5e1; margin-bottom: 16px; line-height: 1.5;">
+                        数智化教育平台，赋能教师专业发展，助力教师成长
+                    </p>
+                    <div class="footer-social" style="display: flex; gap: 16px;">
+                        <a href="#" class="social-link" style="color: #a0aec0; transition: color 0.3s;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="邮箱" style="width: 20px; height: 20px; filter: invert(100%);">
+                        </a>
+                        <a href="#" class="social-link" style="color: #a0aec0; transition: color 0.3s;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="电话" style="width: 20px; height: 20px; filter: invert(100%);">
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section" style="flex: 1; min-width: 150px;">
+                    <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">功能模块</h4>
+                    <ul class="footer-links" style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 8px;"><a href="assessment.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">测评工具</a></li>
+                        <li style="margin-bottom: 8px;"><a href="resources.html#ai-teaching" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">精准培训</a></li>
+                        <li style="margin-bottom: 8px;"><a href="analysis.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">数智评价</a></li>
+                        <li style="margin-bottom: 8px;"><a href="portfolio.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">AI智能体</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" style="flex: 1; min-width: 150px;">
+                    <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">服务支持</h4>
+                    <ul class="footer-links" style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">使用指南</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">常见问题</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">技术支持</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">意见反馈</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" style="flex: 1; min-width: 200px;">
+                    <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">联系我们</h4>
+                    <div class="contact-info" style="line-height: 1.5;">
+                        <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                            <span>support@teachseek.com</span>
+                        </div>
+                        <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                            <span>400-123-4567</span>
+                        </div>
+                        <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                            <span>工作时间：9:00-18:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom" style="text-align: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem;">
+                <div class="footer-divider"></div>
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 全国中小学教师继续教育网 TeachSeek数智化教育平台. 保留所有权利.</p>
+                    <div class="footer-bottom-links" style="display: flex; justify-content: center; gap: 24px; margin-top: 8px;">
+                        <a href="#" style="color: #a0aec0; text-decoration: none; transition: color 0.3s;">隐私政策</a>
+                        <a href="#" style="color: #a0aec0; text-decoration: none; transition: color 0.3s;">服务条款</a>
+                        <a href="#" style="color: #a0aec0; text-decoration: none; transition: color 0.3s;">网站地图</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="assessment.js"></script>
+    <script>
+        // 用户下拉菜单功能
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeUserDropdown();
+        });
+
+        function initializeUserDropdown() {
+            const userInfo = document.getElementById('userInfo');
+            const userDropdown = document.getElementById('userDropdown');
+            const logoutLink = document.getElementById('logoutLink');
+
+            // 切换下拉菜单显示/隐藏
+            userInfo.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userDropdown.classList.toggle('show');
+                const arrow = this.querySelector('.user-arrow');
+                if (userDropdown.classList.contains('show')) {
+                    arrow.style.transform = 'rotate(180deg)';
+                } else {
+                    arrow.style.transform = 'rotate(0deg)';
+                }
+            });
+
+            // 点击页面其他地方隐藏下拉菜单
+            document.addEventListener('click', function() {
+                userDropdown.classList.remove('show');
+                const arrow = userInfo.querySelector('.user-arrow');
+                arrow.style.transform = 'rotate(0deg)';
+            });
+
+            // 登出功能
+            logoutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('确定要退出登录吗？')) {
+                    // 这里可以添加实际的登出逻辑
+                    alert('您已退出登录');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

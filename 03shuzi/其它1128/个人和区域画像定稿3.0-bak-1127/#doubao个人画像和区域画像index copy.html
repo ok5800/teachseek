@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeachSeek数智化教育平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script>
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#6B7280',
+            success: '#36D399',
+            warning: '#FBBD23',
+            danger: '#F87272',
+            purple: '#9333EA', // TeachSeek常模值
+            orange: '#F97316', // 区域平均值
+            green: '#10B981',  // 个人数据值
+            light: '#F9FAFB',
+            dark: '#1F2937'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .card-shadow {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+      .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(22, 93, 255, 0.15);
+      }
+      .gradient-bg {
+        background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 100%);
+      }
+      .stat-card {
+        @apply bg-white rounded-xl p-6 card-shadow hover-lift transition-all duration-300;
+      }
+      .section-title {
+        @apply text-[clamp(1.25rem,3vw,1.75rem)] font-bold text-dark mb-6 flex items-center;
+      }
+      .section-title i {
+        @apply text-primary mr-3;
+      }
+      .tab-active {
+        @apply text-primary border-primary font-medium;
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark">
+  <!-- 顶部导航 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center">
+            <i class="fa fa-line-chart text-primary text-2xl mr-2"></i>
+            <span class="text-xl font-bold text-primary">TeachSeek数智化教育平台</span>
+          </div>
+          <nav class="hidden md:ml-10 md:flex md:space-x-8">
+            <a href="#personal" class="text-primary border-b-2 border-primary px-1 pt-1 font-medium">个人画像</a>
+            <a href="#regional" class="text-gray-500 hover:text-primary hover:border-primary border-b-2 border-transparent px-1 pt-1 font-medium transition-colors">区域画像</a>
+            <a href="#" class="text-gray-500 hover:text-primary hover:border-primary border-b-2 border-transparent px-1 pt-1 font-medium transition-colors">政策标准</a>
+            <a href="#" class="text-gray-500 hover:text-primary hover:border-primary border-b-2 border-transparent px-1 pt-1 font-medium transition-colors">数据管理</a>
+          </nav>
+        </div>
+        <div class="hidden md:block">
+          <div class="flex items-center">
+            <button class="p-2 rounded-full text-gray-500 hover:text-primary hover:bg-gray-100 transition-colors">
+              <i class="fa fa-bell-o"></i>
+            </button>
+            <div class="ml-4 flex items-center">
+              <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/id/1005/200/200" alt="用户头像">
+              <span class="ml-2 text-sm font-medium">管理员</span>
+            </div>
+          </div>
+        </div>
+        <div class="md:hidden">
+          <button type="button" class="text-gray-500 hover:text-primary">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- 个人画像分析报告 -->
+    <section id="personal" class="mb-16">
+      <h2 class="section-title">
+        <i class="fa fa-user-circle-o"></i>教师个人数字画像分析报告
+      </h2>
+      
+      <!-- 个人资料信息 -->
+      <div class="stat-card mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between">
+          <div>
+            <h3 class="text-2xl font-bold mb-2">赵老师</h3>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-gray-600">
+              <p><span class="font-medium">教龄:</span> 2年</p>
+              <p><span class="font-medium">地区:</span> 渝中区</p>
+              <p><span class="font-medium">学科:</span> 数学</p>
+              <p><span class="font-medium">职务:</span> 班主任</p>
+              <p><span class="font-medium">当前阶段:</span> <span class="text-primary font-medium">发展期-熟练教师</span></p>
+              <p><span class="font-medium">已获培训学时:</span> 86学时</p>
+            </div>
+          </div>
+          <div class="mt-4 md:mt-0 flex gap-3">
+            <button id="export-personal-report" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors flex items-center">
+              <i class="fa fa-download mr-2"></i>导出报告
+            </button>
+            <button class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors flex items-center">
+              <i class="fa fa-refresh mr-2"></i>更新数据
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 专业发展路径图 -->
+      <div class="stat-card mb-8">
+        <h3 class="section-title">
+          <i class="fa fa-road"></i>我的专业发展路径
+        </h3>
+       
+<!-- 替换原有的发展阶段选择部分 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+  <div class="flex items-center text-sm text-gray-600 mb-4 md:mb-0">
+    <div class="flex items-center mr-6">
+      <span class="w-3 h-3 bg-purple rounded-full mr-2"></span>
+      <span>TeachSeek常模值</span>
+    </div>
+    <div class="flex items-center mr-6">
+      <span class="w-3 h-3 bg-orange rounded-full mr-2"></span>
+      <span>区域平均值</span>
+    </div>
+    <div class="flex items-center">
+      <span class="w-3 h-3 bg-green rounded-full mr-2"></span>
+      <span>我的数据值</span>
+    </div>
+  </div>
+  
+  <!-- 修改后的选择发展阶段组件 -->
+  <div class="flex items-center bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300 px-3 py-2">
+    <label for="development-stage" class="block text-sm font-medium text-gray-700 whitespace-nowrap mr-3">
+      <i class="fa fa-rocket text-primary mr-1"></i>选择发展阶段:
+    </label>
+    <select id="development-stage" class="block w-full pl-2 pr-8 py-1 text-base border-0 focus:outline-none focus:ring-0 sm:text-sm rounded-md bg-transparent cursor-pointer appearance-none">
+      <option value="beginner">适应期-新手教师</option>
+      <option value="skilled" selected>发展期-熟练教师</option>
+      <option value="backbone">成熟期-骨干教师</option>
+      <option value="excellent">稳定期-卓越教师</option>
+      <option value="educator">创造期-教育家型</option>
+    </select>
+    <i class="fa fa-chevron-down text-gray-400 ml-[-24px] pointer-events-none"></i>
+  </div>
+</div>
+
+        
+        <!-- 路径图 -->
+        <div class="relative py-8 mb-10">
+          <!-- 路径线 -->
+          <div class="absolute top-1/2 left-0 right-0 h-1 bg-gray-200 -translate-y-1/2 z-0"></div>
+          
+          <!-- 路径节点 -->
+          <div class="relative z-10 flex justify-between">
+            <!-- 适应期-新手教师 -->
+            <div class="flex flex-col items-center w-1/5">
+              <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center mb-3">
+                <i class="fa fa-graduation-cap text-gray-600"></i>
+              </div>
+              <div class="text-center">
+                <h4 class="text-sm font-medium">适应期</h4>
+                <p class="text-xs text-gray-500">新手教师</p>
+              </div>
+            </div>
+            
+            <!-- 发展期-熟练教师 (当前阶段) -->
+            <div class="flex flex-col items-center w-1/5">
+              <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-3 ring-4 ring-primary/20">
+                <i class="fa fa-star text-white"></i>
+              </div>
+              <div class="text-center">
+                <h4 class="text-sm font-medium text-primary">发展期</h4>
+                <p class="text-xs text-primary">熟练教师</p>
+              </div>
+            </div>
+            
+            <!-- 成熟期-骨干教师 -->
+            <div class="flex flex-col items-center w-1/5">
+              <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center mb-3">
+                <i class="fa fa-trophy text-gray-600"></i>
+              </div>
+              <div class="text-center">
+                <h4 class="text-sm font-medium">成熟期</h4>
+                <p class="text-xs text-gray-500">骨干教师</p>
+              </div>
+            </div>
+            
+            <!-- 稳定期-卓越教师 -->
+            <div class="flex flex-col items-center w-1/5">
+              <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center mb-3">
+                <i class="fa fa-diamond text-gray-600"></i>
+              </div>
+              <div class="text-center">
+                <h4 class="text-sm font-medium">稳定期</h4>
+                <p class="text-xs text-gray-500">卓越教师</p>
+              </div>
+            </div>
+            
+            <!-- 创造期-教育家型 -->
+            <div class="flex flex-col items-center w-1/5">
+              <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center mb-3">
+                <i class="fa fa-lightbulb-o text-gray-600"></i>
+              </div>
+              <div class="text-center">
+                <h4 class="text-sm font-medium">创造期</h4>
+                <p class="text-xs text-gray-500">教育家型</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 各维度对比图表 -->
+        <div class="h-80">
+          <canvas id="pathChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 当前专业发展阶段图表分析 -->
+      <div class="stat-card mb-8">
+        <h3 class="section-title">
+          <i class="fa fa-radar-chart"></i>当前专业发展阶段分析
+        </h3>
+        
+        <div class="flex flex-col lg:flex-row gap-8">
+          <!-- 雷达图 -->
+          <div class="w-full lg:w-1/2 h-80">
+            <canvas id="radarChart"></canvas>
+          </div>
+          
+          <!-- 各维度细分项 -->
+          <div class="w-full lg:w-1/2">
+            <div class="space-y-6">
+              <!-- 专业理念与师德 -->
+              <div>
+                <h4 class="font-semibold text-lg mb-3 flex items-center">
+                  <i class="fa fa-heart text-purple mr-2"></i>专业理念与师德
+                </h4>
+                <ul class="space-y-2 pl-6">
+                  <li class="flex justify-between">
+                    <span>遵守师德与教育法规</span>
+                    <span class="text-green font-medium">85 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>对学生的态度与行为</span>
+                    <span class="text-green font-medium">82 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>教育教学的态度与行为</span>
+                    <span class="text-orange font-medium">76 <i class="fa fa-arrow-down text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>个人修养与行为</span>
+                    <span class="text-green font-medium">88 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                </ul>
+              </div>
+              
+              <!-- 专业知识 -->
+              <div>
+                <h4 class="font-semibold text-lg mb-3 flex items-center">
+                  <i class="fa fa-book text-purple mr-2"></i>专业知识
+                </h4>
+                <ul class="space-y-2 pl-6">
+                  <li class="flex justify-between">
+                    <span>学科知识</span>
+                    <span class="text-green font-medium">80 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>教育学知识</span>
+                    <span class="text-orange font-medium">72 <i class="fa fa-arrow-down text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>心理学知识</span>
+                    <span class="text-green font-medium">78 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>课程标准与教材理解</span>
+                    <span class="text-green font-medium">83 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                </ul>
+              </div>
+              
+              <!-- 专业技能 -->
+              <div>
+                <h4 class="font-semibold text-lg mb-3 flex items-center">
+                  <i class="fa fa-cogs text-purple mr-2"></i>专业技能
+                </h4>
+                <ul class="space-y-2 pl-6">
+                  <li class="flex justify-between">
+                    <span>教学设计</span>
+                    <span class="text-orange font-medium">70 <i class="fa fa-arrow-down text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>课堂实施</span>
+                    <span class="text-green font-medium">81 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>作业设计与评价</span>
+                    <span class="text-green font-medium">77 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>教学反思</span>
+                    <span class="text-orange font-medium">68 <i class="fa fa-arrow-down text-xs"></i></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 专业发展与数字素养 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <!-- 专业发展 -->
+        <div class="stat-card">
+          <h4 class="font-semibold text-lg mb-4 flex items-center">
+            <i class="fa fa-line-chart text-purple mr-2"></i>专业发展
+          </h4>
+          <ul class="space-y-3">
+            <li class="flex justify-between">
+              <span>教研活动参与度</span>
+              <span class="text-green font-medium">85 <i class="fa fa-arrow-up text-xs"></i></span>
+            </li>
+            <li class="flex justify-between">
+              <span>专业学习主动性</span>
+              <span class="text-orange font-medium">73 <i class="fa fa-arrow-down text-xs"></i></span>
+            </li>
+            <li class="flex justify-between">
+              <span>同伴互助与合作</span>
+              <span class="text-green font-medium">82 <i class="fa fa-arrow-up text-xs"></i></span>
+            </li>
+            <li class="flex justify-between">
+              <span>教育研究能力</span>
+              <span class="text-orange font-medium">65 <i class="fa fa-arrow-down text-xs"></i></span>
+            </li>
+          </ul>
+          
+          <div class="mt-6 pt-6 border-t border-gray-100">
+            <h5 class="font-medium mb-3">历年培训学时分布</h5>
+            <div class="h-40">
+              <canvas id="trainingHoursChart"></canvas>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 数字素养 -->
+        <div class="stat-card">
+          <h4 class="font-semibold text-lg mb-4 flex items-center">
+            <i class="fa fa-laptop text-purple mr-2"></i>数字素养
+          </h4>
+          <ul class="space-y-3">
+            <li class="flex justify-between">
+              <span>教育技术应用能力</span>
+              <span class="text-green font-medium">80 <i class="fa fa-arrow-up text-xs"></i></span>
+            </li>
+            <li class="flex justify-between">
+              <span>在线教学平台使用</span>
+              <span class="text-green font-medium">79 <i class="fa fa-arrow-up text-xs"></i></span>
+            </li>
+            <li class="flex justify-between">
+              <span>数字化教学资源开发</span>
+              <span class="text-orange font-medium">69 <i class="fa fa-arrow-down text-xs"></i></span>
+            </li>
+            <li class="flex justify-between">
+              <span>数据驱动教学改进</span>
+              <span class="text-orange font-medium">63 <i class="fa fa-arrow-down text-xs"></i></span>
+            </li>
+          </ul>
+          
+          <div class="mt-6 pt-6 border-t border-gray-100">
+            <h5 class="font-medium mb-3">培训需求优先级</h5>
+            <div class="space-y-2">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm">数字化教学资源开发</span>
+                  <span class="text-sm font-medium">高</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                  <div class="bg-red-500 h-2.5 rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm">教育研究方法</span>
+                  <span class="text-sm font-medium">高</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                  <div class="bg-red-500 h-2.5 rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm">教学设计创新</span>
+                  <span class="text-sm font-medium">中</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                  <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 65%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm">教育心理学应用</span>
+                  <span class="text-sm font-medium">中</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                  <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 55%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 个性化特征标签 -->
+      <div class="stat-card mb-8">
+        <h3 class="section-title">
+          <i class="fa fa-tags"></i>个性化特征标签
+        </h3>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+            <h4 class="font-medium text-primary mb-2">专业知识</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">数学学科基础扎实</span>
+              <span class="px-2 py-1 bg-orange/10 text-orange text-xs rounded-full">教育学知识待提升</span>
+              <span class="px-2 py-1 bg-green/10 text-green text-xs rounded-full">课程标准理解良好</span>
+            </div>
+          </div>
+          
+          <div class="bg-purple-50 p-4 rounded-lg border border-purple-100">
+            <h4 class="font-medium text-purple mb-2">专业理念</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2 py-1 bg-green/10 text-green text-xs rounded-full">师德表现优秀</span>
+              <span class="px-2 py-1 bg-green/10 text-green text-xs rounded-full">关爱学生</span>
+              <span class="px-2 py-1 bg-orange/10 text-orange text-xs rounded-full">教学创新意识待加强</span>
+            </div>
+          </div>
+          
+          <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+            <h4 class="font-medium text-green mb-2">专业素养</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2 py-1 bg-green/10 text-green text-xs rounded-full">课堂管理能力强</span>
+              <span class="px-2 py-1 bg-orange/10 text-orange text-xs rounded-full">教学设计需改进</span>
+              <span class="px-2 py-1 bg-orange/10 text-orange text-xs rounded-full">教学反思不足</span>
+            </div>
+          </div>
+          
+          <div class="bg-orange-50 p-4 rounded-lg border border-orange-100">
+            <h4 class="font-medium text-orange mb-2">培训特征</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2 py-1 bg-green/10 text-green text-xs rounded-full">参训积极性高</span>
+              <span class="px-2 py-1 bg-orange/10 text-orange text-xs rounded-full">数字化培训需求大</span>
+              <span class="px-2 py-1 bg-blue/10 text-blue text-xs rounded-full">适合参与教研项目</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 培训评估深度分析 -->
+      <div class="stat-card">
+        <h3 class="section-title">
+          <i class="fa fa-bar-chart"></i>培训评估深度分析
+        </h3>
+        
+        <div class="space-y-6">
+          <div>
+            <h4 class="font-semibold text-lg mb-3">培训适配性分析</h4>
+            <p class="text-gray-600 mb-4">基于《国培计划课程标准》，您的培训适配度为78%，处于良好水平。在"课堂教学能力提升"和"班级管理策略"方面的培训与您的需求匹配度较高（85%以上），而在"教育技术应用"和"教育研究方法"方面的培训匹配度有待提高（60%以下）。</p>
+            
+            <div class="bg-gray-50 p-4 rounded-lg">
+              <h5 class="font-medium mb-2">推荐培训方向</h5>
+              <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                <li>数字化教学资源开发与应用</li>
+                <li>行动研究与教学反思方法</li>
+                <li>核心素养导向的教学设计</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold text-lg mb-3">培训学时有效性</h4>
+            <p class="text-gray-600 mb-4">您的累计培训学时为86学时，达到了年度要求（80学时）。从有效性分析来看，面授培训的知识吸收率（75%）高于在线培训（62%）。学科专业知识类培训的应用转化率最高（82%），而教育理论类培训的应用转化率相对较低（58%）。</p>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold text-lg mb-3">培训内容针对性</h4>
+            <p class="text-gray-600 mb-4">培训内容与您当前发展阶段的匹配度为72%。建议增加与"发展期-熟练教师"阶段相适应的培训内容，如教学策略创新、学生差异化指导等。根据您的短板分析，重点加强教育技术应用和教育研究方法的培训将更有利于您向"成熟期-骨干教师"过渡。</p>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold text-lg mb-3">培训优化方向</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-blue-50 p-4 rounded-lg">
+                <h5 class="font-medium text-primary mb-2">短期（3-6个月）</h5>
+                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                  <li>参加数字化教学工作坊</li>
+                  <li>参与校本教研课题研究</li>
+                  <li>学习教学设计创新方法</li>
+                </ul>
+              </div>
+              
+              <div class="bg-green-50 p-4 rounded-lg">
+                <h5 class="font-medium text-green mb-2">中长期（1-2年）</h5>
+                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                  <li>申报区级以上教研课题</li>
+                  <li>参加骨干教师培养计划</li>
+                  <li>开展跨校教学交流活动</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 区域画像分析报告 -->
+    <section id="regional" class="mb-16">
+      <h2 class="section-title">
+        <i class="fa fa-map-marker"></i>教师区域画像分析报告
+      </h2>
+      
+      <!-- 区域基本信息与筛选 -->
+      <div class="stat-card mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between">
+          <div>
+            <h3 class="text-2xl font-bold mb-2">渝中区中小学教师群体分析</h3>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-gray-600">
+              <p><span class="font-medium">教师总数:</span> 1,245人</p>
+              <p><span class="font-medium">平均教龄:</span> 8.3年</p>
+              <p><span class="font-medium">学段分布:</span> 小学(42%)、初中(35%)、高中(23%)</p>
+              <p><span class="font-medium">年度培训总学时:</span> 102,360学时</p>
+            </div>
+          </div>
+          
+          <div class="mt-4 md:mt-0 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <label for="region-select" class="text-sm font-medium text-gray-700 whitespace-nowrap">选择区域:</label>
+              <select id="region-select" class="flex-1 min-w-0 sm:w-40 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-lg">
+                <option value="yuzhong" selected>渝中区</option>
+                <option value="jiangbei">江北区</option>
+                <option value="nan'an">南岸区</option>
+                <option value="shapingba">沙坪坝区</option>
+              </select>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <label for="subject-select" class="text-sm font-medium text-gray-700 whitespace-nowrap">选择学科:</label>
+              <select id="subject-select" class="flex-1 min-w-0 sm:w-40 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-lg">
+                <option value="all" selected>全部学科</option>
+                <option value="math">数学</option>
+                <option value="chinese">语文</option>
+                <option value="english">英语</option>
+                <option value="others">其他学科</option>
+              </select>
+            </div>
+            
+            <div class="flex items-end">
+              <button id="export-regional-report" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors flex items-center">
+                <i class="fa fa-download mr-2"></i>导出报告
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 区域教师专业发展阶段分布 -->
+      <div class="stat-card mb-8">
+        <h3 class="section-title">
+          <i class="fa fa-pie-chart"></i>区域教师专业发展阶段分布
+        </h3>
+        
+        <div class="flex flex-col lg:flex-row gap-8">
+          <div class="w-full lg:w-1/2 h-80">
+            <canvas id="stageDistributionChart"></canvas>
+          </div>
+          
+          <div class="w-full lg:w-1/2">
+            <div class="space-y-6">
+              <div>
+                <h4 class="font-semibold text-lg mb-3">阶段分布特征</h4>
+                <ul class="space-y-2 pl-6 list-disc text-gray-600">
+                  <li>发展期-熟练教师占比最高(38%)，是区域教师的主力群体</li>
+                  <li>成熟期-骨干教师占比25%，有一定数量的中坚力量</li>
+                  <li>适应期-新手教师占比18%，需加强入职培训和初期成长支持</li>
+                  <li>稳定期-卓越教师占比12%，可作为区域内的引领力量</li>
+                  <li>创造期-教育家型教师占比7%，数量相对较少</li>
+                </ul>
+              </div>
+              
+              <div class="bg-blue-50 p-4 rounded-lg">
+                <h4 class="font-semibold text-primary mb-2">与全市平均水平对比</h4>
+                <ul class="space-y-2 pl-6">
+                  <li class="flex justify-between">
+                    <span>适应期-新手教师</span>
+                    <span class="text-green font-medium">低2个百分点 <i class="fa fa-arrow-down text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>发展期-熟练教师</span>
+                    <span class="text-orange font-medium">高5个百分点 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>成熟期-骨干教师</span>
+                    <span class="text-green font-medium">高3个百分点 <i class="fa fa-arrow-up text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>稳定期-卓越教师</span>
+                    <span class="text-orange font-medium">低1个百分点 <i class="fa fa-arrow-down text-xs"></i></span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>创造期-教育家型</span>
+                    <span>与全市持平 <i class="fa fa-minus text-xs"></i></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 区域教师能力维度分析 -->
+      <div class="stat-card mb-8">
+        <h3 class="section-title">
+          <i class="fa fa-bar-chart"></i>区域教师能力维度分析
+        </h3>
+        
+        <div class="mb-6">
+          <canvas id="regionalRadarChart"></canvas>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mt-8">
+          <!-- 专业理念与师德 -->
+          <div class="bg-purple-50 p-5 rounded-xl text-center">
+            <div class="w-14 h-14 bg-purple/10 rounded-full flex items-center justify-center mx-auto mb-3">
+              <i class="fa fa-heart text-purple text-xl"></i>
+            </div>
+            <h4 class="font-medium mb-2">专业理念与师德</h4>
+            <p class="text-2xl font-bold text-purple mb-1">82.5</p>
+            <p class="text-sm text-gray-500">高于全市平均3.2分</p>
+          </div>
+          
+          <!-- 专业知识 -->
+          <div class="bg-blue-50 p-5 rounded-xl text-center">
+            <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <i class="fa fa-book text-blue-600 text-xl"></i>
+            </div>
+            <h4 class="font-medium mb-2">专业知识</h4>
+            <p class="text-2xl font-bold text-blue-600 mb-1">78.3</p>
+            <p class="text-sm text-gray-500">高于全市平均1.5分</p>
+          </div>
+          
+          <!-- 专业技能 -->
+          <div class="bg-green-50 p-5 rounded-xl text-center">
+            <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <i class="fa fa-cogs text-green text-xl"></i>
+            </div>
+            <h4 class="font-medium mb-2">专业技能</h4>
+            <p class="text-2xl font-bold text-green mb-1">76.9</p>
+            <p class="text-sm text-gray-500">与全市平均持平</p>
+          </div>
+          
+          <!-- 专业发展 -->
+          <div class="bg-yellow-50 p-5 rounded-xl text-center">
+            <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <i class="fa fa-line-chart text-yellow-600 text-xl"></i>
+            </div>
+            <h4 class="font-medium mb-2">专业发展</h4>
+            <p class="text-2xl font-bold text-yellow-600 mb-1">74.2</p>
+            <p class="text-sm text-gray-500">低于全市平均2.1分</p>
+          </div>
+          
+          <!-- 数字素养 -->
+          <div class="bg-red-50 p-5 rounded-xl text-center">
+            <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <i class="fa fa-laptop text-red-500 text-xl"></i>
+            </div>
+            <h4 class="font-medium mb-2">数字素养</h4>
+            <p class="text-2xl font-bold text-red-500 mb-1">70.5</p>
+            <p class="text-sm text-gray-500">低于全市平均4.8分</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 区域教师能力短板与培训需求 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- 能力短板分析 -->
+        <div class="stat-card">
+          <h3 class="section-title">
+            <i class="fa fa-exclamation-triangle"></i>能力短板分析
+          </h3>
+          
+          <div class="space-y-6">
+            <div>
+              <h4 class="font-semibold mb-3">各学段主要短板</h4>
+              <div class="space-y-4">
+                <div>
+                  <h5 class="font-medium text-sm text-gray-700 mb-2">小学教师</h5>
+                  <div class="space-y-2">
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span class="text-sm">数字化教学资源开发</span>
+                        <span class="text-sm font-medium">62分</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 62%"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span class="text-sm">教育研究能力</span>
+                        <span class="text-sm font-medium">65分</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 65%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div>
+                  <h5 class="font-medium text-sm text-gray-700 mb-2">初中教师</h5>
+                  <div class="space-y-2">
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span class="text-sm">跨学科教学能力</span>
+                        <span class="text-sm font-medium">64分</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 64%"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span class="text-sm">差异化教学策略</span>
+                        <span class="text-sm font-medium">67分</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-orange-500 h-2.5 rounded-full" style="width: 67%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div>
+                  <h5 class="font-medium text-sm text-gray-700 mb-2">高中教师</h5>
+                  <div class="space-y-2">
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span class="text-sm">创新教学方法应用</span>
+                        <span class="text-sm font-medium">63分</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 63%"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span class="text-sm">学生生涯规划指导</span>
+                        <span class="text-sm font-medium">60分</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 60%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 共同培训需求 -->
+        <div class="stat-card">
+          <h3 class="section-title">
+            <i class="fa fa-graduation-cap"></i>共同培训需求
+          </h3>
+          
+          <div class="h-64 mb-6">
+            <canvas id="trainingNeedsChart"></canvas>
+          </div>
+          
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h4 class="font-semibold mb-3">区域培训需求特征</h4>
+            <ul class="space-y-2 pl-6 list-disc text-gray-600">
+              <li>数字化教学能力提升是各学段教师的共同高优先级需求</li>
+              <li>青年教师更关注教学基本技能和班级管理能力培训</li>
+              <li>骨干教师对教育科研方法和课程开发能力培训需求强烈</li>
+              <li>高中学段教师对学生生涯规划指导培训需求突出</li>
+              <li>跨学科整合教学能力培训需求在初中段最为明显</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 区域培训资源与效果评估 -->
+      <div class="stat-card mb-8">
+        <h3 class="section-title">
+          <i class="fa fa-tasks"></i>区域培训资源与效果评估
+        </h3>
+        
+        <div class="flex flex-col lg:flex-row gap-8">
+          <div class="w-full lg:w-1/2">
+            <h4 class="font-semibold text-lg mb-4">年度培训学时分布</h4>
+            <div class="h-72">
+              <canvas id="regionalTrainingHoursChart"></canvas>
+            </div>
+          </div>
+          
+          <div class="w-full lg:w-1/2">
+            <h4 class="font-semibold text-lg mb-4">培训效果评估</h4>
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>培训内容满意度</span>
+                  <span class="font-medium">78%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                  <div class="bg-green-500 h-2.5 rounded-full" style="width: 78%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>培训教师满意度</span>
+                  <span class="font-medium">82%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                  <div class="bg-green-500 h-2.5 rounded-full" style="width: 82%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>知识应用转化率</span>
+                  <span class="font-medium">65%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                  <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 65%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>教学能力提升效果</span>
+                  <span class="font-medium">70%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                  <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 70%"></div>
+                </div>
+              </div>
+              
+              <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                <h5 class="font-medium text-primary mb-2">培训形式效果对比</h5>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <p class="text-sm text-gray-600">面授培训</p>
+                    <p class="text-xl font-bold text-primary">76%</p>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-600">在线课程</p>
+                    <p class="text-xl font-bold text-orange">62%</p>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-600">实践研讨</p>
+                    <p class="text-xl font-bold text-green">83%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 区域培训重点定位与优化建议 -->
+      <div class="stat-card">
+        <h3 class="section-title">
+          <i class="fa fa-bullseye"></i>区域培训重点定位与优化建议
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h4 class="font-semibold text-lg mb-4">区域培训重点定位</h4>
+            <div class="space-y-4">
+              <div class="bg-primary/5 p-4 rounded-lg border border-primary/10">
+                <h5 class="font-medium text-primary mb-2">1. 数字化教学能力提升工程</h5>
+                <p class="text-sm text-gray-600">针对区域数字素养整体偏低的现状，实施覆盖全学段的数字化教学能力提升计划，重点培养教师的数字化资源开发与应用能力。</p>
+              </div>
+              
+              <div class="bg-green-50 p-4 rounded-lg border border-green/10">
+                <h5 class="font-medium text-green mb-2">2. 骨干教师引领计划</h5>
+                <p class="text-sm text-gray-600">依托区域内25%的骨干教师资源，建立"名师工作室"，发挥其辐射带动作用，提升整体教学研究水平。</p>
+              </div>
+              
+              <div class="bg-orange-50 p-4 rounded-lg border border-orange/10">
+                <h5 class="font-medium text-orange mb-2">3. 新教师成长支持体系</h5>
+                <p class="text-sm text-gray-600">针对18%的新手教师，构建系统化的入职培训和成长支持体系，缩短适应期，提高教学基本技能。</p>
+              </div>
+              
+              <div class="bg-purple-50 p-4 rounded-lg border border-purple/10">
+                <h5 class="font-medium text-purple mb-2">4. 学段特色培训项目</h5>
+                <p class="text-sm text-gray-600">开发符合各学段特点的特色培训项目，如初中的跨学科教学能力培训，高中的学生生涯规划指导培训等。</p>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold text-lg mb-4">培训体系优化建议</h4>
+            <div class="space-y-4">
+              <div>
+                <h5 class="font-medium mb-2 flex items-center">
+                  <i class="fa fa-check-circle text-green mr-2"></i>优化培训内容结构
+                </h5>
+                <p class="text-sm text-gray-600 pl-6">增加实践导向的培训内容，提高案例教学和情境模拟的比重，促进理论知识向教学实践的转化。</p>
+              </div>
+              
+              <div>
+                <h5 class="font-medium mb-2 flex items-center">
+                  <i class="fa fa-check-circle text-green mr-2"></i>创新培训形式方法
+                </h5>
+                <p class="text-sm text-gray-600 pl-6">扩大实践研讨和工作坊式培训的比例，建立线上线下混合式培训模式，提高培训的参与度和实效性。</p>
+              </div>
+              
+              <div>
+                <h5 class="font-medium mb-2 flex items-center">
+                  <i class="fa fa-check-circle text-green mr-2"></i>完善培训评估机制
+                </h5>
+                <p class="text-sm text-gray-600 pl-6">建立覆盖培训前、中、后全流程的评估机制，引入教学行为改变和学生学习效果作为培训成效的重要指标。</p>
+              </div>
+              
+              <div>
+                <h5 class="font-medium mb-2 flex items-center">
+                  <i class="fa fa-check-circle text-green mr-2"></i>加强培训资源整合
+                </h5>
+                <p class="text-sm text-gray-600 pl-6">整合区域内外优质培训资源，建立共享资源库，引入高校和研究机构专家参与培训设计与实施。</p>
+              </div>
+              
+              <div>
+                <h5 class="font-medium mb-2 flex items-center">
+                  <i class="fa fa-check-circle text-green mr-2"></i>推进个性化培训
+                </h5>
+                <p class="text-sm text-gray-600 pl-6">基于教师个人画像数据，开发个性化培训方案，实现"按需施训"，提高培训的针对性和有效性。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-lg font-semibold mb-4 flex items-center">
+            <i class="fa fa-line-chart mr-2"></i>TeachSeek数智化教育平台
+          </h3>
+          <p class="text-gray-400 text-sm">基于教师专业发展数据，构建科学的教师个人与群体培训画像体系，为教师成长与区域教育管理提供精准数据支撑。</p>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#personal" class="hover:text-white transition-colors">个人画像</a></li>
+            <li><a href="#regional" class="hover:text-white transition-colors">区域画像</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">政策标准</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">数据管理</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">政策文件</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">国培计划课程标准</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">小学教师专业标准</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">中学教师专业标准</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">教师专业发展路径</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">联系我们</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li class="flex items-center"><i class="fa fa-envelope-o mr-2"></i> support@teacher.com.cn</li>
+            <li class="flex items-center"><i class="fa fa-phone mr-2"></i> 400-812-1228</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400 text-sm">
+        <p>&copy; 2025 全国中小学教师继续教育网 TeachSeek数智化教育平台 版权所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 页面加载完成后初始化图表
+    document.addEventListener('DOMContentLoaded', function() {
+      // 检查必需的库是否加载
+      console.log('检查库加载状态...');
+      console.log('Chart.js:', typeof Chart !== 'undefined' ? '已加载' : '未加载');
+      console.log('htmlDocx:', typeof htmlDocx !== 'undefined' ? '已加载' : '未加载');
+      
+      if (typeof Chart === 'undefined') {
+        console.error('Chart.js 未加载，图表功能将不可用');
+      }
+      
+      if (typeof htmlDocx === 'undefined') {
+        console.warn('htmlDocx 未加载，导出功能将不可用');
+        console.warn('请检查网络连接或CDN是否可访问');
+      }
+      // 专业发展路径图
+      const pathCtx = document.getElementById('pathChart').getContext('2d');
+      const pathChart = new Chart(pathCtx, {
+        type: 'bar',
+        data: {
+          labels: ['专业理念与师德', '专业知识', '专业技能', '专业发展', '数字素养'],
+          datasets: [
+            {
+              label: 'TeachSeek常模值',
+              data: [75, 72, 70, 68, 65],
+              backgroundColor: 'rgba(147, 51, 234, 0.6)',
+              borderColor: 'rgba(147, 51, 234, 1)',
+              borderWidth: 1
+            },
+            {
+              label: '区域平均值',
+              data: [78, 76, 75, 73, 70],
+              backgroundColor: 'rgba(249, 115, 22, 0.6)',
+              borderColor: 'rgba(249, 115, 22, 1)',
+              borderWidth: 1
+            },
+            {
+              label: '我的数据值',
+              data: [85, 80, 77, 75, 72],
+              backgroundColor: 'rgba(16, 185, 129, 0.6)',
+              borderColor: 'rgba(16, 185, 129, 1)',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              title: {
+                display: true,
+                text: '评分值'
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            title: {
+              display: true,
+              text: '各维度发展水平对比'
+            }
+          }
+        }
+      });
+      
+      // 雷达图
+      const radarCtx = document.getElementById('radarChart').getContext('2d');
+      const radarChart = new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+          labels: ['专业理念与师德', '专业知识', '专业技能', '专业发展', '数字素养'],
+          datasets: [
+            {
+              label: 'TeachSeek常模值',
+              data: [75, 72, 70, 68, 65],
+              backgroundColor: 'rgba(147, 51, 234, 0.2)',
+              borderColor: 'rgba(147, 51, 234, 0.8)',
+              pointBackgroundColor: 'rgba(147, 51, 234, 1)',
+              pointBorderColor: '#fff',
+              pointHoverBackgroundColor: '#fff',
+              pointHoverBorderColor: 'rgba(147, 51, 234, 1)'
+            },
+            {
+              label: '区域平均值',
+              data: [78, 76, 75, 73, 70],
+              backgroundColor: 'rgba(249, 115, 22, 0.2)',
+              borderColor: 'rgba(249, 115, 22, 0.8)',
+              pointBackgroundColor: 'rgba(249, 115, 22, 1)',
+              pointBorderColor: '#fff',
+              pointHoverBackgroundColor: '#fff',
+              pointHoverBorderColor: 'rgba(249, 115, 22, 1)'
+            },
+            {
+              label: '我的数据值',
+              data: [85, 80, 77, 75, 72],
+              backgroundColor: 'rgba(16, 185, 129, 0.2)',
+              borderColor: 'rgba(16, 185, 129, 0.8)',
+              pointBackgroundColor: 'rgba(16, 185, 129, 1)',
+              pointBorderColor: '#fff',
+              pointHoverBackgroundColor: '#fff',
+              pointHoverBorderColor: 'rgba(16, 185, 129, 1)'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              angleLines: {
+                display: true
+              },
+              suggestedMin: 50,
+              suggestedMax: 100
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+            }
+          }
+        }
+      });
+      
+      // 历年培训学时图表
+      const trainingHoursCtx = document.getElementById('trainingHoursChart').getContext('2d');
+      const trainingHoursChart = new Chart(trainingHoursCtx, {
+        type: 'line',
+        data: {
+          labels: ['入职培训', '第1年', '第2年'],
+          datasets: [{
+            label: '培训学时',
+            data: [36, 28, 22],
+            fill: true,
+            backgroundColor: 'rgba(22, 93, 255, 0.1)',
+            borderColor: 'rgba(22, 93, 255, 1)',
+            tension: 0.4,
+            pointBackgroundColor: 'rgba(22, 93, 255, 1)'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: '学时'
+              }
+            }
+          }
+        }
+      });
+      
+      // 区域教师专业发展阶段分布
+      const stageDistributionCtx = document.getElementById('stageDistributionChart').getContext('2d');
+      const stageDistributionChart = new Chart(stageDistributionCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['适应期-新手教师', '发展期-熟练教师', '成熟期-骨干教师', '稳定期-卓越教师', '创造期-教育家型'],
+          datasets: [{
+            data: [18, 38, 25, 12, 7],
+            backgroundColor: [
+              'rgba(249, 115, 22, 0.7)',
+              'rgba(22, 93, 255, 0.7)',
+              'rgba(16, 185, 129, 0.7)',
+              'rgba(147, 51, 234, 0.7)',
+              'rgba(245, 158, 11, 0.7)'
+            ],
+            borderColor: [
+              'rgba(249, 115, 22, 1)',
+              'rgba(22, 93, 255, 1)',
+              'rgba(16, 185, 129, 1)',
+              'rgba(147, 51, 234, 1)',
+              'rgba(245, 158, 11, 1)'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'right',
+            },
+            title: {
+              display: true,
+              text: '教师专业发展阶段占比 (%)'
+            }
+          }
+        }
+      });
+      
+      // 区域教师能力维度雷达图
+      const regionalRadarCtx = document.getElementById('regionalRadarChart').getContext('2d');
+      const regionalRadarChart = new Chart(regionalRadarCtx, {
+        type: 'radar',
+        data: {
+          labels: ['专业理念与师德', '专业知识', '专业技能', '专业发展', '数字素养'],
+          datasets: [
+            {
+              label: '渝中区平均值',
+              data: [82.5, 78.3, 76.9, 74.2, 70.5],
+              backgroundColor: 'rgba(22, 93, 255, 0.2)',
+              borderColor: 'rgba(22, 93, 255, 0.8)',
+              pointBackgroundColor: 'rgba(22, 93, 255, 1)',
+              pointBorderColor: '#fff',
+              pointHoverBackgroundColor: '#fff',
+              pointHoverBorderColor: 'rgba(22, 93, 255, 1)'
+            },
+            {
+              label: '全市平均值',
+              data: [79.3, 76.8, 76.9, 76.3, 75.3],
+              backgroundColor: 'rgba(156, 163, 175, 0.2)',
+              borderColor: 'rgba(156, 163, 175, 0.8)',
+              pointBackgroundColor: 'rgba(156, 163, 175, 1)',
+              pointBorderColor: '#fff',
+              pointHoverBackgroundColor: '#fff',
+              pointHoverBorderColor: 'rgba(156, 163, 175, 1)'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              angleLines: {
+                display: true
+              },
+              suggestedMin: 60,
+              suggestedMax: 90
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            title: {
+              display: true,
+              text: '区域教师各维度能力水平对比'
+            }
+          }
+        }
+      });
+      
+      // 区域培训需求图表
+      const trainingNeedsCtx = document.getElementById('trainingNeedsChart').getContext('2d');
+      const trainingNeedsChart = new Chart(trainingNeedsCtx, {
+        type: 'bar',
+        data: {
+          labels: ['数字化教学能力', '教育科研方法', '跨学科教学', '差异化教学策略', '班级管理', '生涯规划指导'],
+          datasets: [{
+            label: '需求强度',
+            data: [92, 85, 78, 75, 68, 65],
+            backgroundColor: [
+              'rgba(239, 68, 68, 0.7)',
+              'rgba(239, 68, 68, 0.7)',
+              'rgba(249, 115, 22, 0.7)',
+              'rgba(249, 115, 22, 0.7)',
+              'rgba(16, 185, 129, 0.7)',
+              'rgba(16, 185, 129, 0.7)'
+            ],
+            borderColor: [
+              'rgba(239, 68, 68, 1)',
+              'rgba(239, 68, 68, 1)',
+              'rgba(249, 115, 22, 1)',
+              'rgba(249, 115, 22, 1)',
+              'rgba(16, 185, 129, 1)',
+              'rgba(16, 185, 129, 1)'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 100,
+              title: {
+                display: true,
+                text: '需求强度 (%)'
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+      
+      // 区域培训学时分布图表
+      const regionalTrainingHoursCtx = document.getElementById('regionalTrainingHoursChart').getContext('2d');
+      const regionalTrainingHoursChart = new Chart(regionalTrainingHoursCtx, {
+        type: 'bar',
+        data: {
+          labels: ['专业理念与师德', '专业知识', '专业技能', '专业发展', '数字素养'],
+          datasets: [
+            {
+              label: '培训学时占比',
+              data: [20, 25, 30, 15, 10],
+              backgroundColor: 'rgba(22, 93, 255, 0.7)',
+              borderColor: 'rgba(22, 93, 255, 1)',
+              borderWidth: 1
+            },
+            {
+              label: '需求强度占比',
+              data: [15, 20, 22, 18, 25],
+              backgroundColor: 'rgba(239, 68, 68, 0.7)',
+              borderColor: 'rgba(239, 68, 68, 1)',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 35,
+              title: {
+                display: true,
+                text: '占比 (%)'
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            title: {
+              display: true,
+              text: '培训学时与需求强度对比'
+            }
+          }
+        }
+      });
+      
+      // 发展阶段选择下拉框事件
+      document.getElementById('development-stage').addEventListener('change', function() {
+        // 模拟数据变化
+        const stage = this.value;
+        let myData, regionData, normData;
+        
+        switch(stage) {
+          case 'beginner':
+            myData = [75, 72, 70, 65, 60];
+            regionData = [73, 70, 68, 63, 58];
+            normData = [70, 68, 65, 60, 55];
+            break;
+          case 'skilled':
+            myData = [85, 80, 77, 75, 72];
+            regionData = [78, 76, 75, 73, 70];
+            normData = [75, 72, 70, 68, 65];
+            break;
+          case 'backbone':
+            myData = [88, 85, 83, 80, 75];
+            regionData = [85, 82, 80, 78, 72];
+            normData = [82, 80, 78, 75, 70];
+            break;
+          case 'excellent':
+            myData = [92, 90, 88, 85, 82];
+            regionData = [88, 85, 83, 80, 76];
+            normData = [85, 83, 80, 78, 75];
+            break;
+          case 'educator':
+            myData = [95, 93, 92, 90, 88];
+            regionData = [90, 88, 85, 83, 80];
+            normData = [88, 85, 83, 80, 78];
+            break;
+        }
+        
+        // 更新图表数据
+        pathChart.data.datasets[0].data = normData;
+        pathChart.data.datasets[1].data = regionData;
+        pathChart.data.datasets[2].data = myData;
+        pathChart.update();
+        
+        radarChart.data.datasets[0].data = normData;
+        radarChart.data.datasets[1].data = regionData;
+        radarChart.data.datasets[2].data = myData;
+        radarChart.update();
+      });
+      
+      // 导航栏滚动效果
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 10) {
+          header.classList.add('shadow');
+        } else {
+          header.classList.remove('shadow');
+        }
+      });
+      
+      // 平滑滚动
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+      
+      // 导出Word功能
+      async function exportToWord(sectionType, event) {
+        try {
+          console.log('开始导出Word文档，类型:', sectionType);
+          
+          // 检查库是否加载
+          if (typeof htmlDocx === 'undefined') {
+            alert('导出库未加载，请刷新页面重试。\n如果问题持续，请检查网络连接。');
+            console.error('htmlDocx未定义，请检查库是否正确加载');
+            console.log('当前可用的全局对象:', Object.keys(window).filter(k => k.includes('docx') || k.includes('html')));
+            return;
+          }
+          
+          console.log('htmlDocx库已加载，版本信息:', htmlDocx);
+          
+          // 显示加载提示
+          const button = event ? event.target.closest('button') : null;
+          if (button) {
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>正在导出...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+              button.innerHTML = originalText;
+              button.disabled = false;
+            }, 5000);
+          }
+          
+          // 获取所有图表元素
+          const chartCanvases = document.querySelectorAll('canvas');
+          const chartImages = {};
+          
+          console.log('找到图表数量:', chartCanvases.length);
+          
+          // 将图表转换为图片
+          for (let i = 0; i < chartCanvases.length; i++) {
+            const canvas = chartCanvases[i];
+            const chartId = canvas.id || `chart-${i}`;
+            try {
+              chartImages[chartId] = canvas.toDataURL('image/png');
+              console.log('图表转换成功:', chartId);
+            } catch (e) {
+              console.warn('图表转换失败:', chartId, e);
+            }
+          }
+          
+          // 克隆要导出的内容区域
+          let contentToExport;
+          if (sectionType === 'personal') {
+            contentToExport = document.getElementById('personal').cloneNode(true);
+          } else {
+            contentToExport = document.getElementById('regional').cloneNode(true);
+          }
+          
+          if (!contentToExport) {
+            alert('未找到要导出的内容区域');
+            console.error('内容区域不存在');
+            return;
+          }
+          
+          // 替换图表canvas为图片
+          const clonedCanvases = contentToExport.querySelectorAll('canvas');
+          clonedCanvases.forEach((canvas, index) => {
+            const chartId = canvas.id || `chart-${index}`;
+            if (chartImages[chartId]) {
+              const img = document.createElement('img');
+              img.src = chartImages[chartId];
+              img.style.width = '100%';
+              img.style.maxWidth = '800px';
+              img.style.height = 'auto';
+              img.style.display = 'block';
+              img.style.margin = '20px auto';
+              canvas.parentNode.replaceChild(img, canvas);
+            }
+          });
+          
+          // 移除不需要的元素（按钮、导航等）
+          const buttons = contentToExport.querySelectorAll('button');
+          buttons.forEach(btn => btn.remove());
+          
+          const selects = contentToExport.querySelectorAll('select');
+          selects.forEach(select => {
+            const parent = select.parentElement;
+            const label = select.previousElementSibling;
+            if (label && label.tagName === 'LABEL') {
+              const span = document.createElement('span');
+              span.textContent = label.textContent.trim() + ' ' + select.options[select.selectedIndex].text;
+              span.style.fontWeight = 'bold';
+              span.style.marginRight = '10px';
+              parent.replaceChild(span, select);
+              if (label) label.remove();
+            } else {
+              // 如果没有label，直接替换为文本
+              const span = document.createElement('span');
+              span.textContent = select.options[select.selectedIndex].text;
+              span.style.fontWeight = 'bold';
+              parent.replaceChild(span, select);
+            }
+          });
+          
+          // 移除所有图标（Font Awesome）
+          const icons = contentToExport.querySelectorAll('i.fa');
+          icons.forEach(icon => icon.remove());
+          
+          // 构建Word文档HTML
+          const docContent = `
+            <!DOCTYPE html>
+            <html>
+              <head>
+                <meta charset="UTF-8">
+                <title>${sectionType === 'personal' ? '教师个人数字画像分析报告' : '教师区域画像分析报告'}</title>
+                <style>
+                  body {
+                    font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+                    margin: 20px;
+                    line-height: 1.6;
+                    color: #333;
+                  }
+                  h2, h3, h4 {
+                    color: #165DFF;
+                    margin-top: 20px;
+                    margin-bottom: 10px;
+                  }
+                  h2 { font-size: 24px; }
+                  h3 { font-size: 20px; }
+                  h4 { font-size: 18px; }
+                  .stat-card {
+                    background: #fff;
+                    padding: 20px;
+                    margin: 15px 0;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                  }
+                  table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 15px 0;
+                  }
+                  table th, table td {
+                    border: 1px solid #ddd;
+                    padding: 8px;
+                    text-align: left;
+                  }
+                  table th {
+                    background-color: #f5f5f5;
+                    font-weight: bold;
+                  }
+                  img {
+                    max-width: 100%;
+                    height: auto;
+                    display: block;
+                    margin: 20px auto;
+                  }
+                  ul, ol {
+                    margin: 10px 0;
+                    padding-left: 30px;
+                  }
+                  li {
+                    margin: 5px 0;
+                  }
+                </style>
+              </head>
+              <body>
+                ${contentToExport.innerHTML}
+              </body>
+            </html>
+          `;
+          
+          console.log('开始转换为Word文档...');
+          
+          // 转换为Word文档
+          const blob = htmlDocx.asBlob(docContent);
+          
+          if (!blob) {
+            alert('Word文档生成失败');
+            console.error('blob为空');
+            return;
+          }
+          
+          console.log('Word文档生成成功，大小:', blob.size);
+          
+          // 创建下载链接
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          const fileName = `${sectionType === 'personal' ? '教师个人数字画像分析报告' : '教师区域画像分析报告'}_${new Date().toISOString().split('T')[0]}.docx`;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          // 释放URL对象
+          setTimeout(() => URL.revokeObjectURL(link.href), 100);
+          
+          console.log('导出完成');
+        } catch (error) {
+          console.error('导出失败:', error);
+          console.error('错误堆栈:', error.stack);
+          alert('导出失败: ' + error.message + '\n请查看控制台获取详细信息。');
+        }
+      }
+      
+      // 为导出按钮添加事件监听器
+      const exportPersonalBtn = document.getElementById('export-personal-report');
+      const exportRegionalBtn = document.getElementById('export-regional-report');
+      
+      console.log('导出按钮查找结果:', {
+        personal: !!exportPersonalBtn,
+        regional: !!exportRegionalBtn
+      });
+      
+      if (exportPersonalBtn) {
+        exportPersonalBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          exportToWord('personal', e);
+        });
+        console.log('个人报告导出按钮事件已绑定');
+      } else {
+        console.warn('未找到个人报告导出按钮');
+      }
+      
+      if (exportRegionalBtn) {
+        exportRegionalBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          exportToWord('regional', e);
+        });
+        console.log('区域报告导出按钮事件已绑定');
+      } else {
+        console.warn('未找到区域报告导出按钮');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数智化评价解决方案 - TeachSeek</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            background: url('../images/bg-cpURL.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* 遮罩层效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            position: relative;
+            z-index: 2;
+        }
+        .page-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0 0 8px 0;
+            text-align: center;
+        }
+        .page-subtitle {
+            font-size: 16px;
+            color: #718096;
+            text-align: center;
+            margin: 0;
+        }
+        .content-card {
+            background: rgba(255, 255, 255, 0.98);
+            /* backdrop-filter: blur(15px); */
+            border-radius: 16px;
+            /* padding: 32px; */
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            /* border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative; */
+            z-index: 3;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .evaluation-title {
+            font-family: "黑体", "SimHei", sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            color: #1a1a1a;
+            text-align: left;
+            margin-bottom: 32px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 12px 12px 0 0;
+            border-bottom: 2px solid #e5e7eb;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .close-btn:hover {
+            background-color: #7db6ee;
+            color: #2311e6;
+            transform: scale(1.1);
+        }
+        
+        .close-btn:active {
+            transform: scale(0.95);
+        }
+        .link-section, .qr-section { margin-bottom: 32px; }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 32px; 
+            margin-top: -40px;
+
+        }
+        .section-title i { color: #6ec1e4; }
+        .link-container, .qr-container {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+            
+            
+        }
+        .link-input-container, .qr-input-container {
+            width: 80%;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-left: 10%;
+        }
+        .link-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            color: #374151;
+            transition: all 0.2s ease;
+        }
+        .link-input:focus {
+            outline: none;
+            border-color: #6ec1e4;
+            box-shadow: 0 0 0 3px rgba(110, 193, 228, 0.1);
+        }
+        .copy-btn {
+            background: linear-gradient(135deg, #6ec1e4, #bfe9ff);
+            color: #1a1a1a;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            min-width: 140px;
+            justify-content: center;
+        }
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(110, 193, 228, 0.3);
+        }
+        .qr-canvas {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: #fff;
+            width: 200px;
+            height: 200px;
+            margin-right: 16px;
+        }
+        .tip-text {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 24px;
+            padding: 16px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            /* border-left: 4px solid #10b981; */
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        .btn-back {
+            background: linear-gradient(135deg, #6b7280, #9ca3af);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+        .copy-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 10000;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .copy-toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            .content-card { padding: 20px; }
+            .link-input-container, .qr-input-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .link-input { min-width: auto; }
+            .copy-btn { width: 100%; justify-content: center; }
+            .action-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content-card">
+            <div class="evaluation-title">
+                <span>四年级语文期中测评</span>
+                <button class="close-btn" onclick="closePage()" title="关闭页面">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="link-section">
+                <div class="section-title">
+                    <i class="fas fa-link"></i>测评链接
+                </div>
+                    <div class="link-input-container">
+                        <input type="text" class="link-input" id="evaluationLink" value="https://s.aice.ac.cn/School/Online?uid=4e02da49-2a42-4c87-b67f-b5a18e0185e8&examlistcode=9003281&DisplayName=1%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F%E6%9C%9F%E4%B8%AD%E6%B5%8B%E8%AF%84&examnum=25&SchoolName=%E8%B5%A4%E5%B3%B0%E4%BA%8C%E4%B8%AD&GradeID=1&channelcode=85100866" readonly>
+                        <button class="copy-btn" onclick="copyLink()">
+                            <i class="fas fa-copy"></i>复制链接
+                        </button>
+                </div>
+            </div>
+            
+            <div class="qr-section">
+                <div class="section-title">
+                    <i class="fas fa-qrcode"></i>二维码
+                </div>
+                    <div class="qr-input-container">
+                        <!-- <canvas id="qrCodeCanvas" class="qr-canvas"></canvas> -->
+                        <img src="../images/cp-qcode.png" alt="二维码" style="width: 120px; height: 120px;">
+                        <button class="copy-btn" onclick="copyQRCode()">
+                            <i class="fas fa-copy"></i>复制二维码
+                        </button>
+                </div>
+            </div>
+            
+            <div class="tip-text">
+                <i class="fas fa-info-circle" style="color: #0b9b08;"> 提示：</i>
+                复制链接/二维码可以发放给学生测评。学生可以通过链接或扫描二维码参与测评。
+            </div>
+            </br>
+
+            
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            generateQRCode();
+        });
+
+        function copyLink() {
+            const link = document.getElementById('evaluationLink').value;
+            navigator.clipboard.writeText(link).then(function() {
+                showCopySuccess('链接已复制到剪贴板');
+            }).catch(function(err) {
+                console.error('复制失败: ', err);
+                showCopySuccess('复制失败，请手动复制');
+            });
+        }
+
+        function copyQRCode() {
+            const canvas = document.getElementById('qrCodeCanvas');
+            canvas.toBlob(function(blob) {
+                const item = new ClipboardItem({ 'image/png': blob });
+                navigator.clipboard.write([item]).then(function() {
+                    showCopySuccess('二维码已复制到剪贴板');
+                }).catch(function(err) {
+                    console.error('复制二维码失败: ', err);
+                    showCopySuccess('复制二维码失败，请手动截图');
+                });
+            });
+        }
+
+        function showCopySuccess(message) {
+            const toast = document.createElement('div');
+            toast.className = 'copy-toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 2000);
+        }
+
+        function generateQRCode() {
+            const canvas = document.getElementById('qrCodeCanvas');
+            const ctx = canvas.getContext('2d');
+            const link = document.getElementById('evaluationLink').value;
+            
+            const qrSize = 200;
+            canvas.width = qrSize;
+            canvas.height = qrSize;
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, qrSize, qrSize);
+            
+            ctx.fillStyle = '#000000';
+            const cellSize = 4;
+            const margin = 20;
+            
+            for (let i = 0; i < 8; i++) {
+                for (let j = 0; j < 8; j++) {
+                    if ((i === 0 || i === 7 || j === 0 || j === 7) || 
+                        (i >= 2 && i <= 5 && j >= 2 && j <= 5)) {
+                        ctx.fillRect(margin + i * cellSize, margin + j * cellSize, cellSize, cellSize);
+                    }
+                }
+            }
+            
+            for (let i = 0; i < 40; i++) {
+                const x = margin + 8 * cellSize + Math.floor(Math.random() * 30) * cellSize;
+                const y = margin + Math.floor(Math.random() * 40) * cellSize;
+                if (x < qrSize - margin && y < qrSize - margin) {
+                    ctx.fillRect(x, y, cellSize, cellSize);
+                }
+            }
+        }
+        
+        function closePage() {
+            // 检查是否在iframe中
+            if (window.parent !== window) {
+                // 如果在iframe中，通知父窗口关闭
+                window.parent.postMessage('closeModal', '*');
+            } else {
+                // 如果不在iframe中，直接关闭窗口
+                window.close();
+                // 如果window.close()不起作用，尝试返回上一页
+                if (!window.closed) {
+                    window.history.back();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

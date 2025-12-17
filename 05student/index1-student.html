@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数智化评价解决方案 - TeachSeek</title>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans', Arial, sans-serif;
+      background: url('https://img1.baidu.com/it/u=169413304,1189606959&fm=253&fmt=auto&app=138&f=JPEG?w=1000&h=500') no-repeat center center fixed;
+      background-size: cover;
+      /* 移除overflow: hidden，允许滚动 */
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      /* 添加overflow-y: auto允许垂直滚动 */
+      overflow-y: auto;
+    }
+    .glass-header {
+      margin-top: 10px;
+      margin-bottom: 32px;
+      padding: 24px 48px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.28);
+      text-align: center;
+    }
+    .glass-header h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #d1d1f5;
+      margin: 0;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .main-mockup {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      justify-items: center;
+      align-items: stretch;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      padding: 0 20px;
+    }
+    .mock-card {
+      width: 95%;
+      background: rgba(255,255,255,0.24);
+      border-radius: 20px;
+      box-shadow: 10 8px 32px 0 rgba(31,38,135,0.9);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 2px dashed rgba(120,120,120,0.17);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 24px 16px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: visible;
+      margin-bottom: 20px;
+    }
+    .mock-card:hover {
+      box-shadow: 0 10px 32px 0 rgba(31,38,135,0.22);
+      transform: translateY(-6px) scale(1.03);
+      border-color: #b5b5b5;
+    }
+    /* Corner badge styles */
+    .corner-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 60px 60px 0 0;
+      border-color: rgba(74, 74, 188, 0.5) transparent transparent transparent;
+      z-index: 10;
+    }
+    .corner-badge-text {
+      position: absolute;
+      top: 11px;
+      left: 5px;
+      transform: rotate(-45deg);
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      z-index: 11;
+    }
+    .mock-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 2px 6px rgba(219, 223, 229, 0.441));
+    }
+    .mock-title {
+      font-size: 1.13rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .mock-desc {
+      font-size: 0.98rem;
+      color: #e6dede;
+      margin-bottom: 20px;
+      text-align: center;
+      min-height: 38px;
+    }
+
+
+    .entry-btn {
+      background: linear-gradient(90deg, #6ec1e4 0%, #bfe9ff 100%);
+      color: #222;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 34px;
+      font-size: 1rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+    }
+    .entry-btn:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+    }
+
+
+    .back-btn {
+      background: linear-gradient(90deg, #6ec1e4 0%, #bfe9ff 100%);
+      color: #222;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 34px;
+      font-size: 1rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.10);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      outline: none;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+    .back-btn:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+    }
+    @media (max-width: 900px) {
+      .main-mockup {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .mock-card {
+        width: 100%;
+      }
+    }
+    /* 修改滚动条样式，使其可见但美观 */
+    ::-webkit-scrollbar { 
+      width: 8px; 
+      background-color: rgba(255,255,255,0.1);
+    }
+    ::-webkit-scrollbar-thumb { 
+      background-color: rgba(110,193,228,0.5);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover { 
+      background-color: rgba(110,193,228,0.8);
+    }
+    body { 
+      scrollbar-width: thin; 
+      scrollbar-color: rgba(110,193,228,0.5) rgba(255,255,255,0.1);
+    }
+
+    /* 右上角登录按钮样式 */
+    .login-button-container {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      z-index: 100;
+    }
+    
+    .login-button {
+      
+      background: linear-gradient(90deg, #072358 0%, #bfe9ff 100%);
+      color: #222;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 24px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 10px 0 rgba(80,160,255,0.20);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .login-button:hover {
+      background: linear-gradient(90deg, #4ea6d3 0%, #9fd8f7 100%);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px 0 rgba(80,160,255,0.30);
+    }
+    
+    /* 登录弹窗样式 */
+    .login-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .login-content {
+      position: relative;
+      width: 400px;
+      background: linear-gradient(135deg, #4d59de 0%, #0a5a42 60%, #683c3c 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(2px) saturate(180%);
+      border-radius: 15px;
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.28), 0 20 20 1px #236fd9 inset;
+      padding: 55px;
+      animation: modalFadeIn 0.3s ease;
+      border: 0.5px solid #236fd9;
+      color: #fff;
+      overflow: visible;
+    }
+    
+    .login-content::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(circle at 80% 10%, rgba(35,111,217,0.18) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 30px;
+    }
+    
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .close-button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.2s;
+    }
+    
+    .close-button:hover {
+      color: #fff;
+    }
+    
+    /* 右上角扫码登录切换区域 标签文字*/
+    .login-switch-area {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: flex;
+      align-items: flex-start;
+      z-index: 10;
+      gap: 8px;
+      /* 让标签和三角形分离 */
+      pointer-events: none;
+    }
+    .login-switch-label {
+      background: #e3f2fd;
+      color: #747b7f;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 3px 12px 3px 10px;
+      margin-top: 14px;
+      margin-right: 68px;
+      box-shadow: 0 1px 4px rgba(110,193,228,0.08);
+      border: 1px solid #bfe9ff;
+      letter-spacing: 0.5px;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: default;
+      pointer-events: auto;
+    }
+    /* 登录弹窗右上角扫码登录切换区域 斜三角形角标样式 */
+    .login-switch-triangle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 90px;
+      height: 80px;
+      background: none;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 11;
+    }
+    .login-switch-triangle-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #6ec1e4 60%, #bfe9ff 100%);
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(110,193,228,0.18);
+      border-top-right-radius: 20px;
+    }
+
+        /* 登录弹窗右上角扫码登录切换区域 斜三角形角标中img样式 */
+    .login-switch-triangle-inner img {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 1px 2px rgba(255,255,255,0.3));
+      transform: none;
+      z-index: 12;
+      background: rgb(149, 218, 227);
+      border-radius: 6px;
+      box-shadow: 0 1px 6px rgba(110,193,228,0.13);
+      object-fit: contain;
+    }
+    .login-switch-triangle:hover .login-switch-triangle-inner {
+      box-shadow: 0 4px 16px rgba(110,193,228,0.28);
+      background: linear-gradient(135deg, #369bce 60%, #bfe9ff 100%);
+    }
+
+    /* 登录面板切换动画 */
+    .login-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .login-panel.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* 输入框样式 */
+    .input-group {
+      margin-bottom: 20px;
+    }
+    
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    
+    .input-group input {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(110,193,228,0.3);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      box-sizing: border-box;
+      color: white;
+    }
+    
+    .input-group input::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+    
+    .input-group input:focus {
+      border-color: #6ec1e4;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(110,193,228,0.2), 0 0 15px rgba(110,193,228,0.15);
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* 密码输入框 */
+    .password-container {
+      position: relative;
+    }
+    
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      background: rgba(0,0,0,0.2);
+      padding: 5px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .eye-icon, .eye-off-icon {
+      width: 18px;
+      height: 18px;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+      filter: invert(1);
+    }
+    
+    .toggle-password:hover {
+      background: rgba(0,0,0,0.3);
+    }
+    
+    .toggle-password:hover .eye-icon,
+    .toggle-password:hover .eye-off-icon {
+      opacity: 1;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    /* 验证码样式 */
+    .captcha-container {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .captcha-container input {
+      width: 60%;
+    }
+    
+    .captcha-image {
+      width: 40%;
+      height: 45px;
+      background: linear-gradient(135deg, rgba(110,193,228,0.2) 0%, rgba(78,166,211,0.3) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      color: #fff;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      border: 1px solid rgba(110,193,228,0.3);
+      box-shadow: 0 0 10px rgba(110,193,228,0.1) inset;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    /* 登录按钮 */
+    .login-submit-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #6ec1e4 0%, #4ea6d3 100%);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 15px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(78,166,211,0.3);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    /* 取消按钮 */
+    .login-submit-btn1 {
+      width: 100%;
+      background: linear-gradient(90deg, #5f6162 0%, #bdd7e4 100%);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 15px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(78,166,211,0.3);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    
+    .login-submit-btn:hover {
+      background: linear-gradient(90deg, #7dcdf0 0%, #5eb8e9 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(78,166,211,0.4);
+    }
+    
+    .login-submit-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 10px rgba(78,166,211,0.3);
+    }
+    
+    .login-submit-btn::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255,255,255,0.1);
+      transform: rotate(45deg);
+      transition: all 0.3s;
+      opacity: 0;
+    }
+    
+    .login-submit-btn:hover::before {
+      opacity: 1;
+      transform: rotate(45deg) translateY(-100%);
+    }
+    
+    /* 新增科技效果 */
+    .login-submit-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255,255,255,0.2) 50%, 
+        transparent 100%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .login-submit-btn:hover::after {
+      transform: translateX(100%);
+    }
+
+    .login-submit-btn {
+      border: 1px solid rgba(110,193,228,0.3);
+      box-shadow: 
+        0 4px 15px rgba(78,166,211,0.3),
+        0 0 0 1px rgba(110,193,228,0.1) inset,
+        0 0 20px rgba(110,193,228,0.1);
+    }
+
+    .login-submit-btn:hover {
+      border-color: rgba(110,193,228,0.5);
+      box-shadow: 
+        0 6px 20px rgba(78,166,211,0.4),
+        0 0 0 1px rgba(110,193,228,0.2) inset,
+        0 0 30px rgba(110,193,228,0.2);
+    }
+    
+    /* 二维码登录面板 */
+    .qrcode-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      position: relative;
+    }
+    
+    .qrcode-image {
+      width: 190px;
+      height: 190px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(110, 193, 228, 0.3);
+      border-radius: 15px;
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+    }
+    
+    .qrcode-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(110, 193, 228, 0.1) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    
+    .qrcode-image::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.15);
+      transform: rotate(45deg) translateY(-100px);
+      animation: scanEffect 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes scanEffect {
+      0% { transform: rotate(45deg) translateY(-300px); }
+      50% { transform: rotate(45deg) translateY(300px); }
+      100% { transform: rotate(45deg) translateY(-300px); }
+    }
+    
+    .qrcode-image img {
+      width: 100%;
+      height: 100%;
+      filter: brightness(1.1) contrast(1.1);
+    }
+    
+    .qrcode-tip {
+      margin-top: 30px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    
+    .corner-tip {
+      position: absolute;
+      top: 245px;
+      right: 76px;
+      background: rgba(110, 193, 228, 0.2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #6ec1e4;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(110, 193, 228, 0.3);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    
+    .corner-tip img {
+      width: 18px;
+      height: 18px;
+      opacity: 0.9;
+      filter: invert(80%) sepia(32%) saturate(1044%) hue-rotate(165deg) brightness(92%) contrast(94%);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- 右上角登录按钮 -->
+  <div class="login-button-container">
+    <button id="loginBtn" class="login-button">登录</button>
+  </div>
+
+  <!-- 登录弹窗 -->
+  <div id="loginModal" class="login-modal">
+    <div class="login-content">
+      <span class="close-button">&times;</span>
+      <!-- 右上角扫码登录切换区域 -->
+      <div class="login-switch-area">
+        <span class="login-switch-label" id="loginSwitchLabel">扫码登录</span>
+        <div id="loginSwitchTriangle" class="login-switch-triangle">
+          <div class="login-switch-triangle-inner">
+            <img id="loginSwitchIcon" src="https://img1.baidu.com/it/u=1218783580,3868144204&fm=253&fmt=auto&app=138&f=PNG?w=260&h=260" alt="二维码图标">
+          </div>
+        </div>
+      </div>
+      
+      <!-- 密码登录面板 -->
+      <div class="login-panel active" id="passwordPanel">
+        <div class="input-group">
+          <label for="username">用户名</label>
+          <input type="text" id="username" placeholder="请输入用户名/手机号">
+        </div>
+        
+        <div class="input-group">
+          <label for="password">密码</label>
+          <div class="password-container">
+            <input type="password" id="password" placeholder="请输入密码">
+            <span class="toggle-password" id="togglePassword">
+              <img src="https://unpkg.com/lucide-static@latest/icons/eye.svg" alt="显示密码" class="eye-icon">
+              <img src="https://unpkg.com/lucide-static@latest/icons/eye-off.svg" alt="隐藏密码" class="eye-off-icon hidden">
+            </span>
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <label for="captcha">验证码</label>
+          <div class="captcha-container">
+            <input type="text" id="captcha" placeholder="请输入验证码">
+            <div class="captcha-image">1A2B3C</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <button class="login-submit-btn1" style="width: 150px;">取消</button>
+          <button class="login-submit-btn" style="width: 450px;">登录</button>
+        </div>
+      </div>
+      
+      <!-- 二维码登录面板 -->
+      <div class="login-panel" id="qrcodePanel">
+        <div class="qrcode-container">
+          <div class="qrcode-image">
+            <img src="https://i.52112.com/icon/jpg/256/20160610/2159/117392.jpg" alt="登录二维码">
+          </div>
+          <div class="qrcode-tip">也可使用TeachSeek小程序㊉ 扫码登录</div>
+          <div class="corner-tip">
+            <img src="https://unpkg.com/lucide-static@latest/icons/smartphone.svg" alt="手机图标">
+            <span>打开微信，点击右上角㊉ 扫一扫</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-[800px] mx-auto p-6">
+     
+    <!-- 返回按钮 -->
+     <button class="back-btn" onclick="location.href='../index1.html'">返回主页</button>
+  
+
+     
+  <div class="glass-header">
+    <h1>学生发展规划（高中）</h1>
+  </div>
+  <div class="main-mockup">
+   
+    
+
+    
+
+
+
+    <div class="mock-card p-6 bg-white rounded-lg shadow-md">
+      <div class="corner-badge"></div>
+      <div class="corner-badge-text">教师</div>
+      <img class="mock-icon w-12 h-12 mx-auto mb-4" src="https://unpkg.com/lucide-static@latest/icons/activity.svg" alt="成长路径" />
+      <div class="mock-title text-center text-xl font-semibold">学业规划指导与管理</div>
+      <div class="mock-desc text-center text-gray-600 mt-2">基于学业规划与生涯指导，帮助学生科学规划成长路径</div>
+      
+      <!-- 按钮组 -->
+      <div class="button-group flex justify-center space-x-4 mt-6">
+          <button class="entry-btn bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded transition">
+              <a href="http://yanshinew.college.careert.com/" target="_blank" style="text-decoration: none; color: inherit;">去管理</a>
+          </button>
+          <!-- <button class="entry-btn bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded transition">
+              <a href="advisor_main.html" target="_blank" style="text-decoration: none; color: inherit;">以评促改</a>
+          </button> -->
+      </div>
+  </div>
+
+
+    
+
+    <div class="mock-card p-6 bg-white rounded-lg shadow-md">
+      <div class="corner-badge"></div>
+      <div class="corner-badge-text">教师</div>
+      <img class="mock-icon w-12 h-12 mx-auto mb-4" src="https://unpkg.com/lucide-static@latest/icons/activity.svg" alt="成长路径" />
+      <div class="mock-title text-center text-xl font-semibold">教师指导能力分析报告</div>
+      <div class="mock-desc text-center text-gray-600 mt-2">基于学生多维测评，助力教师精准施教</div>
+      
+      <!-- 按钮组 -->
+      <div class="button-group flex justify-center space-x-4 mt-6">
+          <button class="entry-btn bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded transition">
+              <a href="../05student/index1_student-Tbg2.html" target="_blank" style="text-decoration: none; color: inherit;">查看报告</a>
+          </button>
+          <!-- <button class="entry-btn bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded transition">
+              <a href="advisor_main.html" target="_blank" style="text-decoration: none; color: inherit;">以评促改</a>
+          </button> -->
+      </div>
+  </div>
+
+
+
+  <div class="mock-card p-6 bg-white rounded-lg shadow-md">
+    <div class="corner-badge"></div>
+    <div class="corner-badge-text">教师</div>
+    <img class="mock-icon w-12 h-12 mx-auto mb-4" src="https://unpkg.com/lucide-static@latest/icons/activity.svg" alt="成长路径" />
+    <div class="mock-title text-center text-xl font-semibold">教师能力提升培养服务</div>
+    <div class="mock-desc text-center text-gray-600 mt-2">定制教师培养方案，赋能教师专业发展</div>
+    
+    <!-- 按钮组 -->
+    <div class="button-group flex justify-center space-x-4 mt-6">
+        <button class="entry-btn bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded transition">
+            <a href="index1_student-Tts.html" target="_blank" style="text-decoration: none; color: inherit;">去学习提升</a>
+        </button>
+        <!-- <button class="entry-btn bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded transition">
+            <a href="advisor_main.html" target="_blank" style="text-decoration: none; color: inherit;">以评促改</a>
+        </button> -->
+    </div>
+</div>
+
+    
+  <div class="mock-card">
+    <div class="corner-badge"></div>
+    <div class="corner-badge-text">学生</div>
+    <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/sparkles.svg" alt="发展建议" />
+    <div class="mock-title">学生学业规划与决策分析</div>
+    <div class="mock-desc">科学决策目标规划、提分进步，提供科学升学指导</div>
+    <div style="display: flex; justify-content: center; gap: 10px;">
+      <button class="entry-btn" onclick="window.open('http://yanshinew.stu.careert.com/', '_blank')">查看分析</button>
+    </div>
+  </div>
+
+  
+
+
+    <div class="mock-card p-6 bg-white rounded-lg shadow-md">
+      <div class="corner-badge"></div>
+      <div class="corner-badge-text">学生</div>
+      <img class="mock-icon w-12 h-12 mx-auto mb-4" src="https://unpkg.com/lucide-static@latest/icons/activity.svg" alt="成长路径" />
+      <div class="mock-title text-center text-xl font-semibold">学生自我测评</div>
+      <div class="mock-desc text-center text-gray-600 mt-2">依据学生发展规划，全面评测学生水平</div>
+      
+      <!-- 按钮组 -->
+      <div class="button-group flex justify-center space-x-4 mt-6">
+          <button class="entry-btn bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded transition">
+              <a href="../05student/digital_assessment.html" target="_blank" style="text-decoration: none; color: inherit;">开始测评</a>
+          </button>
+          <!-- <button class="entry-btn bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded transition">
+              <a href="advisor_main1-xiaobentesetixi.html" target="_blank" style="text-decoration: none; color: inherit;">成绩管理</a>
+          </button> -->
+      </div>
+  </div>
+
+
+ 
+
+
+
+  <!-- <div class="mock-card">
+    <div class="corner-badge"></div>
+    <div class="corner-badge-text">学生</div>
+    <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/sparkles.svg" alt="发展建议" />
+    <div class="mock-title">学生成绩与定位</div>
+    <div class="mock-desc">学生可以录入管理成绩、专业信息、模拟志愿填报；查看多元升学方案、职业发展路径规划。</div>
+    <div style="display: flex; justify-content: center; gap: 10px;">
+      <button class="entry-btn" onclick="window.open('http://wuceshi.stu.syeol.cn/', '_blank')">录入 修改成绩</button>
+    </div>
+  </div> -->
+
+
+  
+
+    
+    <!-- 旧的学生端和学校端入口
+   <div class="mock-card">
+      <div class="corner-badge"></div>
+      <div class="corner-badge-text">管理员</div>
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/sparkles.svg" alt="发展建议" />
+      <div class="mock-title">学校端入口</div>
+      <div class="mock-desc">【学生】进行成绩管理、专业管理、模拟志愿填报；查看多元升学方案、职业发展路径规划。<br>【学校】进行师生管理、班级管理、智能分班、定制选科方案；可查看成绩分布、上线率对比等数据大屏。</div>
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <button class="entry-btn" onclick="window.open('http://wuceshi.stu.syeol.cn/', '_blank')">进入学生端</button>
+        <button class="entry-btn" onclick="window.open('http://wuceshi.college.syeol.cn/', '_blank')">进入学校端</button>
+      </div>
+    </div> -->
+
+
+    <div class="mock-card">
+      <div class="corner-badge"></div>
+      <div class="corner-badge-text">学校</div>
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="成果展示" />
+      <div class="mock-title">学校教务管理</div>
+      <div class="mock-desc">考试选课成绩统筹，提升校园管理效率</div>
+     
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <button class="entry-btn" onclick="window.open('http://yanshinew.college.careert.com/', '_blank')">去管理</button>
+      </div>
+    </div>
+
+    
+    <!-- <div class="mock-card">
+      <div class="corner-badge"></div>
+      <div class="corner-badge-text">学校</div>
+      <img class="mock-icon" src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="成果展示" />
+      <div class="mock-title">成果展示</div>
+      <div class="mock-desc">为学校构建教师的学生发展指导评价体系，多维度细化指标，明确观测与评价方式，助力学生全面发展、选科规划与升学指导。
+      </div>
+      <button class="entry-btn" onclick="location.href='index1_schoolchengguo.html'">查看</button>
+    </div> -->
+
+
+    </div>
+    <div><br></div>
+  </div>
+</div>
+</body>
+
+<script>
+  // 获取登录按钮和弹窗元素
+  const loginBtn = document.getElementById('loginBtn');
+  const loginModal = document.getElementById('loginModal');
+  const closeButton = document.querySelector('.close-button');
+  
+  // 获取登录方式切换标签和面板
+  const passwordPanel = document.getElementById('passwordPanel');
+  const qrcodePanel = document.getElementById('qrcodePanel');
+  const loginSwitchTriangle = document.getElementById('loginSwitchTriangle');
+  const loginSwitchLabel = document.getElementById('loginSwitchLabel');
+  const loginSwitchIcon = document.getElementById('loginSwitchIcon');
+  
+  // 获取密码显示/隐藏元素
+  const togglePassword = document.getElementById('togglePassword');
+  const passwordInput = document.getElementById('password');
+  const eyeIcon = document.querySelector('.eye-icon');
+  const eyeOffIcon = document.querySelector('.eye-off-icon');
+  
+  // 获取验证码元素
+  const captchaImage = document.querySelector('.captcha-image');
+  
+  // 显示登录弹窗
+  loginBtn.addEventListener('click', () => {
+    loginModal.style.display = 'flex';
+  });
+  
+  // 关闭登录弹窗
+  closeButton.addEventListener('click', () => {
+    loginModal.style.display = 'none';
+  });
+  
+  // 点击弹窗外部关闭弹窗
+  window.addEventListener('click', (e) => {
+    if (e.target === loginModal) {
+      loginModal.style.display = 'none';
+    }
+  });
+
+  // 点击取消按钮关闭弹窗
+  document.querySelector('.login-submit-btn1').addEventListener('click', () => {
+    loginModal.style.display = 'none';
+  });
+
+  
+  // 登录方式切换（角标切换）
+  let isPasswordMode = true;
+  loginSwitchTriangle.addEventListener('click', () => {
+    isPasswordMode = !isPasswordMode;
+    if (isPasswordMode) {
+      passwordPanel.classList.add('active');
+      qrcodePanel.classList.remove('active');
+      loginSwitchLabel.textContent = '扫码登录';
+      loginSwitchIcon.src = 'https://img1.baidu.com/it/u=1218783580,3868144204&fm=253&fmt=auto&app=138&f=PNG?w=260&h=260';
+      loginSwitchIcon.alt = '二维码图标';
+    } else {
+      passwordPanel.classList.remove('active');
+      qrcodePanel.classList.add('active');
+      loginSwitchLabel.textContent = '用户名/手机号登录';
+      loginSwitchIcon.src = 'https://unpkg.com/lucide-static@latest/icons/user.svg';
+      loginSwitchIcon.alt = '用户图标';
+    }
+  });
+  
+  // 密码显示/隐藏切换
+  togglePassword.addEventListener('click', () => {
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      eyeIcon.classList.add('hidden');
+      eyeOffIcon.classList.remove('hidden');
+    } else {
+      passwordInput.type = 'password';
+      eyeIcon.classList.remove('hidden');
+      eyeOffIcon.classList.add('hidden');
+    }
+  });
+  
+  // 验证码刷新
+  captchaImage.addEventListener('click', () => {
+    // 生成随机验证码
+    const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let captcha = '';
+    for (let i = 0; i < 6; i++) {
+      captcha += chars[Math.floor(Math.random() * chars.length)];
+    }
+    captchaImage.textContent = captcha;
+  });
+  
+  // 生成初始验证码
+  captchaImage.click();
+  
+  // 登录按钮点击事件
+  document.querySelector('.login-submit-btn').addEventListener('click', () => {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const captcha = document.getElementById('captcha').value;
+    const correctCaptcha = document.querySelector('.captcha-image').textContent;
+    
+    if (!username) {
+      alert('请输入用户名');
+      return;
+    }
+    
+    if (!password) {
+      alert('请输入密码');
+      return;
+    }
+    
+    if (!captcha) {
+      alert('请输入验证码');
+      return;
+    }
+    
+    if (captcha.toUpperCase() !== correctCaptcha) {
+      alert('验证码错误');
+      return;
+    }
+    
+    // 这里可以添加实际的登录逻辑
+    alert('登录成功！');
+    loginModal.style.display = 'none';
+  });
+</script>
+</html>

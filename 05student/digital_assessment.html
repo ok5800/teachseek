@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教师的学生发展指导能力评估问卷</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', Arial, sans-serif;
+      background: url('https://img2.baidu.com/it/u=3385118160,3424268185&fm=253&fmt=auto&app=138&f=JPEG?w=640&h=427') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .container {
+      max-width: 800px;
+      width: 100%;
+      padding: 20px;
+      margin: 0 auto;
+    }
+    .glass-header {
+      margin-top: 40px;
+      margin-bottom: 32px;
+      padding: 24px 48px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.18);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.28);
+      text-align: center;
+    }
+    .glass-header h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .assessment-form {
+      background: rgba(255,255,255,0.85);
+      border-radius: 20px;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+    .question {
+      margin-bottom: 30px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    .question h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #4a4a4a;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .option input[type="radio"] {
+      margin-top: 5px;
+      margin-right: 10px;
+    }
+    .option label {
+      flex: 1;
+      color: #555;
+      font-size: 1rem;
+    }
+    .submit-btn {
+      display: block;
+      background: linear-gradient(135deg, #6A5ACD, #9370DB);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin: 30px auto;
+      transition: all 0.2s;
+      box-shadow: 0 4px 10px rgba(106, 90, 205, 0.3);
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(106, 90, 205, 0.4);
+    }
+    .back-btn {
+      background: linear-gradient(90deg, #6A5ACD 0%, #9370DB 100%);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+    .progress-container {
+      width: 100%;
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, #6A5ACD, #9370DB);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      max-width: 500px;
+      width: 90%;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      position: relative;
+      text-align: center;
+    }
+    .modal-title {
+      margin-top: 5px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .modal-btn {
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #6A5ACD, #9370DB);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 20px;
+      font-weight: 500;
+    }
+    /* 答题器样式 */
+    .answer-navigator {
+      position: fixed;
+      top: 120px;
+      right: 20px;
+      width: 200px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      z-index: 90;
+      overflow: hidden;
+      transition: box-shadow 0.3s;
+    }
+    .answer-navigator:hover {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    .navigator-header {
+      padding: 12px;
+      background: linear-gradient(135deg, #6A5ACD, #9370DB);
+      color: white;
+      font-weight: 600;
+      cursor: move;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .navigator-body {
+      padding: 15px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .question-indicators {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .question-indicator {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .question-indicator:hover {
+      transform: scale(1.1);
+    }
+    .question-indicator.answered {
+      background-color: #6A5ACD;
+      color: white;
+    }
+    .navigator-footer {
+      padding: 10px 15px;
+      background: rgba(106, 90, 205, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    .minimize-btn {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    body {
+      -ms-overflow-style: none;
+    }
+    @media (max-width: 768px) {
+      .glass-header {
+        padding: 20px;
+        margin-top: 20px;
+      }
+      .glass-header h1 {
+        font-size: 1.6rem;
+      }
+      .container {
+        padding: 10px;
+      }
+      .question h3 {
+        font-size: 1.1rem;
+      }
+      .option label {
+        font-size: 0.95rem;
+      }
+      .back-btn {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- <button class="back-btn" onclick="location.href='index_shuzi.html'">返回</button> -->
+  
+  <div class="glass-header">
+    <h1>教师的学生发展指导能力评估</h1>
+  </div>
+
+  <!-- 悬浮答题器 -->
+  <div class="answer-navigator" id="answerNavigator">
+    <div class="navigator-header" id="navigatorHeader">
+      <span>答题进度</span>
+      <button class="minimize-btn" id="minimizeBtn">−</button>
+    </div>
+    <div class="navigator-body">
+      <div class="question-indicators" id="questionIndicators">
+        <!-- 这里将通过JS动态生成问题指示器 -->
+      </div>
+    </div>
+    <div class="navigator-footer">
+      <span>已答: <span id="answeredCount">0</span>/30</span>
+      <span id="completionStatus">未完成</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="assessment-form" id="assessmentForm">
+      <div class="question">
+        <h3></h3>
+        <p>同学你好，请根据XX老师的实际指导行为选择最符合的选项（1-5分），你的反馈将帮助老师改进工作。</p>
+
+        <p>问卷说明：以下是为学生设计的《教师学生发展指导能力评估问卷（学生版）》，共30题，覆盖5大维度15个观测点（每个观测点2题），采用李克特五级量表（1=从未做到，5=总是做到）。问卷设计严格依据观测点，语言简洁易懂，适合高中生填写。</p>
+      </div>
+
+      <!-- 一、自我认知指导 - 认识自我指导 -->
+      <div class="question">
+        <h3>1. 老师是否引导你使用测评工具（如性格/兴趣测试）了解自己？</h3>
+        <div class="option"><input type="radio" id="q1o1" name="q1" value="1"><label for="q1o1">从未接受过引导</label></div>
+        <div class="option"><input type="radio" id="q1o2" name="q1" value="2"><label for="q1o2">仅简单提及过</label></div>
+        <div class="option"><input type="radio" id="q1o3" name="q1" value="3"><label for="q1o3">有过初步引导</label></div>
+        <div class="option"><input type="radio" id="q1o4" name="q1" value="4"><label for="q1o4">引导较为系统</label></div>
+        <div class="option"><input type="radio" id="q1o5" name="q1" value="5"><label for="q1o5">持续深入引导</label></div>
+      </div>
+      <div class="question">
+        <h3>2. 这些测评结果是否帮助你更清楚自己的特长和不足？</h3>
+        <div class="option"><input type="radio" id="q2o1" name="q2" value="1"><label for="q2o1">从未有过帮助</label></div>
+        <div class="option"><input type="radio" id="q2o2" name="q2" value="2"><label for="q2o2">仅有模糊感受</label></div>
+        <div class="option"><input type="radio" id="q2o3" name="q2" value="3"><label for="q2o3">能对应部分情况</label></div>
+        <div class="option"><input type="radio" id="q2o4" name="q2" value="4"><label for="q2o4">清晰梳理认知</label></div>
+        <div class="option"><input type="radio" id="q2o5" name="q2" value="5"><label for="q2o5">显著提升认知</label></div>
+      </div>
+
+      <!-- 一、自我认知指导 - 看待个体差异指导 -->
+      <div class="question">
+        <h3>3. 老师是否针对你的个人优势设计过学习任务？（如为你定制阅读清单）</h3>
+        <div class="option"><input type="radio" id="q3o1" name="q3" value="1"><label for="q3o1">从未有过定制</label></div>
+        <div class="option"><input type="radio" id="q3o2" name="q3" value="2"><label for="q3o2">偶尔提及优势</label></div>
+        <div class="option"><input type="radio" id="q3o3" name="q3" value="3"><label for="q3o3">有过单次定制</label></div>
+        <div class="option"><input type="radio" id="q3o4" name="q3" value="4"><label for="q3o4">阶段性定制任务</label></div>
+        <div class="option"><input type="radio" id="q3o5" name="q3" value="5"><label for="q3o5">系统性个性化规划</label></div>
+      </div>
+      <div class="question">
+        <h3>4. 你是否因老师的指导更认可自己的独特价值？</h3>
+        <div class="option"><input type="radio" id="q4o1" name="q4" value="1"><label for="q4o1">完全没有感受</label></div>
+        <div class="option"><input type="radio" id="q4o2" name="q4" value="2"><label for="q4o2">偶尔听到认可</label></div>
+        <div class="option"><input type="radio" id="q4o3" name="q4" value="3"><label for="q4o3">明确指出优势</label></div>
+        <div class="option"><input type="radio" id="q4o4" name="q4" value="4"><label for="q4o4">引导价值转化</label></div>
+        <div class="option"><input type="radio" id="q4o5" name="q4" value="5"><label for="q4o5">深度激发认同感</label></div>
+      </div>
+
+      <!-- 一、自我认知指导 - 品德修养指导 -->
+      <div class="question">
+        <h3>5. 老师是否组织过爱国教育或志愿服务活动？（如参观纪念馆、社区义工）</h3>
+        <div class="option"><input type="radio" id="q5o1" name="q5" value="1"><label for="q5o1">从未组织过</label></div>
+        <div class="option"><input type="radio" id="q5o2" name="q5" value="2"><label for="q5o2">仅口头提及过</label></div>
+        <div class="option"><input type="radio" id="q5o3" name="q5" value="3"><label for="q5o3">组织过单次活动</label></div>
+        <div class="option"><input type="radio" id="q5o4" name="q5" value="4"><label for="q5o4">定期组织活动</label></div>
+        <div class="option"><input type="radio" id="q5o5" name="q5" value="5"><label for="q5o5">体系化活动设计</label></div>
+      </div>
+      <div class="question">
+        <h3>6. 这些活动是否增强了你的社会责任感？</h3>
+        <div class="option"><input type="radio" id="q6o1" name="q6" value="1"><label for="q6o1">没有任何影响</label></div>
+        <div class="option"><input type="radio" id="q6o2" name="q6" value="2"><label for="q6o2">仅有短暂触动</label></div>
+        <div class="option"><input type="radio" id="q6o3" name="q6" value="3"><label for="q6o3">初步理解责任</label></div>
+        <div class="option"><input type="radio" id="q6o4" name="q6" value="4"><label for="q6o4">主动关注社会</label></div>
+        <div class="option"><input type="radio" id="q6o5" name="q6" value="5"><label for="q6o5">深度内化责任</label></div>
+      </div>
+
+      <!-- 二、社会理解指导 - 认识社会指导 -->
+      <div class="question">
+        <h3>7. 老师是否带领你们开展过职业体验活动？（如企业参观、模拟招聘）</h3>
+        <div class="option"><input type="radio" id="q7o1" name="q7" value="1"><label for="q7o1">从未开展过</label></div>
+        <div class="option"><input type="radio" id="q7o2" name="q7" value="2"><label for="q7o2">仅口头描述过</label></div>
+        <div class="option"><input type="radio" id="q7o3" name="q7" value="3"><label for="q7o3">组织过单次活动</label></div>
+        <div class="option"><input type="radio" id="q7o4" name="q7" value="4"><label for="q7o4">定期开展不同活动</label></div>
+        <div class="option"><input type="radio" id="q7o5" name="q7" value="5"><label for="q7o5">体系化职业探索规划</label></div>
+      </div>
+      <div class="question">
+        <h3>8. 这些活动是否帮助你理解个人与社会的关系？</h3>
+        <div class="option"><input type="radio" id="q8o1" name="q8" value="1"><label for="q8o1">完全没有理解</label></div>
+        <div class="option"><input type="radio" id="q8o2" name="q8" value="2"><label for="q8o2">仅有碎片化认知</label></div>
+        <div class="option"><input type="radio" id="q8o3" name="q8" value="3"><label for="q8o3">初步建立关联</label></div>
+        <div class="option"><input type="radio" id="q8o4" name="q8" value="4"><label for="q8o4">清晰认知关系</label></div>
+        <div class="option"><input type="radio" id="q8o5" name="q8" value="5"><label for="q8o5">深度内化社会角色</label></div>
+      </div>
+
+      <!-- 二、社会理解指导 - 了解社会分工指导 -->
+      <div class="question">
+        <h3>9. 老师是否介绍过新兴职业（如AI工程师、碳排放管理员）的要求？</h3>
+        <div class="option"><input type="radio" id="q9o1" name="q9" value="1"><label for="q9o1">从未介绍过</label></div>
+        <div class="option"><input type="radio" id="q9o2" name="q9" value="2"><label for="q9o2">仅提及职业名称</label></div>
+        <div class="option"><input type="radio" id="q9o3" name="q9" value="3"><label for="q9o3">简要说明职业特点</label></div>
+        <div class="option"><input type="radio" id="q9o4" name="q9" value="4"><label for="q9o4">系统分析能力要求</label></div>
+        <div class="option"><input type="radio" id="q9o5" name="q9" value="5"><label for="q9o5">联动行业资源深度解读</label></div>
+      </div>
+      <div class="question">
+        <h3>10. 你是否能说出至少3种职业的核心能力？</h3>
+        <div class="option"><input type="radio" id="q10o1" name="q10" value="1"><label for="q10o1">完全无法说出</label></div>
+        <div class="option"><input type="radio" id="q10o2" name="q10" value="2"><label for="q10o2">仅能模糊描述</label></div>
+        <div class="option"><input type="radio" id="q10o3" name="q10" value="3"><label for="q10o3">能说出职业的基础能力</label></div>
+        <div class="option"><input type="radio" id="q10o4" name="q10" value="4"><label for="q10o4">准确说出职业的核心能力</label></div>
+        <div class="option"><input type="radio" id="q10o5" name="q10" value="5"><label for="q10o5">深入理解职业核心能力并区分差异</label></div>
+      </div>
+
+      <!-- 二、社会理解指导 - 尊重社会责任指导 -->
+      <div class="question">
+        <h3>11. 老师是否开展过感恩主题班会或团队合作任务？</h3>
+        <div class="option"><input type="radio" id="q11o1" name="q11" value="1"><label for="q11o1">从未开展过</label></div>
+        <div class="option"><input type="radio" id="q11o2" name="q11" value="2"><label for="q11o2">仅口头提及概念</label></div>
+        <div class="option"><input type="radio" id="q11o3" name="q11" value="3"><label for="q11o3">开展过单次活动</label></div>
+        <div class="option"><input type="radio" id="q11o4" name="q11" value="4"><label for="q11o4">定期开展不同活动</label></div>
+        <div class="option"><input type="radio" id="q11o5" name="q11" value="5"><label for="q11o5">体系化设计与融合</label></div>
+      </div>
+      <div class="question">
+        <h3>12. 这些活动是否让你更尊重不同职业群体？（如环卫工人、快递员）</h3>
+        <div class="option"><input type="radio" id="q12o1" name="q12" value="1"><label for="q12o1">没有任何影响</label></div>
+        <div class="option"><input type="radio" id="q12o2" name="q12" value="2"><label for="q12o2">仅有短暂印象</label></div>
+        <div class="option"><input type="radio" id="q12o3" name="q12" value="3"><label for="q12o3">初步理解职业价值</label></div>
+        <div class="option"><input type="radio" id="q12o4" name="q12" value="4"><label for="q12o4">主动关注与共情</label></div>
+        <div class="option"><input type="radio" id="q12o5" name="q12" value="5"><label for="q12o5">深度认同与行动支持</label></div>
+      </div>
+
+      <!-- 三、学业发展指导 - 课程指导 -->
+      <div class="question">
+        <h3>13. 老师是否解释过本学科对未来发展的价值？（如数学对编程的作用）</h3>
+        <div class="option"><input type="radio" id="q13o1" name="q13" value="1"><label for="q13o1">从未解释过</label></div>
+        <div class="option"><input type="radio" id="q13o2" name="q13" value="2"><label for="q13o2">仅简单带过</label></div>
+        <div class="option"><input type="radio" id="q13o3" name="q13" value="3"><label for="q13o3">举例说明单一价值</label></div>
+        <div class="option"><input type="radio" id="q13o4" name="q13" value="4"><label for="q13o4">系统分析多元价值</label></div>
+        <div class="option"><input type="radio" id="q13o5" name="q13" value="5"><label for="q13o5">个性化结合未来规划</label></div>
+      </div>
+      <div class="question">
+        <h3>14. 你是否因老师的指导更重视学科核心素养（如批判性思维）？</h3>
+        <div class="option"><input type="radio" id="q14o1" name="q14" value="1"><label for="q14o1">完全不重视</label></div>
+        <div class="option"><input type="radio" id="q14o2" name="q14" value="2"><label for="q14o2">仅听过概念</label></div>
+        <div class="option"><input type="radio" id="q14o3" name="q14" value="3"><label for="q14o3">初步理解重要性</label></div>
+        <div class="option"><input type="radio" id="q14o4" name="q14" value="4"><label for="q14o4">主动在学习中应用</label></div>
+        <div class="option"><input type="radio" id="q14o5" name="q14" value="5"><label for="q14o5">内化为思维习惯</label></div>
+      </div>
+
+      <!-- 三、学业发展指导 - 选课指导 -->
+      <div class="question">
+        <h3>15. 老师是否提供过个性化的选科建议？</h3>
+        <div class="option"><input type="radio" id="q15o1" name="q15" value="1"><label for="q15o1">从未提供过</label></div>
+        <div class="option"><input type="radio" id="q15o2" name="q15" value="2"><label for="q15o2">仅提及选科规则</label></div>
+        <div class="option"><input type="radio" id="q15o3" name="q15" value="3"><label for="q15o3">基于成绩简单建议</label></div>
+        <div class="option"><input type="radio" id="q15o4" name="q15" value="4"><label for="q15o4">结合个人能力建议</label></div>
+        <div class="option"><input type="radio" id="q15o5" name="q15" value="5"><label for="q15o5">系统化生涯规划指导</label></div>
+      </div>
+      <div class="question">
+        <h3>16. 这些建议是否结合了你的兴趣和优势？（而非只参考成绩）</h3>
+        <div class="option"><input type="radio" id="q16o1" name="q16" value="1"><label for="q16o1">完全未结合</label></div>
+        <div class="option"><input type="radio" id="q16o2" name="q16" value="2"><label for="q16o2">偶尔提及兴趣</label></div>
+        <div class="option"><input type="radio" id="q16o3" name="q16" value="3"><label for="q16o3">部分结合个人情况</label></div>
+        <div class="option"><input type="radio" id="q16o4" name="q16" value="4"><label for="q16o4">均衡考虑兴趣与优势</label></div>
+        <div class="option"><input type="radio" id="q16o5" name="q16" value="5"><label for="q16o5">深度融合生涯发展</label></div>
+      </div>
+
+      <!-- 三、学业发展指导 - 学习习惯指导 -->
+      <div class="question">
+        <h3>17. 老师是否教授过高效学习方法？（如笔记整理、时间管理）</h3>
+        <div class="option"><input type="radio" id="q17o1" name="q17" value="1"><label for="q17o1">从未教授过</label></div>
+        <div class="option"><input type="radio" id="q17o2" name="q17" value="2"><label for="q17o2">仅零散提及</label></div>
+        <div class="option"><input type="radio" id="q17o3" name="q17" value="3"><label for="q17o3">教授过单一方法</label></div>
+        <div class="option"><input type="radio" id="q17o4" name="q17" value="4"><label for="q17o4">系统教授多种方法</label></div>
+        <div class="option"><input type="radio" id="q17o5" name="q17" value="5"><label for="q17o5">个性化指导与跟进</label></div>
+      </div>
+      <div class="question">
+        <h3>18. 这些方法是否提升了你的自主学习能力？</h3>
+        <div class="option"><input type="radio" id="q18o1" name="q18" value="1"><label for="q18o1">没有任何提升</label></div>
+        <div class="option"><input type="radio" id="q18o2" name="q18" value="2"><label for="q18o2">仅有表面改变</label></div>
+        <div class="option"><input type="radio" id="q18o3" name="q18" value="3"><label for="q18o3">初步掌握方法应用</label></div>
+        <div class="option"><input type="radio" id="q18o4" name="q18" value="4"><label for="q18o4">灵活运用多种方法</label></div>
+        <div class="option"><input type="radio" id="q18o5" name="q18" value="5"><label for="q18o5">形成自主学习体系</label></div>
+      </div>
+
+      <!-- 四、健康生活指导 - 生活方式指导 -->
+      <div class="question">
+        <h3>19. 老师是否开展过生活技能培训？（如急救知识、健康饮食）</h3>
+        <div class="option"><input type="radio" id="q19o1" name="q19" value="1"><label for="q19o1">从未开展过</label></div>
+        <div class="option"><input type="radio" id="q19o2" name="q19" value="2"><label for="q19o2">仅口头提醒过</label></div>
+        <div class="option"><input type="radio" id="q19o3" name="q19" value="3"><label for="q19o3">开展过单次培训</label></div>
+        <div class="option"><input type="radio" id="q19o4" name="q19" value="4"><label for="q19o4">定期开展不同培训</label></div>
+        <div class="option"><input type="radio" id="q19o5" name="q19" value="5"><label for="q19o5">体系化生活教育设计</label></div>
+      </div>
+      <div class="question">
+        <h3>20. 你是否将这些技能用于日常生活？</h3>
+        <div class="option"><input type="radio" id="q20o1" name="q20" value="1"><label for="q20o1">从未使用过</label></div>
+        <div class="option"><input type="radio" id="q20o2" name="q20" value="2"><label for="q20o2">仅在特定场景被动使用</label></div>
+        <div class="option"><input type="radio" id="q20o3" name="q20" value="3"><label for="q20o3">主动应用简单技能</label></div>
+        <div class="option"><input type="radio" id="q20o4" name="q20" value="4"><label for="q20o4">熟练应用多种技能</label></div>
+        <div class="option"><input type="radio" id="q20o5" name="q20" value="5"><label for="q20o5">主动传播并解决问题</label></div>
+      </div>
+
+      <!-- 四、人际关系指导 -->
+      <div class="question">
+        <h3>21. 老师是否组织过情绪管理或人际交往的团体活动？</h3>
+        <div class="option"><input type="radio" id="q21o1" name="q21" value="1"><label for="q21o1">从未组织过</label></div>
+        <div class="option"><input type="radio" id="q21o2" name="q21" value="2"><label for="q21o2">仅口头提及概念</label></div>
+        <div class="option"><input type="radio" id="q21o3" name="q21" value="3"><label for="q21o3">开展过单次活动</label></div>
+        <div class="option"><input type="radio" id="q21o4" name="q21" value="4"><label for="q21o4">定期开展不同活动</label></div>
+        <div class="option"><input type="radio" id="q21o5" name="q21" value="5"><label for="q21o5">体系化课程与长期干预</label></div>
+      </div>
+      <div class="question">
+        <h3>22. 这些活动是否改善了你的同学关系？</h3>
+        <div class="option"><input type="radio" id="q22o1" name="q22" value="1"><label for="q22o1">没有任何改善</label></div>
+        <div class="option"><input type="radio" id="q22o2" name="q22" value="2"><label for="q22o2">仅有短暂表面变化</label></div>
+        <div class="option"><input type="radio" id="q22o3" name="q22" value="3"><label for="q22o3">减少冲突并增加沟通</label></div>
+        <div class="option"><input type="radio" id="q22o4" name="q22" value="4"><label for="q22o4">建立稳定友好关系</label></div>
+        <div class="option"><input type="radio" id="q22o5" name="q22" value="5"><label for="q22o5">成为关系调解者并深化联结</label></div>
+      </div>
+
+      <!-- 四、心理品格指导 -->
+      <div class="question">
+        <h3>23. 当你情绪低落时，老师是否主动提供心理支持？</h3>
+        <div class="option"><input type="radio" id="q23o1" name="q23" value="1"><label for="q23o1">从未主动支持</label></div>
+        <div class="option"><input type="radio" id="q23o2" name="q23" value="2"><label for="q23o2">偶尔被动回应</label></div>
+        <div class="option"><input type="radio" id="q23o3" name="q23" value="3"><label for="q23o3">主动询问并给予简单建议</label></div>
+        <div class="option"><input type="radio" id="q23o4" name="q23" value="4"><label for="q23o4">针对性引导与方法教授</label></div>
+        <div class="option"><input type="radio" id="q23o5" name="q23" value="5"><label for="q23o5">持续个性化心理支持</label></div>
+      </div>
+      <div class="question">
+        <h3>24. 老师的帮助是否让你更积极面对困难？</h3>
+        <div class="option"><input type="radio" id="q24o1" name="q24" value="1"><label for="q24o1">没有任何影响</label></div>
+        <div class="option"><input type="radio" id="q24o2" name="q24" value="2"><label for="q24o2">仅有短暂鼓励效果</label></div>
+        <div class="option"><input type="radio" id="q24o3" name="q24" value="3"><label for="q24o3">开始尝试独立解决小问题</label></div>
+        <div class="option"><input type="radio" id="q24o4" name="q24" value="4"><label for="q24o4">主动制定计划并执行</label></div>
+        <div class="option"><input type="radio" id="q24o5" name="q24" value="5"><label for="q24o5">形成成长性思维模式</label></div>
+      </div>
+
+      <!-- 五、生涯规划指导 - 高考升学指导 -->
+      <div class="question">
+        <h3>25. 老师是否分析过你的目标院校录取数据？</h3>
+        <div class="option"><input type="radio" id="q25o1" name="q25" value="1"><label for="q25o1">从未分析过</label></div>
+        <div class="option"><input type="radio" id="q25o2" name="q25" value="2"><label for="q25o2">仅提供公开数据作参考</label></div>
+        <div class="option"><input type="radio" id="q25o3" name="q25" value="3"><label for="q25o3">结合成绩简单对比</label></div>
+        <div class="option"><input type="radio" id="q25o4" name="q25" value="4"><label for="q25o4">系统分析录取维度</label></div>
+        <div class="option"><input type="radio" id="q25o5" name="q25" value="5"><label for="q25o5">系统分析录取维度</label></div>
+      </div>
+      <div class="question">
+        <h3>26. 老师是否指导你制定过升学备选方案？（如Plan B院校选择）</h3>
+        <div class="option"><input type="radio" id="q26o1" name="q26" value="1"><label for="q26o1">从未指导过</label></div>
+        <div class="option"><input type="radio" id="q26o2" name="q26" value="2"><label for="q26o2">仅口头提醒“要有备选”</label></div>
+        <div class="option"><input type="radio" id="q26o3" name="q26" value="3"><label for="q26o3">提供几所备选院校名单</label></div>
+        <div class="option"><input type="radio" id="q26o4" name="q26" value="4"><label for="q26o4">基于多维因素制定备选方案</label></div>
+        <div class="option"><input type="radio" id="q26o5" name="q26" value="5"><label for="q26o5">动态调整并模拟预案</label></div>
+      </div>
+
+      <!-- 五、生涯规划指导 - 理想学业指导 -->
+      <div class="question">
+        <h3>27. 老师是否引导你规划长期职业路径？（如“未来想成为医生需做哪些准备”）</h3>
+        <div class="option"><input type="radio" id="q27o1" name="q27" value="1"><label for="q27o1">从未引导过</label></div>
+        <div class="option"><input type="radio" id="q27o2" name="q27" value="2"><label for="q27o2">仅询问过职业意向</label></div>
+        <div class="option"><input type="radio" id="q27o3" name="q27" value="3"><label for="q27o3">提供单一职业的基础信息</label></div>
+        <div class="option"><input type="radio" id="q27o4" name="q27" value="4"><label for="q27o4">结合个人特质分析职业方向</label></div>
+        <div class="option"><input type="radio" id="q27o5" name="q27" value="5"><label for="q27o5">制定贯穿中学到职场的全周期规划</label></div>
+      </div>
+      <div class="question">
+        <h3>28. 这些规划是否让你树立终身学习意识？</h3>
+        <div class="option"><input type="radio" id="q28o1" name="q28" value="1"><label for="q28o1">没有任何意识</label></div>
+        <div class="option"><input type="radio" id="q28o2" name="q28" value="2"><label for="q28o2">仅理解 “学习为升学”</label></div>
+        <div class="option"><input type="radio" id="q28o3" name="q28" value="3"><label for="q28o3">意识到职业需要持续学习</label></div>
+        <div class="option"><input type="radio" id="q28o4" name="q28" value="4"><label for="q28o4">主动为职业目标拓展学习</label></div>
+        <div class="option"><input type="radio" id="q28o5" name="q28" value="5"><label for="q28o5">形成 “学习即生活方式” 的理念</label></div>
+      </div>
+
+      <!-- 测谎题 -->
+      <div class="question">
+        <h3>29. 老师是否从未与你讨论过任何未来发展话题？</h3>
+        <div class="option"><input type="radio" id="q29o1" name="q29" value="1"><label for="q29o1">完全未讨论过</label></div>
+        <div class="option"><input type="radio" id="q29o2" name="q29" value="2"><label for="q29o2">仅在被迫时简短回应</label></div>
+        <div class="option"><input type="radio" id="q29o3" name="q29" value="3"><label for="q29o3">偶尔被动提及未来话题</label></div>
+        <div class="option"><input type="radio" id="q29o4" name="q29" value="4"><label for="q29o4">主动发起未来话题讨论</label></div>
+        <div class="option"><input type="radio" id="q29o5" name="q29" value="5"><label for="q29o5">系统性规划未来发展</label></div>
+      </div>
+      <div class="question">
+        <h3>30. 老师是否完美解决了你所有的学业问题？</h3>
+        <div class="option"><input type="radio" id="q30o1" name="q30" value="1"><label for="q30o1">完全未解决任何问题</label></div>
+        <div class="option"><input type="radio" id="q30o2" name="q30" value="2"><label for="q30o2">仅解决简单重复性问题</label></div>
+        <div class="option"><input type="radio" id="q30o3" name="q30" value="3"><label for="q30o3">解决大部分常规问题</label></div>
+        <div class="option"><input type="radio" id="q30o4" name="q30" value="4"><label for="q30o4">高效解决各类学业问题</label></div>
+        <div class="option"><input type="radio" id="q30o5" name="q30" value="5"><label for="q30o5">完美解决问题并拓展思维</label></div>
+      </div>
+
+      <button class="submit-btn" onclick="submitAssessment()">提交</button>
+    </div>
+  </div>
+
+  <!-- 完成测评弹窗 -->
+  <div id="completionModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-title">测评完成</div>
+      <p>您已完成测评，点此可查看分析报告</p>
+      <button class="modal-btn" onclick="viewReport()">查看分析报告</button>
+    </div>
+  </div>
+
+  <script>
+    // 计算并更新进度条
+    function updateProgress() {
+      const totalQuestions = 30;
+      let answeredQuestions = 0;
+      
+      for (let i = 1; i <= totalQuestions; i++) {
+        const radioButtons = document.getElementsByName('q' + i);
+        for (const radio of radioButtons) {
+          if (radio.checked) {
+            answeredQuestions++;
+            break;
+          }
+        }
+      }
+      
+      const progressPercentage = (answeredQuestions / totalQuestions) * 100;
+      document.getElementById('progressBar').style.width = progressPercentage + '%';
+      
+      // 更新答题器状态
+      updateNavigator();
+    }
+    
+    // 生成问题指示器
+    function generateQuestionIndicators() {
+      const indicatorsContainer = document.getElementById('questionIndicators');
+      for (let i = 1; i <= 30; i++) {
+        const indicator = document.createElement('div');
+        indicator.className = 'question-indicator';
+        indicator.textContent = i;
+        indicator.onclick = function() {
+          scrollToQuestion(i);
+        };
+        indicatorsContainer.appendChild(indicator);
+      }
+    }
+    
+    // 更新答题器状态
+    function updateNavigator() {
+      const totalQuestions = 30;
+      let answeredQuestions = 0;
+      
+      for (let i = 1; i <= totalQuestions; i++) {
+        const radioButtons = document.getElementsByName('q' + i);
+        let isAnswered = false;
+        
+        for (const radio of radioButtons) {
+          if (radio.checked) {
+            isAnswered = true;
+            break;
+          }
+        }
+        
+        const indicator = document.querySelectorAll('.question-indicator')[i-1];
+        
+        if (isAnswered) {
+          indicator.classList.add('answered');
+          answeredQuestions++;
+        } else {
+          indicator.classList.remove('answered');
+        }
+      }
+      
+      document.getElementById('answeredCount').textContent = answeredQuestions;
+      document.getElementById('completionStatus').textContent = 
+        answeredQuestions === totalQuestions ? '已完成' : '未完成';
+    }
+    
+    // 滚动到指定问题
+    function scrollToQuestion(questionNumber) {
+      const questionElement = document.querySelectorAll('.question')[questionNumber-1];
+      questionElement.scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    // 使答题器可拖动
+    function makeNavigatorDraggable() {
+      const navigator = document.getElementById('answerNavigator');
+      const header = document.getElementById('navigatorHeader');
+      let isDragging = false;
+      let offsetX, offsetY;
+      
+      header.addEventListener('mousedown', function(e) {
+        isDragging = true;
+        offsetX = e.clientX - navigator.getBoundingClientRect().left;
+        offsetY = e.clientY - navigator.getBoundingClientRect().top;
+      });
+      
+      document.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        
+        const x = e.clientX - offsetX;
+        const y = e.clientY - offsetY;
+        
+        // 确保不超出视口边界
+        const maxX = window.innerWidth - navigator.offsetWidth;
+        const maxY = window.innerHeight - navigator.offsetHeight;
+        
+        const boundedX = Math.max(0, Math.min(x, maxX));
+        const boundedY = Math.max(0, Math.min(y, maxY));
+        
+        navigator.style.left = boundedX + 'px';
+        navigator.style.top = boundedY + 'px';
+        navigator.style.right = 'auto';
+      });
+      
+      document.addEventListener('mouseup', function() {
+        isDragging = false;
+      });
+      
+      // 最小化/最大化功能
+      const minimizeBtn = document.getElementById('minimizeBtn');
+      const navigatorBody = document.querySelector('.navigator-body');
+      const navigatorFooter = document.querySelector('.navigator-footer');
+      
+      minimizeBtn.addEventListener('click', function() {
+        if (navigatorBody.style.display === 'none') {
+          navigatorBody.style.display = 'block';
+          navigatorFooter.style.display = 'flex';
+          minimizeBtn.textContent = '−';
+        } else {
+          navigatorBody.style.display = 'none';
+          navigatorFooter.style.display = 'none';
+          minimizeBtn.textContent = '+';
+        }
+      });
+    }
+
+    // 为所有单选按钮添加事件监听器
+    document.addEventListener('DOMContentLoaded', function() {
+      const radioButtons = document.querySelectorAll('input[type="radio"]');
+      radioButtons.forEach(radio => {
+        radio.addEventListener('change', updateProgress);
+      });
+      
+      // 初始化答题器
+      generateQuestionIndicators();
+      makeNavigatorDraggable();
+    });
+
+    // 提交测评
+    function submitAssessment() {
+      const totalQuestions = 30;
+      let answeredQuestions = 0;
+      
+      for (let i = 1; i <= totalQuestions; i++) {
+        const radioButtons = document.getElementsByName('q' + i);
+        let questionAnswered = false;
+        
+        for (const radio of radioButtons) {
+          if (radio.checked) {
+            questionAnswered = true;
+            break;
+          }
+        }
+        
+        if (questionAnswered) {
+          answeredQuestions++;
+        }
+      }
+      
+      if (answeredQuestions < totalQuestions) {
+        alert('请完成所有问题后再提交！');
+      } else {
+        // 显示完成弹窗
+        document.getElementById('completionModal').style.display = 'flex';
+      }
+    }
+
+    // 查看报告
+    function viewReport() {
+      window.location.href = '../03shizi/index_shuzi.html';
+    }
+
+    // 关闭弹窗当点击弹窗外部
+    window.onclick = function(event) {
+      if (event.target.className === 'modal') {
+        event.target.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html> 

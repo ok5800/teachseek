@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王丽英语工作室 - 优师汇智能体</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #6b40e0 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* 玻璃拟态效果 */
+        .glass {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .navbar-brand:hover i {
+            color: white;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        /* 智能体头部信息 */
+        .agent-header {
+            padding: 2rem 0;
+            color: white;
+        }
+
+        .agent-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .agent-identity {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .agent-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: var(--shadow-heavy);
+            flex-shrink: 0;
+        }
+
+        .name-wrap {
+            text-align: left;
+        }
+
+        .agent-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .agent-title {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        .agent-stats {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .content-tabs {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+        }
+
+        .tab-btn:hover {
+            background: var(--glass-bg);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 预设问题区域 - 紧凑样式 */
+        .preset-questions-compact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            padding: 0 1rem;
+        }
+
+        .question-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            white-space: nowrap;
+            flex: 0.9;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .question-item:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+        .question-item i {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+        .question-item span {
+            font-weight: 500;
+        }
+
+        /* 对话区域 */
+        .chat-container {
+            height: 600px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 0.75rem;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .message-content p {
+            margin: 0;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .message.agent .message-content {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 打字机效果 */
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid var(--accent-color);
+            white-space: nowrap;
+            animation: typewriter 0.1s steps(1, end);
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* 输入区域 */
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .chat-input input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 英语教学工具区域 */
+        .english-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .tool-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* 英语教学资源区域 */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .resource-thumbnail {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .agent-header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            
+            .agent-identity {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .name-wrap {
+                text-align: center;
+            }
+            
+            .agent-name {
+                font-size: 1.75rem;
+            }
+            
+            .agent-stats {
+                flex-direction: row;
+                gap: 1.5rem;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .chat-container {
+                height: 500px;
+            }
+            
+            .preset-questions-compact {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .question-item {
+                min-width: auto;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .english-tools,
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .agent-header {
+                padding: 1.5rem 0;
+            }
+            
+            .agent-avatar-large {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .agent-name {
+                font-size: 1.5rem;
+            }
+            
+            .agent-stats {
+                gap: 1rem;
+            }
+            
+            .content-tabs {
+                padding: 1rem;
+            }
+            
+            .chat-container {
+                height: 450px;
+            }
+            
+            .preset-questions-compact {
+                padding: 0 0.5rem;
+            }
+            
+            .question-item {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景动画 -->
+    <div class="bg-animation"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="Agent2.html">
+                <i class="fas fa-robot me-2"></i>
+                优师汇智能体
+            </a>
+            <a href="Agent2.html" class="back-btn">
+                <i class="fas fa-arrow-left me-2"></i>
+                返回主页
+            </a>
+        </div>
+    </nav>
+
+    <!-- 智能体头部信息 -->
+    <section class="agent-header">
+        <div class="container">
+            <div class="agent-header-content">
+                <div class="agent-identity">
+                    <img src="https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500" alt="王丽英语工作室" class="agent-avatar-large">
+                    <div class="name-wrap">
+                        <h1 class="agent-name">王丽英语工作室</h1>
+                        <p class="agent-title">英语教学专家，擅长口语和听力教学，注重语言实际运用能力培养</p>
+                    </div>
+                </div>
+                <!--智能体统计信息-->
+                <div class="agent-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1,100</div>
+                        <div class="stat-label">已服务</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">42</div>
+                        <div class="stat-label">关注数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">700</div>
+                        <div class="stat-label">人气值</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 智能体主要区域 -->
+    <section class="main-content">
+        <div class="container">
+            <div class="content-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('chat')">
+                        <i class="fas fa-comments me-2"></i>
+                        英语咨询
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('tools')">
+                        <i class="fas fa-tools me-2"></i>
+                        英语工具
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('resources')">
+                        <i class="fas fa-book me-2"></i>
+                        教学资源
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('listening')">
+                        <i class="fas fa-headphones me-2"></i>
+                        听力训练
+                    </button>
+                </div>
+
+                <!-- 英语咨询标签页 -->
+                <div id="chatTab" class="tab-content active">
+                    <div class="chat-container" id="chatContainer">
+                        <div class="message agent">
+                            <img src="https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500" alt="王丽英语工作室" class="message-avatar">
+                            <div class="message-content">
+                                <p>您好！我是王丽英语工作室的AI智能体，专注于英语口语和听力教学。我可以为您提供英语教学方法、口语训练指导、听力提升策略等方面的专业咨询。请点击下方预设问题或直接输入您的问题开始对话！</p>
+                                <div class="message-time">刚刚</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 预设问题区域 - 紧凑样式 -->
+                        <div class="preset-questions-compact">
+                            <div class="question-item" onclick="askPresetQuestion(1)">
+                                <i class="fas fa-microphone"></i>
+                                <span>英语口语训练方法</span>
+                            </div>
+                            <div class="question-item" onclick="askPresetQuestion(2)">
+                                <i class="fas fa-headphones"></i>
+                                <span>英语听力提升策略</span>
+                            </div>
+                            <div class="question-item" onclick="askPresetQuestion(3)">
+                                <i class="fas fa-language"></i>
+                                <span>英语实际运用能力培养</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="输入您的英语教学问题..." onkeypress="handleKeyPress(event)">
+                        <button class="send-btn" onclick="sendMessage()" aria-label="发送消息">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 英语工具标签页 -->
+                <div id="toolsTab" class="tab-content">
+                    <div class="english-tools">
+                        <div class="tool-card" onclick="openTool('speaking-trainer')">
+                            <div class="tool-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <h3 class="tool-title">英语口语训练器</h3>
+                            <p class="tool-description">提供口语练习活动，提高学生的英语口语表达能力</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('listening-enhancer')">
+                            <div class="tool-icon">
+                                <i class="fas fa-headphones"></i>
+                            </div>
+                            <h3 class="tool-title">听力提升器</h3>
+                            <p class="tool-description">设计听力训练活动，提高学生的英语听力水平</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('conversation-builder')">
+                            <div class="tool-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3 class="tool-title">对话构建器</h3>
+                            <p class="tool-description">创建真实对话情境，培养学生的交际能力</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('pronunciation-guide')">
+                            <div class="tool-icon">
+                                <i class="fas fa-volume-up"></i>
+                            </div>
+                            <h3 class="tool-title">发音指导器</h3>
+                            <p class="tool-description">帮助学生纠正发音，提高语音准确性</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('vocabulary-expander')">
+                            <div class="tool-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3 class="tool-title">词汇扩展器</h3>
+                            <p class="tool-description">通过多种方式帮助学生扩大词汇量</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('cultural-connector')">
+                            <div class="tool-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3 class="tool-title">文化连接器</h3>
+                            <p class="tool-description">介绍英语国家文化，增强跨文化理解</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教学资源标签页 -->
+                <div id="resourcesTab" class="tab-content">
+                    <div class="resource-grid">
+                        <div class="resource-card" onclick="openResource('speaking-materials')">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=200&fit=crop" alt="口语材料" class="resource-thumbnail">
+                            <h3 class="resource-title">英语口语教学资源</h3>
+                            <p class="resource-description">丰富的口语练习材料和活动设计</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock me-1"></i>2小时</span>
+                                <span><i class="fas fa-download me-1"></i>920次下载</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card" onclick="openResource('listening-materials')">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=200&fit=crop" alt="听力材料" class="resource-thumbnail">
+                            <h3 class="resource-title">英语听力训练资源</h3>
+                            <p class="resource-description">多样化的听力材料和训练方法</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock me-1"></i>1.5小时</span>
+                                <span><i class="fas fa-download me-1"></i>780次下载</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card" onclick="openResource('communication-activities')">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=200&fit=crop" alt="交际活动" class="resource-thumbnail">
+                            <h3 class="resource-title">英语交际活动设计</h3>
+                            <p class="resource-description">实用的交际活动方案和教学指导</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock me-1"></i>2.5小时</span>
+                                <span><i class="fas fa-download me-1"></i>650次下载</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 听力训练标签页 -->
+                <div id="listeningTab" class="tab-content">
+                    <div class="english-tools">
+                        <div class="tool-card" onclick="openListening('basic-listening')">
+                            <div class="tool-icon">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <h3 class="tool-title">基础听力训练</h3>
+                            <p class="tool-description">适合初学者的听力练习和技能培养</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openListening('advanced-listening')">
+                            <div class="tool-icon">
+                                <i class="fas fa-volume-up"></i>
+                            </div>
+                            <h3 class="tool-title">高级听力训练</h3>
+                            <p class="tool-description">挑战性的听力材料和技能提升</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openListening('accent-training')">
+                            <div class="tool-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3 class="tool-title">口音识别训练</h3>
+                            <p class="tool-description">识别不同英语口音，提高听力适应性</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openListening('exam-listening')">
+                            <div class="tool-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3 class="tool-title">考试听力训练</h3>
+                            <p class="tool-description">针对各类英语考试的听力技能训练</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 预设问题和回答
+        const presetQuestions = {
+            1: {
+                question: "如何提高学生的英语口语能力？",
+                answer: "提高学生的英语口语能力需要系统性的方法和策略，我来为您提供详细的指导：\n\n**1. 创设口语环境**\n- **英语课堂氛围**：营造全英语的课堂环境，鼓励学生用英语交流\n- **真实情境创设**：设计贴近生活的对话情境，如购物、问路、点餐等\n- **角色扮演活动**：让学生扮演不同角色，进行情景对话\n- **小组讨论**：组织学生进行小组讨论，提高口语表达机会\n\n**2. 口语技能训练**\n- **发音训练**：通过音标学习、模仿练习提高发音准确性\n- **语调训练**：学习英语语调规律，提高语音自然度\n- **语速控制**：训练学生控制语速，提高表达清晰度\n- **语音语调**：通过朗读、背诵等方式训练语音语调\n\n**3. 口语活动设计**\n- **每日话题**：设置每日口语话题，鼓励学生自由表达\n- **故事复述**：让学生复述故事，提高语言组织能力\n- **辩论活动**：组织学生进行英语辩论，提高思辨能力\n- **演讲比赛**：举办英语演讲比赛，激发学习兴趣\n\n**4. 口语评价体系**\n- **过程性评价**：关注学生在口语练习过程中的表现\n- **同伴互评**：学生之间相互评价，提高参与度\n- **录音评价**：通过录音回放，让学生自我评价\n- **多元评价**：结合自评、互评、师评等多种方式\n\n**5. 技术手段运用**\n- **语音识别技术**：利用AI技术纠正发音\n- **在线口语平台**：使用在线口语练习平台\n- **录音录像**：通过录音录像分析口语问题\n- **多媒体教学**：运用多媒体技术增强教学效果\n\n**6. 个性化指导**\n- **分层教学**：根据学生水平设计不同难度的活动\n- **个别辅导**：针对学生个人问题进行个别指导\n- **兴趣引导**：结合学生兴趣设计口语活动\n- **能力培养**：注重培养学生的口语交际能力\n\n**实施建议：**\n- 教师要具备良好的英语口语能力\n- 要创设轻松愉快的口语环境\n- 要鼓励学生大胆开口，不怕犯错\n- 要建立多元化的评价体系\n\n记住，口语能力的提高需要长期的练习和实践，教师要耐心指导，学生要主动参与。"
+            },
+            2: {
+                question: "如何提升学生的英语听力水平？",
+                answer: "提升学生的英语听力水平需要科学的方法和持续的练习，我来为您提供系统性的策略：\n\n**1. 听力技能培养**\n- **语音识别**：训练学生识别英语音素和语音变化\n- **语调理解**：学习英语语调规律，理解语调含义\n- **语速适应**：通过不同语速的练习，提高听力适应性\n- **连读弱读**：掌握英语连读、弱读等语音现象\n\n**2. 听力材料选择**\n- **难度递进**：从简单到复杂，循序渐进选择材料\n- **题材多样**：选择不同题材的听力材料，扩大知识面\n- **真实语境**：选择真实语境下的听力材料\n- **兴趣导向**：结合学生兴趣选择听力内容\n\n**3. 听力训练方法**\n- **精听训练**：反复听同一材料，理解每个细节\n- **泛听训练**：大量听不同材料，提高整体理解能力\n- **预测训练**：根据上下文预测听力内容\n- **笔记训练**：训练学生边听边记，提高信息处理能力\n\n**4. 听力活动设计**\n- **听前活动**：激活背景知识，预测听力内容\n- **听中活动**：设计不同层次的听力任务\n- **听后活动**：讨论、复述、总结听力内容\n- **拓展活动**：将听力与说、读、写技能结合\n\n**5. 听力策略指导**\n- **关键词捕捉**：训练学生捕捉关键词和关键信息\n- **上下文推理**：根据上下文推理未知信息\n- **文化背景**：了解英语国家文化背景\n- **情感态度**：理解说话人的情感和态度\n\n**6. 技术手段运用**\n- **多媒体教学**：运用音频、视频等多媒体技术\n- **在线平台**：使用在线听力练习平台\n- **语音识别**：利用AI技术进行发音纠正\n- **个性化学习**：根据学生水平提供个性化材料\n\n**7. 评价与反馈**\n- **过程性评价**：关注学生的听力学习过程\n- **结果性评价**：通过测试评价听力水平\n- **及时反馈**：及时给予学生反馈和指导\n- **自我评价**：培养学生自我评价能力\n\n**实施建议：**\n- 要选择适合学生水平的听力材料\n- 要设计多样化的听力活动\n- 要注重听力策略的培养\n- 要建立科学的评价体系\n\n记住，听力能力的提高需要长期的练习和积累，教师要耐心指导，学生要主动练习。"
+            },
+            3: {
+                question: "如何培养学生的英语实际运用能力？",
+                answer: "培养学生的英语实际运用能力是英语教学的重要目标，我来为您提供全面的培养策略：\n\n**1. 真实语境创设**\n- **生活情境**：创设贴近学生生活的英语情境\n- **工作场景**：模拟真实的工作环境进行英语交流\n- **社交场合**：设计各种社交场合的英语对话\n- **文化体验**：通过文化体验活动提高跨文化交际能力\n\n**2. 任务型教学**\n- **真实任务**：设计真实的英语使用任务\n- **问题解决**：通过解决实际问题提高英语运用能力\n- **项目学习**：组织学生完成英语项目\n- **合作学习**：通过合作完成任务提高交际能力\n\n**3. 技能整合训练**\n- **听说结合**：将听力和口语技能有机结合\n- **读写结合**：将阅读和写作技能有机结合\n- **综合运用**：设计综合运用各项技能的活动\n- **实际应用**：将英语技能应用到实际生活中\n\n**4. 交际能力培养**\n- **交际策略**：教授学生有效的交际策略\n- **文化意识**：培养学生的跨文化意识\n- **情感态度**：关注学生的情感态度和价值观\n- **社会技能**：培养学生的社会交往技能\n\n**5. 实践活动设计**\n- **英语角活动**：组织学生参加英语角活动\n- **英语演讲**：举办英语演讲比赛\n- **英语戏剧**：组织学生表演英语戏剧\n- **英语交流**：与外国友人进行英语交流\n\n**6. 评价体系建立**\n- **能力导向**：以能力为导向进行评价\n- **过程评价**：关注学生的学习和运用过程\n- **多元评价**：采用多种评价方式\n- **自我评价**：培养学生自我评价能力\n\n**7. 技术手段运用**\n- **在线交流**：利用网络平台进行英语交流\n- **虚拟现实**：运用VR技术创设真实情境\n- **人工智能**：利用AI技术进行个性化学习\n- **移动学习**：通过移动设备进行随时学习\n\n**实施建议：**\n- 要创设真实的英语使用环境\n- 要设计多样化的实践活动\n- 要注重学生的主体地位\n- 要建立科学的评价体系\n\n记住，英语实际运用能力的培养需要长期的实践和积累，教师要创造机会，学生要主动参与。"
+            }
+        };
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 页面加载完成后的初始化工作
+        });
+
+        // 切换标签页
+        function switchTab(tabName) {
+            // 隐藏所有标签页内容
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 移除所有按钮的激活状态
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 显示选中的标签页
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // 激活对应的按钮
+            event.target.classList.add('active');
+            
+            // 如果切换到英语咨询标签页，重置对话状态
+            if (tabName === 'chat') {
+                resetChatState();
+            }
+        }
+        
+        // 重置对话状态
+        function resetChatState() {
+            const chatContainer = document.getElementById('chatContainer');
+            const presetQuestions = document.querySelector('.preset-questions-compact');
+            
+            // 只保留初始的智能体欢迎消息
+            const messages = chatContainer.querySelectorAll('.message');
+            for (let i = 1; i < messages.length; i++) {
+                messages[i].remove();
+            }
+            
+            // 显示预设问题
+            if (presetQuestions) {
+                presetQuestions.style.display = 'flex';
+            }
+        }
+
+        // 询问预设问题
+        function askPresetQuestion(questionId) {
+            const questionData = presetQuestions[questionId];
+            if (questionData) {
+                // 隐藏预设问题区域
+                const presetQuestions = document.querySelector('.preset-questions-compact');
+                if (presetQuestions) {
+                    presetQuestions.style.display = 'none';
+                }
+                
+                // 添加用户问题到聊天区域
+                addMessage(questionData.question, 'user');
+                
+                // 显示正在输入指示器
+                showTypingIndicator();
+                
+                // 模拟AI回复，使用打字机效果
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    addMessageWithTypewriter(questionData.answer, 'agent');
+                }, 1500);
+            }
+        }
+
+        // 发送消息
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                // 隐藏预设问题区域
+                const presetQuestions = document.querySelector('.preset-questions-compact');
+                if (presetQuestions) {
+                    presetQuestions.style.display = 'none';
+                }
+                
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // 显示正在输入指示器
+                showTypingIndicator();
+                
+                // 模拟AI回复
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    addMessageWithTypewriter(getAIResponse(message), 'agent');
+                }, 1500);
+            }
+        }
+
+        // 处理回车键发送
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // 添加消息到聊天容器
+        function addMessage(content, sender) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' 
+                ? 'https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500'
+                : 'https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            
+            // 处理换行符
+            const formattedContent = content.replace(/\\n/g, '\n');
+            
+            messageDiv.innerHTML = `
+                <img src="${avatar}" alt="${sender}" class="message-avatar">
+                <div class="message-content">
+                    <p>${formattedContent}</p>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 添加带打字机效果的消息
+        function addMessageWithTypewriter(content, sender) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' 
+                ? 'https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500'
+                : 'https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            
+            // 处理换行符
+            const formattedContent = content.replace(/\\n/g, '\n');
+            
+            messageDiv.innerHTML = `
+                <img src="${avatar}" alt="${sender}" class="message-avatar">
+                <div class="message-content">
+                    <p class="typewriter-text">${formattedContent}</p>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // 打字机效果
+            const textElement = messageDiv.querySelector('.typewriter-text');
+            const text = textElement.textContent;
+            textElement.textContent = '';
+            
+            let i = 0;
+            const typewriterInterval = setInterval(() => {
+                if (i < text.length) {
+                    textElement.textContent += text.charAt(i);
+                    i++;
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                } else {
+                    clearInterval(typewriterInterval);
+                }
+            }, 30); // 调整打字速度
+        }
+
+        // 显示正在输入指示器
+        function showTypingIndicator() {
+            const chatContainer = document.getElementById('chatContainer');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message agent';
+            typingDiv.id = 'typingIndicator';
+            
+            typingDiv.innerHTML = `
+                <img src="https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500" alt="王丽英语工作室" class="message-avatar">
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <span>正在思考</span>
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(typingDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 隐藏正在输入指示器
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // 获取AI回复
+        function getAIResponse(userMessage) {
+            const responses = [
+                "这是一个很好的英语教学问题！让我为您详细解答。\n\n针对您的疑问，英语教学需要注重培养学生的实际运用能力。在实际教学中，教师可以创设真实的语言环境，设计贴近生活的教学活动，让学生在实际情境中学习和运用英语。\n\n同时，要注重听说读写四项技能的协调发展，通过多样化的教学活动，提高学生的英语综合运用能力。\n\n另外，要关注学生的个体差异，采用分层教学、个性化指导等方式，让每个学生都能在英语学习中获得成功体验。",
+                "根据我的英语教学经验，我建议您可以尝试以下方法：\n\n1. **创设真实情境**：设计贴近学生生活的英语情境，让学生在真实环境中学习。\n2. **注重口语训练**：通过对话、演讲等活动提高学生的口语表达能力。\n3. **加强听力训练**：运用多样化的听力材料，提高学生的听力水平。\n4. **培养交际能力**：通过角色扮演、小组讨论等活动培养学生的交际能力。\n\n记住，英语教学的目标是培养学生的英语综合运用能力，而不仅仅是传授语言知识。",
+                "您提到的英语教学问题很有价值，这需要我们深入思考英语教育的本质。\n\n英语教育应该注重培养学生的语言运用能力和跨文化交际能力，这需要教师具备扎实的英语功底和先进的教育理念。\n\n在教学实践中，教师要创设有利于学生发展的学习环境，设计具有挑战性的学习任务，引导学生主动学习和运用英语。\n\n同时，要关注学生的情感态度，激发学生对英语学习的兴趣和热爱，让英语学习成为学生主动参与的过程。",
+                "基于英语课程标准的要求，我建议您关注以下几个方面：\n\n1. **教学目标**：要体现英语核心素养的要求，注重学生能力的发展。\n2. **教学内容**：要选择具有实用性和趣味性的英语内容，激发学生兴趣。\n3. **教学方法**：要采用多样化的教学方式，如任务型教学、交际教学等。\n4. **评价方式**：要建立多元化的评价体系，关注学生的全面发展。\n\n英语教育是一个系统工程，需要教师具备深厚的专业素养和丰富的教学经验。只有不断学习和实践，才能提高英语教学质量。",
+                "您的问题涉及到英语教育的核心问题，让我来为您分析。\n\n英语教育应该注重培养学生的语言运用能力和跨文化交际能力，这需要教师具备扎实的英语功底和先进的教育理念。\n\n在教学实践中，教师要创设有利于学生发展的学习环境，设计具有挑战性的学习任务，引导学生主动学习和运用英语。\n\n同时，要关注学生的个体差异，采用因材施教的方法，让每个学生都能在英语学习中获得成功体验。\n\n记住，英语教育的目标是培养学生的英语综合运用能力，而不仅仅是传授语言知识。"
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // 英语工具相关函数
+        function openTool(toolType) {
+            const toolMessages = {
+                'speaking-trainer': '正在为您打开英语口语训练器，请稍候...',
+                'listening-enhancer': '正在为您打开听力提升器，请稍候...',
+                'conversation-builder': '正在为您打开对话构建器，请稍候...',
+                'pronunciation-guide': '正在为您打开发音指导器，请稍候...',
+                'vocabulary-expander': '正在为您打开词汇扩展器，请稍候...',
+                'cultural-connector': '正在为您打开文化连接器，请稍候...'
+            };
+            
+            alert(toolMessages[toolType] || '功能开发中，敬请期待...');
+        }
+
+        // 教学资源相关函数
+        function openResource(resourceType) {
+            const resourceMessages = {
+                'speaking-materials': '正在为您打开英语口语教学资源...',
+                'listening-materials': '正在为您打开英语听力训练资源...',
+                'communication-activities': '正在为您打开英语交际活动设计...'
+            };
+            
+            alert(resourceMessages[resourceType] || '资源加载中，请稍候...');
+        }
+
+        // 听力训练相关函数
+        function openListening(listeningType) {
+            const listeningMessages = {
+                'basic-listening': '正在为您打开基础听力训练...',
+                'advanced-listening': '正在为您打开高级听力训练...',
+                'accent-training': '正在为您打开口音识别训练...',
+                'exam-listening': '正在为您打开考试听力训练...'
+            };
+            
+            alert(listeningMessages[listeningType] || '听力训练工具加载中，请稍候...');
+        }
+    </script>
+</body>
+</html>

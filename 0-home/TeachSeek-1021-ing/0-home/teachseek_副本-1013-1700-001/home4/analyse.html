@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据中心 - TeachSeek数智化平台</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 顶部导航栏样式 */
+        .top-nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10000;
+            transition: all 0.3s ease;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .top-nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .nav-brand h2 {
+            color: #007bff;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .nav-logo-img {
+            width: 180px;
+            height: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            padding: 20px 15px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #007bff;
+        }
+
+        .nav-link.active {
+            color: #007bff;
+            background: rgba(157, 180, 205, 0.209);
+            border-radius: 6px;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #007bff;
+        }
+
+        .nav-user {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-info:hover {
+            background-color: #f8f9fa;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .user-name {
+            color: #333;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+
+        .user-arrow {
+            color: #666;
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .user-info:hover .user-arrow {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            padding: 10px 0;
+            display: none;
+            z-index: 1001;
+            margin-top: 10px;
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #333;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-dropdown a:hover {
+            background-color: #f8f9fa;
+        }
+
+        .user-dropdown a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: #007bff;
+        }
+
+        .user-dropdown.show {
+            display: block;
+        }
+        
+        /* 为主要内容区域添加上边距，避免被固定导航栏遮挡 */
+        .main-content {
+            margin-top: 70px;
+        }
+
+        /* Hero区域样式 */
+        .hero-section {
+            position: relative;
+            height: 70vh;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #3b82f6 50%, #6366f1 75%, #8b5cf6 100%);
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.2) 0%, transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 35%),
+                radial-gradient(circle at 40% 60%, rgba(139, 92, 246, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(30, 60, 114, 0.12) 0%, transparent 25%),
+                radial-gradient(circle at 10% 80%, rgba(42, 82, 152, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 90% 20%, rgba(59, 130, 246, 0.06) 0%, transparent 25%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect x="10" y="10" width="20" height="20" fill="rgba(255,255,255,0.1)" rx="3"/><rect x="40" y="15" width="20" height="20" fill="rgba(255,255,255,0.08)" rx="3"/><rect x="70" y="20" width="20" height="20" fill="rgba(255,255,255,0.12)" rx="3"/><rect x="20" y="50" width="20" height="20" fill="rgba(255,255,255,0.06)" rx="3"/><rect x="50" y="55" width="20" height="20" fill="rgba(255,255,255,0.1)" rx="3"/><rect x="80" y="60" width="20" height="20" fill="rgba(255,255,255,0.08)" rx="3"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20 20 L80 20 L80 80 L20 80 Z" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/><path d="M30 30 L70 30 M30 40 L70 40 M30 50 L70 50 M30 60 L70 60 M30 70 L70 70" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><circle cx="35" cy="35" r="3" fill="rgba(255,255,255,0.2)"/><circle cx="65" cy="35" r="3" fill="rgba(255,255,255,0.2)"/><circle cx="35" cy="65" r="3" fill="rgba(255,255,255,0.2)"/><circle cx="65" cy="65" r="3" fill="rgba(255,255,255,0.2)"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="25" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/><path d="M25 25 L55 25 M25 35 L55 35 M25 45 L55 45 M25 55 L55 55" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="50" cy="30" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="30" cy="50" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.15)"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><rect x="20" y="20" width="100" height="100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/><path d="M30 30 L110 30 M30 50 L110 50 M30 70 L110 70 M30 90 L110 90 M30 110 L110 110" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><rect x="40" y="40" width="15" height="15" fill="rgba(255,255,255,0.12)" rx="2"/><rect x="60" y="40" width="15" height="15" fill="rgba(255,255,255,0.12)" rx="2"/><rect x="80" y="40" width="15" height="15" fill="rgba(255,255,255,0.12)" rx="2"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path d="M15 15 L75 15 L75 75 L15 75 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/><path d="M25 25 L65 25 M25 35 L65 35 M25 45 L65 45 M25 55 L65 55 M25 65 L65 65" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="30" cy="30" r="3" fill="rgba(255,255,255,0.15)"/><circle cx="50" cy="30" r="3" fill="rgba(255,255,255,0.15)"/><circle cx="30" cy="50" r="3" fill="rgba(255,255,255,0.15)"/><circle cx="50" cy="50" r="3" fill="rgba(255,255,255,0.15)"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect x="20" y="20" width="70" height="70" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/><path d="M30 30 L90 30 M30 40 L90 40 M30 50 L90 50 M30 60 L90 60 M30 70 L90 70 M30 80 L90 80" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><rect x="35" y="35" width="10" height="10" fill="rgba(255,255,255,0.12)" rx="2"/><rect x="50" y="35" width="10" height="10" fill="rgba(255,255,255,0.12)" rx="2"/><rect x="65" y="35" width="10" height="10" fill="rgba(255,255,255,0.12)" rx="2"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/><path d="M25 25 L45 25 M25 35 L45 35 M25 45 L45 45" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="40" cy="30" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="30" cy="40" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="40" cy="40" r="2" fill="rgba(255,255,255,0.15)"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="130" height="130" viewBox="0 0 130 130"><rect x="15" y="15" width="100" height="100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/><path d="M25 25 L105 25 M25 40 L105 40 M25 55 L105 55 M25 70 L105 70 M25 85 L105 85 M25 100 L105 100" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><rect x="30" y="30" width="12" height="12" fill="rgba(255,255,255,0.1)" rx="2"/><rect x="50" y="30" width="12" height="12" fill="rgba(255,255,255,0.1)" rx="2"/><rect x="70" y="30" width="12" height="12" fill="rgba(255,255,255,0.1)" rx="2"/><rect x="90" y="30" width="12" height="12" fill="rgba(255,255,255,0.1)" rx="2"/></svg>');
+            background-size: 
+                300px 300px,
+                250px 250px,
+                200px 200px,
+                120px 120px,
+                80px 80px,
+                100px 100px,
+                60px 60px,
+                140px 140px,
+                90px 90px,
+                70px 70px,
+                110px 110px,
+                85px 85px,
+                75px 75px,
+                130px 130px;
+            background-position: 
+                10% 20%,
+                85% 75%,
+                45% 65%,
+                70% 30%,
+                10% 80%,
+                90% 20%,
+                center,
+                25% 25%,
+                75% 25%,
+                25% 75%,
+                50% 50%,
+                15% 85%,
+                85% 15%,
+                60% 80%,
+                40% 10%,
+                30% 50%;
+            background-repeat: no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(2px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+            color: #2d3748;
+            width: 100%;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+            padding-right: 40px;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: #2b6cb0;
+            background: linear-gradient(135deg, #2b6cb0, #3182ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #1a202c;
+            line-height: 1.3;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: #4a5568;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3182ce, #2b6cb0);
+            color: white;
+            box-shadow: 0 4px 15px rgba(49, 130, 206, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(49, 130, 206, 0.4);
+            background: linear-gradient(135deg, #2b6cb0, #3182ce);
+        }
+
+        .btn-secondary {
+            background: rgba(135, 206, 235, 0.1);
+            color: #2b6cb0;
+            border: 2px solid rgba(135, 206, 235, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(135, 206, 235, 0.2);
+            transform: translateY(-2px);
+            border-color: rgba(135, 206, 235, 0.5);
+        }
+
+        /* Hero卡片区域样式 */
+        .hero-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 500px;
+            flex-shrink: 0;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(135, 206, 235, 0.15);
+            border: 1px solid rgba(135, 206, 235, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(135, 206, 235, 0.2);
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 0 0 8px 0;
+        }
+
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: #718096;
+            margin: 0;
+        }
+
+        .card-1 {
+            grid-column: 1 / -1;
+        }
+
+        .card-2 {
+            grid-column: 1;
+        }
+
+        .card-3 {
+            grid-column: 2;
+            background: linear-gradient(135deg, #3182ce, #2b6cb0);
+            color: white;
+        }
+
+        .card-3 .card-header h3 {
+            color: white;
+        }
+
+        .card-4 {
+            grid-column: 1 / -1;
+            height: 280px;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: end;
+            gap: 8px;
+            height: 60px;
+            margin: 15px 0;
+        }
+
+        .bar {
+            flex: 1;
+            border-radius: 4px 4px 0 0;
+            min-height: 20px;
+        }
+
+        .chart-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+            border-radius: 1px;
+        }
+
+        .card-chart {
+            position: relative;
+        }
+
+        .rating {
+            margin-top: 8px;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .card-icon {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .card-icon i {
+            font-size: 2.5rem;
+            color: #ff8c00;
+        }
+
+        .progress-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffffff, #e6f3ff);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .card-list {
+            margin-top: 15px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(135, 206, 235, 0.1);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item i {
+            color: #87CEEB;
+            width: 20px;
+            text-align: center;
+        }
+
+        .list-item span {
+            flex: 1;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.active {
+            background: #48bb78;
+        }
+
+        .status-dot.pending {
+            background: #ed8936;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section {
+            margin-bottom: 100px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* 玻璃拟态卡片样式 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 数据中心特色网格 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* 数据统计区域 */
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            margin: 80px 0;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            border-radius: 20px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* 数据中心看板区域 */
+        .dashboard-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+            border-radius: 30px;
+            margin: 80px 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .dashboard-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .dashboard-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .dashboard-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .dashboard-image.clickable {
+            position: relative;
+        }
+
+        .dashboard-image.clickable::after {
+            content: '点击查看大图';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .dashboard-image.clickable:hover::after {
+            opacity: 1;
+        }
+
+        .dashboard-image.clickable:active {
+            transform: scale(0.98);
+        }
+
+        .dashboard-description {
+            color: #666;
+            line-height: 1.8;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* 页脚样式 */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            margin-bottom: 20px;
+            color: #ecf0f1;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #3498db;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 80vh;
+                min-height: 500px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="top-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <h2></h2>
+                <img src="logo_teachseek3.png" alt="Logo" class="nav-logo-img">
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="home1/assessment.html" class="nav-link">智能测评</a>
+                <a href="train.html" class="nav-link">精准培训</a>
+                <a href="analyse.html" class="nav-link active">数据中心</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-info" id="userInfo">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='8' r='5' fill='%23667eea'/><path d='M12 14c-6 0-8 4-8 6v2h16v-2c0-2-2-6-8-6z' fill='%23667eea'/></svg>" alt="用户头像" class="user-avatar">
+                    <span class="user-name">赵老师</span>
+                    <i class="fas fa-chevron-down user-arrow"></i>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#"><i class="fas fa-user"></i> 我的个人资料</a>
+                    <a href="portfolio.html"><i class="fas fa-folder"></i> 我的成长档案</a>
+                    <a href="#"><i class="fas fa-chart-bar"></i> 我的报告</a>
+                    <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> 退出</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <header class="hero-section">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">数据中心</h1>
+                <p class="hero-subtitle">智能数据分析与可视化平台</p>
+                <p class="hero-description">基于大数据与AI技术，为教师、教育管理者提供全方位的数据洞察和决策支持，实现高效率、高质量研培数据的深度挖掘和智能分析。</p>
+                <div class="hero-buttons">
+                    <a href="#features" class="btn btn-primary">了解数据功能</a>
+                    <a href="#dashboard" class="btn btn-secondary">查看数据看板</a>
+                </div>
+            </div>
+            <div class="hero-cards">
+                <div class="hero-card card-1">
+                    <div class="card-header">
+                        <h3>实时数据流</h3>
+                        <span class="card-subtitle">多维度研培数据</span>
+                    </div>
+                    <div class="card-chart">
+                        <div class="chart-bars">
+                            <div class="bar" style="height: 70%; background: linear-gradient(135deg, #3b82f6, #60a5fa);"></div>
+                            <div class="bar" style="height: 85%; background: linear-gradient(135deg, #6366f1, #8b5cf6);"></div>
+                            <div class="bar" style="height: 95%; background: linear-gradient(135deg, #8b5cf6, #a78bfa);"></div>
+                        </div>
+                        <div class="chart-line"></div>
+                    </div>
+                </div>
+                <div class="hero-card card-2">
+                    <div class="card-header">
+                        <h3>常模指标库</h3>
+                        <div class="rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                </div>
+                <div class="hero-card card-3">
+                    <div class="card-header">
+                        <h3>项目数据采集</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="progress-number">999 +</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 99.2%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-card card-4">
+                    <div class="card-header">
+                        <h3>智能分析</h3>
+                    </div>
+                    <div class="card-list">
+                        <div class="list-item">
+                            <i class="fas fa-robot"></i>
+                            <span>测评常模</span>
+                            <div class="status-dot active"></div>
+                        </div>
+                        <div class="list-item">
+                            <i class="fas fa-chart-area"></i>
+                            <span>薄弱点识别</span>
+                            <div class="status-dot active"></div>
+                        </div>
+                        <div class="list-item">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>异常预警</span>
+                            <div class="status-dot active"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+        <!-- 数据看板区域 -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">智能数据看板</h2>
+                    <p class="section-description">多角色数据看板，为不同用户提供个性化的数据视图和分析洞察</p>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>学员个人画像</h3>
+                        <img src="001.png" alt="学员个人画像" class="dashboard-image clickable" id="studentProfileImage">
+                        <p class="dashboard-description">基于学习行为数据的个性化画像分析，为每位学员提供精准的学习路径推荐和能力评估报告。</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>坊主看板</h3>
+                        <img src="002.png" alt="坊主看板" class="dashboard-image clickable" id="workshopLeaderImage">
+                        <p class="dashboard-description">为培训坊主提供全面的数据监控面板，包括学员进度跟踪、培训效果分析和资源使用情况统计。</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>管理员看板</h3>
+                        <img src="003.png" alt="管理员看板" class="dashboard-image clickable" id="adminDashboardImage">
+                        <p class="dashboard-description">面向教育管理者的综合数据看板，提供区域教育发展态势、资源配置优化建议和决策支持数据。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 数据中心特色部分 -->
+        <section id="features" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">数据中心核心功能</h2>
+                    <p class="section-description">基于先进的大数据技术，为教育管理者提供全方位的数据分析和决策支持服务</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3>分布式数据存储</h3>
+                        <p>采用分布式架构设计，支持海量数据的高效存储和快速检索，确保数据的高可用性和扩展性，满足大规模教育数据处理需求。</p>
+                    </div>
+
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>AI智能分析引擎</h3>
+                        <p>集成先进的机器学习算法和深度学习模型，实现教育数据的智能分析、模式识别和预测建模，为教育决策提供科学依据。</p>
+                    </div>
+
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>实时数据可视化</h3>
+                        <p>提供丰富的图表类型和交互式仪表盘，支持实时数据流展示、多维度数据钻取和动态图表更新，让数据洞察更加直观。</p>
+                    </div>
+
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>智能预警机制</h3>
+                        <p>基于实时数据流和预设规则，自动监测关键指标变化，实现异常检测、趋势预警和风险提示，确保教育管理决策的及时性。</p>
+                    </div>
+
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>自动化数据处理</h3>
+                        <p>实现数据采集、清洗、转换和加载的全流程自动化，支持ETL作业调度、数据质量监控和处理状态跟踪，提升数据处理效率。</p>
+                    </div>
+
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>企业级安全防护</h3>
+                        <p>采用多层次安全架构，包括数据加密、访问控制、审计日志和隐私保护，确保教育数据的安全性和合规性。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据统计部分 -->
+        <!-- <section class="stats-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" style="color: white;">数据中心成果数据</h2>
+                    <p class="section-description" style="color: rgba(255,255,255,0.9);">基于真实数据分析的成果展示</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">100TB+</div>
+                        <div class="stat-label">数据存储容量</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">智能分析模型</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99.99%</div>
+                        <div class="stat-label">系统稳定性</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">数据源接入</div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TeachSeek数智化平台</h3>
+                    <p>数字化赋能教育，教育点亮未来</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="home1/assessment.html">智能测评</a></li>
+                        <li><a href="train.html">精准培训</a></li>
+                        <li><a href="analyse.html">数据中心</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p>电话：400-812-1228</p>
+                    <p>邮箱：info@teachseek.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TeachSeek数智化教育平台. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有需要动画的元素
+        document.querySelectorAll('.feature-card, .stat-item, .dashboard-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.top-nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.15)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // 数据看板卡片悬停效果
+        document.querySelectorAll('.dashboard-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '20';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+        
+        // 学员个人画像图片点击事件
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeUserDropdown();
+            initializeImageClickHandler();
+        });
+
+        function initializeImageClickHandler() {
+            // 学员个人画像
+            const studentProfileImage = document.getElementById('studentProfileImage');
+            if (studentProfileImage) {
+                studentProfileImage.addEventListener('click', function() {
+                    openImageInNewWindow(this.src, '学员个人画像', '基于学习行为数据的个性化画像分析');
+                });
+            }
+
+            // 坊主看板
+            const workshopLeaderImage = document.getElementById('workshopLeaderImage');
+            if (workshopLeaderImage) {
+                workshopLeaderImage.addEventListener('click', function() {
+                    openImageInNewWindow(this.src, '坊主看板', '为培训坊主提供全面的数据监控面板');
+                });
+            }
+
+            // 管理员看板
+            const adminDashboardImage = document.getElementById('adminDashboardImage');
+            if (adminDashboardImage) {
+                adminDashboardImage.addEventListener('click', function() {
+                    openImageInNewWindow(this.src, '管理员看板', '面向教育管理者的综合数据看板');
+                });
+            }
+        }
+
+        function openImageInNewWindow(imageUrl, title, description) {
+            const newWindow = window.open('', '_blank', 'width=1200,height=800,scrollbars=yes,resizable=yes');
+            
+            if (newWindow) {
+                newWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html lang="zh-CN">
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>${title} - 原图查看</title>
+                        <style>
+                            body {
+                                margin: 0;
+                                padding: 20px;
+                                background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                                font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                min-height: 100vh;
+                            }
+                            .header {
+                                text-align: center;
+                                margin-bottom: 20px;
+                                color: #333;
+                            }
+                            .header h1 {
+                                font-size: 2rem;
+                                margin: 0 0 10px 0;
+                                color: #2b6cb0;
+                            }
+                            .header p {
+                                font-size: 1.1rem;
+                                color: #666;
+                                margin: 0;
+                            }
+                            .image-container {
+                                background: white;
+                                border-radius: 15px;
+                                padding: 20px;
+                                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                                max-width: 90vw;
+                                max-height: 80vh;
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                            }
+                            .image-container img {
+                                max-width: 100%;
+                                max-height: 70vh;
+                                object-fit: contain;
+                                border-radius: 10px;
+                                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                            }
+                            .close-btn {
+                                margin-top: 20px;
+                                padding: 10px 20px;
+                                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                                color: white;
+                                border: none;
+                                border-radius: 25px;
+                                cursor: pointer;
+                                font-size: 1rem;
+                                font-weight: 500;
+                                transition: all 0.3s ease;
+                            }
+                            .close-btn:hover {
+                                transform: translateY(-2px);
+                                box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="header">
+                            <h1>${title}</h1>
+                            <p>${description}</p>
+                        </div>
+                        <div class="image-container">
+                            <img src="${imageUrl}" alt="${title}原图">
+                            <button class="close-btn" onclick="window.close()">关闭窗口</button>
+                        </div>
+                    </body>
+                    </html>
+                `);
+                newWindow.document.close();
+            } else {
+                alert('无法打开新窗口，请检查浏览器设置');
+            }
+        }
+
+        function initializeUserDropdown() {
+            const userInfo = document.getElementById('userInfo');
+            const userDropdown = document.getElementById('userDropdown');
+            const logoutLink = document.getElementById('logoutLink');
+
+            // 切换下拉菜单显示/隐藏
+            userInfo.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userDropdown.classList.toggle('show');
+                const arrow = this.querySelector('.user-arrow');
+                if (userDropdown.classList.contains('show')) {
+                    arrow.style.transform = 'rotate(180deg)';
+                } else {
+                    arrow.style.transform = 'rotate(0deg)';
+                }
+            });
+
+            // 点击页面其他地方隐藏下拉菜单
+            document.addEventListener('click', function() {
+                userDropdown.classList.remove('show');
+                const arrow = userInfo.querySelector('.user-arrow');
+                arrow.style.transform = 'rotate(0deg)';
+            });
+
+            // 登出功能
+            logoutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('确定要退出登录吗？')) {
+                    // 这里可以添加实际的登出逻辑
+                    alert('您已退出登录');
+                }
+            });
+        }
+
+        // 数据看板图片加载优化
+        document.querySelectorAll('.dashboard-image').forEach(img => {
+            img.addEventListener('load', function() {
+                this.style.opacity = '1';
+            });
+            
+            img.addEventListener('error', function() {
+                this.style.display = 'none';
+                const placeholder = document.createElement('div');
+                placeholder.style.cssText = `
+                    width: 100%;
+                    height: 250px;
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+                    border-radius: 15px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                `;
+                placeholder.textContent = '图片加载中...';
+                this.parentNode.insertBefore(placeholder, this);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课程库 - 探索知识的无限可能</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <!-- D3.js -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',
+            secondary: '#8B5CF6',
+            accent: '#10B981',
+            dark: '#1E293B',
+            light: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 3s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+      }
+      .bg-gradient-gradient {
+        @apply bg-gradient-to-r from-primary to-secondary;
+      }
+      .card-hover {
+        @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+      }
+      .glass-effect {
+        @apply bg-white bg-opacity-10 backdrop-blur-lg;
+      }
+      .node-hover {
+        filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8));
+      }
+      .link-animation {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: dash 3s linear forwards;
+      }
+      @keyframes dash {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+    }
+  </style>
+  
+  <style>
+    /* 自定义样式 */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+    }
+    
+    .hero-pattern {
+      background-color: #1E293B;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233B82F6' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    .course-card {
+      transition: all 0.3s ease;
+    }
+    
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .filter-tag {
+      transition: all 0.2s ease;
+    }
+    
+    .filter-tag:hover, .filter-tag.active {
+      background-color: #3B82F6;
+      color: white;
+    }
+    
+    /* 知识图谱样式 */
+    #knowledgeGraphModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      background-color: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+    }
+    
+    .modal-content {
+      position: relative;
+      width: 90%;
+      height: 90%;
+      margin: 2.5% auto;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border-radius: 1rem;
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+      overflow: hidden;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+    
+    .close-modal:hover {
+      color: #3B82F6;
+      transform: scale(1.2);
+    }
+    
+    .modal-header {
+      padding: 1.5rem;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+    }
+    
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: white;
+    }
+    
+    .modal-body {
+      height: calc(100% - 8rem);
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+    
+    #graph-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    
+    .node circle {
+      stroke-width: 2px;
+      transition: all 0.3s ease;
+    }
+    
+    .node text {
+      font-size: 12px;
+      fill: white;
+      text-anchor: middle;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    
+    .node:hover circle {
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8));
+    }
+    
+    .node:hover text {
+      font-weight: bold;
+      fill: #3B82F6;
+    }
+    
+    .link {
+      stroke-opacity: 0.8;
+      stroke-width: 2px;
+      transition: all 0.3s ease;
+    }
+    
+    .link:hover {
+      stroke-opacity: 1;
+      stroke-width: 3px;
+    }
+    
+    /* 图谱节点颜色 */
+    .level-0 circle {
+      fill: #3B82F6;
+      stroke: #2563EB;
+    }
+    
+    .level-1 circle {
+      fill: #8B5CF6;
+      stroke: #7C3AED;
+    }
+    
+    .level-2 circle {
+      fill: #10B981;
+      stroke: #059669;
+    }
+    
+    .level-3 circle {
+      fill: #F59E0B;
+      stroke: #D97706;
+    }
+    
+    .level-4 circle {
+      fill: #EC4899;
+      stroke: #DB2777;
+    }
+    
+    .level-5 circle {
+      fill: #6366F1;
+      stroke: #4F46E5;
+    }
+    
+    /* 图谱连接线颜色 */
+    .link-level-0 {
+      stroke: #60A5FA;
+    }
+    
+    .link-level-1 {
+      stroke: #A78BFA;
+    }
+    
+    .link-level-2 {
+      stroke: #6EE7B7;
+    }
+    
+    .link-level-3 {
+      stroke: #FCD34D;
+    }
+    
+    .link-level-4 {
+      stroke: #F9A8D4;
+    }
+    
+    .link-level-5 {
+      stroke: #C4B5FD;
+    }
+    
+    /* 粒子背景 */
+    #particles-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    
+    /* 加载动画 */
+    .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(59, 130, 246, 0.3);
+      border-radius: 50%;
+      border-top-color: #3B82F6;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* 提示信息 */
+    .tooltip {
+      position: absolute;
+      padding: 0.5rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: white;
+      border-radius: 0.25rem;
+      pointer-events: none;
+      font-size: 0.75rem;
+      z-index: 10;
+      max-width: 200px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="bg-white shadow-md sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <i class="fa fa-graduation-cap text-primary text-2xl"></i>
+        <span class="text-xl font-bold text-dark">课程宝库</span>
+      </div>
+      
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="#" class="text-dark hover:text-primary transition-colors">首页</a>
+        <a href="#courses" class="text-dark hover:text-primary transition-colors">课程库</a>
+        <a href="#stats" class="text-dark hover:text-primary transition-colors">数据统计</a>
+        <a href="#" class="text-dark hover:text-primary transition-colors">关于我们</a>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <div class="relative">
+          <input type="text" placeholder="搜索课程..." class="pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+          <i class="fa fa-search absolute left-3 top-3 text-gray-400"></i>
+        </div>
+        <button class="bg-primary hover:bg-blue-600 text-white px-4 py-2 rounded-full transition-colors">
+          <i class="fa fa-user-circle mr-1"></i> 登录
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 英雄区域 -->
+  <section class="relative overflow-hidden hero-pattern">
+    <div class="container mx-auto px-4 py-16 md:py-24 flex flex-col md:flex-row items-center">
+      <div class="md:w-1/2 mb-8 md:mb-0">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+          <span class="text-gradient">探索知识</span>的无限可能
+        </h1>
+        <p class="text-lg md:text-xl text-gray-300 mb-8">
+          我们提供丰富多样的课程资源，涵盖中小学教师培训、学习方法、人工智能和各学科知识，助力您的专业成长与知识拓展。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <button class="bg-gradient hover:opacity-90 text-white px-6 py-3 rounded-full font-medium transition-all shadow-lg">
+            <i class="fa fa-search mr-2"></i> 浏览课程
+          </button>
+          <button class="bg-white hover:bg-gray-100 text-primary px-6 py-3 rounded-full font-medium transition-all shadow-lg">
+            <i class="fa fa-info-circle mr-2"></i> 了解更多
+          </button>
+        </div>
+      </div>
+      <div class="md:w-1/2 flex justify-center">
+        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/e71fa6e56ae44fa69b9486e770c20765~tplv-a9rns2rl98-image.image?rcl=202509301411537C260855DA75CC2AEB4E&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1761804733&x-signature=BMazJhqJp9vpCWRnY43fmPtrvhU%3D" 
+             alt="课程库" 
+             class="w-full max-w-lg rounded-lg shadow-2xl animate-float">
+      </div>
+    </div>
+    
+    <!-- 装饰元素 -->
+    <div class="absolute bottom-0 left-0 w-full overflow-hidden">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" class="w-full h-auto">
+        <path fill="#F8FAFC" fill-opacity="1" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,58.7C960,64,1056,64,1152,53.3C1248,43,1344,21,1392,10.7L1440,0L1440,100L1392,100C1344,100,1248,100,1152,100C1056,100,960,100,864,100C768,100,672,100,576,100C480,100,384,100,288,100C192,100,96,100,48,100L0,100Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 产品特点 -->
+  <section class="py-16 bg-light">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">课程库 <span class="text-gradient">产品特点</span></h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+          <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+            <i class="fa fa-book text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">丰富的课程资源</h3>
+          <p class="text-gray-600">
+            拥有超过10,000+精选课程，涵盖中小学教师培训、学习方法、人工智能和各学科知识，满足不同学习需求。
+          </p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+          <div class="w-14 h-14 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+            <i class="fa fa-sitemap text-secondary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">智能知识图谱</h3>
+          <p class="text-gray-600">
+            基于6级知识结构构建的交互式图谱，可视化展示知识点关联，帮助您系统掌握学科知识体系。
+          </p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+          <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mb-4">
+            <i class="fa fa-graduation-cap text-accent text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">专业教学团队</h3>
+          <p class="text-gray-600">
+            由行业专家和资深教师组成的教学团队，提供高质量的课程内容和专业的学习指导。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 课程筛选和列表 -->
+  <section id="courses" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">探索 <span class="text-gradient">课程库</span></h2>
+      <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+        从我们丰富的课程资源中找到适合您的学习内容，助力您的专业成长与知识拓展。
+      </p>
+      
+      <!-- 筛选区域 -->
+      <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+        <div class="flex flex-wrap gap-4 mb-6">
+          <h3 class="text-lg font-medium text-dark">课程分类:</h3>
+          <span class="filter-tag active px-4 py-2 rounded-full bg-gray-200 cursor-pointer">全部</span>
+          <span class="filter-tag px-4 py-2 rounded-full bg-gray-200 cursor-pointer">教师培训</span>
+          <span class="filter-tag px-4 py-2 rounded-full bg-gray-200 cursor-pointer">学习方法</span>
+          <span class="filter-tag px-4 py-2 rounded-full bg-gray-200 cursor-pointer">人工智能</span>
+          <span class="filter-tag px-4 py-2 rounded-full bg-gray-200 cursor-pointer">学科知识</span>
+        </div>
+        
+        <div class="flex flex-wrap gap-4">
+          <h3 class="text-lg font-medium text-dark">难度级别:</h3>
+          <span class="filter-tag active px-4 py-2 rounded-full bg-gray-200 cursor-pointer">全部</span>
+          <span class="filter-tag px-4 py-2 rounded-full bg-gray-200 cursor-pointer">入门</span>
+          <span class="filter-tag px-4 py-2 rounded-full bg-gray-200 cursor-pointer">中级</span>
+          <span class="filter-tag px-4 py-2 rounded-full bg-gray-200 cursor-pointer">高级</span>
+        </div>
+      </div>
+      
+      <!-- 课程列表 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- 课程卡片 1 -->
+        <div class="course-card bg-white rounded-xl overflow-hidden shadow-md">
+          <div class="relative">
+            <img src="https://p11-doubao-search-sign.byteimg.com/labis/1328667d39a190800556d60f807fab56~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1764396737&x-signature=P4%2BMycETEOWS%2FaoZ0g16b7Qm0VM%3D" 
+                 alt="在线教育课程" 
+                 class="w-full h-48 object-cover">
+            <span class="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">热门</span>
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-gray-500">教师培训</span>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="text-sm ml-1">4.8</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">在线教育教学方法与技巧</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+              掌握现代在线教育的教学方法与技巧，提升远程教学效果和学生参与度。
+            </p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-medium">¥199</span>
+              <button class="bg-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 课程卡片 2 -->
+        <div class="course-card bg-white rounded-xl overflow-hidden shadow-md">
+          <div class="relative">
+            <img src="https://p3-doubao-search-sign.byteimg.com/labis/562f52efab339762b38e2a248b74ca36~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1764396737&x-signature=2B5seieHdoLRbPFizDdl7oR0EYg%3D" 
+                 alt="教师培训课程" 
+                 class="w-full h-48 object-cover">
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-gray-500">教师培训</span>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="text-sm ml-1">4.6</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">幼儿园教师课程故事专项培训</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+              帮助幼儿园教师掌握课程故事的撰写方法，提升教学反思和专业成长能力。
+            </p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-medium">¥299</span>
+              <button class="bg-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 课程卡片 3 -->
+        <div class="course-card bg-white rounded-xl overflow-hidden shadow-md">
+          <div class="relative">
+            <img src="https://p26-doubao-search-sign.byteimg.com/labis/6e1f8ca062be3d0d678c8ea547cc9fa2~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1764396737&x-signature=ggeCn0ZmU7730UmRtPBG73JRXY8%3D" 
+                 alt="人工智能课程" 
+                 class="w-full h-48 object-cover">
+            <span class="absolute top-2 right-2 bg-secondary text-white text-xs px-2 py-1 rounded">新课</span>
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-gray-500">人工智能</span>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="text-sm ml-1">4.9</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">中小学人工智能通识课程</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+              专为中小学教师设计的人工智能通识课程，帮助教师了解AI技术及其教育应用。
+            </p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-medium">¥399</span>
+              <button class="bg-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 课程卡片 4 -->
+        <div class="course-card bg-white rounded-xl overflow-hidden shadow-md">
+          <div class="relative">
+            <img src="https://p11-doubao-search-sign.byteimg.com/labis/f62fd73605e543c6cf830a874b1e6cb9~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1764396737&x-signature=LCYC735YW8jBUMoKDbihU6H1Vxg%3D" 
+                 alt="少儿语文启蒙课" 
+                 class="w-full h-48 object-cover">
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-gray-500">学科知识</span>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="text-sm ml-1">4.7</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">少儿语文启蒙教学方法</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+              提升孩子理解能力的语文启蒙教学方法，帮助教师更好地开展低年级语文教学。
+            </p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-medium">¥249</span>
+              <button class="bg-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 课程卡片 5 -->
+        <div class="course-card bg-white rounded-xl overflow-hidden shadow-md">
+          <div class="relative">
+            <img src="https://p3-doubao-search-sign.byteimg.com/labis/749745e7b3a950146b07bf7082eae2cc~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1764396737&x-signature=FEm3VLwdanTdpMApUhivbtfklcM%3D" 
+                 alt="教师技能培训" 
+                 class="w-full h-48 object-cover">
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-gray-500">教师培训</span>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="text-sm ml-1">4.5</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">课堂教学技能提升培训</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+              提升教师课堂教学技能的专项培训，包括课堂管理、教学方法创新等内容。
+            </p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-medium">¥349</span>
+              <button class="bg-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 课程卡片 6 -->
+        <div class="course-card bg-white rounded-xl overflow-hidden shadow-md">
+          <div class="relative">
+            <img src="https://p3-doubao-search-sign.byteimg.com/labis/595751d43e354e24898a52e0ec717311~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1764396737&x-signature=xreRk%2FhdRd3hBjwF47x%2FCs%2BlBTs%3D" 
+                 alt="师资培训" 
+                 class="w-full h-48 object-cover">
+            <span class="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded">推荐</span>
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-gray-500">教师培训</span>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="text-sm ml-1">4.8</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">精品课程师资培训</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+              针对精品课程教学的师资培训，帮助教师掌握高质量课程的设计与实施方法。
+            </p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-medium">¥499</span>
+              <button class="bg-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 课程卡片 7 -->
+        <div class="course-card bg-white rounded-xl overflow-hidden shadow-md">
+          <div class="relative">
+            <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-6w9my0ksvp/841ae1e82c574364b7c86b40c97352ca~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1764396737&x-signature=OPyTxAc5etR5h%2FkDPL%2BghWl5Wxk%3D" 
+                 alt="教师职业道德" 
+                 class="w-full h-48 object-cover">
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-gray-500">教师培训</span>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="text-sm ml-1">4.6</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">教师职业道德与职业发展</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+              帮助教师树立正确的职业道德观念，规划职业发展路径，提升职业素养。
+            </p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-medium">¥199</span>
+              <button class="bg-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 课程卡片 8 -->
+        <div class="course-card bg-white rounded-xl overflow-hidden shadow-md">
+          <div class="relative">
+            <img src="https://p11-doubao-search-sign.byteimg.com/labis/61aaa8af6b3a16678e8bf4938db6f405~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1764396737&x-signature=NcX5viZRqIEi%2BjvAcRIXCIQFMxo%3D" 
+                 alt="在线教育公众号封面" 
+                 class="w-full h-48 object-cover">
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-gray-500">学习方法</span>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="text-sm ml-1">4.7</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">高效学习方法与技巧</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+              分享高效学习的方法与技巧，帮助教师提升自身学习能力和教学效果。
+            </p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-medium">¥249</span>
+              <button class="bg-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 加载更多按钮 -->
+      <div class="text-center mt-10">
+        <button class="bg-white hover:bg-gray-100 text-primary border border-primary px-6 py-3 rounded-full font-medium transition-all shadow-md">
+          <i class="fa fa-refresh mr-2"></i> 加载更多
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 课程库统计区域 -->
+  <section id="stats" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">课程库 <span class="text-gradient">数据统计</span></h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-xl shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold">总课程数</h3>
+            <i class="fa fa-book text-2xl opacity-80"></i>
+          </div>
+          <p class="text-4xl font-bold">12,458</p>
+          <p class="text-sm opacity-80 mt-2">较上月增长 5.2%</p>
+        </div>
+        
+        <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 rounded-xl shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold">注册用户</h3>
+            <i class="fa fa-users text-2xl opacity-80"></i>
+          </div>
+          <p class="text-4xl font-bold">89,721</p>
+          <p class="text-sm opacity-80 mt-2">较上月增长 3.8%</p>
+        </div>
+        
+        <div class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-xl shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold">学习时长</h3>
+            <i class="fa fa-clock-o text-2xl opacity-80"></i>
+          </div>
+          <p class="text-4xl font-bold">45,678</p>
+          <p class="text-sm opacity-80 mt-2">小时 (本月)</p>
+        </div>
+        
+        <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 text-white p-6 rounded-xl shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold">满意度</h3>
+            <i class="fa fa-smile-o text-2xl opacity-80"></i>
+          </div>
+          <p class="text-4xl font-bold">96.8%</p>
+          <p class="text-sm opacity-80 mt-2">基于 12,458 条评价</p>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- 课程分类分布 -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-4">课程分类分布</h3>
+          <div class="h-64">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+        
+        <!-- 难度级别分布 -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-4">难度级别分布</h3>
+          <div class="h-64">
+            <canvas id="levelChart"></canvas>
+          </div>
+        </div>
+        
+        <!-- 知识图谱详情 -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-4">知识图谱详情</h3>
+          <div id="knowledgeGraphBtn" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6 rounded-xl cursor-pointer hover:opacity-90 transition-opacity relative overflow-hidden">
+            <div class="absolute inset-0 bg-white bg-opacity-10 animate-pulse-slow rounded-xl"></div>
+            <div class="relative z-10 flex flex-col items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mb-4">
+                <i class="fa fa-sitemap text-2xl"></i>
+              </div>
+              <h4 class="text-lg font-semibold mb-2">探索知识图谱</h4>
+              <p class="text-sm text-center opacity-80 mb-4">
+                交互式展示中小学教师培训、学习、人工智能和学科相关知识点的关联关系
+              </p>
+              <button class="bg-white text-primary px-4 py-2 rounded-full text-sm font-medium hover:bg-opacity-90 transition-colors">
+                <i class="fa fa-external-link mr-1"></i> 查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 知识图谱弹层 -->
+  <div id="knowledgeGraphModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-header">
+        <h2 class="modal-title">课程知识图谱</h2>
+      </div>
+      <div class="modal-body">
+        <div id="graph-container">
+          <!-- 粒子背景 -->
+          <canvas id="particles-bg"></canvas>
+          
+          <!-- 加载动画 -->
+          <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p class="mt-4">加载知识图谱中...</p>
+          </div>
+          
+          <!-- 图谱将在这里渲染 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <i class="fa fa-graduation-cap text-primary text-2xl"></i>
+            <span class="text-xl font-bold">课程宝库</span>
+          </div>
+          <p class="text-gray-400 mb-4">
+            提供丰富多样的课程资源，助力您的专业成长与知识拓展。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-weibo text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-qq text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+            <li><a href="#courses" class="text-gray-400 hover:text-white transition-colors">课程库</a></li>
+            <li><a href="#stats" class="text-gray-400 hover:text-white transition-colors">数据统计</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">关于我们</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">课程分类</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">教师培训</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">学习方法</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">人工智能</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">学科知识</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">联系我们</h3>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <i class="fa fa-envelope text-primary mr-2"></i>
+              <a href="mailto:contact@course-library.com" class="text-gray-400 hover:text-white transition-colors">contact@course-library.com</a>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone text-primary mr-2"></i>
+              <span class="text-gray-400">400-123-4567</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-map-marker text-primary mr-2"></i>
+              <span class="text-gray-400">北京市海淀区中关村大街1号</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+        <p>&copy; 2024 课程宝库. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 筛选标签交互
+    document.querySelectorAll('.filter-tag').forEach(tag => {
+      tag.addEventListener('click', function() {
+        // 找到同组的所有标签
+        const siblings = Array.from(this.parentElement.children).filter(child => 
+          child.classList.contains('filter-tag')
+        );
+        
+        // 移除同组其他标签的active类
+        siblings.forEach(sibling => sibling.classList.remove('active'));
+        
+        // 为当前点击的标签添加active类
+        this.classList.add('active');
+      });
+    });
+    
+    // 课程卡片点击事件
+    document.querySelectorAll('.course-card button').forEach(button => {
+      button.addEventListener('click', function() {
+        alert('课程详情页面正在开发中，敬请期待！');
+      });
+    });
+    
+    // 加载更多按钮点击事件
+    document.querySelector('.text-center button').addEventListener('click', function() {
+      this.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 加载中...';
+      
+      // 模拟加载延迟
+      setTimeout(() => {
+        this.innerHTML = '<i class="fa fa-refresh mr-2"></i> 加载更多';
+        alert('已加载全部课程！');
+      }, 1500);
+    });
+    
+    // 初始化图表
+    document.addEventListener('DOMContentLoaded', function() {
+      // 课程分类分布图表
+      const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+      const categoryChart = new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['教师培训', '学习方法', '人工智能', '学科知识'],
+          datasets: [{
+            data: [35, 20, 25, 20],
+            backgroundColor: [
+              '#3B82F6',
+              '#8B5CF6',
+              '#10B981',
+              '#F59E0B'
+            ],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                padding: 20,
+                boxWidth: 12
+              }
+            }
+          },
+          cutout: '70%'
+        }
+      });
+      
+      // 难度级别分布图表
+      const levelCtx = document.getElementById('levelChart').getContext('2d');
+      const levelChart = new Chart(levelCtx, {
+        type: 'bar',
+        data: {
+          labels: ['入门', '中级', '高级'],
+          datasets: [{
+            label: '课程数量',
+            data: [4500, 5200, 2758],
+            backgroundColor: [
+              '#3B82F6',
+              '#8B5CF6',
+              '#10B981'
+            ],
+            borderWidth: 0,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: {
+                display: true,
+                drawBorder: false
+              }
+            },
+            x: {
+              grid: {
+                display: false,
+                drawBorder: false
+              }
+            }
+          }
+        }
+      });
+    });
+    
+    // 知识图谱弹层
+    const modal = document.getElementById('knowledgeGraphModal');
+    const btn = document.getElementById('knowledgeGraphBtn');
+    const span = document.querySelector('.close-modal');
+    const loading = document.getElementById('loading');
+    
+    // 打开模态框
+    btn.addEventListener('click', function() {
+      modal.style.display = 'block';
+      loading.style.display = 'flex';
+      
+      // 初始化图谱
+      setTimeout(() => {
+        initKnowledgeGraph();
+        loading.style.display = 'none';
+      }, 1000);
+    });
+    
+    // 关闭模态框
+    span.addEventListener('click', function() {
+      modal.style.display = 'none';
+      // 清空图谱，释放资源
+      d3.select("#graph-container svg").remove();
+    });
+    
+    // 点击模态框外部关闭
+    window.addEventListener('click', function(event) {
+      if (event.target == modal) {
+        modal.style.display = 'none';
+        // 清空图谱，释放资源
+        d3.select("#graph-container svg").remove();
+      }
+    });
+    
+    // 粒子背景
+    const canvas = document.getElementById('particles-bg');
+    const ctx = canvas.getContext('2d');
+    
+    // 设置canvas尺寸
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    
+    // 初始化时调整canvas尺寸
+    resizeCanvas();
+    
+    // 窗口大小改变时调整canvas尺寸
+    window.addEventListener('resize', resizeCanvas);
+    
+    // 粒子配置
+    const particlesConfig = {
+      particles: {
+        number: {
+          value: 80,
+          density: {
+            enable: true,
+            value_area: 800
+          }
+        },
+        color: {
+          value: '#3B82F6'
+        },
+        shape: {
+          type: 'circle'
+        },
+        opacity: {
+          value: 0.5,
+          random: true,
+          anim: {
+            enable: true,
+            speed: 1,
+            opacity_min: 0.1,
+            sync: false
+          }
+        },
+        size: {
+          value: 3,
+          random: true,
+          anim: {
+            enable: true,
+            speed: 2,
+            size_min: 0.1,
+            sync: false
+          }
+        },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: '#3B82F6',
+          opacity: 0.2,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 1,
+          direction: 'none',
+          random: true,
+          straight: false,
+          out_mode: 'out',
+          bounce: false,
+          attract: {
+            enable: false,
+            rotateX: 600,
+            rotateY: 1200
+          }
+        }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: {
+          onhover: {
+            enable: true,
+            mode: 'grab'
+          },
+          onclick: {
+            enable: true,
+            mode: 'push'
+          },
+          resize: true
+        },
+        modes: {
+          grab: {
+            distance: 140,
+            line_linked: {
+              opacity: 0.5
+            }
+          },
+          push: {
+            particles_nb: 3
+          }
+        }
+      },
+      retina_detect: true
+    };
+    
+    // 创建粒子
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * particlesConfig.particles.size.value + particlesConfig.particles.size.size_min;
+        this.speedX = (Math.random() - 0.5) * particlesConfig.particles.move.speed * 2;
+        this.speedY = (Math.random() - 0.5) * particlesConfig.particles.move.speed * 2;
+        this.opacity = Math.random() * particlesConfig.particles.opacity.value;
+        this.color = particlesConfig.particles.color.value;
+      }
+      
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+        
+        // 绘制粒子
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${hexToRgb(this.color)}, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+    
+    // 转换十六进制颜色为RGB
+    function hexToRgb(hex) {
+      // 移除#号
+      hex = hex.replace('#', '');
+      
+      // 解析RGB值
+      const r = parseInt(hex.substring(0, 2), 16);
+      const g = parseInt(hex.substring(2, 4), 16);
+      const b = parseInt(hex.substring(4, 6), 16);
+      
+      return `${r}, ${g}, ${b}`;
+    }
+    
+    // 创建连接线
+    function drawLines(particles) {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < particlesConfig.particles.line_linked.distance) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(${hexToRgb(particlesConfig.particles.line_linked.color)}, ${particlesConfig.particles.line_linked.opacity})`;
+            ctx.lineWidth = particlesConfig.particles.line_linked.width;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+    
+    // 创建粒子数组
+    const particles = [];
+    for (let i = 0; i < particlesConfig.particles.number.value; i++) {
+      particles.push(new Particle());
+    }
+    
+    // 鼠标位置追踪
+    let mouseX = 0;
+    let mouseY = 0;
+    
+    canvas.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX - canvas.getBoundingClientRect().left;
+      mouseY = e.clientY - canvas.getBoundingClientRect().top;
+    });
+    
+    // 鼠标交互
+    function handleMouseInteraction() {
+      for (let i = 0; i < particles.length; i++) {
+        const dx = particles[i].x - mouseX;
+        const dy = particles[i].y - mouseY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        
+        // 鼠标悬停效果
+        if (distance < particlesConfig.interactivity.modes.grab.distance) {
+          const forceDirectionX = dx / distance;
+          const forceDirectionY = dy / distance;
+          const force = (particlesConfig.interactivity.modes.grab.distance - distance) / particlesConfig.interactivity.modes.grab.distance;
+          
+          particles[i].speedX -= forceDirectionX * force * 0.1;
+          particles[i].speedY -= forceDirectionY * force * 0.1;
+        }
+      }
+    }
+    
+    // 鼠标点击效果
+    canvas.addEventListener('click', () => {
+      for (let i = 0; i < particlesConfig.interactivity.modes.push.particles_nb; i++) {
+        const particle = new Particle();
+        particle.x = mouseX;
+        particle.y = mouseY;
+        particle.speedX = (Math.random() - 0.5) * 5;
+        particle.speedY = (Math.random() - 0.5) * 5;
+        particles.push(particle);
+      }
+      
+      // 限制粒子数量
+      if (particles.length > particlesConfig.particles.number.value * 1.5) {
+        particles.splice(0, particlesConfig.interactivity.modes.push.particles_nb);
+      }
+    });
+    
+    // 动画循环
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      particles.forEach(particle => particle.update());
+      drawLines(particles);
+      
+      // 处理鼠标交互
+      if (particlesConfig.interactivity.events.onhover.enable) {
+        handleMouseInteraction();
+      }
+    }
+    
+    // 启动动画
+    animate();
+    
+    // 知识图谱数据
+    const graphData = {
+      id: "root",
+      name: "教育知识体系",
+      level: 0,
+      children: [
+        {
+          id: "teacher_training",
+          name: "教师培训",
+          level: 1,
+          children: [
+            {
+              id: "teaching_methods",
+              name: "教学方法",
+              level: 2,
+              children: [
+                {
+                  id: "active_learning",
+                  name: "主动学习",
+                  level: 3,
+                  children: [
+                    {
+                      id: "problem_based",
+                      name: "基于问题的学习",
+                      level: 4,
+                      children: [
+                        {
+                          id: "case_study",
+                          name: "案例研究法",
+                          level: 5
+                        },
+                        {
+                          id: "project_based",
+                          name: "项目式学习",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "cooperative_learning",
+                      name: "合作学习",
+                      level: 4,
+                      children: [
+                        {
+                          id: "group_discussion",
+                          name: "小组讨论",
+                          level: 5
+                        },
+                        {
+                          id: "peer_teaching",
+                          name: "同伴教学",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "classroom_management",
+                  name: "课堂管理",
+                  level: 3,
+                  children: [
+                    {
+                      id: "discipline_strategies",
+                      name: "纪律策略",
+                      level: 4,
+                      children: [
+                        {
+                          id: "positive_reinforcement",
+                          name: "积极强化",
+                          level: 5
+                        },
+                        {
+                          id: "consistent_consequences",
+                          name: "一致后果",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "time_management",
+                      name: "时间管理",
+                      level: 4,
+                      children: [
+                        {
+                          id: "lesson_planning",
+                          name: "课程规划",
+                          level: 5
+                        },
+                        {
+                          id: "transition_techniques",
+                          name: "过渡技巧",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "professional_development",
+              name: "专业发展",
+              level: 2,
+              children: [
+                {
+                  id: "continuing_education",
+                  name: "继续教育",
+                  level: 3,
+                  children: [
+                    {
+                      id: "workshops",
+                      name: "工作坊",
+                      level: 4,
+                      children: [
+                        {
+                          id: "hands_on_training",
+                          name: "实操培训",
+                          level: 5
+                        },
+                        {
+                          id: "seminar_participation",
+                          name: "研讨会参与",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "online_courses",
+                      name: "在线课程",
+                      level: 4,
+                      children: [
+                        {
+                          id: "mooc_participation",
+                          name: "MOOC参与",
+                          level: 5
+                        },
+                        {
+                          id: "certificate_programs",
+                          name: "证书项目",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "mentorship",
+                  name: "导师制",
+                  level: 3,
+                  children: [
+                    {
+                      id: "peer_coaching",
+                      name: "同伴辅导",
+                      level: 4,
+                      children: [
+                        {
+                          id: "classroom_observation",
+                          name: "课堂观察",
+                          level: 5
+                        },
+                        {
+                          id: "feedback_sessions",
+                          name: "反馈会议",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "expert_mentorship",
+                      name: "专家指导",
+                      level: 4,
+                      children: [
+                        {
+                          id: "one_on_one_mentoring",
+                          name: "一对一指导",
+                          level: 5
+                        },
+                        {
+                          id: "career_advisement",
+                          name: "职业咨询",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "learning_methods",
+          name: "学习方法",
+          level: 1,
+          children: [
+            {
+              id: "cognitive_strategies",
+              name: "认知策略",
+              level: 2,
+              children: [
+                {
+                  id: "metacognition",
+                  name: "元认知",
+                  level: 3,
+                  children: [
+                    {
+                      id: "self_reflection",
+                      name: "自我反思",
+                      level: 4,
+                      children: [
+                        {
+                          id: "learning_journals",
+                          name: "学习日志",
+                          level: 5
+                        },
+                        {
+                          id: "self_assessment",
+                          name: "自我评估",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "goal_setting",
+                      name: "目标设定",
+                      level: 4,
+                      children: [
+                        {
+                          id: "smart_goals",
+                          name: "SMART目标",
+                          level: 5
+                        },
+                        {
+                          id: "progress_tracking",
+                          name: "进度跟踪",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "information_processing",
+                  name: "信息处理",
+                  level: 3,
+                  children: [
+                    {
+                      id: "chunking",
+                      name: "分块学习",
+                      level: 4,
+                      children: [
+                        {
+                          id: "concept_mapping",
+                          name: "概念映射",
+                          level: 5
+                        },
+                        {
+                          id: "hierarchical_organization",
+                          name: "层次组织",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "elaboration",
+                      name: "精加工",
+                      level: 4,
+                      children: [
+                        {
+                          id: "explanation_techniques",
+                          name: "解释技巧",
+                          level: 5
+                        },
+                        {
+                          id: "analogy_creation",
+                          name: "类比创造",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "study_skills",
+              name: "学习技能",
+              level: 2,
+              children: [
+                {
+                  id: "note_taking",
+                  name: "笔记技巧",
+                  level: 3,
+                  children: [
+                    {
+                      id: "cornell_method",
+                      name: "康奈尔方法",
+                      level: 4,
+                      children: [
+                        {
+                          id: "cue_column",
+                          name: "提示栏",
+                          level: 5
+                        },
+                        {
+                          id: "summary_section",
+                          name: "摘要部分",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "mind_mapping",
+                      name: "思维导图",
+                      level: 4,
+                      children: [
+                        {
+                          id: "radiant_thinking",
+                          name: "放射状思考",
+                          level: 5
+                        },
+                        {
+                          id: "visual_connections",
+                          name: "视觉连接",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "retrieval_practice",
+                  name: "检索练习",
+                  level: 3,
+                  children: [
+                    {
+                      id: "spaced_repetition",
+                      name: "间隔重复",
+                      level: 4,
+                      children: [
+                        {
+                          id: "flashcard_systems",
+                          name: "闪卡系统",
+                          level: 5
+                        },
+                        {
+                          id: "scheduled_review",
+                          name: "计划复习",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "active_recall",
+                      name: "主动回忆",
+                      level: 4,
+                      children: [
+                        {
+                          id: "practice_testing",
+                          name: "练习测试",
+                          level: 5
+                        },
+                        {
+                          id: "free_recall",
+                          name: "自由回忆",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "artificial_intelligence",
+          name: "人工智能",
+          level: 1,
+          children: [
+            {
+              id: "ai_fundamentals",
+              name: "AI基础",
+              level: 2,
+              children: [
+                {
+                  id: "machine_learning",
+                  name: "机器学习",
+                  level: 3,
+                  children: [
+                    {
+                      id: "supervised_learning",
+                      name: "监督学习",
+                      level: 4,
+                      children: [
+                        {
+                          id: "classification",
+                          name: "分类算法",
+                          level: 5
+                        },
+                        {
+                          id: "regression",
+                          name: "回归分析",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "unsupervised_learning",
+                      name: "无监督学习",
+                      level: 4,
+                      children: [
+                        {
+                          id: "clustering",
+                          name: "聚类算法",
+                          level: 5
+                        },
+                        {
+                          id: "dimensionality_reduction",
+                          name: "降维技术",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "neural_networks",
+                  name: "神经网络",
+                  level: 3,
+                  children: [
+                    {
+                      id: "deep_learning",
+                      name: "深度学习",
+                      level: 4,
+                      children: [
+                        {
+                          id: "cnn",
+                          name: "卷积神经网络",
+                          level: 5
+                        },
+                        {
+                          id: "rnn",
+                          name: "循环神经网络",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "activation_functions",
+                      name: "激活函数",
+                      level: 4,
+                      children: [
+                        {
+                          id: "relu",
+                          name: "ReLU函数",
+                          level: 5
+                        },
+                        {
+                          id: "sigmoid",
+                          name: "Sigmoid函数",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "ai_education_applications",
+              name: "AI教育应用",
+              level: 2,
+              children: [
+                {
+                  id: "personalized_learning",
+                  name: "个性化学习",
+                  level: 3,
+                  children: [
+                    {
+                      id: "adaptive_learning_systems",
+                      name: "自适应学习系统",
+                      level: 4,
+                      children: [
+                        {
+                          id: "learning_pathways",
+                          name: "学习路径",
+                          level: 5
+                        },
+                        {
+                          id: "adaptive_assessment",
+                          name: "自适应评估",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "intelligent_tutoring",
+                      name: "智能辅导",
+                      level: 4,
+                      children: [
+                        {
+                          id: "real_time_feedback",
+                          name: "实时反馈",
+                          level: 5
+                        },
+                        {
+                          id: "concept_mastery_tracking",
+                          name: "概念掌握跟踪",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "automated_assessment",
+                  name: "自动化评估",
+                  level: 3,
+                  children: [
+                    {
+                      id: "grading_automation",
+                      name: "评分自动化",
+                      level: 4,
+                      children: [
+                        {
+                          id: "essay_scoring",
+                          name: "作文评分",
+                          level: 5
+                        },
+                        {
+                          id: "objective_test_grading",
+                          name: "客观题评分",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "learning_analytics",
+                      name: "学习分析",
+                      level: 4,
+                      children: [
+                        {
+                          id: "predictive_analytics",
+                          name: "预测分析",
+                          level: 5
+                        },
+                        {
+                          id: "performance_dashboards",
+                          name: "绩效仪表板",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "subject_knowledge",
+          name: "学科知识",
+          level: 1,
+          children: [
+            {
+              id: "language_arts",
+              name: "语言艺术",
+              level: 2,
+              children: [
+                {
+                  id: "reading_comprehension",
+                  name: "阅读理解",
+                  level: 3,
+                  children: [
+                    {
+                      id: "literary_analysis",
+                      name: "文学分析",
+                      level: 4,
+                      children: [
+                        {
+                          id: "theme_identification",
+                          name: "主题识别",
+                          level: 5
+                        },
+                        {
+                          id: "character_development",
+                          name: "人物发展",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "critical_reading",
+                      name: "批判性阅读",
+                      level: 4,
+                      children: [
+                        {
+                          id: "source_evaluation",
+                          name: "来源评估",
+                          level: 5
+                        },
+                        {
+                          id: "argument_analysis",
+                          name: "论证分析",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "writing_skills",
+                  name: "写作技巧",
+                  level: 3,
+                  children: [
+                    {
+                      id: "expository_writing",
+                      name: "说明性写作",
+                      level: 4,
+                      children: [
+                        {
+                          id: "informative_essays",
+                          name: "信息性文章",
+                          level: 5
+                        },
+                        {
+                          id: "research_papers",
+                          name: "研究论文",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "creative_writing",
+                      name: "创意写作",
+                      level: 4,
+                      children: [
+                        {
+                          id: "narrative_structure",
+                          name: "叙事结构",
+                          level: 5
+                        },
+                        {
+                          id: "descriptive_techniques",
+                          name: "描述技巧",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "mathematics",
+              name: "数学",
+              level: 2,
+              children: [
+                {
+                  id: "algebra",
+                  name: "代数",
+                  level: 3,
+                  children: [
+                    {
+                      id: "linear_equations",
+                      name: "线性方程",
+                      level: 4,
+                      children: [
+                        {
+                          id: "slope_intercept",
+                          name: "斜率截距",
+                          level: 5
+                        },
+                        {
+                          id: "system_of_equations",
+                          name: "方程组",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "quadratic_functions",
+                      name: "二次函数",
+                      level: 4,
+                      children: [
+                        {
+                          id: "parabola_properties",
+                          name: "抛物线性质",
+                          level: 5
+                        },
+                        {
+                          id: "quadratic_formula",
+                          name: "二次公式",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "geometry",
+                  name: "几何",
+                  level: 3,
+                  children: [
+                    {
+                      id: "euclidean_geometry",
+                      name: "欧几里得几何",
+                      level: 4,
+                      children: [
+                        {
+                          id: "triangle_properties",
+                          name: "三角形性质",
+                          level: 5
+                        },
+                        {
+                          id: "circle_theorems",
+                          name: "圆定理",
+                          level: 5
+                        }
+                      ]
+                    },
+                    {
+                      id: "coordinate_geometry",
+                      name: "坐标几何",
+                      level: 4,
+                      children: [
+                        {
+                          id: "distance_formula",
+                          name: "距离公式",
+                          level: 5
+                        },
+                        {
+                          id: "midpoint_formula",
+                          name: "中点公式",
+                          level: 5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+    
+    // 初始化知识图谱
+    function initKnowledgeGraph() {
+      // 清空之前的图谱
+      d3.select("#graph-container svg").remove();
+      
+      // 创建SVG容器
+      const svg = d3.select("#graph-container")
+        .append("svg")
+        .attr("width", "100%")
+        .attr("height", "100%")
+        .call(d3.zoom().on("zoom", function(event) {
+          g.attr("transform", event.transform);
+        }));
+      
+      const g = svg.append("g");
+      
+      // 创建力导向图布局
+      const simulation = d3.forceSimulation()
+        .force("link", d3.forceLink().id(d => d.id).distance(100))
+        .force("charge", d3.forceManyBody().strength(-300))
+        .force("center", d3.forceCenter(canvas.width / 2, canvas.height / 2))
+        .force("collision", d3.forceCollide().radius(d => getNodeRadius(d) + 10));
+      
+      // 处理数据
+      const nodes = flattenGraphData(graphData);
+      const links = createLinks(nodes);
+      
+      // 创建连接线
+      const link = g.append("g")
+        .selectAll("line")
+        .data(links)
+        .enter()
+        .append("line")
+        .attr("class", d => `link link-level-${d.source.level}`)
+        .attr("stroke-width", 1.5)
+        .classed("link-animation", true);
+      
+      // 创建节点组
+      const node = g.append("g")
+        .selectAll(".node")
+        .data(nodes)
+        .enter()
+        .append("g")
+        .attr("class", d => `node level-${d.level}`)
+        .call(d3.drag()
+          .on("start", dragstarted)
+          .on("drag", dragged)
+          .on("end", dragended));
+      
+      // 添加节点圆圈
+      node.append("circle")
+        .attr("r", d => getNodeRadius(d))
+        .attr("fill", d => getNodeColor(d))
+        .attr("stroke", d => getNodeStrokeColor(d))
+        .attr("stroke-width", 2);
+      
+      // 添加节点文本
+      node.append("text")
+        .attr("dy", d => -getNodeRadius(d) - 5)
+        .attr("text-anchor", "middle")
+        .text(d => d.name)
+        .attr("font-size", d => getNodeFontSize(d));
+      
+      // 添加节点交互
+      node.on("click", function(event, d) {
+        toggleNode(d, nodes, links, node, link, simulation);
+      });
+      
+      // 添加提示框
+      const tooltip = d3.select("#graph-container")
+        .append("div")
+        .attr("class", "tooltip")
+        .style("opacity", 0);
+      
+      node.on("mouseover", function(event, d) {
+        tooltip.transition()
+          .duration(200)
+          .style("opacity", .9);
+        tooltip.html(getNodeTooltip(d))
+          .style("left", (event.pageX + 10) + "px")
+          .style("top", (event.pageY - 28) + "px");
+      })
+      .on("mouseout", function() {
+        tooltip.transition()
+          .duration(500)
+          .style("opacity", 0);
+      });
+      
+      // 更新力导向图
+      simulation
+        .nodes(nodes)
+        .on("tick", ticked);
+      
+      simulation.force("link")
+        .links(links);
+      
+      // 力导向图更新函数
+      function ticked() {
+        link
+          .attr("x1", d => d.source.x)
+          .attr("y1", d => d.source.y)
+          .attr("x2", d => d.target.x)
+          .attr("y2", d => d.target.y);
+        
+        node
+          .attr("transform", d => `translate(${d.x},${d.y})`);
+      }
+      
+      // 拖拽开始
+      function dragstarted(event, d) {
+        if (!event.active) simulation.alphaTarget(0.3).restart();
+        d.fx = d.x;
+        d.fy = d.y;
+      }
+      
+      // 拖拽中
+      function dragged(event, d) {
+        d.fx = event.x;
+        d.fy = event.y;
+      }
+      
+      // 拖拽结束
+      function dragended(event, d) {
+        if (!event.active) simulation.alphaTarget(0);
+        d.fx = null;
+        d.fy = null;
+      }
+      
+      // 初始化时只显示根节点和一级节点
+      nodes.forEach(node => {
+        if (node.level > 1) {
+          node.hidden = true;
+        }
+      });
+      
+      updateGraph();
+      
+      // 更新图谱显示
+      function updateGraph() {
+        // 更新节点可见性
+        node.style("display", d => d.hidden ? "none" : "block");
+        
+        // 更新连接线可见性
+        link.style("display", d => {
+          return d.source.hidden || d.target.hidden ? "none" : "block";
+        });
+        
+        // 重启模拟
+        simulation.alpha(0.3).restart();
+      }
+      
+      // 切换节点展开/折叠
+      function toggleNode(node, nodes, links, nodeElements, linkElements, simulation) {
+        // 如果是叶子节点，不做任何操作
+        if (!node.children || node.children.length === 0) return;
+        
+        // 切换节点的展开/折叠状态
+        node.expanded = !node.expanded;
+        
+        // 更新子节点的可见性
+        const childNodes = nodes.filter(n => n.parent === node.id);
+        childNodes.forEach(child => {
+          child.hidden = !node.expanded;
+          
+          // 如果节点被折叠，递归隐藏所有子节点
+          if (!node.expanded && child.children && child.children.length > 0) {
+            hideAllChildren(child, nodes);
+          }
+        });
+        
+        updateGraph();
+      }
+      
+      // 递归隐藏所有子节点
+      function hideAllChildren(node, nodes) {
+        node.expanded = false;
+        const childNodes = nodes.filter(n => n.parent === node.id);
+        childNodes.forEach(child => {
+          child.hidden = true;
+          if (child.children && child.children.length > 0) {
+            hideAllChildren(child, nodes);
+          }
+        });
+      }
+    }
+    
+    // 将树形数据转换为扁平结构
+    function flattenGraphData(node, parent = null, result = []) {
+      const newNode = {
+        id: node.id,
+        name: node.name,
+        level: node.level,
+        parent: parent,
+        children: node.children ? node.children.map(child => child.id) : [],
+        hidden: false,
+        expanded: false
+      };
+      
+      result.push(newNode);
+      
+      if (node.children) {
+        node.children.forEach(child => {
+          flattenGraphData(child, node.id, result);
+        });
+      }
+      
+      return result;
+    }
+    
+    // 创建连接数据
+    function createLinks(nodes) {
+      const links = [];
+      
+      nodes.forEach(node => {
+        if (node.parent) {
+          links.push({
+            source: node.parent,
+            target: node.id,
+            sourceLevel: nodes.find(n => n.id === node.parent).level
+          });
+        }
+      });
+      
+      return links;
+    }
+    
+    // 获取节点半径
+    function getNodeRadius(node) {
+      return 10 + (6 - node.level) * 2;
+    }
+    
+    // 获取节点颜色
+    function getNodeColor(node) {
+      const colors = [
+        "#3B82F6", // 蓝色 - 0级
+        "#8B5CF6", // 紫色 - 1级
+        "#10B981", // 绿色 - 2级
+        "#F59E0B", // 橙色 - 3级
+        "#EC4899", // 粉色 - 4级
+        "#6366F1"  // 靛蓝色 - 5级
+      ];
+      
+      return colors[node.level % colors.length];
+    }
+    
+    // 获取节点边框颜色
+    function getNodeStrokeColor(node) {
+      const colors = [
+        "#2563EB", // 深蓝色 - 0级
+        "#7C3AED", // 深紫色 - 1级
+        "#059669", // 深绿色 - 2级
+        "#D97706", // 深橙色 - 3级
+        "#DB2777", // 深粉色 - 4级
+        "#4F46E5"  // 深靛蓝色 - 5级
+      ];
+      
+      return colors[node.level % colors.length];
+    }
+    
+    // 获取节点字体大小
+    function getNodeFontSize(node) {
+      return 12 - node.level * 1;
+    }
+    
+    // 获取节点提示框内容
+    function getNodeTooltip(node) {
+      let html = `<strong>${node.name}</strong>`;
+      html += `<br>层级: ${node.level}`;
+      
+      if (node.parent) {
+        html += `<br>父节点: ${node.parent}`;
+      }
+      
+      if (node.children && node.children.length > 0) {
+        html += `<br>子节点数: ${node.children.length}`;
+      }
+      
+      return html;
+    }
+  </script>
+</body>
+</html>

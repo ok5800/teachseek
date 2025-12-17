@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI课堂教学观察诊断报告 - TeachSeek数智化教育平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #4843d6 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* 报告容器 */
+        .report-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 报告头部 */
+        .report-header {
+            background: rgba(255, 255, 255, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-heavy);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=400&fit=crop&crop=center') center/cover;
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: translate(50px, -50px);
+        }
+
+        .report-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .report-subtitle {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            opacity: 0.8;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .report-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light-color);
+            border-radius: 10px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--dark-color);
+        }
+
+        .meta-item i {
+            color: var(--primary-color);
+        }
+
+        /* 报告内容区域 */
+        .report-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-section {
+            background: rgba(255, 255, 255, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-medium);
+            border: 1px solid var(--glass-border);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            font-size: 1.2rem;
+        }
+
+        /* 评分卡片 */
+        .score-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* 评价指标 */
+        .evaluation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--light-color);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .evaluation-label {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .evaluation-score {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), var(--primary-color));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* 图表容器 */
+        .chart-container {
+            height: 300px;
+            margin: 1rem 0;
+        }
+
+        .chart-container.large {
+            height: 400px;
+        }
+
+        /* 建议卡片 */
+        .suggestion-card {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .suggestion-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100px;
+            height: 100px;
+            background: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=200&h=200&fit=crop&crop=center') center/cover;
+            border-radius: 50%;
+            opacity: 0.05;
+            transform: rotate(45deg);
+        }
+
+        .suggestion-title {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .suggestion-text {
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .report-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .report-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .report-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* 图标样式 */
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+        }
+
+        .icon-large {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* 打印样式 */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .bg-animation {
+                display: none !important;
+            }
+            
+            .report-container {
+                max-width: none !important;
+                padding: 0 !important;
+            }
+            
+            .report-section {
+                background: white !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                margin-bottom: 1rem !important;
+                page-break-inside: avoid;
+            }
+            
+            .chart-container {
+                height: 250px !important;
+            }
+            
+            .chart-container.large {
+                height: 300px !important;
+            }
+            
+            button {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="report-container">
+        <!-- 报告头部 -->
+        <div class="report-header fade-in">
+            <h1 class="report-title">
+                <i class="fas fa-chart-line"></i>
+                AI课堂教学观察诊断报告
+            </h1>
+            <p class="report-subtitle">基于智能分析的教学质量评估与改进建议</p>
+            
+            <div class="report-meta">
+                <div class="meta-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>报告日期：2024年1月15日</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>观察教师：张老师</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>课程：高中数学</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <span>观察时长：45分钟</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 报告内容 -->
+        <div class="report-content">
+            <!-- 综合评分 -->
+            <div class="report-section fade-in">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    综合评分
+                </h2>
+                <div class="score-card pulse">
+                    <div class="score-number">87.5</div>
+                    <div class="score-label">总体评分</div>
+                </div>
+                
+                <div class="evaluation-item">
+                    <span class="evaluation-label">教学目标达成度</span>
+                    <span class="evaluation-score">92%</span>
+                </div>
+                <div class="score-bar">
+                    <div class="score-fill" style="width: 92%"></div>
+                </div>
+                
+                <div class="evaluation-item">
+                    <span class="evaluation-label">学生参与度</span>
+                    <span class="evaluation-score">85%</span>
+                </div>
+                <div class="score-bar">
+                    <div class="score-fill" style="width: 85%"></div>
+                </div>
+                
+                <div class="evaluation-item">
+                    <span class="evaluation-label">教学方法有效性</span>
+                    <span class="evaluation-score">88%</span>
+                </div>
+                <div class="score-bar">
+                    <div class="score-fill" style="width: 88%"></div>
+                </div>
+                
+                <div class="evaluation-item">
+                    <span class="evaluation-label">课堂管理</span>
+                    <span class="evaluation-score">90%</span>
+                </div>
+                <div class="score-bar">
+                    <div class="score-fill" style="width: 90%"></div>
+                </div>
+            </div>
+
+            <!-- 详细分析 -->
+            <div class="report-section fade-in">
+                <h2 class="section-title">
+                    <i class="fas fa-microscope"></i>
+                    详细分析
+                </h2>
+                
+                <div class="chart-container" id="radarChart"></div>
+                
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <i class="fas fa-lightbulb"></i>
+                        优势分析
+                    </div>
+                    <div class="suggestion-text">
+                        教师能够有效运用多媒体教学手段，课堂互动频繁，学生参与度高。教学目标明确，知识结构清晰。
+                    </div>
+                </div>
+                
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        改进建议
+                    </div>
+                    <div class="suggestion-text">
+                        建议增加个性化指导，关注不同层次学生的需求。可以适当调整教学节奏，给予学生更多思考时间。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 图表分析区域 -->
+        <div class="report-section fade-in">
+            <h2 class="section-title">
+                <i class="fas fa-chart-bar"></i>
+                教学效果分析
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--primary-color);">课堂活动时间分布</h4>
+                    <div class="chart-container" id="pieChart"></div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--primary-color);">学生参与度趋势</h4>
+                    <div class="chart-container" id="lineChart"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 评价标准对照 -->
+        <div class="report-section fade-in">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-check"></i>
+                评价标准对照
+            </h2>
+            
+            <div class="chart-container large" id="barChart"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem;">
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <i class="fas fa-check-circle"></i>
+                        优秀表现
+                    </div>
+                    <div class="suggestion-text">
+                        • 教学目标明确具体<br>
+                        • 教学方法多样化<br>
+                        • 课堂氛围活跃<br>
+                        • 时间安排合理
+                    </div>
+                </div>
+                
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <i class="fas fa-arrow-up"></i>
+                        提升空间
+                    </div>
+                    <div class="suggestion-text">
+                        • 个别化指导不足<br>
+                        • 评价反馈及时性<br>
+                        • 学生思维深度<br>
+                        • 创新性活动设计
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 教学场景展示 -->
+        <div class="report-section fade-in">
+            <h2 class="section-title">
+                <i class="fas fa-camera"></i>
+                教学场景展示
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <div style="position: relative; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow-medium);">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop&crop=center" 
+                         alt="课堂教学场景" 
+                         style="width: 100%; height: 200px; object-fit: cover;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: white; padding: 1rem;">
+                        <h4 style="margin: 0; font-size: 1.1rem;">师生互动场景</h4>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; opacity: 0.9;">教师正在与学生进行积极的知识交流</p>
+                    </div>
+                </div>
+                
+                <div style="position: relative; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow-medium);">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=400&fit=crop&crop=center" 
+                         alt="小组讨论场景" 
+                         style="width: 100%; height: 200px; object-fit: cover;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: white; padding: 1rem;">
+                        <h4 style="margin: 0; font-size: 1.1rem;">小组合作学习</h4>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; opacity: 0.9;">学生正在进行小组讨论和协作学习</p>
+                    </div>
+                </div>
+                
+                <div style="position: relative; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow-medium);">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66214c3466fa?w=600&h=400&fit=crop&crop=center" 
+                         alt="数字化教学" 
+                         style="width: 100%; height: 200px; object-fit: cover;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: white; padding: 1rem;">
+                        <h4 style="margin: 0; font-size: 1.1rem;">数字化教学工具</h4>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; opacity: 0.9;">运用现代技术手段提升教学效果</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 改进建议 -->
+        <div class="report-section fade-in">
+            <h2 class="section-title">
+                <i class="fas fa-rocket"></i>
+                AI智能改进建议
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <i class="fas fa-users"></i>
+                        学生参与优化
+                    </div>
+                    <div class="suggestion-text">
+                        建议采用"分层教学"策略，为不同能力水平的学生设计差异化任务，提高整体参与度。
+                    </div>
+                </div>
+                
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <i class="fas fa-brain"></i>
+                        思维深度提升
+                    </div>
+                    <div class="suggestion-text">
+                        增加开放性问题的比例，引导学生进行深度思考，培养批判性思维能力。
+                    </div>
+                </div>
+                
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <i class="fas fa-clock"></i>
+                        时间管理优化
+                    </div>
+                    <div class="suggestion-text">
+                        建议将课堂时间分配调整为：导入5分钟，新授25分钟，练习10分钟，总结5分钟。
+                    </div>
+                </div>
+                
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <i class="fas fa-tools"></i>
+                        技术手段升级
+                    </div>
+                    <div class="suggestion-text">
+                        引入互动白板、在线测验等数字化工具，提升教学效率和学生学习体验。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 报告总结 -->
+        <div class="report-section fade-in">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-list"></i>
+                报告总结
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); padding: 1.5rem; border-radius: 15px; border-left: 4px solid var(--success-color);">
+                    <h4 style="color: var(--success-color); margin-bottom: 1rem;">
+                        <i class="fas fa-check-circle"></i>
+                        主要优势
+                    </h4>
+                    <ul style="color: var(--dark-color); line-height: 1.8;">
+                        <li>教学目标明确，达成度高</li>
+                        <li>教学方法多样化，学生参与积极</li>
+                        <li>课堂管理有序，时间安排合理</li>
+                        <li>师生互动频繁，学习氛围良好</li>
+                    </ul>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 1.5rem; border-radius: 15px; border-left: 4px solid var(--warning-color);">
+                    <h4 style="color: var(--warning-color); margin-bottom: 1rem;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        改进方向
+                    </h4>
+                    <ul style="color: var(--dark-color); line-height: 1.8;">
+                        <li>加强个别化指导，关注不同层次学生</li>
+                        <li>提升学生思维深度和批判性思维</li>
+                        <li>优化评价反馈的及时性和有效性</li>
+                        <li>增加创新性教学活动的设计</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button onclick="window.print()" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; border: none; padding: 1rem 2rem; border-radius: 10px; font-size: 1.1rem; cursor: pointer; box-shadow: var(--shadow-medium); transition: all 0.3s ease;">
+                    <i class="fas fa-print"></i>
+                    打印报告
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化图表
+        document.addEventListener('DOMContentLoaded', function() {
+            // 雷达图
+            const radarChart = echarts.init(document.getElementById('radarChart'));
+            const radarOption = {
+                title: {
+                    text: '教学能力雷达图',
+                    left: 'center',
+                    textStyle: {
+                        color: '#2563eb',
+                        fontSize: 16
+                    }
+                },
+                radar: {
+                    indicator: [
+                        { name: '教学目标', max: 100 },
+                        { name: '教学内容', max: 100 },
+                        { name: '教学方法', max: 100 },
+                        { name: '学生参与', max: 100 },
+                        { name: '课堂管理', max: 100 },
+                        { name: '教学效果', max: 100 }
+                    ],
+                    axisName: {
+                        color: '#666'
+                    }
+                },
+                series: [{
+                    name: '当前表现',
+                    type: 'radar',
+                    data: [{
+                        value: [92, 88, 85, 85, 90, 87],
+                        name: '教学表现',
+                        areaStyle: {
+                            color: 'rgba(37, 99, 235, 0.3)'
+                        },
+                        lineStyle: {
+                            color: '#2563eb'
+                        }
+                    }]
+                }]
+            };
+            radarChart.setOption(radarOption);
+
+            // 饼图
+            const pieChart = echarts.init(document.getElementById('pieChart'));
+            const pieOption = {
+                series: [{
+                    type: 'pie',
+                    radius: '60%',
+                    data: [
+                        { value: 25, name: '教师讲解', itemStyle: { color: '#2563eb' } },
+                        { value: 20, name: '学生讨论', itemStyle: { color: '#10b981' } },
+                        { value: 15, name: '课堂练习', itemStyle: { color: '#f59e0b' } },
+                        { value: 10, name: '互动问答', itemStyle: { color: '#ef4444' } },
+                        { value: 30, name: '其他活动', itemStyle: { color: '#7c3aed' } }
+                    ],
+                    emphasis: {
+                        itemStyle: {
+                            shadowBlur: 10,
+                            shadowOffsetX: 0,
+                            shadowColor: 'rgba(0, 0, 0, 0.5)'
+                        }
+                    },
+                    label: {
+                        show: true,
+                        formatter: '{b}: {c}%'
+                    }
+                }]
+            };
+            pieChart.setOption(pieOption);
+
+            // 折线图
+            const lineChart = echarts.init(document.getElementById('lineChart'));
+            const lineOption = {
+                xAxis: {
+                    type: 'category',
+                    data: ['0-5min', '5-10min', '10-15min', '15-20min', '20-25min', '25-30min', '30-35min', '35-40min', '40-45min']
+                },
+                yAxis: {
+                    type: 'value',
+                    max: 100
+                },
+                series: [{
+                    data: [65, 75, 80, 85, 90, 88, 85, 80, 75],
+                    type: 'line',
+                    smooth: true,
+                    lineStyle: {
+                        color: '#2563eb',
+                        width: 3
+                    },
+                    areaStyle: {
+                        color: {
+                            type: 'linear',
+                            x: 0,
+                            y: 0,
+                            x2: 0,
+                            y2: 1,
+                            colorStops: [{
+                                offset: 0, color: 'rgba(37, 99, 235, 0.3)'
+                            }, {
+                                offset: 1, color: 'rgba(37, 99, 235, 0.1)'
+                            }]
+                        }
+                    }
+                }]
+            };
+            lineChart.setOption(lineOption);
+
+            // 柱状图
+            const barChart = echarts.init(document.getElementById('barChart'));
+            const barOption = {
+                title: {
+                    text: '各维度评分对比',
+                    left: 'center',
+                    textStyle: {
+                        color: '#2563eb',
+                        fontSize: 18
+                    }
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'shadow'
+                    }
+                },
+                legend: {
+                    data: ['当前评分', '标准要求', '优秀标准'],
+                    top: 30
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['教学目标', '教学内容', '教学方法', '学生参与', '课堂管理', '教学效果']
+                },
+                yAxis: {
+                    type: 'value',
+                    max: 100
+                },
+                series: [
+                    {
+                        name: '当前评分',
+                        type: 'bar',
+                        data: [92, 88, 85, 85, 90, 87],
+                        itemStyle: {
+                            color: '#2563eb'
+                        }
+                    },
+                    {
+                        name: '标准要求',
+                        type: 'bar',
+                        data: [80, 80, 80, 80, 80, 80],
+                        itemStyle: {
+                            color: '#10b981'
+                        }
+                    },
+                    {
+                        name: '优秀标准',
+                        type: 'bar',
+                        data: [95, 95, 95, 95, 95, 95],
+                        itemStyle: {
+                            color: '#f59e0b'
+                        }
+                    }
+                ]
+            };
+            barChart.setOption(barOption);
+
+            // 响应式处理
+            window.addEventListener('resize', function() {
+                radarChart.resize();
+                pieChart.resize();
+                lineChart.resize();
+                barChart.resize();
+            });
+        });
+
+        // 添加动画效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有报告部分
+        document.querySelectorAll('.report-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

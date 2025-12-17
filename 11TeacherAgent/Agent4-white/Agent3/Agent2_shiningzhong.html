@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>史宁中工作室 - 优师汇智能体</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #6b40e0 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* 玻璃拟态效果 */
+        .glass {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .navbar-brand:hover i {
+            color: white;
+        }
+        
+        
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        /* 智能体头部信息 */
+        .agent-header {
+            padding: 2rem 0;
+            color: white;
+        }
+
+        .agent-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .agent-identity {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .agent-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: var(--shadow-heavy);
+            flex-shrink: 0;
+        }
+
+        .name-wrap {
+            text-align: left;
+        }
+
+        .agent-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .agent-title {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        .agent-stats {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .content-tabs {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+        }
+
+        .tab-btn:hover {
+            background: var(--glass-bg);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 预设问题区域 - 紧凑样式 */
+        .preset-questions-compact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            padding: 0 1rem;
+        }
+
+        .question-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            white-space: nowrap;
+            flex: 0.9;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .question-item:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+        .question-item i {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+        .question-item span {
+            font-weight: 500;
+        }
+
+        /* 对话区域 */
+        .chat-container {
+            height: 600px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 0.75rem;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .message-content p {
+            margin: 0;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .message.agent .message-content {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 打字机效果 */
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid var(--accent-color);
+            white-space: nowrap;
+            animation: typewriter 0.1s steps(1, end);
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* 输入区域 */
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .chat-input input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 数学教育工具区域 */
+        .math-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .tool-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* 数学教育资源区域 */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .resource-thumbnail {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .agent-header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            
+            .agent-identity {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .name-wrap {
+                text-align: center;
+            }
+            
+            .agent-name {
+                font-size: 1.75rem;
+            }
+            
+            .agent-stats {
+                flex-direction: row;
+                gap: 1.5rem;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .chat-container {
+                height: 500px;
+            }
+            
+            .preset-questions-compact {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .question-item {
+                min-width: auto;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .math-tools,
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .agent-header {
+                padding: 1.5rem 0;
+            }
+            
+            .agent-avatar-large {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .agent-name {
+                font-size: 1.5rem;
+            }
+            
+            .agent-stats {
+                gap: 1rem;
+            }
+            
+            .content-tabs {
+                padding: 1rem;
+            }
+            
+            .chat-container {
+                height: 450px;
+            }
+            
+            .preset-questions-compact {
+                padding: 0 0.5rem;
+            }
+            
+            .question-item {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景动画 -->
+    <div class="bg-animation"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="Agent2.html">
+                <i class="fas fa-robot me-2"></i>
+                优师汇智能体
+            </a>
+            <a href="Agent2.html" class="back-btn">
+                <i class="fas fa-arrow-left me-2"></i>
+                返回主页
+            </a>
+        </div>
+    </nav>
+
+    <!-- 智能体头部信息 -->
+    <section class="agent-header">
+        <div class="container">
+            <div class="agent-header-content">
+                <div class="agent-identity">
+                    <img src="../images/icon-shiningzhong.png" alt="史宁中工作室" class="agent-avatar-large">
+                    <div class="name-wrap">
+                        <h1 class="agent-name">史宁中工作室</h1>
+                        <p class="agent-title">东北师范大学原校长，现任荣誉教授、博导，教育部义务教育数学课程标准研制组组长</p>
+                    </div>
+                </div>
+                <!--智能体统计信息-->
+                <div class="agent-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1,8000</div>
+                        <div class="stat-label">智能对话</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">520</div>
+                        <div class="stat-label">关注数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">9999</div>
+                        <div class="stat-label">人气值</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 智能体主要区域 -->
+    <section class="main-content">
+        <div class="container">
+            <div class="content-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('chat')">
+                        <i class="fas fa-comments me-2"></i>
+                        专家咨询
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('tools')">
+                        <i class="fas fa-tools me-2"></i>
+                        数学工具
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('resources')">
+                        <i class="fas fa-book me-2"></i>
+                        教育资源
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('standards')">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        课程标准
+                    </button>
+                </div>
+
+                <!-- 专家咨询标签页 -->
+                <div id="chatTab" class="tab-content active">
+                    <div class="chat-container" id="chatContainer">
+                        <div class="message agent">
+                            <img src="../images/icon-shiningzhong.png" alt="史宁中工作室" class="message-avatar">
+                            <div class="message-content">
+                                <p>您好！我是史宁中工作室的AI智能体，专注于数学教育和课程标准研究。我可以为您提供数学教学指导、课程标准解读、教师专业发展等方面的专业咨询。请点击下方预设问题或直接输入您的问题开始对话！</p>
+                                <div class="message-time">刚刚</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 预设问题区域 - 紧凑样式 -->
+                        <div class="preset-questions-compact">
+                            <div class="question-item" onclick="askPresetQuestion(1)">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>数学课程标准解读</span>
+                            </div>
+                            <div class="question-item" onclick="askPresetQuestion(2)">
+                                <i class="fas fa-calculator"></i>
+                                <span>数学核心素养培养</span>
+                            </div>
+                            <div class="question-item" onclick="askPresetQuestion(3)">
+                                <i class="fas fa-chart-line"></i>
+                                <span>数学教学改革方向</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="输入您的数学教育问题..." onkeypress="handleKeyPress(event)">
+                        <button class="send-btn" onclick="sendMessage()" aria-label="发送消息">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 数学工具标签页 -->
+                <div id="toolsTab" class="tab-content">
+                    <div class="math-tools">
+                        <div class="tool-card" onclick="openTool('curriculum-analyzer')">
+                            <div class="tool-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3 class="tool-title">课程标准分析器</h3>
+                            <p class="tool-description">深度分析数学课程标准，提供教学建议和实施策略</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('core-literacy-builder')">
+                            <div class="tool-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="tool-title">核心素养培养器</h3>
+                            <p class="tool-description">设计数学核心素养培养方案，提升学生数学思维能力</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('assessment-designer')">
+                            <div class="tool-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3 class="tool-title">数学评价设计器</h3>
+                            <p class="tool-description">设计多元化数学评价方案，全面评估学生数学能力</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('teaching-strategy')">
+                            <div class="tool-icon">
+                                <i class="fas fa-chalkboard"></i>
+                            </div>
+                            <h3 class="tool-title">教学策略优化器</h3>
+                            <p class="tool-description">优化数学教学策略，提高教学效果和学生学习兴趣</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('research-guide')">
+                            <div class="tool-icon">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <h3 class="tool-title">数学研究指导器</h3>
+                            <p class="tool-description">指导数学教育研究，提供研究方法和数据分析支持</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openTool('teacher-development')">
+                            <div class="tool-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3 class="tool-title">教师发展规划器</h3>
+                            <p class="tool-description">制定数学教师专业发展规划，提升教师专业素养</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教育资源标签页 -->
+                <div id="resourcesTab" class="tab-content">
+                    <div class="resource-grid">
+                        <div class="resource-card" onclick="openResource('curriculum-standards')">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=200&fit=crop" alt="课程标准资源" class="resource-thumbnail">
+                            <h3 class="resource-title">数学课程标准资源库</h3>
+                            <p class="resource-description">最新的数学课程标准解读、实施建议和案例分析</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock me-1"></i>3小时</span>
+                                <span><i class="fas fa-download me-1"></i>1,200次下载</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card" onclick="openResource('core-literacy')">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=200&fit=crop" alt="核心素养资源" class="resource-thumbnail">
+                            <h3 class="resource-title">数学核心素养培养指南</h3>
+                            <p class="resource-description">数学核心素养的培养策略、教学案例和评价方法</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock me-1"></i>2.5小时</span>
+                                <span><i class="fas fa-download me-1"></i>980次下载</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card" onclick="openResource('teaching-methods')">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=200&fit=crop" alt="教学方法资源" class="resource-thumbnail">
+                            <h3 class="resource-title">数学教学方法创新</h3>
+                            <p class="resource-description">现代数学教学方法、技术融合和创新实践案例</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock me-1"></i>2小时</span>
+                                <span><i class="fas fa-download me-1"></i>1,100次下载</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 课程标准标签页 -->
+                <div id="standardsTab" class="tab-content">
+                    <div class="math-tools">
+                        <div class="tool-card" onclick="openStandard('elementary-math')">
+                            <div class="tool-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <h3 class="tool-title">小学数学课程标准</h3>
+                            <p class="tool-description">小学数学课程标准的详细解读和实施建议</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openStandard('middle-math')">
+                            <div class="tool-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3 class="tool-title">初中数学课程标准</h3>
+                            <p class="tool-description">初中数学课程标准的深度分析和教学指导</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openStandard('high-math')">
+                            <div class="tool-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="tool-title">高中数学课程标准</h3>
+                            <p class="tool-description">高中数学课程标准的专业解读和实施方案</p>
+                        </div>
+
+                        <div class="tool-card" onclick="openStandard('comparative-analysis')">
+                            <div class="tool-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h3 class="tool-title">课程标准比较分析</h3>
+                            <p class="tool-description">不同版本课程标准的比较分析和优化建议</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 预设问题和回答
+        const presetQuestions = {
+            1: {
+                question: "如何理解数学课程标准中的核心素养？",
+                answer: "数学课程标准中的核心素养是数学教育的核心目标，我来为您详细解读：\n\n**数学核心素养的内涵：**\n\n1. **数学抽象**：从具体情境中抽象出数学概念、关系和结构的能力。这是数学思维的基础，学生需要学会从现实问题中提取数学要素，建立数学模型。\n\n2. **逻辑推理**：运用逻辑规则进行推理的能力，包括归纳推理和演绎推理。培养学生的逻辑思维能力，让他们能够从已知条件推导出结论。\n\n3. **数学建模**：运用数学语言描述现实问题的能力。学生需要学会将实际问题转化为数学问题，建立数学模型，并求解验证。\n\n4. **直观想象**：借助几何直观和空间想象认识事物的能力。培养学生的空间观念和几何直觉，提高解决几何问题的能力。\n\n5. **数学运算**：运用运算法则解决问题的运算能力。包括运算技能和运算策略，培养学生的计算能力和运算思维。\n\n6. **数据分析**：运用统计方法分析数据的能力。培养学生的统计观念和数据分析能力，让他们能够从数据中提取信息。\n\n**培养策略：**\n\n1. **情境化教学**：创设真实情境，让学生在具体问题中体验数学抽象过程\n2. **问题导向学习**：设计开放性问题，引导学生主动探究和思考\n3. **合作学习**：通过小组讨论，培养学生的逻辑推理和表达能力\n4. **实践活动**：组织数学建模活动，提高学生的应用能力\n5. **技术融合**：运用信息技术，增强学生的直观想象能力\n\n**评价方式：**\n- 过程性评价：关注学生在学习过程中的表现\n- 表现性评价：通过实际任务评估学生能力\n- 多元评价：结合自评、互评、师评等多种方式\n\n记住，核心素养的培养是一个长期过程，需要教师在日常教学中持续关注和引导。"
+            },
+            2: {
+                question: "如何培养学生的数学核心素养？",
+                answer: "培养学生的数学核心素养需要系统性的方法和策略，我来为您提供具体的实施方案：\n\n**1. 数学抽象素养的培养**\n- **创设情境**：设计贴近学生生活的数学情境，让学生从具体问题中抽象出数学概念\n- **概念教学**：通过对比、分类、归纳等方法，帮助学生理解数学概念的本质\n- **模型建立**：引导学生建立数学模型，培养抽象思维能力\n- **实例分析**：通过大量实例，让学生体会抽象的过程和方法\n\n**2. 逻辑推理素养的培养**\n- **问题设计**：设计层次递进的问题，培养学生的推理能力\n- **证明教学**：通过几何证明、代数推理等，训练学生的逻辑思维\n- **归纳总结**：引导学生从特殊到一般，培养归纳推理能力\n- **反例教学**：通过反例分析，培养学生的批判性思维\n\n**3. 数学建模素养的培养**\n- **实际问题**：选择学生熟悉的生活问题，激发建模兴趣\n- **建模过程**：引导学生经历问题分析、模型建立、求解验证的完整过程\n- **工具运用**：教会学生使用计算器、计算机等工具辅助建模\n- **成果展示**：组织学生展示建模成果，提高表达能力\n\n**4. 直观想象素养的培养**\n- **几何教学**：通过几何图形，培养学生的空间观念\n- **动态演示**：运用多媒体技术，展示图形的变化过程\n- **动手操作**：通过折纸、拼图等活动，增强直观体验\n- **想象训练**：设计想象类题目，培养学生的空间想象能力\n\n**5. 数学运算素养的培养**\n- **算法理解**：让学生理解运算的算理，而不仅仅是算法\n- **策略选择**：培养学生根据问题特点选择合适运算策略的能力\n- **估算训练**：通过估算练习，培养学生的数感和运算直觉\n- **错误分析**：分析运算错误，提高运算准确性\n\n**6. 数据分析素养的培养**\n- **统计活动**：组织学生进行数据收集、整理、分析活动\n- **图表解读**：培养学生阅读和制作统计图表的能力\n- **概率教学**：通过概率实验，培养学生的随机观念\n- **数据应用**：让学生用数据说话，培养数据意识\n\n**实施建议：**\n- **整体规划**：制定长期培养计划，循序渐进\n- **因材施教**：根据学生特点，采用不同方法\n- **技术融合**：运用现代教育技术，提高教学效果\n- **评价改革**：建立多元评价体系，关注素养发展\n- **持续改进**：根据实施效果，不断调整策略\n\n记住，核心素养的培养需要教师具备深厚的专业素养和丰富的教学经验，同时要关注学生的个体差异，因材施教。"
+            },
+            3: {
+                question: "数学教学改革的方向和趋势是什么？",
+                answer: "数学教学改革正在朝着更加科学、人性化的方向发展，我来为您分析当前的主要趋势：\n\n**1. 从知识本位转向素养本位**\n- **目标转变**：从单纯的知识传授转向核心素养培养\n- **内容整合**：打破学科壁垒，注重知识的综合运用\n- **评价改革**：从结果评价转向过程评价，关注学生发展\n- **能力导向**：注重培养学生的创新思维和实践能力\n\n**2. 从教师中心转向学生中心**\n- **角色转换**：教师从知识传授者转向学习引导者\n- **学习方式**：从被动接受转向主动探究\n- **课堂模式**：从讲授式转向互动式、探究式\n- **个性化学习**：关注学生的个体差异和需求\n\n**3. 从单一评价转向多元评价**\n- **评价内容**：不仅评价知识掌握，更评价能力发展\n- **评价方式**：结合过程性评价和结果性评价\n- **评价主体**：学生自评、同伴互评、教师评价相结合\n- **评价工具**：运用现代技术，提高评价的科学性\n\n**4. 从传统教学转向技术融合**\n- **数字化教学**：运用多媒体、网络等技术手段\n- **智能化学习**：利用AI、大数据等技术优化教学\n- **虚拟实验**：通过VR、AR等技术增强学习体验\n- **在线教育**：线上线下相结合的教学模式\n\n**5. 从封闭课堂转向开放课堂**\n- **资源开放**：利用网络资源，拓展学习空间\n- **合作学习**：加强师生、生生之间的互动\n- **社会实践**：将数学学习与社会实践相结合\n- **国际视野**：借鉴国际先进教育理念和方法\n\n**6. 从统一标准转向个性化发展**\n- **因材施教**：根据学生特点，采用不同教学策略\n- **分层教学**：设计不同层次的学习任务\n- **兴趣培养**：关注学生的兴趣和特长发展\n- **生涯规划**：帮助学生规划未来的学习和发展\n\n**7. 从应试教育转向素质教育**\n- **全面发展**：关注学生的德智体美劳全面发展\n- **创新培养**：注重培养学生的创新精神和实践能力\n- **情感教育**：关注学生的情感态度和价值观\n- **社会责任**：培养学生的社会责任感和公民意识\n\n**实施建议：**\n- **理念更新**：教师要不断更新教育理念，适应改革要求\n- **能力提升**：加强教师专业发展，提高教学能力\n- **技术应用**：积极运用现代教育技术，提高教学效果\n- **合作交流**：加强教师之间的合作交流，共同进步\n- **持续学习**：教师要终身学习，不断适应教育发展\n\n**挑战与机遇：**\n- **挑战**：改革需要时间，需要教师和学生的适应\n- **机遇**：改革为教育发展提供了新的机遇和空间\n- **未来**：数学教育将更加注重学生的全面发展\n\n记住，教学改革是一个系统工程，需要教师、学生、家长、社会的共同努力，才能取得实效。"
+            }
+        };
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 页面加载完成后的初始化工作
+        });
+
+        // 切换标签页
+        function switchTab(tabName) {
+            // 隐藏所有标签页内容
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 移除所有按钮的激活状态
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 显示选中的标签页
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // 激活对应的按钮
+            event.target.classList.add('active');
+            
+            // 如果切换到专家咨询标签页，重置对话状态
+            if (tabName === 'chat') {
+                resetChatState();
+            }
+        }
+        
+        // 重置对话状态
+        function resetChatState() {
+            const chatContainer = document.getElementById('chatContainer');
+            const presetQuestions = document.querySelector('.preset-questions-compact');
+            
+            // 只保留初始的智能体欢迎消息
+            const messages = chatContainer.querySelectorAll('.message');
+            for (let i = 1; i < messages.length; i++) {
+                messages[i].remove();
+            }
+            
+            // 显示预设问题
+            if (presetQuestions) {
+                presetQuestions.style.display = 'flex';
+            }
+        }
+
+        // 询问预设问题
+        function askPresetQuestion(questionId) {
+            const questionData = presetQuestions[questionId];
+            if (questionData) {
+                // 隐藏预设问题区域
+                const presetQuestions = document.querySelector('.preset-questions-compact');
+                if (presetQuestions) {
+                    presetQuestions.style.display = 'none';
+                }
+                
+                // 添加用户问题到聊天区域
+                addMessage(questionData.question, 'user');
+                
+                // 显示正在输入指示器
+                showTypingIndicator();
+                
+                // 模拟AI回复，使用打字机效果
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    addMessageWithTypewriter(questionData.answer, 'agent');
+                }, 1500);
+            }
+        }
+
+        // 发送消息
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                // 隐藏预设问题区域
+                const presetQuestions = document.querySelector('.preset-questions-compact');
+                if (presetQuestions) {
+                    presetQuestions.style.display = 'none';
+                }
+                
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // 显示正在输入指示器
+                showTypingIndicator();
+                
+                // 模拟AI回复
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    addMessageWithTypewriter(getAIResponse(message), 'agent');
+                }, 1500);
+            }
+        }
+
+        // 处理回车键发送
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // 添加消息到聊天容器
+        function addMessage(content, sender) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' 
+                ? 'https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500'
+                : '../images/icon-shiningzhong.png';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            
+            // 处理换行符
+            const formattedContent = content.replace(/\\n/g, '\n');
+            
+            messageDiv.innerHTML = `
+                <img src="${avatar}" alt="${sender}" class="message-avatar">
+                <div class="message-content">
+                    <p>${formattedContent}</p>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 添加带打字机效果的消息
+        function addMessageWithTypewriter(content, sender) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' 
+                ? 'https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500'
+                : '../images/icon-shiningzhong.png';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            
+            // 处理换行符
+            const formattedContent = content.replace(/\\n/g, '\n');
+            
+            messageDiv.innerHTML = `
+                <img src="${avatar}" alt="${sender}" class="message-avatar">
+                <div class="message-content">
+                    <p class="typewriter-text">${formattedContent}</p>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // 打字机效果
+            const textElement = messageDiv.querySelector('.typewriter-text');
+            const text = textElement.textContent;
+            textElement.textContent = '';
+            
+            let i = 0;
+            const typewriterInterval = setInterval(() => {
+                if (i < text.length) {
+                    textElement.textContent += text.charAt(i);
+                    i++;
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                } else {
+                    clearInterval(typewriterInterval);
+                }
+            }, 30); // 调整打字速度
+        }
+
+        // 显示正在输入指示器
+        function showTypingIndicator() {
+            const chatContainer = document.getElementById('chatContainer');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message agent';
+            typingDiv.id = 'typingIndicator';
+            
+            typingDiv.innerHTML = `
+                <img src="../images/icon-shiningzhong.png" alt="史宁中工作室" class="message-avatar">
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <span>正在思考</span>
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(typingDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 隐藏正在输入指示器
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // 获取AI回复
+        function getAIResponse(userMessage) {
+            const responses = [
+                "这是一个很好的数学教育问题！让我为您详细解答。\n\n针对您的疑问，数学教育需要注重培养学生的数学思维和核心素养。在实际教学中，教师可以结合数学课程标准的要求，设计符合学生认知规律的教学活动。\n\n同时，要注重数学与生活的联系，让学生感受到数学的实用价值。通过问题解决、数学建模等活动，培养学生的数学应用能力和创新思维。\n\n另外，要关注学生的个体差异，采用分层教学、个性化指导等方式，让每个学生都能在数学学习中获得成功体验。",
+                "根据我的数学教育经验，我建议您可以尝试以下方法：\n\n1. **注重概念教学**：通过具体实例帮助学生理解数学概念的本质，避免死记硬背。\n2. **培养数学思维**：设计开放性问题，引导学生主动思考，培养逻辑推理能力。\n3. **加强应用教学**：将数学知识与生活实际相结合，提高学生的学习兴趣。\n4. **运用现代技术**：利用信息技术手段，增强教学的直观性和趣味性。\n\n记住，数学教育的目标不仅是传授知识，更重要的是培养学生的数学素养和思维能力。",
+                "您提到的数学教学问题很有价值，这需要我们深入思考数学教育的本质。\n\n数学教育应该注重培养学生的数学核心素养，包括数学抽象、逻辑推理、数学建模、直观想象、数学运算和数据分析等六个方面。\n\n在教学实践中，教师要创设真实的问题情境，引导学生主动探究，通过合作学习、讨论交流等方式，培养学生的数学思维和解决问题的能力。\n\n同时，要关注学生的情感态度，激发学生对数学的兴趣和热爱，让数学学习成为学生主动参与的过程。",
+                "基于数学课程标准的要求，我建议您关注以下几个方面：\n\n1. **教学目标**：要体现数学核心素养的要求，注重学生能力的发展。\n2. **教学内容**：要选择具有挑战性和启发性的数学问题，激发学生思考。\n3. **教学方法**：要采用多样化的教学方式，如探究式学习、合作学习等。\n4. **评价方式**：要建立多元化的评价体系，关注学生的全面发展。\n\n数学教育是一个系统工程，需要教师具备深厚的专业素养和丰富的教学经验。只有不断学习和实践，才能提高数学教学质量。",
+                "您的问题涉及到数学教育的核心问题，让我来为您分析。\n\n数学教育应该注重培养学生的数学思维和核心素养，这需要教师具备扎实的数学功底和先进的教育理念。\n\n在教学实践中，教师要创设有利于学生发展的学习环境，设计具有挑战性的学习任务，引导学生主动探究和思考。\n\n同时，要关注学生的个体差异，采用因材施教的方法，让每个学生都能在数学学习中获得成功体验。\n\n记住，数学教育的目标是培养学生的数学素养，而不仅仅是传授数学知识。"
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // 数学工具相关函数
+        function openTool(toolType) {
+            const toolMessages = {
+                'curriculum-analyzer': '正在为您打开课程标准分析器，请稍候...',
+                'core-literacy-builder': '正在为您打开核心素养培养器，请稍候...',
+                'assessment-designer': '正在为您打开数学评价设计器，请稍候...',
+                'teaching-strategy': '正在为您打开教学策略优化器，请稍候...',
+                'research-guide': '正在为您打开数学研究指导器，请稍候...',
+                'teacher-development': '正在为您打开教师发展规划器，请稍候...'
+            };
+            
+            alert(toolMessages[toolType] || '功能开发中，敬请期待...');
+        }
+
+        // 教育资源相关函数
+        function openResource(resourceType) {
+            const resourceMessages = {
+                'curriculum-standards': '正在为您打开数学课程标准资源库...',
+                'core-literacy': '正在为您打开数学核心素养培养指南...',
+                'teaching-methods': '正在为您打开数学教学方法创新资源...'
+            };
+            
+            alert(resourceMessages[resourceType] || '资源加载中，请稍候...');
+        }
+
+        // 课程标准相关函数
+        function openStandard(standardType) {
+            const standardMessages = {
+                'elementary-math': '正在为您打开小学数学课程标准...',
+                'middle-math': '正在为您打开初中数学课程标准...',
+                'high-math': '正在为您打开高中数学课程标准...',
+                'comparative-analysis': '正在为您打开课程标准比较分析...'
+            };
+            
+            alert(standardMessages[standardType] || '标准加载中，请稍候...');
+        }
+    </script>
+</body>
+</html>

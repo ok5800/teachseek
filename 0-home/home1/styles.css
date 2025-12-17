@@ -1,0 +1,98 @@
+/* TeachSeek Global Styles - BEM, Responsive, A11y */
+:root {
+  --color-bg: #0b1220;
+  --color-surface: #121a2b;
+  --color-border: #22314f;
+  --color-primary: #4f8cff;
+  --color-primary-600: #3976f0;
+  --color-secondary: #9aa8c7;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-text: #e6ecff;
+  --color-text-muted: #b9c3df;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 6px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 18px 40px rgba(0,0,0,0.35);
+  --container: 1200px;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+@media (max-width: 768px) { html { font-size: 15px; } }
+@media (max-width: 375px) { html { font-size: 14px; } }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--color-text);
+  background: radial-gradient(1200px 800px at 10% 0%, #0e1630 0%, #0b1220 55%),
+             radial-gradient(1000px 600px at 100% 0%, rgba(51,84,170,0.25) 0%, rgba(11,18,32,0) 60%);
+  line-height: 1.6;
+}
+
+.container { max-width: var(--container); margin: 0 auto; padding: 1rem; }
+
+/* Accessibility */
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.8); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-border); }
+.header__inner { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem; }
+.header__brand { display: flex; gap: .75rem; align-items: center; font-weight: 700; letter-spacing: .2px; }
+.header__logo { width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, var(--color-primary), #6ee7f9); box-shadow: var(--shadow-sm); }
+.header__nav { display: flex; gap: .75rem; }
+.header__link { color: var(--color-text-muted); text-decoration: none; padding: .5rem .75rem; border-radius: 8px; }
+.header__link:hover, .header__link[aria-current="page"] { color: var(--color-text); background: rgba(79,140,255,0.12); }
+
+/* Grid cards */
+.grid { display: grid; gap: 1rem; }
+@media (min-width: 375px) { .grid--cards { grid-template-columns: 1fr; } }
+@media (min-width: 768px) { .grid--cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1366px) { .grid--cards { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1920px) { .grid--cards { grid-template-columns: repeat(4, 1fr); } }
+
+.card { background: linear-gradient(180deg, rgba(18,26,43,0.9), rgba(9,14,26,0.9)); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; }
+.card__body { padding: 1rem; }
+.card__title { margin: 0 0 .5rem 0; font-size: 1.1rem; }
+.card__meta { color: var(--color-text-muted); font-size: .9rem; }
+.card--mock { outline: 2px dashed rgba(79,140,255,0.35); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .625rem .9rem; border-radius: 10px; border: 1px solid transparent; color: #fff; background: var(--color-primary); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--color-primary-600); }
+.btn--ghost { background: transparent; border-color: var(--color-border); color: var(--color-text); }
+.btn--ghost:hover { background: rgba(255,255,255,0.06); }
+.btn--danger { background: var(--color-danger); }
+
+/* Forms */
+.form { display: grid; gap: .75rem; }
+.form__row { display: grid; gap: .25rem; }
+.form__label { color: var(--color-text-muted); font-size: .95rem; }
+.form__input { width: 100%; padding: .65rem .8rem; border-radius: 10px; border: 1px solid var(--color-border); background: #0c1426; color: var(--color-text); }
+.form__help { color: var(--color-text-muted); font-size: .85rem; }
+
+/* Layout blocks */
+.section { padding: 1rem; }
+.section__title { font-size: 1.25rem; margin: 0 0 .5rem 0; }
+.section__desc { color: var(--color-text-muted); margin: 0 0 1rem 0; }
+
+/* Charts placeholder */
+.chart { height: 280px; border: 1px dashed var(--color-border); border-radius: var(--radius-md); background: rgba(255,255,255,0.03); }
+
+/* Alert */
+.alert { padding: .75rem 1rem; border-radius: 10px; border: 1px solid var(--color-border); background: #0f172a; }
+.alert--error { border-color: rgba(239,68,68,.4); background: rgba(239,68,68,.1); }
+.alert--success { border-color: rgba(34,197,94,.4); background: rgba(34,197,94,.1); }
+
+/* Footer */
+.footer { margin-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-muted); }
+.footer__inner { padding: 1rem; font-size: .9rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+

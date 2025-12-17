@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国培计划课程标准知识图谱</title>
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/dist/vis-network.min.js"></script>
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#36CFC9',
+            accent: '#722ED1',
+            success: '#52C41A',
+            warning: '#FAAD14',
+            danger: '#FF4D4F',
+            dark: '#1D2129',
+            'light-bg': '#F2F3F5'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .node-hover {
+        @apply transition-all duration-300 scale-110 shadow-lg;
+      }
+      .glass-effect {
+        @apply bg-white/80 backdrop-blur-md;
+      }
+      .gradient-border {
+        @apply relative before:absolute before:inset-0 before:p-[1px] before:rounded-lg before:bg-gradient-to-r before:from-primary before:to-accent before:-z-10;
+      }
+    }
+  </style>
+  
+  <style>
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a1a1a1;
+    }
+    
+    /* 平滑滚动 */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* 加载动画 */
+    .loader {
+      border-top-color: #165DFF;
+      animation: spinner 0.8s linear infinite;
+    }
+    @keyframes spinner {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* 节点动画 */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .pulse-node {
+      animation: pulse 2s infinite;
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-light-bg text-dark min-h-screen flex flex-col">
+  <!-- 顶部导航 -->
+  <header class="glass-effect sticky top-0 z-50 shadow-sm transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <i class="fa fa-sitemap text-primary text-2xl"></i>
+        <h1 class="text-xl md:text-2xl font-bold text-primary">国培计划课程标准知识图谱</h1>
+      </div>
+      
+      <div class="hidden md:flex items-center space-x-6">
+        <button id="reset-btn" class="flex items-center space-x-1 text-sm hover:text-primary transition-colors">
+          <i class="fa fa-refresh"></i>
+          <span>重置视图</span>
+        </button>
+        <button id="expand-btn" class="flex items-center space-x-1 text-sm hover:text-primary transition-colors">
+          <i class="fa fa-expand"></i>
+          <span>全屏查看</span>
+        </button>
+        <button id="help-btn" class="flex items-center space-x-1 text-sm hover:text-primary transition-colors">
+          <i class="fa fa-question-circle"></i>
+          <span>使用帮助</span>
+        </button>
+      </div>
+      
+      <button id="mobile-menu-btn" class="md:hidden text-dark hover:text-primary transition-colors">
+        <i class="fa fa-bars text-xl"></i>
+      </button>
+    </div>
+    
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t animate-fadeIn">
+      <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+        <button id="mobile-reset-btn" class="flex items-center space-x-1 py-2 text-sm hover:text-primary transition-colors">
+          <i class="fa fa-refresh"></i>
+          <span>重置视图</span>
+        </button>
+        <button id="mobile-expand-btn" class="flex items-center space-x-1 py-2 text-sm hover:text-primary transition-colors">
+          <i class="fa fa-expand"></i>
+          <span>全屏查看</span>
+        </button>
+        <button id="mobile-help-btn" class="flex items-center space-x-1 py-2 text-sm hover:text-primary transition-colors">
+          <i class="fa fa-question-circle"></i>
+          <span>使用帮助</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 container mx-auto px-4 py-6 md:py-8">
+    <!-- 控制面板 -->
+    <div class="mb-6 glass-effect rounded-xl p-4 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button class="filter-btn active px-3 py-1.5 rounded-full text-sm bg-primary text-white hover:bg-primary/90 transition-colors" data-type="all">
+            全部
+          </button>
+          <button class="filter-btn px-3 py-1.5 rounded-full text-sm bg-white text-dark border border-gray-200 hover:border-primary hover:text-primary transition-colors" data-type="course">
+            <i class="fa fa-book mr-1"></i>课程
+          </button>
+          <button class="filter-btn px-3 py-1.5 rounded-full text-sm bg-white text-dark border border-gray-200 hover:border-primary hover:text-primary transition-colors" data-type="theme">
+            <i class="fa fa-lightbulb-o mr-1"></i>培训主题
+          </button>
+          <button class="filter-btn px-3 py-1.5 rounded-full text-sm bg-white text-dark border border-gray-200 hover:border-primary hover:text-primary transition-colors" data-type="hour">
+            <i class="fa fa-clock-o mr-1"></i>学时
+          </button>
+          <button class="filter-btn px-3 py-1.5 rounded-full text-sm bg-white text-dark border border-gray-200 hover:border-primary hover:text-primary transition-colors" data-type="indicator">
+            <i class="fa fa-check-square-o mr-1"></i>评价指标
+          </button>
+        </div>
+        
+        <div class="relative w-full md:w-auto">
+          <input type="text" id="search-input" placeholder="搜索节点..." class="w-full md:w-64 pl-9 pr-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
+          <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 知识图谱区域 -->
+    <div class="relative glass-effect rounded-xl shadow-sm overflow-hidden" style="height: calc(100vh - 240px); min-height: 400px;">
+      <div id="network-container" class="w-full h-full"></div>
+      
+      <!-- 加载状态 -->
+      <div id="loading-indicator" class="absolute inset-0 flex items-center justify-center bg-white/80 z-10">
+        <div class="loader w-12 h-12 rounded-full border-4 border-gray-200"></div>
+      </div>
+      
+      <!-- 空状态/错误状态 -->
+      <div id="empty-state" class="absolute inset-0 hidden items-center justify-center bg-white/80 z-10">
+        <div class="text-center p-6">
+          <i class="fa fa-exclamation-triangle text-warning text-4xl mb-4"></i>
+          <h3 class="text-lg font-medium mb-2">未找到数据</h3>
+          <p class="text-gray-500 text-sm">请尝试调整筛选条件或刷新页面</p>
+        </div>
+      </div>
+      
+      <!-- 图谱控制器 -->
+      <div class="absolute bottom-4 right-4 flex flex-col space-y-2 z-20">
+        <button id="zoom-in" class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+          <i class="fa fa-search-plus"></i>
+        </button>
+        <button id="zoom-out" class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+          <i class="fa fa-search-minus"></i>
+        </button>
+        <button id="zoom-fit" class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+          <i class="fa fa-compress"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 节点详情面板 -->
+    <div id="node-detail" class="mt-6 glass-effect rounded-xl p-4 shadow-sm hidden">
+      <div class="flex justify-between items-start mb-4">
+        <h2 id="detail-title" class="text-xl font-bold text-primary"></h2>
+        <button id="close-detail" class="text-gray-400 hover:text-dark transition-colors">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      
+      <div id="detail-content" class="space-y-4">
+        <!-- 内容将通过JS动态填充 -->
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-white border-t py-4 mt-6">
+    <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+      <p>© 2023 国培计划课程标准知识图谱 | 数据来源：《国培计划课程标准》</p>
+    </div>
+  </footer>
+
+  <!-- 帮助模态框 -->
+  <div id="help-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-xl w-full max-w-md max-h-[80vh] overflow-y-auto p-6 m-4">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold text-primary">使用帮助</h3>
+        <button id="close-help" class="text-gray-400 hover:text-dark transition-colors">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="space-y-4 text-sm">
+        <div>
+          <h4 class="font-medium mb-2">基本操作</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>拖动节点可以调整图谱布局</li>
+            <li>鼠标滚轮可以缩放图谱</li>
+            <li>按住鼠标左键拖动可以平移图谱</li>
+            <li>点击节点可以查看详细信息</li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-2">筛选功能</h4>
+          <p>可以通过顶部的筛选按钮选择查看特定类型的节点</p>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-2">搜索功能</h4>
+          <p>使用搜索框可以快速定位包含特定关键词的节点</p>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-2">节点颜色说明</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><span class="inline-block w-3 h-3 bg-primary rounded-full mr-1"></span> 课程</li>
+            <li><span class="inline-block w-3 h-3 bg-accent rounded-full mr-1"></span> 培训主题</li>
+            <li><span class="inline-block w-3 h-3 bg-warning rounded-full mr-1"></span> 学时</li>
+            <li><span class="inline-block w-3 h-3 bg-success rounded-full mr-1"></span> 评价指标</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 国培计划课程标准数据模型
+    const graphData = {
+      nodes: [
+        // 培训主题
+        { id: 1, label: "教师专业发展", group: "theme", title: "点击查看详情" },
+        { id: 2, label: "教育技术应用", group: "theme", title: "点击查看详情" },
+        { id: 3, label: "课程改革实施", group: "theme", title: "点击查看详情" },
+        { id: 4, label: "德育工作创新", group: "theme", title: "点击查看详情" },
+        { id: 5, label: "特殊教育能力", group: "theme", title: "点击查看详情" },
+        
+        // 课程
+        { id: 11, label: "教师职业道德", group: "course", title: "点击查看详情" },
+        { id: 12, label: "教学设计与实施", group: "course", title: "点击查看详情" },
+        { id: 13, label: "信息技术与教学融合", group: "course", title: "点击查看详情" },
+        { id: 14, label: "新课程标准解读", group: "course", title: "点击查看详情" },
+        { id: 15, label: "学生心理健康教育", group: "course", title: "点击查看详情" },
+        { id: 16, label: "特殊儿童教育策略", group: "course", title: "点击查看详情" },
+        { id: 17, label: "教育科研方法", group: "course", title: "点击查看详情" },
+        { id: 18, label: "家校合作与沟通", group: "course", title: "点击查看详情" },
+        
+        // 学时
+        { id: 21, label: "16学时", group: "hour", title: "点击查看详情" },
+        { id: 22, label: "24学时", group: "hour", title: "点击查看详情" },
+        { id: 23, label: "32学时", group: "hour", title: "点击查看详情" },
+        { id: 24, label: "48学时", group: "hour", title: "点击查看详情" },
+        { id: 25, label: "64学时", group: "hour", title: "点击查看详情" },
+        
+        // 评价指标
+        { id: 31, label: "教学能力提升", group: "indicator", title: "点击查看详情" },
+        { id: 32, label: "知识掌握程度", group: "indicator", title: "点击查看详情" },
+        { id: 33, label: "教学实践效果", group: "indicator", title: "点击查看详情" },
+        { id: 34, label: "反思与创新能力", group: "indicator", title: "点击查看详情" },
+        { id: 35, label: "团队协作表现", group: "indicator", title: "点击查看详情" },
+        { id: 36, label: "教学资源开发", group: "indicator", title: "点击查看详情" }
+      ],
+      edges: [
+        // 主题与课程关联
+        { from: 1, to: 11 },
+        { from: 1, to: 12 },
+        { from: 1, to: 17 },
+        { from: 2, to: 13 },
+        { from: 2, to: 16 },
+        { from: 3, to: 14 },
+        { from: 3, to: 12 },
+        { from: 4, to: 15 },
+        { from: 4, to: 18 },
+        { from: 5, to: 16 },
+        
+        // 课程与学时关联
+        { from: 11, to: 21 },
+        { from: 12, to: 23 },
+        { from: 13, to: 24 },
+        { from: 14, to: 22 },
+        { from: 15, to: 21 },
+        { from: 16, to: 25 },
+        { from: 17, to: 23 },
+        { from: 18, to: 21 },
+        
+        // 课程与评价指标关联
+        { from: 11, to: 35 },
+        { from: 12, to: 31 },
+        { from: 12, to: 33 },
+        { from: 13, to: 36 },
+        { from: 14, to: 32 },
+        { from: 15, to: 34 },
+        { from: 16, to: 31 },
+        { from: 17, to: 34 },
+        { from: 18, to: 35 },
+        
+        // 主题与评价指标关联
+        { from: 1, to: 34 },
+        { from: 2, to: 36 },
+        { from: 3, to: 32 },
+        { from: 4, to: 35 },
+        { from: 5, to: 31 }
+      ]
+    };
+    
+    // 节点详情数据
+    const nodeDetails = {
+      1: { 
+        title: "教师专业发展",
+        type: "培训主题",
+        description: "聚焦教师职业素养与专业能力提升，涵盖教育理念更新、教学技能强化和终身学习能力培养等内容。",
+        related: ["教师职业道德", "教学设计与实施", "教育科研方法"]
+      },
+      2: { 
+        title: "教育技术应用",
+        type: "培训主题",
+        description: "旨在提升教师运用现代教育技术改进教学实践的能力，包括多媒体教学资源制作、智慧教育平台使用等。",
+        related: ["信息技术与教学融合", "特殊儿童教育策略"]
+      },
+      11: { 
+        title: "教师职业道德",
+        type: "课程",
+        description: "本课程围绕教师职业道德规范、职业理想与责任担当等内容，培养教师的职业认同感和使命感。",
+        objectives: ["理解教师职业道德基本规范", "树立正确的教育价值观", "提升职业伦理判断能力"],
+        related: ["16学时", "团队协作表现"]
+      },
+      12: { 
+        title: "教学设计与实施",
+        type: "课程",
+        description: "系统讲解教学设计的基本原理与方法，训练教师根据教学目标和学生特点设计并实施有效教学的能力。",
+        objectives: ["掌握教学设计的基本模型", "提升课堂教学组织能力", "学会教学效果评估方法"],
+        related: ["32学时", "教学能力提升", "教学实践效果"]
+      },
+      21: { 
+        title: "16学时",
+        type: "学时",
+        description: "短期集中培训，通常用于专题讲座、研讨会或经验交流等形式的培训活动。",
+        applicable: ["教师职业道德", "学生心理健康教育", "家校合作与沟通"],
+        requirements: "完成所有课程内容学习并通过在线测验"
+      },
+      23: { 
+        title: "32学时",
+        type: "学时",
+        description: "中等时长培训，包含理论学习与实践操作相结合的培训内容，注重技能训练。",
+        applicable: ["教学设计与实施", "教育科研方法"],
+        requirements: "完成理论学习、实践作业和小组汇报"
+      },
+      31: { 
+        title: "教学能力提升",
+        type: "评价指标",
+        description: "衡量教师在教学方法运用、课堂组织、教学互动等方面能力的提升程度。",
+        criteria: ["教学目标达成度", "教学方法创新性", "课堂管理有效性", "学生参与度"],
+        related: ["教学设计与实施", "特殊儿童教育策略", "特殊教育能力"]
+      },
+      32: { 
+        title: "知识掌握程度",
+        type: "评价指标",
+        description: "评估教师对培训内容相关知识的理解和掌握水平。",
+        criteria: ["核心概念理解度", "知识体系构建", "知识应用能力"],
+        related: ["新课程标准解读", "课程改革实施"]
+      }
+    };
+
+    // 初始化网络图谱
+    let network;
+    let container;
+    let isFullscreen = false;
+    
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      container = document.getElementById('network-container');
+      
+      // 配置网络图谱
+      const options = {
+        // 节点配置
+        nodes: {
+          shape: "ellipse",
+          size: 25,
+          font: {
+            size: 12,
+            color: "#ffffff"
+          },
+          borderWidth: 2,
+          hover: {
+            size: 5,
+            strokeColor: "#ffffff",
+            strokeWidth: 2
+          },
+          shadow: true
+        },
+        
+        // 连线配置
+        edges: {
+          color: {
+            color: "#cccccc",
+            highlight: "#165DFF",
+            hover: "#165DFF"
+          },
+          width: 1,
+          hoverWidth: 3,
+          smooth: {
+            type: "continuous"
+          }
+        },
+        
+        // 布局配置
+        layout: {
+          hierarchical: {
+            enabled: false,
+            levelSeparation: 150,
+            nodeSpacing: 100
+          },
+          randomSeed: 2
+        },
+        
+        // 交互配置
+        interaction: {
+          dragNodes: true,
+          dragView: true,
+          zoomView: true,
+          hover: true,
+          tooltipDelay: 300
+        },
+        
+        //  groups配置 - 根据类型设置不同样式
+        groups: {
+          course: {
+            color: {
+              background: "#165DFF",
+              border: "#0E42D2"
+            }
+          },
+          theme: {
+            color: {
+              background: "#722ED1",
+              border: "#5B1FB8"
+            }
+          },
+          hour: {
+            color: {
+              background: "#FAAD14",
+              border: "#D48806"
+            }
+          },
+          indicator: {
+            color: {
+              background: "#52C41A",
+              border: "#389E0D"
+            }
+          }
+        },
+        
+        // 物理模拟配置
+        physics: {
+          forceAtlas2Based: {
+            gravitationalConstant: -200,
+            centralGravity: 0.2,
+            springLength: 100,
+            springConstant: 0.04
+          },
+          maxVelocity: 50,
+          solver: "forceAtlas2Based",
+          timestep: 0.35,
+          stabilization: {
+            enabled: true,
+            iterations: 1000,
+            updateInterval: 25
+          }
+        }
+      };
+      
+      // 创建网络实例
+      network = new vis.Network(container, graphData, options);
+      
+      // 加载完成后隐藏加载指示器
+      network.on("stabilizationIterationsDone", function () {
+        document.getElementById('loading-indicator').classList.add('hidden');
+      });
+      
+      // 节点点击事件
+      network.on("click", function (params) {
+        if (params.nodes.length > 0) {
+          const nodeId = parseInt(params.nodes[0]);
+          showNodeDetail(nodeId);
+        }
+      });
+      
+      // 节点悬停事件
+      network.on("hoverNode", function (params) {
+        network.body.data.nodes.update([{id: params.node, shadow: {enabled: true, size: 10}}]);
+      });
+      
+      network.on("blurNode", function (params) {
+        network.body.data.nodes.update([{id: params.node, shadow: {enabled: true, size: 5}}]);
+      });
+      
+      // 绑定控制按钮事件
+      bindEvents();
+    });
+    
+    // 绑定页面交互事件
+    function bindEvents() {
+      // 移动端菜单切换
+      document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      // 筛选按钮事件
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          // 更新按钮样式
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('active', 'bg-primary', 'text-white');
+            b.classList.add('bg-white', 'text-dark', 'border', 'border-gray-200');
+          });
+          this.classList.add('active', 'bg-primary', 'text-white');
+          this.classList.remove('bg-white', 'text-dark', 'border', 'border-gray-200');
+          
+          // 筛选逻辑
+          const type = this.getAttribute('data-type');
+          filterNodes(type);
+        });
+      });
+      
+      // 搜索功能
+      document.getElementById('search-input').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        searchNodes(searchTerm);
+      });
+      
+      // 图谱控制按钮
+      document.getElementById('zoom-in').addEventListener('click', function() {
+        network.zoomIn(0.2);
+      });
+      
+      document.getElementById('zoom-out').addEventListener('click', function() {
+        network.zoomOut(0.2);
+      });
+      
+      document.getElementById('zoom-fit').addEventListener('click', function() {
+        network.fit();
+      });
+      
+      // 重置视图
+      document.getElementById('reset-btn').addEventListener('click', resetView);
+      document.getElementById('mobile-reset-btn').addEventListener('click', function() {
+        resetView();
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+      
+      // 全屏查看
+      document.getElementById('expand-btn').addEventListener('click', toggleFullscreen);
+      document.getElementById('mobile-expand-btn').addEventListener('click', function() {
+        toggleFullscreen();
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+      
+      // 帮助模态框
+      document.getElementById('help-btn').addEventListener('click', function() {
+        document.getElementById('help-modal').classList.remove('hidden');
+      });
+      
+      document.getElementById('mobile-help-btn').addEventListener('click', function() {
+        document.getElementById('help-modal').classList.remove('hidden');
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+      
+      document.getElementById('close-help').addEventListener('click', function() {
+        document.getElementById('help-modal').classList.add('hidden');
+      });
+      
+      // 关闭详情面板
+      document.getElementById('close-detail').addEventListener('click', function() {
+        document.getElementById('node-detail').classList.add('hidden');
+      });
+      
+      // 点击模态框背景关闭
+      document.getElementById('help-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.add('hidden');
+        }
+      });
+    }
+    
+    // 筛选节点
+    function filterNodes(type) {
+      const allNodes = graphData.nodes.map(node => {
+        if (type === 'all' || node.group === type) {
+          return { id: node.id, hidden: false };
+        } else {
+          return { id: node.id, hidden: true };
+        }
+      });
+      
+      network.body.data.nodes.update(allNodes);
+      
+      // 检查是否有可见节点
+      const hasVisibleNodes = allNodes.some(node => !node.hidden);
+      document.getElementById('empty-state').classList.toggle('hidden', hasVisibleNodes);
+    }
+    
+    // 搜索节点
+    function searchNodes(term) {
+      if (!term) {
+        // 搜索为空时显示所有节点
+        network.body.data.nodes.update(graphData.nodes.map(node => ({
+          id: node.id,
+          hidden: false
+        })));
+        return;
+      }
+      
+      const filteredNodes = graphData.nodes.map(node => {
+        if (node.label.toLowerCase().includes(term)) {
+          // 高亮匹配的节点
+          return { 
+            id: node.id, 
+            hidden: false,
+            color: {
+              background: "#FF4D4F",
+              border: "#D93737"
+            }
+          };
+        } else {
+          return { id: node.id, hidden: true };
+        }
+      });
+      
+      network.body.data.nodes.update(filteredNodes);
+      
+      // 检查是否有匹配节点
+      const hasMatches = filteredNodes.some(node => !node.hidden);
+      document.getElementById('empty-state').classList.toggle('hidden', hasMatches);
+    }
+    
+    // 显示节点详情
+    function showNodeDetail(nodeId) {
+      const node = graphData.nodes.find(n => n.id === nodeId);
+      const detail = nodeDetails[nodeId] || {
+        title: node.label,
+        type: getTypeName(node.group),
+        description: "暂无详细信息"
+      };
+      
+      // 更新标题
+      document.getElementById('detail-title').textContent = detail.title;
+      
+      // 构建详情内容
+      let content = `
+        <div class="flex items-center text-sm text-gray-500 mb-3">
+          <span class="inline-block w-2 h-2 rounded-full mr-1 ${getTypeColor(node.group)}"></span>
+          <span>${detail.type}</span>
+        </div>
+        
+        <div class="mb-4">
+          <h3 class="text-sm font-medium text-gray-500 mb-1">描述</h3>
+          <p class="text-sm">${detail.description}</p>
+        </div>
+      `;
+      
+      // 添加其他详情字段
+      if (detail.objectives) {
+        content += `
+          <div class="mb-4">
+            <h3 class="text-sm font-medium text-gray-500 mb-1">培训目标</h3>
+            <ul class="text-sm list-disc pl-5 space-y-1">
+              ${detail.objectives.map(obj => `<li>${obj}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+      
+      if (detail.applicable) {
+        content += `
+          <div class="mb-4">
+            <h3 class="text-sm font-medium text-gray-500 mb-1">适用课程</h3>
+            <ul class="text-sm list-disc pl-5 space-y-1">
+              ${detail.applicable.map(app => `<li>${app}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+      
+      if (detail.requirements) {
+        content += `
+          <div class="mb-4">
+            <h3 class="text-sm font-medium text-gray-500 mb-1">完成要求</h3>
+            <p class="text-sm">${detail.requirements}</p>
+          </div>
+        `;
+      }
+      
+      if (detail.criteria) {
+        content += `
+          <div class="mb-4">
+            <h3 class="text-sm font-medium text-gray-500 mb-1">评价标准</h3>
+            <ul class="text-sm list-disc pl-5 space-y-1">
+              ${detail.criteria.map(crit => `<li>${crit}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+      
+      if (detail.related) {
+        content += `
+          <div>
+            <h3 class="text-sm font-medium text-gray-500 mb-1">相关内容</h3>
+            <div class="flex flex-wrap gap-2">
+              ${detail.related.map(rel => {
+                const relNode = graphData.nodes.find(n => n.label === rel);
+                return relNode ? `
+                  <button class="related-node-btn text-xs px-2 py-1 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors" data-id="${relNode.id}">
+                    ${rel}
+                  </button>
+                ` : `<span class="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-500">${rel}</span>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+      
+      // 更新详情内容
+      document.getElementById('detail-content').innerHTML = content;
+      
+      // 显示详情面板
+      document.getElementById('node-detail').classList.remove('hidden');
+      
+      // 绑定相关节点点击事件
+      document.querySelectorAll('.related-node-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const nodeId = parseInt(this.getAttribute('data-id'));
+          showNodeDetail(nodeId);
+          
+          // 高亮相关节点
+          network.selectNodes([nodeId]);
+          network.focus(nodeId, { animation: true });
+        });
+      });
+    }
+    
+    // 重置视图
+    function resetView() {
+      // 重置筛选
+      document.querySelectorAll('.filter-btn').forEach((btn, index) => {
+        if (index === 0) { // 第一个是"全部"按钮
+          btn.classList.add('active', 'bg-primary', 'text-white');
+          btn.classList.remove('bg-white', 'text-dark', 'border', 'border-gray-200');
+        } else {
+          btn.classList.remove('active', 'bg-primary', 'text-white');
+          btn.classList.add('bg-white', 'text-dark', 'border', 'border-gray-200');
+        }
+      });
+      
+      // 清空搜索
+      document.getElementById('search-input').value = '';
+      
+      // 显示所有节点
+      network.body.data.nodes.update(graphData.nodes.map(node => ({
+        id: node.id,
+        hidden: false,
+        color: null // 重置颜色
+      })));
+      
+      // 重置视图
+      network.fit();
+      
+      // 隐藏详情面板
+      document.getElementById('node-detail').classList.add('hidden');
+      
+      // 隐藏空状态
+      document.getElementById('empty-state').classList.add('hidden');
+    }
+    
+    // 切换全屏模式
+    function toggleFullscreen() {
+      const container = document.getElementById('network-container').parentElement;
+      
+      if (!isFullscreen) {
+        if (container.requestFullscreen) {
+          container.requestFullscreen();
+        } else if (container.mozRequestFullScreen) {
+          container.mozRequestFullScreen();
+        } else if (container.webkitRequestFullscreen) {
+          container.webkitRequestFullscreen();
+        } else if (container.msRequestFullscreen) {
+          container.msRequestFullscreen();
+        }
+        document.getElementById('expand-btn').innerHTML = '<i class="fa fa-compress"></i><span>退出全屏</span>';
+        document.getElementById('mobile-expand-btn').innerHTML = '<i class="fa fa-compress"></i><span>退出全屏</span>';
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.mozCancelFullScreen) {
+          document.mozCancelFullScreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) {
+          document.msExitFullscreen();
+        }
+        document.getElementById('expand-btn').innerHTML = '<i class="fa fa-expand"></i><span>全屏查看</span>';
+        document.getElementById('mobile-expand-btn').innerHTML = '<i class="fa fa-expand"></i><span>全屏查看</span>';
+      }
+      
+      isFullscreen = !isFullscreen;
+      
+      // 调整图谱大小以适应全屏
+      setTimeout(() => {
+        network.redraw();
+      }, 300);
+    }
+    
+    // 辅助函数：获取类型名称
+    function getTypeName(group) {
+      const typeMap = {
+        'course': '课程',
+        'theme': '培训主题',
+        'hour': '学时',
+        'indicator': '评价指标'
+      };
+      return typeMap[group] || group;
+    }
+    
+    // 辅助函数：获取类型颜色
+    function getTypeColor(group) {
+      const colorMap = {
+        'course': 'bg-primary',
+        'theme': 'bg-accent',
+        'hour': 'bg-warning',
+        'indicator': 'bg-success'
+      };
+      return colorMap[group] || 'bg-gray-400';
+    }
+    
+    // 监听窗口大小变化，调整图谱
+    window.addEventListener('resize', function() {
+      if (network) {
+        network.redraw();
+      }
+    });
+  </script>
+</body>
+</html>

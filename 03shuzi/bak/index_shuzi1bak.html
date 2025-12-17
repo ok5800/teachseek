@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教师数字素养评价与能力提升培训</title>
+  <link href="https://unpkg.com/lucide-static@latest/font/lucide.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --success-color: #4cc9f0;
+      --danger-color: #f72585;
+      --warning-color: #f8961e;
+      --info-color: #4895ef;
+      --light-color: #f8f9fa;
+      --dark-color: #212529;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    body {
+      background: url('https://p3.itc.cn/images01/20230209/2b0809d8637044d885a23d71c95812e4.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--dark-color);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-color);
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(31, 38, 135, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-color);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 1rem;
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    .card-title {
+      flex: 1;
+    }
+
+    .card-title h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+      color: var(--primary-color);
+    }
+
+    .card-title p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .assessment-list, .training-list {
+      margin-top: 1.5rem;
+    }
+
+    .assessment-item, .training-item {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .assessment-item h3, .training-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-color);
+    }
+
+    .assessment-item p, .training-item p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary-color);
+    }
+
+    .btn-success {
+      background-color: var(--success-color);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background-color: #3aa7d9;
+    }
+
+    .btn-info {
+      background-color: var(--info-color);
+      color: white;
+    }
+
+    .btn-info:hover {
+      background-color: #3b7ac9;
+    }
+
+    .btn-warning {
+      background-color: var(--warning-color);
+      color: white;
+    }
+
+    .btn-warning:hover {
+      background-color: #e27b0d;
+    }
+
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background-color: #d61d6f;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .action-buttons .btn {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+
+    .badge-primary {
+      background-color: rgba(67, 97, 238, 0.2);
+      color: var(--primary-color);
+    }
+
+    .badge-success {
+      background-color: rgba(76, 201, 240, 0.2);
+      color: var(--success-color);
+    }
+
+    .badge-info {
+      background-color: rgba(72, 149, 239, 0.2);
+      color: var(--info-color);
+    }
+
+    .report-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+    }
+
+    .chart-container {
+      height: 200px;
+      margin: 1.5rem 0;
+      position: relative;
+    }
+
+    .chart-placeholder {
+      width: 100%;
+      height: 100%;
+      background: rgba(67, 97, 238, 0.1);
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--primary-color);
+    }
+
+    .report-details {
+      margin-top: 1.5rem;
+    }
+
+    .report-section {
+      margin-bottom: 1rem;
+    }
+
+    .report-section h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-color);
+    }
+
+    .report-section p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .ai-insight {
+      background: rgba(76, 201, 240, 0.1);
+      border-left: 4px solid var(--success-color);
+      padding: 1rem;
+      margin-top: 1.5rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .ai-insight h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--success-color);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #777;
+    }
+
+    .close-btn:hover {
+      color: var(--danger-color);
+    }
+
+    .modal-title {
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid #eee;
+      color: var(--primary-color);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+    }
+
+    footer p {
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+      
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .card {
+        padding: 1.2rem;
+      }
+      
+      .header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1><教师数字素养评价与能力提升培训/h1>
+      <p>全面评估教师数字能力，提供个性化分析报告，定制专属培训方案，助力教师数字素养全面提升</p>
+    </header>
+
+    <div class="main-content">
+      <!-- 数字素养测评区域 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="lucide-clipboard-check"></i>
+          </div>
+          <div class="card-title">
+            <h2>数字素养测评</h2>
+            <p>全面检测教师数字技能水平，为精准提升奠定基础</p>
+          </div>
+        </div>
+        
+        <div class="assessment-list">
+          <div class="assessment-item">
+            <span class="badge badge-primary">基础</span>
+            <h3>信息技术应用能力测评</h3>
+            <p>评估教师对常用软件、平台的掌握程度和应用效率</p>
+            <div class="action-buttons">
+              <button class="btn btn-primary start-test" data-test="tech">开始测评</button>
+              <button class="btn btn-info edit-test" data-test="tech"><i class="lucide-edit"></i></button>
+              <button class="btn btn-danger delete-test" data-test="tech"><i class="lucide-trash-2"></i></button>
+              <button class="btn btn-success share-test" data-test="tech"><i class="lucide-share"></i></button>
+            </div>
+          </div>
+          
+          <div class="assessment-item">
+            <span class="badge badge-info">中级</span>
+            <h3>数字教学设计能力测评</h3>
+            <p>评估教师设计数字化教学活动、资源开发与整合能力</p>
+            <div class="action-buttons">
+              <button class="btn btn-primary start-test" data-test="design">开始测评</button>
+              <button class="btn btn-info edit-test" data-test="design"><i class="lucide-edit"></i></button>
+              <button class="btn btn-danger delete-test" data-test="design"><i class="lucide-trash-2"></i></button>
+              <button class="btn btn-success share-test" data-test="design"><i class="lucide-share"></i></button>
+            </div>
+          </div>
+          
+          <div class="assessment-item">
+            <span class="badge badge-success">高级</span>
+            <h3>数字教学实施能力测评</h3>
+            <p>评估教师在数字环境中开展教学及师生互动的实践能力</p>
+            <div class="action-buttons">
+              <button class="btn btn-primary start-test" data-test="implement">开始测评</button>
+              <button class="btn btn-info edit-test" data-test="implement"><i class="lucide-edit"></i></button>
+              <button class="btn btn-danger delete-test" data-test="implement"><i class="lucide-trash-2"></i></button>
+              <button class="btn btn-success share-test" data-test="implement"><i class="lucide-share"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 评价分析报告区域 -->
+      <div class="card report-card">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="lucide-bar-chart-2"></i>
+          </div>
+          <div class="card-title">
+            <h2>评价分析报告</h2>
+            <p>基于测评数据，生成个性化分析报告，挖掘提升空间</p>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <div class="chart-placeholder">
+            <span>能力维度分析雷达图</span>
+          </div>
+        </div>
+        
+        <div class="report-details">
+          <div class="report-section">
+            <h3>总体评价</h3>
+            <p>数字素养整体处于中等水平，信息技术应用能力较强，教学设计与实施有提升空间。</p>
+          </div>
+          
+          <div class="report-section">
+            <h3>能力维度分析</h3>
+            <p>信息获取与处理：85分（优秀）</p>
+            <p>数字资源开发：72分（良好）</p>
+            <p>教学活动设计：68分（良好）</p>
+            <p>数据分析应用：60分（及格）</p>
+          </div>
+          
+          <div class="report-section">
+            <h3>改进建议</h3>
+            <p>建议加强数据分析能力培训，提升数字化教学设计与实施能力，尝试使用更多创新技术工具。</p>
+          </div>
+          
+          <div class="ai-insight">
+            <h3><i class="lucide-sparkles"></i> AI智能解读</h3>
+            <p>点击获取基于测评数据的AI个性化能力提升路径与方法推荐</p>
+            <button class="btn btn-success view-ai-insight">查看AI解读</button>
+          </div>
+        </div>
+        
+        <div class="action-buttons" style="justify-content: center; margin-top: 1.5rem;">
+          <button class="btn btn-primary view-full-report">查看完整报告</button>
+          <button class="btn btn-info export-report">导出报告</button>
+          <button class="btn btn-success share-report">分享报告</button>
+        </div>
+      </div>
+
+      <!-- 数字素养培训区域 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="lucide-graduation-cap"></i>
+          </div>
+          <div class="card-title">
+            <h2>数字素养培训</h2>
+            <p>根据测评结果，提供精准匹配的培训课程，定制化提升方案</p>
+          </div>
+        </div>
+        
+        <div class="training-list">
+          <div class="training-item">
+            <span class="badge badge-primary">基础</span>
+            <h3>信息技术基础应用提升班</h3>
+            <p>掌握常用教学软件与平台的高效应用，提高日常教学效率</p>
+            <div class="action-buttons">
+              <button class="btn btn-primary view-course" data-course="basic">查看详情</button>
+              <button class="btn btn-success enroll-course" data-course="basic">立即报名</button>
+            </div>
+          </div>
+          
+          <div class="training-item">
+            <span class="badge badge-info">中级</span>
+            <h3>数字教学设计工作坊</h3>
+            <p>学习数字化教学设计方法与技巧，提升教学资源开发能力</p>
+            <div class="action-buttons">
+              <button class="btn btn-primary view-course" data-course="design">查看详情</button>
+              <button class="btn btn-success enroll-course" data-course="design">立即报名</button>
+            </div>
+          </div>
+          
+          <div class="training-item">
+            <span class="badge badge-success">高级</span>
+            <h3>创新技术应用高级研修班</h3>
+            <p>探索AI、VR等前沿技术在教育中的应用，引领教学创新</p>
+            <div class="action-buttons">
+              <button class="btn btn-primary view-course" data-course="advanced">查看详情</button>
+              <button class="btn btn-success enroll-course" data-course="advanced">立即报名</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2024 教师数字素养评价与能力提升培训 - 助力教师数字化教学能力全面提升</p>
+    </footer>
+  </div>
+
+  <!-- 编辑测评弹窗 -->
+  <div class="modal" id="edit-modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="modal-title">编辑测评</h2>
+      <form id="edit-form">
+        <div class="form-group">
+          <label for="test-name">测评名称</label>
+          <input type="text" id="test-name" class="form-control" placeholder="输入测评名称">
+        </div>
+        <div class="form-group">
+          <label for="test-desc">测评描述</label>
+          <textarea id="test-desc" class="form-control" rows="3" placeholder="输入测评描述"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="test-level">难度级别</label>
+          <select id="test-level" class="form-control">
+            <option value="basic">基础</option>
+            <option value="intermediate">中级</option>
+            <option value="advanced">高级</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="test-duration">测评时长（分钟）</label>
+          <input type="number" id="test-duration" class="form-control" min="10" max="120" value="30">
+        </div>
+        <button type="submit" class="btn btn-primary">保存修改</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 删除测评弹窗 -->
+  <div class="modal" id="delete-modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="modal-title">确认删除</h2>
+      <p>您确定要删除该测评吗？此操作无法撤销。</p>
+      <div class="modal-actions" style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+        <button class="btn btn-info modal-cancel">取消</button>
+        <button class="btn btn-danger confirm-delete">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分享测评弹窗 -->
+  <div class="modal" id="share-modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+    </div>
+  </div>
+
+  <!-- 查看完整报告弹窗 -->
+  <div class="modal" id="report-modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="modal-title">查看完整报告</h2>
+      <div class="report-content">
+        <!-- 报告内容将在这里动态加载 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- AI智能解读弹窗 -->
+  <div class="modal" id="ai-insight-modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="modal-title">AI智能解读</h2>
+      <div class="ai-insight-content">
+        <!-- AI智能解读内容将在这里动态加载 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 课程详情弹窗 -->
+  <div class="modal" id="course-modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="modal-title">课程详情</h2>
+      <div class="course-content">
+        <!-- 课程内容将在这里动态加载 -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 存储当前操作的测评/课程数据
+    let currentItem = {
+      type: '', // 'test', 'report', 'course'
+      id: '',
+      name: ''
+    };
+
+    // 初始化页面
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeModal();
+      initializeButtons();
+    });
+
+    // 初始化模态框
+    function initializeModal() {
+      // 关闭模态框的点击事件
+      document.querySelectorAll('.close-btn, .modal-cancel').forEach(button => {
+        button.addEventListener('click', function() {
+          closeAllModals();
+        });
+      });
+
+      // 点击模态框外部关闭
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function(event) {
+          if (event.target === this) {
+            closeAllModals();
+          }
+        });
+      });
+    }
+
+    // 初始化按钮点击事件
+    function initializeButtons() {
+      // 测评相关按钮
+      document.querySelectorAll('.start-test').forEach(button => {
+        button.addEventListener('click', function() {
+          const testId = this.getAttribute('data-test');
+          startTest(testId);
+        });
+      });
+
+      document.querySelectorAll('.edit-test').forEach(button => {
+        button.addEventListener('click', function() {
+          const testId = this.getAttribute('data-test');
+          editTest(testId);
+        });
+      });
+
+      document.querySelectorAll('.delete-test').forEach(button => {
+        button.addEventListener('click', function() {
+          const testId = this.getAttribute('data-test');
+          deleteTest(testId);
+        });
+      });
+
+      document.querySelectorAll('.share-test').forEach(button => {
+        button.addEventListener('click', function() {
+          const testId = this.getAttribute('data-test');
+          shareTest(testId);
+        });
+      });
+
+      // 报告相关按钮
+      document.querySelector('.view-full-report').addEventListener('click', function() {
+        viewFullReport();
+      });
+
+      document.querySelector('.export-report').addEventListener('click', function() {
+        exportReport();
+      });
+
+      document.querySelector('.share-report').addEventListener('click', function() {
+        shareReport();
+      });
+
+      document.querySelector('.view-ai-insight').addEventListener('click', function() {
+        viewAIInsight();
+      });
+
+      // 课程相关按钮
+      document.querySelectorAll('.view-course').forEach(button => {
+        button.addEventListener('click', function() {
+          const courseId = this.getAttribute('data-course');
+          viewCourse(courseId);
+        });
+      });
+
+      document.querySelectorAll('.enroll-course').forEach(button => {
+        button.addEventListener('click', function() {
+          const courseId = this.getAttribute('data-course');
+          enrollCourse(courseId);
+        });
+      });
+
+      // 弹窗内的确认按钮
+      document.querySelector('.confirm-delete').addEventListener('click', function() {
+        confirmDelete();
+      });
+
+      document.querySelector('#edit-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        saveEditedTest();
+      });
+    }
+
+    // 关闭所有模态框
+    function closeAllModals() {
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.style.display = 'none';
+      });
+    }
+
+    // 打开指定模态框
+    function openModal(modalId) {
+      closeAllModals();
+      document.getElementById(modalId).style.display = 'flex';
+    }
+
+    // 测评相关函数
+    function startTest(testId) {
+      currentItem = {
+        type: 'test',
+        id: testId,
+        name: getTestName(testId)
+      };
+      alert(`开始${currentItem.name}测评`);
+    }
+
+    function editTest(testId) {
+      currentItem = {
+        type: 'test',
+        id: testId,
+        name: getTestName(testId)
+      };
+      
+      // 填充编辑表单
+      const testData = getTestData(testId);
+      document.getElementById('test-name').value = testData.name;
+      document.getElementById('test-desc').value = testData.description;
+      document.getElementById('test-level').value = testData.level;
+      document.getElementById('test-duration').value = testData.duration;
+      
+      openModal('edit-modal');
+    }
+
+    function deleteTest(testId) {
+      currentItem = {
+        type: 'test',
+        id: testId,
+        name: getTestName(testId)
+      };
+      openModal('delete-modal');
+    }
+
+    function shareTest(testId) {
+      currentItem = {
+        type: 'test',
+        id: testId,
+        name: getTestName(testId)
+      };
+      openModal('share-modal');
+    }
+
+    function saveEditedTest() {
+      const name = document.getElementById('test-name').value;
+      const description = document.getElementById('test-desc').value;
+      const level = document.getElementById('test-level').value;
+      const duration = document.getElementById('test-duration').value;
+      
+      // 这里应该有保存到服务器的逻辑
+      alert(`已成功更新测评: ${name}`);
+      closeAllModals();
+    }
+
+    function confirmDelete() {
+      // 这里应该有删除的逻辑
+      alert(`已删除${currentItem.name}`);
+      closeAllModals();
+    }
+
+    // 报告相关函数
+    function viewFullReport() {
+      openModal('report-modal');
+    }
+
+    function exportReport() {
+      alert('报告已导出为PDF格式，请在下载文件夹中查看');
+    }
+
+    function shareReport() {
+      currentItem = {
+        type: 'report',
+        id: 'general',
+        name: '数字素养测评报告'
+      };
+      openModal('share-modal');
+    }
+
+    function viewAIInsight() {
+      openModal('ai-insight-modal');
+    }
+
+    // 课程相关函数
+    function viewCourse(courseId) {
+      currentItem = {
+        type: 'course',
+        id: courseId,
+        name: getCourseName(courseId)
+      };
+      
+      // 动态加载课程内容
+      const courseContent = document.querySelector('.course-content');
+      const courseData = getCourseData(courseId);
+      
+      courseContent.innerHTML = `
+        <div class="course-header">
+          <h3>${courseData.name}</h3>
+          <div class="course-meta">
+            <span><i class="lucide-clock"></i> ${courseData.duration}学时</span>
+            <span><i class="lucide-bar-chart"></i> ${courseData.level}</span>
+            <span><i class="lucide-users"></i> ${courseData.mode}</span>
+          </div>
+        </div>
+        <div class="course-description">
+          <p>${courseData.description}</p>
+        </div>
+        <div class="course-highlights">
+          <h4>课程亮点</h4>
+          <ul>
+            ${courseData.highlights.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="course-info">
+          <div class="info-item">
+            <strong>开课时间：</strong> ${courseData.startDate}
+          </div>
+          <div class="info-item">
+            <strong>主讲教师：</strong> ${courseData.instructor}
+          </div>
+          <div class="info-item">
+            <strong>适合对象：</strong> ${courseData.targetAudience}
+          </div>
+        </div>
+      `;
+      
+      openModal('course-modal');
+    }
+
+    function enrollCourse(courseId) {
+      currentItem = {
+        type: 'course',
+        id: courseId,
+        name: getCourseName(courseId)
+      };
+      // 这里应该有报名逻辑
+      alert(`您已成功报名${currentItem.name}，请在个人中心查看报名详情`);
+    }
+
+    // 辅助函数 - 实际项目中应从服务器获取数据
+    function getTestName(testId) {
+      const testNames = {
+        'tech': '信息技术应用能力测评',
+        'design': '数字教学设计能力测评',
+        'implement': '数字教学实施能力测评'
+      };
+      return testNames[testId] || '未知测评';
+    }
+
+    function getTestData(testId) {
+      const testData = {
+        'tech': {
+          name: '信息技术应用能力测评',
+          description: '评估教师对常用软件、平台的掌握程度和应用效率',
+          level: 'basic',
+          duration: 30
+        },
+        'design': {
+          name: '数字教学设计能力测评',
+          description: '评估教师设计数字化教学活动、资源开发与整合能力',
+          level: 'intermediate',
+          duration: 45
+        },
+        'implement': {
+          name: '数字教学实施能力测评',
+          description: '评估教师在数字环境中开展教学及师生互动的实践能力',
+          level: 'advanced',
+          duration: 60
+        }
+      };
+      return testData[testId] || {};
+    }
+
+    function getCourseName(courseId) {
+      const courseNames = {
+        'basic': '信息技术基础应用提升班',
+        'design': '数字教学设计工作坊',
+        'advanced': '创新技术应用高级研修班'
+      };
+      return courseNames[courseId] || '未知课程';
+    }
+
+    function getCourseData(courseId) {
+      const courseData = {
+        'basic': {
+          name: '信息技术基础应用提升班',
+          duration: 10,
+          level: '基础',
+          mode: '线上学习',
+          description: '本课程针对教师信息技术应用基础能力提升设计，内容涵盖办公软件高效应用、常用教学软件操作、教学资源获取与管理等，通过实践操作帮助教师掌握基本信息技术工具在教学中的应用。',
+          highlights: [
+            '教学场景中的高效办公技巧实战',
+            '教学平台与软件的创新应用方法',
+            '数字教学资源高效获取与管理策略',
+            '基于实际教学场景的案例分析与操作'
+          ],
+          startDate: '2024年5月10日',
+          instructor: '张教授（教育技术学博士）',
+          targetAudience: '信息技术应用能力需提升的教师'
+        },
+        'design': {
+          name: '数字教学设计工作坊',
+          duration: 15,
+          level: '中级',
+          mode: '线上+线下混合',
+          description: '本工作坊采用项目式学习方法，带领教师完成实际的数字教学设计项目，内容涵盖教学设计原理、数字资源整合、交互式课件制作、学习活动设计等，培养教师的数字教学设计实践能力。',
+          highlights: [
+            '掌握先进的数字教学设计方法与框架',
+            '学习交互式教学资源开发技术与工具',
+            '设计创新的数字化学习活动与评价方式',
+            '完成一套完整的数字教学设计作品'
+          ],
+          startDate: '2024年6月5日',
+          instructor: '李教授（国家级教学名师）',
+          targetAudience: '有一定数字基础，希望提升教学设计能力的教师'
+        },
+        'advanced': {
+          name: '创新技术应用高级研修班',
+          duration: 20,
+          level: '高级',
+          mode: '混合式学习',
+          description: '本研修班聚焦教育领域前沿创新技术，探索人工智能、虚拟/增强现实、大数据等新兴技术在教育中的创新应用，帮助教师掌握前沿技术应用能力，设计创新性教学活动。',
+          highlights: [
+            '了解教育技术前沿发展趋势与应用场景',
+            '掌握AI、AR/VR等技术在教学中的创新应用',
+            '学习教育大数据分析与个性化教学方法',
+            '开发一个创新技术与学科教学深度融合的项目'
+          ],
+          startDate: '2024年7月10日',
+          instructor: '王教授（教育AI研究专家）',
+          targetAudience: '有较强数字基础，追求教学创新的骨干教师'
+        }
+      };
+      return courseData[courseId] || {};
+    }
+  </script>
+</body>
+</html> 

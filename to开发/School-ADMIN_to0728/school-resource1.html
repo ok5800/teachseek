@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校本资源成果库</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-[1200px] mx-auto p-4 md:p-6">
+        <!-- 通栏页签切换 -->
+        <div class="flex border-b-2 border-gray-200 mb-4">
+            <button id="tab-resource" class="px-6 py-3 text-lg font-semibold focus:outline-none border-b-4 border-blue-600 text-blue-600 bg-white -mb-0.5">资源成果列表</button>
+            <button id="tab-archive" class="px-6 py-3 text-lg font-semibold focus:outline-none text-gray-600 hover:text-blue-600 border-b-4 border-transparent bg-white -mb-0.5">成长档案库</button>
+        </div>
+
+        <div class="flex gap-6">
+            <!-- 资源成果列表内容区 -->
+            <div id="resource-list-section">
+                <!-- 卡片/列表切换按钮 -->
+                <div class="flex justify-start mb-4 gap-2">
+                    <button id="card-view-btn" class="px-3 py-1 rounded-lg border border-blue-500 text-blue-600 bg-blue-50 font-medium hover:bg-blue-100">卡片视图</button>
+                    <button id="list-view-btn" class="px-3 py-1 rounded-lg border border-gray-300 text-gray-600 bg-white font-medium hover:bg-gray-100">列表视图</button>
+                </div>
+                <!-- 搜索和筛选区域 -->
+                <div class="bg-white rounded-xl p-4 mb-6 border border-gray-200 shadow-md" id="search-filter-section">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <!-- 搜索框 -->
+                        <div class="md:col-span-5 relative">
+                            <div class="relative">
+                                <img src="https://unpkg.com/lucide-static/icons/search.svg" class="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" alt="Search">
+                                <input type="text" placeholder="请输入资源名称关键词..." class="pl-10 w-full border border-gray-300 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+
+                        <!-- 分类筛选 -->
+                        <div class="md:col-span-7 flex flex-wrap gap-2">
+                            <select class="border border-gray-300 rounded-lg py-2 px-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" title="学科筛选">
+                                <option value="">全部类型</option>
+                                <option value="math">试卷</option>
+                                <option value="chinese">课堂视频</option>
+                                <option value="english">教案</option>
+                                <option value="science">其它</option>
+                            </select>
+
+                            <select class="border border-gray-300 rounded-lg py-2 px-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" title="类型筛选">
+                                <option value="">全部来源</option>
+                                <option value="lesson">AI课堂观察</option>
+                                <option value="research">学生核心素养发展学情评价</option>
+                                <option value="award">其它</option>
+                            </select>
+
+                            <select class="border border-gray-300 rounded-lg py-2 px-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" title="用户名筛选">
+                                <option value="">用户名</option>
+                                <option value="math">用户姓名</option>
+                                <option value="chinese">手机号</option>
+                                
+                            </select>
+                            <button 
+                            class="flex items-center px-3 py-2 bg-blue-500 text-blue-100 rounded-lg border border-blue-400 
+                                   hover:bg-blue-600 hover:border-blue-500 
+                                   active:bg-blue-900 active:border-blue-900 
+                                   transition-all duration-200 ease-in-out 
+                                   hover:shadow-lg active:shadow-none 
+                                   hover:scale-105 active:scale-95"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <span>筛选</span>
+                        </button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                    <!-- 卡片视图区 -->
+                    <div id="resource-card-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <!-- 示例卡片1 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?q=80&w=1000" class="w-full h-full object-cover" alt="试卷">
+                                <div class="absolute top-2 right-2 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full">试卷</div>
+                                <div class="absolute bottom-2 right-2 bg-gray-400 text-white text-xs font-semibold px-2 py-1 rounded-full">来自：学生核心素养发展学情评价</div>
+                            </div>
+                            
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="#" class="hover:text-blue-600 transition-colors duration-200">2024年期末数学试卷</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">张老师</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2024-06-20</span>
+                                </div>
+                               
+    
+                                <p class="text-gray-600 text-sm mb-4">本试卷涵盖小学数学主要知识点，适用于期末考试。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="p-2 rounded-lg text-blue-600 hover:bg-blue-50"><img src="../images/dianjishu.svg" class="w-5 h-5" alt="preview"></button>
+
+                                    <button class="p-2 rounded-lg text-blue-600 hover:bg-blue-50"><img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit"></button>
+                                    <button class="p-2 rounded-lg text-red-600 hover:bg-red-50"><img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete"></button>
+                                    <button class="p-2 rounded-lg text-green-600 hover:bg-green-50"><img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share"></button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 示例卡片2 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?q=80&w=1000" class="w-full h-full object-cover" alt="课堂视频">
+                                <div class="absolute top-2 right-2 bg-blue-500 text-white text-xs font-semibold px-2 py-1 rounded-full">课堂视频</div>
+                                <div class="absolute bottom-2 right-2 bg-gray-400 text-white text-xs font-semibold px-2 py-1 rounded-full">来自：AI课堂观察</div>
+
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="#" class="hover:text-blue-600 transition-colors duration-200">五年级英语口语课堂实录</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">李老师</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2024-05-18</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">展示英语口语教学的课堂实录，便于教师观摩学习。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="p-2 rounded-lg text-blue-600 hover:bg-blue-50"><img src="../images/dianjishu.svg" class="w-5 h-5" alt="preview"></button>
+
+                                    <button class="p-2 rounded-lg text-blue-600 hover:bg-blue-50"><img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit"></button>
+                                    <button class="p-2 rounded-lg text-red-600 hover:bg-red-50"><img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete"></button>
+                                    <button class="p-2 rounded-lg text-green-600 hover:bg-green-50"><img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share"></button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 示例卡片3 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?q=80&w=1000" class="w-full h-full object-cover" alt="教学设计">
+                                <div class="absolute top-2 right-2 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full">教学设计</div>
+                                <div class="absolute bottom-2 right-2 bg-gray-400 text-white text-xs font-semibold px-2 py-1 rounded-full">来自：AI课堂观察</div>
+
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="#" class="hover:text-blue-600 transition-colors duration-200">小学科学实验探究教学设计</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">王老师</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2024-04-10</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">创新实验探究教学设计，提升学生科学素养。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="p-2 rounded-lg text-blue-600 hover:bg-blue-50"><img src="../images/dianjishu.svg" class="w-5 h-5" alt="preview"></button>
+
+                                    <button class="p-2 rounded-lg text-blue-600 hover:bg-blue-50"><img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit"></button>
+                                    <button class="p-2 rounded-lg text-red-600 hover:bg-red-50"><img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete"></button>
+                                    <button class="p-2 rounded-lg text-green-600 hover:bg-green-50"><img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 列表视图区 -->
+                    <div id="resource-list-view" class="hidden mb-8">
+                        <div class="card-content" style="overflow-x: auto;">
+                            <div style="width: 100%; overflow-x: auto;">
+                                <table style="min-width: 1100px; border-collapse: separate; border-spacing: 0; margin-top: 1rem;">
+                                    <thead>
+                                        <tr style="border-bottom: 1px solid #eee;">
+                                            <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 40px; width: 50px; color: var(--text-secondary); background: #fff; position: sticky; left: 0; z-index: 2;">序号</th>
+                                            <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 240px; color: var(--text-secondary); background: #fff;">试卷名称</th>
+                                            <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 40px; width: 100px; color: var(--text-secondary); background: #fff; position: sticky; left: 50px; z-index: 2;">年级</th>
+                                            <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 40px; width: 100px; color: var(--text-secondary); background: #fff; position: sticky; left: 150px; z-index: 2;">学期</th>
+                                            <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 90px; color: var(--text-secondary); background: #fff; position: sticky; left: 250px; z-index: 2;">科目</th>
+                                            <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 50px; color: var(--text-secondary); background: #fff; position: sticky; left: 340px; z-index: 2;">测评人数</th>
+                                            <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 50px; color: var(--text-secondary); background: #fff; position: sticky; left: 340px; z-index: 2;">状态</th>
+                                            <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 150px; color: var(--text-secondary); background: #fff; position: sticky; left: 390px; z-index: 2;">上传试卷日期</th>
+                                            <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 240px; color: var(--text-secondary); background: #fff;">试卷编号</th>
+                                            <th style="text-align: center; padding: 0.8rem; min-width: 120px; width: 100px; color: var(--text-secondary); background: #fff; position: sticky; right: 0; z-index: 3;">试卷操作</th>
+                                            <th style="text-align: center; padding: 0.8rem; min-width: 120px; width: 100px; color: var(--text-secondary); background: #fff; position: sticky; right: 0; z-index: 3;">报告操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr style="border-bottom: 1px solid #f5f5f5;">
+                                            <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 0; z-index: 1;">1</td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 50px; z-index: 1;">四年级语文下学期期末考试试卷</td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 50px; z-index: 1;">四年级</td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 150px; z-index: 1;">第二学期</td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 250px; z-index: 1;">语文</td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 250px; z-index: 1;">99人</td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 340px; z-index: 1;">
+                                                <span class="status-badge status-pending">待解析</span>
+                                            </td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 390px; z-index: 1;">2023-07-24 17:50:33</td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #f9fafb;">471ccf73-f4b8-4a0f-ac51-7973d4fd4d5b</td>
+                                            <td style="padding: 0.8rem; text-align: center; min-width: 120px; width: 180px; background: #fff; position: sticky; right: 0; z-index: 2;">
+                                              <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">查看试卷</button>
+                                          </td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #f5f5f5;">
+                                          <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 0; z-index: 1;">2</td>
+                                          <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 50px; z-index: 1;">四年级语文下学期期末考试试卷</td>
+                                          <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 50px; z-index: 1;">四年级</td>
+                                          <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 150px; z-index: 1;">第二学期</td>
+                                          <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 250px; z-index: 1;">语文</td>
+                                          <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 250px; z-index: 1;">10人</td>
+                                          <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 340px; z-index: 1;">
+                                            <span class="status-badge status-active">已解析</span>
+                                            </td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 390px; z-index: 1;">2023-07-24 17:50:33</td>
+                                            <td style="padding: 0.8rem; text-align: center; background: #f9fafb;">471ccf73-f4b8-4a0f-ac51-7973d4fd4d5b</td>
+                                            <td style="padding: 0.8rem; text-align: center; min-width: 120px; width: 180px; background: #fff; position: sticky; right: 0; z-index: 2;">
+                                                
+                                              <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">查看试卷</button>
+                                              <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">查看解析表</button>
+                                              <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;">上传考试数据</button>
+                                            </td>
+                                            <td style="padding: 0.8rem; text-align: center; min-width: 120px; width: 180px; background: #fff; position: sticky; right: 0; z-index: 2;">
+                                              <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;">生成报告</button>
+
+                                              <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">查看解析表</button>
+                                          </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <span style="color: var(--text-secondary); font-size: 0.9rem;">
+                                            共 2 条，每页显示
+                                            <select style="font-size: 0.9rem; padding: 2px 6px; border-radius: 4px; border: 1px solid #ccc; margin: 0 4px;" title="每页显示条数">
+                                                <option value="10" selected>10</option>
+                                                <option value="20">20</option>
+                                                <option value="30">30</option>
+                                            </select>
+                                            条
+                                        </span>
+                                    </div>
+                                    <div class="pagination" style="display: flex; gap: 5px;">
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" disabled>上一页</button>
+                                        <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;">1</button>
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">2</button>
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">3</button>
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">4</button>
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">5</button>
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">下一页</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <style>
+                            .card-content { overflow-x: auto; }
+                            table::-webkit-scrollbar { height: 8px; }
+                            table::-webkit-scrollbar-thumb { background: #e0e7ef; border-radius: 4px; }
+                            </style>
+                        </div>
+                    </div>
+                </div>
+                <!-- 成长档案库展示区域 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg flex-1" id="archive-section" style="display:none;">
+                    <!-- 成果档案卡片列表 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <!-- 档案卡片 1 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1000" class="w-full h-full object-cover" alt="教学实践">
+                                <div class="absolute top-2 right-2 bg-blue-500 text-white text-xs font-semibold px-2 py-1 rounded-full">教学设计</div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="archive_main1-chengzhangdanganku-detail.html" class="hover:text-blue-600 transition-colors duration-200">基于深度学习的小学数学思维培养方案</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">李明</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2023-06-15</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">通过引入深度学习模型，设计了一套针对小学生数学思维培养的教学方案。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="edit-btn p-2 rounded-lg text-blue-600 hover:bg-blue-50">
+                                        <img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit">
+                                    </button>
+                                    <button class="delete-btn p-2 rounded-lg text-red-600 hover:bg-red-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete">
+                                    </button>
+                                    <button class="share-btn p-2 rounded-lg text-green-600 hover:bg-green-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 档案卡片 2 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?q=80&w=1000" class="w-full h-full object-cover" alt="教研论文">
+                                <div class="absolute top-2 right-2 bg-purple-500 text-white text-xs font-semibold px-2 py-1 rounded-full">教研成果</div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="archive_main1-chengzhangdanganku-detail.html?id=2" class="hover:text-blue-600 transition-colors duration-200">中学语文跨学科阅读教学的实践研究</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">李华</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2023-09-22</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">本研究结合历史、科学等学科知识，设计了一套跨学科的语文阅读教学方案。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="edit-btn p-2 rounded-lg text-blue-600 hover:bg-blue-50">
+                                        <img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit">
+                                    </button>
+                                    <button class="delete-btn p-2 rounded-lg text-red-600 hover:bg-red-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete">
+                                    </button>
+                                    <button class="share-btn p-2 rounded-lg text-green-600 hover:bg-green-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 档案卡片 3 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1000" class="w-full h-full object-cover" alt="获奖证书">
+                                <div class="absolute top-2 right-2 bg-pink-500 text-white text-xs font-semibold px-2 py-1 rounded-full">获奖证书</div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="archive_main1-chengzhangdanganku-detail.html?id=3" class="hover:text-blue-600 transition-colors duration-200">市级优秀教师教学技能竞赛一等奖</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">王芳</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2023-11-05</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">在市级教师教学技能竞赛中荣获一等奖，展示了创新的英语教学方法。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="edit-btn p-2 rounded-lg text-blue-600 hover:bg-blue-50">
+                                        <img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit">
+                                    </button>
+                                    <button class="delete-btn p-2 rounded-lg text-red-600 hover:bg-red-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete">
+                                    </button>
+                                    <button class="share-btn p-2 rounded-lg text-green-600 hover:bg-green-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 档案卡片 4 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=1000" class="w-full h-full object-cover" alt="论文成果">
+                                <div class="absolute top-2 right-2 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full">论文成果</div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="archive_main1-chengzhangdanganku-detail.html?id=4" class="hover:text-blue-600 transition-colors duration-200">基于PBL的初中科学探究教学研究</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">刘强</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2023-08-12</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">探讨了以项目为基础的学习方法在初中科学教学中的应用与效果评估。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="edit-btn p-2 rounded-lg text-blue-600 hover:bg-blue-50">
+                                        <img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit">
+                                    </button>
+                                    <button class="delete-btn p-2 rounded-lg text-red-600 hover:bg-red-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete">
+                                    </button>
+                                    <button class="share-btn p-2 rounded-lg text-green-600 hover:bg-green-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 档案卡片 5 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1000" class="w-full h-full object-cover" alt="教学设计">
+                                <div class="absolute top-2 right-2 bg-blue-500 text-white text-xs font-semibold px-2 py-1 rounded-full">教学设计</div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="archive_main1-chengzhangdanganku-detail.html?id=5" class="hover:text-blue-600 transition-colors duration-200">小学语文经典诗文情境化教学设计</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">陈梅</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2023-07-18</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">通过创设真实情境，让学生在体验中理解古典诗文的意境与内涵。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="edit-btn p-2 rounded-lg text-blue-600 hover:bg-blue-50">
+                                        <img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit">
+                                    </button>
+                                    <button class="delete-btn p-2 rounded-lg text-red-600 hover:bg-red-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete">
+                                    </button>
+                                    <button class="share-btn p-2 rounded-lg text-green-600 hover:bg-green-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 档案卡片 6 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000" class="w-full h-full object-cover" alt="教研成果">
+                                <div class="absolute top-2 right-2 bg-purple-500 text-white text-xs font-semibold px-2 py-1 rounded-full">教研成果</div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="archive_main1-chengzhangdanganku-detail.html?id=6" class="hover:text-blue-600 transition-colors duration-200">高中数学思维导图教学法应用研究</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">赵伟</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2023-10-05</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">研究思维导图在高中数学教学中的应用，提高学生的数学思维能力与学习效率。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="edit-btn p-2 rounded-lg text-blue-600 hover:bg-blue-50">
+                                        <img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit">
+                                    </button>
+                                    <button class="delete-btn p-2 rounded-lg text-red-600 hover:bg-red-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete">
+                                    </button>
+                                    <button class="share-btn p-2 rounded-lg text-green-600 hover:bg-green-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 档案卡片 7 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1000" class="w-full h-full object-cover" alt="获奖证书">
+                                <div class="absolute top-2 right-2 bg-pink-500 text-white text-xs font-semibold px-2 py-1 rounded-full">获奖证书</div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="archive_main1-chengzhangdanganku-detail.html?id=7" class="hover:text-blue-600 transition-colors duration-200">全国教育创新实践优秀成果奖</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">林明</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2023-12-10</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">凭借"数字化学习空间构建与应用"项目，获得全国教育创新实践优秀成果奖。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="edit-btn p-2 rounded-lg text-blue-600 hover:bg-blue-50">
+                                        <img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit">
+                                    </button>
+                                    <button class="delete-btn p-2 rounded-lg text-red-600 hover:bg-red-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete">
+                                    </button>
+                                    <button class="share-btn p-2 rounded-lg text-green-600 hover:bg-green-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 档案卡片 8 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?q=80&w=1000" class="w-full h-full object-cover" alt="论文成果">
+                                <div class="absolute top-2 right-2 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full">论文成果</div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="archive_main1-chengzhangdanganku-detail.html?id=8" class="hover:text-blue-600 transition-colors duration-200">中小学生心理健康教育方法创新研究</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">孙丽</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2023-09-28</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">探索结合积极心理学和游戏化教学的心理健康教育模式，促进学生全面发展。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="edit-btn p-2 rounded-lg text-blue-600 hover:bg-blue-50">
+                                        <img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit">
+                                    </button>
+                                    <button class="delete-btn p-2 rounded-lg text-red-600 hover:bg-red-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete">
+                                    </button>
+                                    <button class="share-btn p-2 rounded-lg text-green-600 hover:bg-green-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 档案卡片 9 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000" class="w-full h-full object-cover" alt="教学设计">
+                                <div class="absolute top-2 right-2 bg-blue-500 text-white text-xs font-semibold px-2 py-1 rounded-full">教学设计</div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                                    <a href="archive_main1-chengzhangdanganku-detail.html?id=9" class="hover:text-blue-600 transition-colors duration-200">初中英语多模态教学资源开发与应用</a>
+                                </h3>
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <img src="https://unpkg.com/lucide-static/icons/user.svg" class="w-4 h-4 mr-1" alt="User">
+                                    <span class="mr-3">吴佳</span>
+                                    <img src="https://unpkg.com/lucide-static/icons/calendar.svg" class="w-4 h-4 mr-1" alt="Date">
+                                    <span>2023-05-19</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">整合视频、音频、图像等多模态资源，创新初中英语教学方式，提高学习兴趣。</p>
+                                <div class="flex justify-end space-x-2">
+                                    <button class="edit-btn p-2 rounded-lg text-blue-600 hover:bg-blue-50">
+                                        <img src="../images/EditEdit.svg" class="w-5 h-5" alt="Edit">
+                                    </button>
+                                    <button class="delete-btn p-2 rounded-lg text-red-600 hover:bg-red-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/trash-2.svg" class="w-5 h-5" alt="Delete">
+                                    </button>
+                                    <button class="share-btn p-2 rounded-lg text-green-600 hover:bg-green-50">
+                                        <img src="https://unpkg.com/lucide-static/icons/share.svg" class="w-5 h-5" alt="Share">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分页控件 -->
+                    <div class="flex justify-center items-center mt-8">
+                        <nav class="flex items-center space-x-1">
+                            <a href="#" class="px-3 py-2 text-gray-500 rounded-md hover:bg-blue-50">
+                                <img src="https://unpkg.com/lucide-static/icons/chevron-left.svg" class="w-5 h-5" alt="Previous">
+                            </a>
+                            <a href="#" class="px-4 py-2 bg-blue-500 text-white rounded-md">1</a>
+                            <a href="#" class="px-4 py-2 text-gray-700 rounded-md hover:bg-blue-50">2</a>
+                            <a href="#" class="px-4 py-2 text-gray-700 rounded-md hover:bg-blue-50">3</a>
+                            <span class="px-4 py-2 text-gray-700">...</span>
+                            <a href="#" class="px-4 py-2 text-gray-700 rounded-md hover:bg-blue-50">8</a>
+                            <a href="#" class="px-3 py-2 text-gray-500 rounded-md hover:bg-blue-50">
+                                <img src="https://unpkg.com/lucide-static/icons/chevron-right.svg" class="w-5 h-5" alt="Next">
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- 编辑档案模态框 -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm"></div>
+        <div class="fixed inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl w-full max-w-xl mx-auto shadow-2xl">
+                <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-800">新增/编辑</h3>
+                    <button id="edit-close-btn" class="p-1 rounded-full hover:bg-gray-100">
+                        <img src="https://unpkg.com/lucide-static/icons/x.svg" class="w-6 h-6" alt="Close">
+                    </button>
+                </div>
+                <div class="p-4">
+                    <form id="edit-form">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-medium mb-2" for="edit-title">标题</label>
+                            <input id="edit-title" type="text" class="w-full border border-gray-300 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="请输入档案标题">
+                        </div>
+                        
+
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-medium mb-2" for="edit-type">学科</label>
+                            <select id="edit-type" class="w-full border border-gray-300 rounded-lg py-2 px-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="lesson">语文</option>
+                                <option value="research">数学</option>
+                                <option value="award">英语</option>
+                                <option value="paper">科学</option>
+                                <option value="other">其他学科</option>
+                            </select>
+                        </div>
+                        
+
+
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-medium mb-2" for="edit-type">类型</label>
+                            <select id="edit-type" class="w-full border border-gray-300 rounded-lg py-2 px-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="lesson">教学设计</option>
+                                <option value="research">教研成果</option>
+                                <option value="award">获奖证书</option>
+                                <option value="paper">论文成果</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-medium mb-2" for="edit-description">描述</label>
+                            <textarea id="edit-description" rows="4" class="w-full border border-gray-300 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="请输入档案详细描述"></textarea>
+                        </div>
+                        
+                        <div class="flex justify-end mt-6 space-x-3">
+                            <button type="button" id="edit-cancel-btn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">取消</button>
+                            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">保存</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认模态框 -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm"></div>
+        <div class="fixed inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl w-full max-w-md mx-auto shadow-2xl">
+                <div class="p-6">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
+                            <img src="https://unpkg.com/lucide-static/icons/alert-triangle.svg" class="w-6 h-6 text-red-500" alt="Warning">
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 text-center mb-2">确认删除</h3>
+                    <p class="text-gray-600 text-center mb-6">确定要删除此档案吗？此操作无法撤销。</p>
+                    <div class="flex justify-center space-x-3">
+                        <button id="delete-cancel-btn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">取消</button>
+                        <button id="delete-confirm-btn" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">删除</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分享模态框 -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm"></div>
+        <div class="fixed inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl w-full max-w-md mx-auto shadow-2xl">
+                <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-800">分享档案</h3>
+                    <button id="share-close-btn" class="p-1 rounded-full hover:bg-gray-100">
+                        <img src="https://unpkg.com/lucide-static/icons/x.svg" class="w-6 h-6" alt="Close">
+                    </button>
+                </div>
+                <div class="p-4">
+                    <div class="mb-6">
+                        <p class="text-gray-600 mb-4">通过以下方式分享此档案：</p>
+                        <div class="flex flex-wrap gap-3 justify-center mb-6">
+                            <button class="flex items-center px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                <img src="https://unpkg.com/lucide-static/icons/mail.svg" class="w-5 h-5 mr-2" alt="Email" stroke="white">
+                                邮件
+                            </button>
+                            <button class="flex items-center px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                                <img src="https://unpkg.com/lucide-static/icons/message-circle.svg" class="w-5 h-5 mr-2" alt="WeChat" stroke="white">
+                                微信
+                            </button>
+                            <button class="flex items-center px-3 py-2 bg-blue-400 text-white rounded-lg hover:bg-blue-500">
+                                <img src="https://unpkg.com/lucide-static/icons/share-2.svg" class="w-5 h-5 mr-2" alt="QQ" stroke="white">
+                                QQ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+        <!-- Main content area -->
+        <div class="main-content">
+            
+            
+           
+            
+            <!-- new列表视图区 -->
+            <div class="card">
+                <div class="card-title">
+                    
+                  
+                
+                    </div>
+                </div>
+                
+                <div class="card-content" style="overflow-x: auto;">
+                    <div style="width: 100%; overflow-x: auto;">
+                    <table style="min-width: 1100px; border-collapse: separate; border-spacing: 0; margin-top: 1rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 40px; width: 5%; color: var(--text-secondary); background: #fff; position: sticky; left: 0; z-index: 2;">序号</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 20%; color: var(--text-secondary); background: #fff;">资源名称</th>
+                                <th style="text-align: center; padding: 0.4rem 0.5rem; min-width: 40px; width: 8%; color: var(--text-secondary); background: #fff; position: sticky; left: 150px; z-index: 2;">类型</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 20%; color: var(--text-secondary); background: #fff; position: sticky; left: 250px; z-index: 2;">来源</th>
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 10%; color: var(--text-secondary); background: #fff; position: sticky; left: 340px; z-index: 2;">上传者/时间</th>
+
+                                <th style="text-align: center; padding: 0.8rem 0.5rem; min-width: 40px; width: 5%; color: var(--text-secondary); background: #fff; position: sticky; left: 390px; z-index: 2;">状态</th>
+                                <th style="text-align: center; padding: 0.8rem; min-width: 120px; width: 15%; color: var(--text-secondary); background: #fff; position: sticky; right: 0; z-index: 3;">资源编号</th>
+                                <th style="text-align: center; padding: 0.8rem; min-width: 120px; width: 20%; color: var(--text-secondary); background: #fff; position: sticky; right: 0; z-index: 3;">操作</th>
+
+                              </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 0; z-index: 1;">1</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 50px; z-index: 1;">四年级语文下学期期末考试试卷</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 50px; z-index: 1;">试卷</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 150px; z-index: 1;">学生核心素养发展学情评价</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 250px; z-index: 1;">赵老师<br>2025-07-24 17:50</td>
+
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 340px; z-index: 1;">
+                                    <span class="status-badge status-pending">正常</span>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #f9fafb;">471ccf73-f4b8-4a0f-ac51-7973d4fd4d5b</td>
+                                <td style="padding: 0.8rem; text-align: center; min-width: 120px; width: 180px; background: #fff; position: sticky; right: 0; z-index: 2;">
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">查看</button>
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">删除</button>
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">更多（编辑、分享）</button>
+
+
+                              </td>
+                            </tr>
+
+
+                            <tr style="border-bottom: 1px solid #f5f5f5;">
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 0; z-index: 1;">2</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 50px; z-index: 1;">四年级语文下学期期末考试试卷</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 50px; z-index: 1;">课堂视频</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 150px; z-index: 1;">AI课堂观察</td>
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 250px; z-index: 1;">张老师<br>2025-07-04 09:00</td>
+
+                                <td style="padding: 0.8rem; text-align: center; background: #fff; position: sticky; left: 340px; z-index: 1;">
+                                    <span class="status-badge status-pending">正常</span>
+                                </td>
+                                <td style="padding: 0.8rem; text-align: center; background: #f9fafb;">471ccf73-f4b8-4a0f-ac51-7973d4fd4d5b</td>
+                                <td style="padding: 0.8rem; text-align: center; min-width: 120px; width: 180px; background: #fff; position: sticky; right: 0; z-index: 2;">
+                                  <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background-color: #4caf50; color: #fff; border: none;">查看试卷</button>
+                              </td>
+                            </tr>
+
+
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">
+                                共 2 条，每页显示
+                                <select style="font-size: 0.9rem; padding: 2px 6px; border-radius: 4px; border: 1px solid #ccc; margin: 0 4px;" title="每页显示条数">
+                                    <option value="10" selected>10</option>
+                                    <option value="20">20</option>
+                                    <option value="30">30</option>
+                                </select>
+                                条
+                            </span>
+                        </div>
+                        <div class="pagination" style="display: flex; gap: 5px;">
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" disabled>上一页</button>
+                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;">1</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">2</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">3</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">4</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">5</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">下一页</button>
+                        </div>
+                    </div>
+
+                    
+                    </div>
+                    <style>
+                    .card-content { overflow-x: auto; }
+                    table::-webkit-scrollbar { height: 8px; }
+                    table::-webkit-scrollbar-thumb { background: #e0e7ef; border-radius: 4px; }
+                    </style>
+                </div>
+            </div>
+
+
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取模态框元素
+            const editModal = document.getElementById('edit-modal');
+            const deleteModal = document.getElementById('delete-modal');
+            const shareModal = document.getElementById('share-modal');
+            
+            // 检查URL参数，如果有edit参数，自动打开编辑模态框
+            const urlParams = new URLSearchParams(window.location.search);
+            const editId = urlParams.get('edit');
+            if (editId) {
+                editModal.classList.remove('hidden');
+                // 这里可以根据ID加载对应的档案数据到表单
+                document.getElementById('edit-title').value = "正在编辑ID为 " + editId + " 的档案";
+                
+                // 清除URL参数，防止刷新页面时重复打开
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            
+            // 编辑按钮事件
+            const editBtns = document.querySelectorAll('.edit-btn');
+            editBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    editModal.classList.remove('hidden');
+                });
+            });
+            
+            // 删除按钮事件
+            const deleteBtns = document.querySelectorAll('.delete-btn');
+            deleteBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    deleteModal.classList.remove('hidden');
+                });
+            });
+            
+            // 分享按钮事件
+            const shareBtns = document.querySelectorAll('.share-btn');
+            shareBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    shareModal.classList.remove('hidden');
+                });
+            });
+            
+            // 关闭编辑模态框
+            const editCloseBtn = document.getElementById('edit-close-btn');
+            const editCancelBtn = document.getElementById('edit-cancel-btn');
+            [editCloseBtn, editCancelBtn].forEach(btn => {
+                btn.addEventListener('click', function() {
+                    editModal.classList.add('hidden');
+                });
+            });
+            
+            // 关闭删除确认模态框
+            const deleteCancelBtn = document.getElementById('delete-cancel-btn');
+            deleteCancelBtn.addEventListener('click', function() {
+                deleteModal.classList.add('hidden');
+            });
+            
+            // 关闭分享模态框
+            const shareCloseBtn = document.getElementById('share-close-btn');
+            shareCloseBtn.addEventListener('click', function() {
+                shareModal.classList.add('hidden');
+            });
+            
+            // 删除确认
+            const deleteConfirmBtn = document.getElementById('delete-confirm-btn');
+            deleteConfirmBtn.addEventListener('click', function() {
+                alert('档案已删除');
+                deleteModal.classList.add('hidden');
+            });
+            
+            // 编辑表单提交
+            const editForm = document.getElementById('edit-form');
+            editForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('更改已保存');
+                editModal.classList.add('hidden');
+            });
+            
+            // 新增档案按钮
+            const newArchiveBtn = document.getElementById('new-archive-btn');
+            newArchiveBtn.addEventListener('click', function() {
+                editModal.classList.remove('hidden');
+            });
+            
+            // 点击卡片图片也可以跳转到详情页
+            const archiveCards = document.querySelectorAll('.h-40.overflow-hidden.relative');
+            archiveCards.forEach((card, index) => {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', function() {
+                    window.location.href = 'archive_detail.html?id=' + (index + 1);
+                });
+            });
+
+            // 页签切换逻辑
+            const tabResource = document.getElementById('tab-resource');
+            const tabArchive = document.getElementById('tab-archive');
+            const resourceListSection = document.getElementById('resource-list-section');
+            const archiveSection = document.getElementById('archive-section');
+            tabResource.onclick = function() {
+                tabResource.classList.add('border-blue-600', 'text-blue-600');
+                tabResource.classList.remove('text-gray-600');
+                tabArchive.classList.remove('border-blue-600', 'text-blue-600');
+                tabArchive.classList.add('text-gray-600');
+                resourceListSection.style.display = '';
+                archiveSection.style.display = 'none';
+            };
+            tabArchive.onclick = function() {
+                tabArchive.classList.add('border-blue-600', 'text-blue-600');
+                tabArchive.classList.remove('text-gray-600');
+                tabResource.classList.remove('border-blue-600', 'text-blue-600');
+                tabResource.classList.add('text-gray-600');
+                resourceListSection.style.display = 'none';
+                archiveSection.style.display = '';
+            };
+            // 默认显示资源成果列表
+            resourceListSection.style.display = '';
+            archiveSection.style.display = 'none';
+
+            // 视图切换逻辑
+            const cardViewBtn = document.getElementById('card-view-btn');
+            const listViewBtn = document.getElementById('list-view-btn');
+            const cardView = document.getElementById('resource-card-view');
+            const listView = document.getElementById('resource-list-view');
+            if (cardViewBtn && listViewBtn && cardView && listView) {
+              cardViewBtn.onclick = function() {
+                cardView.classList.remove('hidden');
+                listView.classList.add('hidden');
+                cardViewBtn.classList.add('bg-blue-50', 'text-blue-600', 'border-blue-500');
+                cardViewBtn.classList.remove('bg-white', 'text-gray-600', 'border-gray-300');
+                listViewBtn.classList.remove('bg-blue-50', 'text-blue-600', 'border-blue-500');
+                listViewBtn.classList.add('bg-white', 'text-gray-600', 'border-gray-300');
+              };
+              listViewBtn.onclick = function() {
+                cardView.classList.add('hidden');
+                listView.classList.remove('hidden');
+                listViewBtn.classList.add('bg-blue-50', 'text-blue-600', 'border-blue-500');
+                listViewBtn.classList.remove('bg-white', 'text-gray-600', 'border-gray-300');
+                cardViewBtn.classList.remove('bg-blue-50', 'text-blue-600', 'border-blue-500');
+                cardViewBtn.classList.add('bg-white', 'text-gray-600', 'border-gray-300');
+              };
+              // 默认卡片视图
+              cardView.classList.remove('hidden');
+              listView.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

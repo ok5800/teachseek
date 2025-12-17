@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标签层级结构管理 - 智能标签管理中心</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --danger-color: #e63946;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --border-color: #dee2e6;
+            --sidebar-width: 250px;
+            --header-height: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: #f5f7fb;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            height: 100vh;
+            position: fixed;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-header h2 i {
+            font-size: 1.5rem;
+        }
+
+        .sidebar-menu {
+            padding: 15px 0;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            gap: 12px;
+        }
+
+        .sidebar-menu a:hover, 
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-menu a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: all 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            height: var(--header-height);
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .header-left h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 15px 8px 35px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            outline: none;
+            transition: all 0.3s;
+            width: 250px;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Content */
+        .content {
+            padding: 20px;
+        }
+
+        .page-title {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-title h2 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .page-title p {
+            color: var(--gray-color);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--dark-color);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Tree View */
+        .tree-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .tree-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tree-title h3 {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+        }
+
+        .tree-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tree-view {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .tree-node {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tree-node ul {
+            margin-left: 30px;
+            padding-left: 20px;
+            border-left: 1px dashed #ccc;
+        }
+
+        .node {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .node-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9ecef;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .node-toggle:hover {
+            background: #dee2e6;
+        }
+
+        .node-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .node-content:hover {
+            background: #e9ecef;
+        }
+
+        .node-icon {
+            color: var(--primary-color);
+        }
+
+        .node-label {
+            flex: 1;
+        }
+
+        .node-label span {
+            font-weight: 500;
+        }
+
+        .node-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .node-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .node-action:hover {
+            background: #dee2e6;
+            color: var(--dark-color);
+        }
+
+        .node-children {
+            display: none;
+        }
+
+        .node-children.expanded {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray-color);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ced4da;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+            animation: modalOpen 0.3s ease;
+        }
+
+        @keyframes modalOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--dark-color);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: 6px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(67, 97, 238, 0.03);
+        }
+
+        .file-upload i {
+            font-size: 2.5rem;
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+
+        /* Tag Styles */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .tag.green {
+            background-color: #28a745;
+        }
+
+        .tag.blue {
+            background-color: #007bff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar-header h2 span,
+            .sidebar-menu a span {
+                display: none;
+            }
+            
+            .sidebar-header h2 {
+                justify-content: center;
+            }
+            
+            .sidebar-menu a {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .sidebar-menu a i {
+                font-size: 1.2rem;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .actions {
+                width: 100%;
+            }
+            
+            .tree-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tree-controls {
+                width: 100%;
+            }
+            
+            .search-box input {
+                width: 150px;
+            }
+            
+            .header-right {
+                gap: 10px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .sidebar {
+                width: 0;
+                overflow: hidden;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .header {
+                padding: 0 15px;
+            }
+            
+            .search-box input {
+                width: 120px;
+                padding: 8px 10px 8px 30px;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .tree-node ul {
+                margin-left: 15px;
+                padding-left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-tags"></i> <span>智能标签中心</span></h2>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="tag-manage.html"><i class="fas fa-home"></i> <span>首页</span></a></li>
+                    <li><a href="#" class="active"><i class="fas fa-sitemap"></i> <span>标签层级结构管理</span></a></li>
+                    <li><a href="tag-permission.html"><i class="fas fa-user-shield"></i> <span>权限管理</span></a></li>
+                    <li><a href="tag-log.html"><i class="fas fa-history"></i> <span>操作日志</span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <h1></h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="搜索标签...">
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">A</div>
+                        <span>管理员</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="page-title">
+                    <div>
+                        <h2>标签层级结构</h2>
+                        <p>管理标签的层级结构和基本操作</p>
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-primary" id="addRootNode"><i class="fas fa-plus"></i> 添加根标签</button>
+                        <button class="btn btn-outline" id="importBtn"><i class="fas fa-upload"></i> 批量导入</button>
+                        <button class="btn btn-outline" id="exportBtn"><i class="fas fa-download"></i> 批量导出</button>
+                    </div>
+                </div>
+
+                <!-- Tree View -->
+                <div class="tree-container">
+                    <div class="tree-header">
+                        <div class="tree-title">
+                            <h3>标签树结构</h3>
+                        </div>
+                        <div class="tree-controls">
+                            <button class="btn btn-outline" id="expandAll"><i class="fas fa-expand"></i> 展开全部</button>
+                            <button class="btn btn-outline" id="collapseAll"><i class="fas fa-compress"></i> 收起全部</button>
+                            <button class="btn btn-outline"><i class="fas fa-sync"></i> 刷新</button>
+                        </div>
+                    </div>
+
+                    <div class="tree-view">
+                        <ul class="tree-node" id="tagTree">
+                            <!-- 树结构将通过JavaScript动态生成 -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Tag Modal -->
+    <div class="modal" id="addTagModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加标签</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="tagForm">
+                    <div class="form-group">
+                        <label for="tagCode">标签编码</label>
+                        <div id="tagCode" style="padding: 10px 15px; border: 1px solid #dee2e6; border-radius: 6px; background-color: #f8f9fa; font-family: monospace;">
+                            <!-- 标签编码将在此处显示 -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="tagName">标签名称 <span style="color: red;">*</span></label>
+                        <input type="text" id="tagName" class="form-control" placeholder="输入标签名称">
+                    </div>
+                    <div class="form-group">
+                        <label for="tagParent">父级标签</label>
+                        <select id="tagParent" class="form-control">
+                            <option value="">无（根标签）</option>
+                            <option value="1">教育领域</option>
+                            <option value="2">├─ 学科分类</option>
+                            <option value="3">│   ├─ 语言文学</option>
+                            <option value="4">│   │   ├─ 中文</option>
+                            <option value="5">│   │   ├─ 英语</option>
+                            <option value="6">│   │   └─ 日语</option>
+                            <option value="7">│   └─ 数理科学</option>
+                            <option value="8">│       ├─ 数学</option>
+                            <option value="9">│       ├─ 物理</option>
+                            <option value="10">│       └─ 化学</option>
+                            <option value="11">└─ 教育阶段</option>
+                            <option value="12">    ├─ 小学教育</option>
+                            <option value="13">    ├─ 中学教育</option>
+                            <option value="14">    └─ 高等教育</option>
+                            <option value="15">技术领域</option>
+                            <option value="16">├─ 前端开发</option>
+                            <option value="17">│   ├─ HTML</option>
+                            <option value="18">│   ├─ CSS</option>
+                            <option value="19">│   └─ JavaScript</option>
+                            <option value="20">└─ 后端开发</option>
+                            <option value="21">    ├─ Java</option>
+                            <option value="22">    ├─ Python</option>
+                            <option value="23">    └─ Node.js</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tagDescription">标签描述</label>
+                        <textarea id="tagDescription" class="form-control" rows="3" placeholder="输入标签描述"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>标签状态</label>
+                        <div style="display: flex; gap: 20px; margin-top: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="tagStatus" value="enabled" checked style="margin-right: 5px;"> 启用
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="tagStatus" value="disabled" style="margin-right: 5px;"> 关闭
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelAddTag"><i class="fas fa-times"></i> 取消</button>
+                <button class="btn btn-primary" id="saveTag"><i class="fas fa-save"></i> 保存标签</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import/Export Modal -->
+    <div class="modal" id="importExportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Import/Export Section批量导入/导出</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-col">
+                        <h4>导入标签</h4>
+                        <div class="file-upload" id="importArea">
+                            <i class="fas fa-file-import"></i>
+                            <p>拖拽文件到此处或点击选择文件</p>
+                            <p class="small">支持 Excel (.xlsx) 和 CSV (.csv) 格式</p>
+                            <button class="btn btn-outline" style="margin-top: 15px;"><i class="fas fa-folder-open"></i> 选择文件</button>
+                            <input type="file" id="importFile" accept=".xlsx,.csv" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <h4>导出标签</h4>
+                        <div class="file-upload" id="exportArea">
+                            <i class="fas fa-file-export"></i>
+                            <p>导出当前标签结构</p>
+                            <button class="btn btn-primary" style="margin-top: 15px;"><i class="fas fa-download"></i> 导出为 Excel</button>
+                            <button class="btn btn-outline" style="margin-top: 10px;"><i class="fas fa-download"></i> 导出为 CSV</button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="closeImportExport"><i class="fas fa-times"></i> 关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>批量导入</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="file-upload" id="importArea2">
+                    <i class="fas fa-file-import"></i>
+                    <p>拖拽文件到此处或点击选择文件</p>
+                    <p class="small">支持 Excel (.xlsx) 和 CSV (.csv) 格式</p>
+                    <button class="btn btn-outline" style="margin-top: 15px;"><i class="fas fa-folder-open"></i> 选择文件</button>
+                    <input type="file" id="importFile2" accept=".xlsx,.csv" style="display: none;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="closeImport"><i class="fas fa-times"></i> 关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>批量导出</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="file-upload" id="exportArea2">
+                    <i class="fas fa-file-export"></i>
+                    <p>导出当前标签结构</p>
+                    <button class="btn btn-outline" style="margin-top: 15px;"><i class="fas fa-download"></i> 导出为 Excel</button>
+                    <button class="btn btn-outline" style="margin-top: 10px;"><i class="fas fa-download"></i> 导出为 CSV</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="closeExport"><i class="fas fa-times"></i> 关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link Tags Modal -->
+    <div class="modal" id="linkTagsModal">
+        <div class="modal-content" style="width: 800px; max-width: 90%;">
+            <div class="modal-header">
+                <h3>关联标签设置</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>已关联标签：</label>
+                    <div class="tag-container" id="linkedTagsContainer" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0;">
+                        <span class="tag green">教育政策 <i class="fas fa-times remove-tag" style="cursor: pointer; margin-left: 5px;"></i></span>
+                        <span class="tag green">核心素养课程 <i class="fas fa-times remove-tag" style="cursor: pointer; margin-left: 5px;"></i></span>
+                        <span class="tag green">知识技能 <i class="fas fa-times remove-tag" style="cursor: pointer; margin-left: 5px;"></i></span>
+                        <span class="tag green">逻辑思维 <i class="fas fa-times remove-tag" style="cursor: pointer; margin-left: 5px;"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>系统推荐标签：</label>
+                    <div class="tag-container" id="recommendedTagsContainer" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0;">
+                        <span class="tag blue">数字意识 <i class="fas fa-plus add-tag" style="cursor: pointer; margin-left: 5px;"></i></span>
+                        <span class="tag blue">生涯规划 <i class="fas fa-plus add-tag" style="cursor: pointer; margin-left: 5px;"></i></span>
+                        <span class="tag blue">自我认知指导 <i class="fas fa-plus add-tag" style="cursor: pointer; margin-left: 5px;"></i></span>
+                        <span class="tag blue">人工智能 <i class="fas fa-plus add-tag" style="cursor: pointer; margin-left: 5px;"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="manualTags">手动添加标签：</label>
+                    <select id="manualTags" class="form-control" multiple size="5">
+                        <option value="1">教育领域</option>
+                        <option value="2">├─ 学科分类</option>
+                        <option value="3">│   ├─ 语言文学</option>
+                        <option value="4">│   │   ├─ 中文</option>
+                        <option value="5">│   │   ├─ 英语</option>
+                        <option value="6">│   │   └─ 日语</option>
+                        <option value="7">│   └─ 数理科学</option>
+                        <option value="8">│       ├─ 数学</option>
+                        <option value="9">│       ├─ 物理</option>
+                        <option value="10">│       └─ 化学</option>
+                        <option value="11">└─ 教育阶段</option>
+                        <option value="12">    ├─ 小学教育</option>
+                        <option value="13">    ├─ 中学教育</option>
+                        <option value="14">    └─ 高等教育</option>
+                        <option value="15">技术领域</option>
+                        <option value="16">├─ 前端开发</option>
+                        <option value="17">│   ├─ HTML</option>
+                        <option value="18">│   ├─ CSS</option>
+                        <option value="19">│   └─ JavaScript</option>
+                        <option value="20">└─ 后端开发</option>
+                        <option value="21">    ├─ Java</option>
+                        <option value="22">    ├─ Python</option>
+                        <option value="23">    └─ Node.js</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <p style="color: #6c757d; font-size: 0.9rem; margin-top: 20px;">
+                        <i class="fas fa-info-circle"></i> 关联标签是指与当前标签具有语义相关性的其他标签，系统会根据算法自动推荐相关标签。
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="refreshRecommendations"><i class="fas fa-sync"></i> 刷新推荐</button>
+                <button class="btn btn-primary" id="saveTagLinks"><i class="fas fa-save"></i> 保存设置</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        // 标签树数据
+        const tagData = [
+            {
+                id: 1,
+                name: "教育领域",
+                description: "教育相关标签",
+                children: [
+                    {
+                        id: 2,
+                        name: "学科分类",
+                        description: "按学科分类的标签",
+                        children: [
+                            {
+                                id: 3,
+                                name: "语言文学",
+                                description: "语言文学相关标签",
+                                children: [
+                                    { id: 4, name: "中文", description: "中文相关标签", children: [] },
+                                    { id: 5, name: "英语", description: "英语相关标签", children: [] },
+                                    { id: 6, name: "日语", description: "日语相关标签", children: [] }
+                                ]
+                            },
+                            {
+                                id: 7,
+                                name: "数理科学",
+                                description: "数理科学相关标签",
+                                children: [
+                                    { id: 8, name: "数学", description: "数学相关标签", children: [] },
+                                    { id: 9, name: "物理", description: "物理相关标签", children: [] },
+                                    { id: 10, name: "化学", description: "化学相关标签", children: [] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 11,
+                        name: "教育阶段",
+                        description: "按教育阶段分类的标签",
+                        children: [
+                            { id: 12, name: "小学教育", description: "小学教育相关标签", children: [] },
+                            { id: 13, name: "中学教育", description: "中学教育相关标签", children: [] },
+                            { id: 14, name: "高等教育", description: "高等教育相关标签", children: [] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 15,
+                name: "技术领域",
+                description: "技术相关标签",
+                children: [
+                    {
+                        id: 16,
+                        name: "前端开发",
+                        description: "前端开发相关标签",
+                        children: [
+                            { id: 17, name: "HTML", description: "HTML相关标签", children: [] },
+                            { id: 18, name: "CSS", description: "CSS相关标签", children: [] },
+                            { id: 19, name: "JavaScript", description: "JavaScript相关标签", children: [] }
+                        ]
+                    },
+                    {
+                        id: 20,
+                        name: "后端开发",
+                        description: "后端开发相关标签",
+                        children: [
+                            { id: 21, name: "Java", description: "Java相关标签", children: [] },
+                            { id: 22, name: "Python", description: "Python相关标签", children: [] },
+                            { id: 23, name: "Node.js", description: "Node.js相关标签", children: [] }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // 渲染标签树
+        function renderTree(data, container) {
+            container.innerHTML = '';
+            
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-sitemap"></i>
+                        <p>暂无标签数据</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const ul = document.createElement('ul');
+            ul.className = 'tree-node';
+            
+            data.forEach(node => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div class="node">
+                        ${node.children && node.children.length > 0 ? 
+                            `<div class="node-toggle">
+                                <i class="fas fa-chevron-right"></i>
+                            </div>` : 
+                            `<div class="node-toggle" style="visibility: hidden;">
+                                <i class="fas fa-chevron-right"></i>
+                            </div>`
+                        }
+                        <div class="node-content">
+                            <div class="node-icon">
+                                <i class="fas fa-folder"></i>
+                            </div>
+                            <div class="node-label">
+                                <span>${node.name}</span>
+                                <small>${node.description}</small>
+                            </div>
+                            <div class="node-actions">
+                                <div class="node-action add-child" data-id="${node.id}" data-name="${node.name}">
+                                    <i class="fas fa-plus"></i> 添加
+                                </div>
+                                <div class="node-action edit" data-id="${node.id}">
+                                    <i class="fas fa-edit"></i> 修改
+                                </div>
+                                <div class="node-action link" data-id="${node.id}">
+                                    <i class="fas fa-link"></i> 关联标签
+                                </div>
+                                <div class="node-action delete" data-id="${node.id}">
+                                    <i class="fas fa-trash"></i> 删除
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    ${node.children && node.children.length > 0 ? 
+                        `<div class="node-children">
+                            <!-- Children will be rendered here -->
+                        </div>` : ''
+                    }
+                `;
+                
+                // 如果有子节点，递归渲染
+                if (node.children && node.children.length > 0) {
+                    const childrenContainer = li.querySelector('.node-children');
+                    renderTree(node.children, childrenContainer);
+                }
+                
+                ul.appendChild(li);
+            });
+            
+            container.appendChild(ul);
+            
+            // 绑定事件
+            bindTreeEvents();
+        }
+
+        // 绑定树形结构事件
+        function bindTreeEvents() {
+            // 折叠/展开节点
+            document.querySelectorAll('.node-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const node = this.closest('li');
+                    const children = node.querySelector('.node-children');
+                    const icon = this.querySelector('i');
+                    
+                    if (children) {
+                        children.classList.toggle('expanded');
+                        if (children.classList.contains('expanded')) {
+                            icon.classList.remove('fa-chevron-right');
+                            icon.classList.add('fa-chevron-down');
+                        } else {
+                            icon.classList.remove('fa-chevron-down');
+                            icon.classList.add('fa-chevron-right');
+                        }
+                    }
+                });
+            });
+            
+            // 添加子节点
+            document.querySelectorAll('.node-action.add-child').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const nodeId = this.getAttribute('data-id');
+                    const nodeName = this.getAttribute('data-name');
+                    
+                    // 设置父级标签选项
+                    const parentSelect = document.getElementById('tagParent');
+                    parentSelect.value = nodeId;
+                    
+                    // 打开模态框
+                    document.getElementById('addTagModal').style.display = 'flex';
+                });
+            });
+            
+            // 编辑节点
+            document.querySelectorAll('.node-action.edit').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const nodeId = this.getAttribute('data-id');
+                    
+                    // 在实际应用中，这里应该从数据源获取节点的详细信息
+                    // 这里我们使用模拟数据
+                    const nodeData = {
+                        code: "BQ12345678901",
+                        name: "示例标签",
+                        parent: "无（根标签）",
+                        description: "这是一个示例标签描述",
+                        status: "enabled" // enabled or disabled
+                    };
+                    
+                    // 填充表单数据
+                    document.getElementById('tagCode').textContent = nodeData.code;
+                    document.getElementById('tagName').value = nodeData.name;
+                    document.getElementById('tagParent').value = nodeData.parent;
+                    document.getElementById('tagDescription').value = nodeData.description;
+                    
+                    // 设置标签状态
+                    document.querySelector(`input[name="tagStatus"][value="${nodeData.status}"]`).checked = true;
+                    
+                    // 更新模态框标题为编辑模式
+                    document.querySelector('#addTagModal .modal-header h3').textContent = '编辑标签';
+                    
+                    // 打开模态框
+                    document.getElementById('addTagModal').style.display = 'flex';
+                });
+            });
+            
+            // 关联标签
+            document.querySelectorAll('.node-action.link').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const nodeId = this.getAttribute('data-id');
+                    
+                    // 打开关联标签模态框
+                    document.getElementById('linkTagsModal').style.display = 'flex';
+                });
+            });
+            
+            // 删除节点
+            document.querySelectorAll('.node-action.delete').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const nodeId = this.getAttribute('data-id');
+                    if (confirm(`确定要删除节点 ${nodeId} 及其所有子节点吗？`)) {
+                        alert(`删除节点 ${nodeId}\n在完整应用中，这里会执行删除操作。`);
+                    }
+                });
+            });
+        }
+
+        // 展开所有节点
+        function expandAllNodes() {
+            document.querySelectorAll('.node-children').forEach(container => {
+                container.classList.add('expanded');
+            });
+            
+            document.querySelectorAll('.node-toggle i').forEach(icon => {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-down');
+            });
+        }
+
+        // 收起所有节点
+        function collapseAllNodes() {
+            document.querySelectorAll('.node-children').forEach(container => {
+                container.classList.remove('expanded');
+            });
+            
+            document.querySelectorAll('.node-toggle i').forEach(icon => {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-right');
+            });
+        }
+
+        // 添加根节点
+        function addRootNode() {
+            document.getElementById('tagName').value = '';
+            document.getElementById('tagParent').value = '';
+            document.getElementById('tagDescription').value = '';
+            
+            // 生成标签编码
+            const timestamp = new Date().getTime();
+            const tagCode = 'BQ' + timestamp;
+            document.getElementById('tagCode').textContent = tagCode;
+            
+            // 设置默认状态为启用
+            document.querySelector('input[name="tagStatus"][value="enabled"]').checked = true;
+            
+            // 更新模态框标题为添加模式
+            document.querySelector('#addTagModal .modal-header h3').textContent = '添加标签';
+            
+            document.getElementById('addTagModal').style.display = 'flex';
+        }
+
+        // 打开导入导出模态框
+        function openImportExportModal() {
+            document.getElementById('importExportModal').style.display = 'flex';
+        }
+
+        // 打开导入模态框
+        function openImportModal() {
+            document.getElementById('importModal').style.display = 'flex';
+        }
+
+        // 打开导出模态框
+        function openExportModal() {
+            document.getElementById('exportModal').style.display = 'flex';
+        }
+
+        // 关闭模态框
+        function closeAddTagModal() {
+            document.getElementById('addTagModal').style.display = 'none';
+            // 重置模态框标题为添加模式
+            document.querySelector('#addTagModal .modal-header h3').textContent = '添加标签';
+        }
+
+        // 关闭导入导出模态框
+        function closeImportExportModal() {
+            document.getElementById('importExportModal').style.display = 'none';
+        }
+
+        // 关闭导入模态框
+        function closeImportModal() {
+            document.getElementById('importModal').style.display = 'none';
+        }
+
+        // 关闭导出模态框
+        function closeExportModal() {
+            document.getElementById('exportModal').style.display = 'none';
+        }
+
+        // 打开关联标签模态框
+        function openLinkTagsModal() {
+            document.getElementById('linkTagsModal').style.display = 'flex';
+        }
+
+        // 关闭关联标签模态框
+        function closeLinkTagsModal() {
+            document.getElementById('linkTagsModal').style.display = 'none';
+        }
+
+        // 保存标签
+        function saveTag() {
+            const code = document.getElementById('tagCode').textContent;
+            const name = document.getElementById('tagName').value;
+            const parent = document.getElementById('tagParent').value;
+            const description = document.getElementById('tagDescription').value;
+            const status = document.querySelector('input[name="tagStatus"]:checked').value;
+            
+            if (!name) {
+                alert('请输入标签名称');
+                return;
+            }
+            
+            // 检查是编辑模式还是添加模式
+            const modalTitle = document.querySelector('#addTagModal .modal-header h3').textContent;
+            if (modalTitle === '编辑标签') {
+                alert(`标签更新成功！\n编码: ${code}\n名称: ${name}\n父级: ${parent || '无'}\n描述: ${description || '无'}\n状态: ${status === 'enabled' ? '启用' : '关闭'}`);
+            } else {
+                alert(`标签保存成功！\n编码: ${code}\n名称: ${name}\n父级: ${parent || '无'}\n描述: ${description || '无'}\n状态: ${status === 'enabled' ? '启用' : '关闭'}`);
+            }
+            
+            closeAddTagModal();
+            document.getElementById('tagForm').reset();
+        }
+
+        // DOM加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 渲染标签树
+            renderTree(tagData, document.getElementById('tagTree'));
+            
+            // 绑定按钮事件
+            document.getElementById('expandAll').addEventListener('click', expandAllNodes);
+            document.getElementById('collapseAll').addEventListener('click', collapseAllNodes);
+            document.getElementById('addRootNode').addEventListener('click', addRootNode);
+            document.getElementById('importBtn').addEventListener('click', openImportModal);
+            document.getElementById('exportBtn').addEventListener('click', openExportModal);
+            
+            // 模态框事件
+            document.querySelector('#addTagModal .modal-close').addEventListener('click', closeAddTagModal);
+            document.getElementById('cancelAddTag').addEventListener('click', closeAddTagModal);
+            document.getElementById('saveTag').addEventListener('click', saveTag);
+            
+            document.querySelector('#importExportModal .modal-close').addEventListener('click', closeImportExportModal);
+            document.getElementById('closeImportExport').addEventListener('click', closeImportExportModal);
+            
+            document.querySelector('#importModal .modal-close').addEventListener('click', closeImportModal);
+            document.getElementById('closeImport').addEventListener('click', closeImportModal);
+            
+            document.querySelector('#exportModal .modal-close').addEventListener('click', closeExportModal);
+            document.getElementById('closeExport').addEventListener('click', closeExportModal);
+            
+            // 关联标签模态框事件
+            document.querySelector('#linkTagsModal .modal-close').addEventListener('click', closeLinkTagsModal);
+            document.getElementById('refreshRecommendations').addEventListener('click', function() {
+                alert('刷新推荐标签\n在完整应用中，这里会重新获取推荐标签。');
+            });
+            document.getElementById('saveTagLinks').addEventListener('click', function() {
+                const selectedTags = Array.from(document.getElementById('manualTags').selectedOptions).map(option => option.text);
+                alert(`标签关联设置已保存！\n手动添加的标签: ${selectedTags.join(', ') || '无'}`);
+                closeLinkTagsModal();
+            });
+            
+            // 点击模态框外部关闭
+            window.addEventListener('click', function(e) {
+                const addTagModal = document.getElementById('addTagModal');
+                const importExportModal = document.getElementById('importExportModal');
+                const importModal = document.getElementById('importModal');
+                const exportModal = document.getElementById('exportModal');
+                const linkTagsModal = document.getElementById('linkTagsModal');
+                
+                if (e.target === addTagModal) {
+                    closeAddTagModal();
+                }
+                
+                if (e.target === importExportModal) {
+                    closeImportExportModal();
+                }
+                
+                if (e.target === importModal) {
+                    closeImportModal();
+                }
+                
+                if (e.target === exportModal) {
+                    closeExportModal();
+                }
+                
+                if (e.target === linkTagsModal) {
+                    closeLinkTagsModal();
+                }
+            });
+            
+            // 标签操作事件
+            document.addEventListener('click', function(e) {
+                // 删除已关联标签
+                if (e.target.classList.contains('remove-tag')) {
+                    const tag = e.target.closest('.tag');
+                    tag.remove();
+                }
+                
+                // 添加推荐标签到已关联标签
+                if (e.target.classList.contains('add-tag')) {
+                    const tag = e.target.closest('.tag');
+                    const tagName = tag.textContent.trim().replace(/\s*\+?\s*$/, '');
+                    
+                    // 创建新的已关联标签
+                    const linkedTagContainer = document.getElementById('linkedTagsContainer');
+                    const newTag = document.createElement('span');
+                    newTag.className = 'tag green';
+                    newTag.innerHTML = `${tagName} <i class="fas fa-times remove-tag" style="cursor: pointer; margin-left: 5px;"></i>`;
+                    linkedTagContainer.appendChild(newTag);
+                    
+                    // 从推荐标签中移除
+                    tag.remove();
+                }
+            });
+            
+            // 表单提交事件
+            document.getElementById('tagForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveTag();
+            });
+            
+            // 文件上传事件
+            document.getElementById('importArea2').addEventListener('click', function() {
+                document.getElementById('importFile2').click();
+            });
+            
+            document.getElementById('importFile2').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    alert(`已选择文件: ${file.name}\n在完整应用中，这里会处理文件导入。`);
+                }
+            });
+            
+            // 导出事件
+            document.getElementById('exportArea2').addEventListener('click', function(e) {
+                if (e.target.tagName !== 'BUTTON') return;
+                const format = e.target.textContent.includes('Excel') ? 'Excel' : 'CSV';
+                alert(`开始导出为 ${format} 格式\n在完整应用中，这里会处理文件导出。`);
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.createElement('div');
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            menuToggle.style.cssText = `
+                position: fixed;
+                top: 15px;
+                left: 15px;
+                z-index: 101;
+                background: var(--primary-color);
+                color: white;
+                width: 40px;
+                height: 40px;
+                border-radius: 5px;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            `;
+            document.body.appendChild(menuToggle);
+            
+            menuToggle.addEventListener('click', function() {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+                
+                if (window.innerWidth <= 576) {
+                    if (sidebar.style.display === 'none' || sidebar.style.display === '') {
+                        sidebar.style.display = 'block';
+                        mainContent.style.marginLeft = '0';
+                    } else {
+                        sidebar.style.display = 'none';
+                    }
+                }
+            });
+            
+            function handleResize() {
+                if (window.innerWidth <= 576) {
+                    menuToggle.style.display = 'flex';
+                } else {
+                    menuToggle.style.display = 'none';
+                    document.querySelector('.sidebar').style.display = 'block';
+                }
+            }
+            
+            window.addEventListener('resize', handleResize);
+            handleResize();
+        });
+    </script>
+</body>
+</html>

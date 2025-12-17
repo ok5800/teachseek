@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>张晓明工作室 · 智能体空间</title>
+	<meta name="description" content="对话助手、学习路径与AI评价诊断，支持教-研-训闭环实践。">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+	<link href="agent.css" rel="stylesheet">
+</head>
+<body>
+	<header class="container py-4">
+		<div class="card-glass p-4">
+			<div class="d-flex align-items-center gap-3">
+				<img class="avatar" src="https://puui.qpic.cn/vpic_cover/v0650tswrt3/v0650tswrt3_hz.jpg/1280" alt="张晓明头像">
+				<div class="flex-grow-1">
+					<h1 class="hero-title mb-1">张晓明工作室</h1>
+					<p class="hero-sub mb-0">数学特级教师 · 北京市 · 主题：分层教学 / 同课异构</p>
+				</div>
+				<div class="d-flex gap-2">
+					<a class="btn btn-glass btn-sm" href="Agent1.html">返回首页</a>
+					<button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalBook">预约指导</button>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main class="container pb-5">
+		<div class="module-row mb-3">
+			<section class="module-box card-glass" style="min-width:360px;">
+				<h2 class="fs-6 mb-3">对话助手</h2>
+				<div class="chat-box mb-2" id="chatBox" role="log" aria-live="polite">
+					<div class="chat-msg chat-ai">你好，我是工作室智能助手。请描述你的课堂目标与学生差异，我将给出分层教学建议与任务单模板。</div>
+				</div>
+				<form class="d-flex gap-2" id="chatForm">
+					<label class="visually-hidden" for="chatInput">输入你的问题</label>
+					<input id="chatInput" class="form-control" placeholder="例如：七年级一次函数导学，分层目标设计…" required>
+					<button class="btn btn-primary" type="submit">发送</button>
+				</form>
+				<div class="mt-2 small text-muted-2">提示词：<button class="btn btn-sm btn-glass" data-tpl="依据新课标生成分层教学目标与任务单">分层目标</button> <button class="btn btn-sm btn-glass" data-tpl="给出同课异构的两个课堂活动方案">同课异构</button></div>
+			</section>
+
+			<section class="module-box card-glass">
+				<h2 class="fs-6 mb-3">跟着工作室学习</h2>
+				<ol class="mb-3 small">
+					<li>导学：阅读案例与课标要点</li>
+					<li>实践：完成一份分层任务单并实施课堂</li>
+					<li>反思：上传课堂证据，记录调整与改进</li>
+				</ol>
+				<div class="d-grid gap-2">
+					<button class="btn btn-glass">下载资料包</button>
+					<button class="btn btn-primary">标记本阶段已完成</button>
+				</div>
+			</section>
+
+			<section class="module-box card-glass" style="min-width:360px;">
+				<h2 class="fs-6 mb-3">AI 评价与诊断</h2>
+				<form id="evaForm" class="d-grid gap-2">
+					<label class="form-label small" for="evaDim">评价维度</label>
+					<select id="evaDim" class="form-select">
+						<option>目标-活动-评价一致性</option>
+						<option>差异化与分层策略</option>
+						<option>学生活动与思维可视化</option>
+					</select>
+					<label class="form-label small" for="file">上传教案或课堂证据（PDF/PNG/JPG）</label>
+					<input id="file" type="file" class="form-control" accept=".pdf,.png,.jpg,.jpeg">
+					<button type="submit" class="btn btn-primary">生成诊断</button>
+				</form>
+				<div id="evaResult" class="mt-3 small text-muted-2">未生成</div>
+			</section>
+		</div>
+	</main>
+
+	<div class="modal fade" id="modalBook" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content card-glass">
+				<div class="modal-header border-0">
+					<h3 class="modal-title fs-6">预约专家指导</h3>
+					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="关闭"></button>
+				</div>
+				<div class="modal-body">
+					<form class="d-grid gap-2">
+						<label class="form-label small" for="date">日期</label>
+						<input id="date" type="date" class="form-control" required>
+						<label class="form-label small" for="desc">需求说明</label>
+						<textarea id="desc" class="form-control" rows="3" placeholder="描述你的课堂与需求"></textarea>
+						<button class="btn btn-primary" type="submit">提交预约</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<footer class="container py-4">
+		<p class="small text-muted-2 mb-0">© 教育科技 · 张晓明工作室智能体</p>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+	<script>
+	document.getElementById('chatForm').addEventListener('submit', (e)=>{
+		e.preventDefault();
+		const input = document.getElementById('chatInput');
+		const text = input.value.trim();
+		if(!text) return;
+		const box = document.getElementById('chatBox');
+		box.insertAdjacentHTML('beforeend', `<div class="chat-msg chat-user">${text}</div>`);
+		input.value='';
+		setTimeout(()=>{
+			box.insertAdjacentHTML('beforeend', `<div class="chat-msg chat-ai">已根据“${text.slice(0,18)}...”生成分层教学建议与任务单提纲（示例）。</div>`);
+			box.scrollTop = box.scrollHeight;
+		}, 600);
+	});
+		document.querySelectorAll('[data-tpl]').forEach(btn=>{
+		btn.addEventListener('click', ()=>{
+			document.getElementById('chatInput').value = btn.getAttribute('data-tpl');
+			document.getElementById('chatInput').focus();
+		});
+	});
+
+	document.getElementById('evaForm').addEventListener('submit', (e)=>{
+		e.preventDefault();
+		const dim = document.getElementById('evaDim').value;
+		const res = document.getElementById('evaResult');
+		res.textContent = '评估中…';
+		setTimeout(()=>{
+			res.innerHTML = `<div class="card-glass p-2"><div class="mb-1">维度：<strong>${dim}</strong></div><ul class="mb-2"><li>优点：目标描述具体，活动层级清晰。</li><li>改进：评价任务与目标匹配度需提升。</li></ul><div>建议：增加过程性证据收集表，提供AB分层任务。</div></div>`;
+		}, 700);
+	});
+	</script>
+</body>
+</html>

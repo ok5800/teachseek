@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教育评价应用中心</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3f51b5;
+            --secondary-color: #8e99f3;
+            --accent-color: #536dfe;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --background-light: #f5f7fa;
+            --background-white: #ffffff;
+            --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--background-light);
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Left sidebar styles */
+        .sidebar {
+            width: 15%;
+            height: 100%;
+            background-color: var(--background-white);
+            box-shadow: var(--shadow-light);
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo img {
+            height: 36px;
+            width: auto;
+            margin-right: 0.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .menu-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-section h2 {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0.5rem;
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            margin-bottom: 0.3rem;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(63, 81, 181, 0.05);
+        }
+
+        .menu-item.active {
+            background-color: rgba(63, 81, 181, 0.1);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .menu-item img {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.8rem;
+        }
+
+        /* Main content area */
+        .main-content {
+            width: 80%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 1.5rem 2rem;
+            background-color: var(--background-light);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--background-white);
+            border-radius: var(--border-radius);
+            padding: 0.5rem 1rem;
+            box-shadow: var(--shadow-light);
+            width: 320px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 0.3rem;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .search-bar img {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.5rem;
+            opacity: 0.7;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Card styles */
+        .app-card {
+            background-color: var(--background-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .app-card-thumbnail {
+            height: 160px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .app-card-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .app-card:hover .app-card-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .app-card-content {
+            padding: 1.2rem;
+        }
+
+        .app-card-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+
+        .app-card-title:hover {
+            text-decoration: underline;
+        }
+
+        .app-card-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .app-card-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            width: 800px;
+        }
+
+        .app-card-meta img {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.4rem;
+            opacity: 0.7;
+        }
+
+        .app-card-meta-item {
+            display: flex;
+            align-items: center;
+            margin-right: 1rem;
+        }
+
+        .app-card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .app-card-stats {
+            display: flex;
+            align-items: center;
+        }
+
+        .app-card-stat {
+            display: flex;
+            align-items: center;
+            margin-right: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            height: 29px;
+        }
+
+        .app-card-stat img {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.3rem;
+            opacity: 0.7;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-btn {
+            background: rgba(65, 80, 194, 0.892);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 0.9rem;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+
+        .dropdown-btn1 {
+            background: rgba(236, 202, 35, 0.385);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            color: rgb(27, 25, 25);
+            font-size: 0.8rem;
+            padding: 0.4rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+
+        .dropdown-btn10 {
+            background: rgb(140, 238, 166);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            color: rgb(27, 25, 25);
+            font-size: 0.8rem;
+            padding: 0.3rem;
+            margin-left: 1em;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+
+        .dropdown-btn:hover {
+            background-color: rgba(16, 31, 146, 0.834);
+        }
+
+        .dropdown-btn img {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.3rem;
+            color: white;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: var(--background-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            min-width: 150px;
+            z-index: 10;
+            overflow: hidden;
+            display: none;
+        }
+
+        .dropdown-content.show {
+            display: block;
+            z-index: 99999 !important;
+            position: absolute;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .dropdown-item img {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.7rem;
+            opacity: 0.7;
+        }
+
+        /* Modal styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background-color: var(--background-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            transform: translateY(-20px);
+            transition: var(--transition);
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            padding: 0.3rem;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #324090;
+        }
+
+        .btn-secondary {
+            background-color: #f1f3f5;
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+
+        .btn img {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Glass morphism effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 添加通知样式 */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #4caf50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+        }
+
+        .toast-icon {
+            margin-right: 12px;
+        }
+
+        .toast-icon img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+
+        .toast-message {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTQ1IDc5LjE2MzQ5OSwgMjAxOC8wOC8xMy0xNjo0MDoyMiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTkgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOkNCQTMzNTREMDRGRDExRUVBOTAzODQwOThFMDc2NUZGIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOkNCQTMzNTRFMDRGRDExRUVBOTAzODQwOThFMDc2NUZGIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6Q0JBMzM1NEIwNEZEMTFFRUE5MDM4NDA5OEUwNzY1RkYiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6Q0JBMzM1NEMwNEZEMTFFRUE5MDM4NDA5OEUwNzY1RkYiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz7t5gTSAAAKyUlEQVR42uxaa4xdVRVea5/HvXPn0ZlpB6QjU9KhSGtgCtYxWJNCE1FErEp4Wo2mGNFAqYXSVqw8LBCg0KoUUQRjlSYoCBFaDdHQGBEh4KNgUBuI8i4tMwyd6cy995y9/PbjnHtnOi0t/CP3zqw5++6zz97r2+tbj30yLCL0Xvgoeo98GkAaQBpAGkAaQBpA3s0nzBoX/GMs7wyYCL/ETCXFPBftcyBt+P6ICtQf42L06ujQ3vLA/3bTQ5f9jOKWonvQPKQUsWLiIMjnq3R1uIYpIioJUTUhTlIirSESQ45B+9MkcjIHqjtob6Zi7+Fpc//RO+Puzsd0NXmIEv1PPD9qK5G6auSZRT3jgUz4GJXmQVZDPgfZhkkuDovhM0OvDJAua7r3Gz+iuCmeBhBNuA+taBAyeogbOQOyFPI17FqzxZoIVV99k8r/3UUjTz1PHYvmndrcP+vbWlfupVRuwJC/+y2Z3CJ1H7OVXwCS9bh2aqFH0V5cLBVefvPFXbRlxSYaHRwuRE3x2SoMlmDMbMgeyBbI7ZBnDxLExyC3QvrstlkUhgpCHAcURCGlQ6M0+Ku/aNVUUE3H95yj95QXYtQlkHsgelIfkRrML+L6E+1AlPF9o4rUy7t3vEJbV/6CqqNVLrQ1XRrE4SbcWwA5DLvZC8HO8mbMctxBgJhHiu8CDfsMFdG2PLbasCcE6KOaYkr2jPGeP/0rlZExDYBduHkn5DynsOwLJEUnfk7EFOtwO9IO8n8AZnvYEtGjt/3OWIKCQgBFeQ3JpKFjLhT6HlpTDwDicIzZIIpnOeW5BiSXzN9wCQMG1bjy2pBQpIxPGSrfAhAnoD1p1CpAvpOSTE0xwAN5PREZhG9S3NpEoJIx22m4Fdec24tVwDi6OgXtKz1F3a7lDgrHZroWVpjvLFFvDUXjgCmFB/hx9L2ux6pBOlxWTik712FG11yPcUCEThRNZ2QgBQ1IS6J1qZyiDUXYmb4dIllY81xwkSpDx3QhGl82CnEMNyxEsHFoxl9EgVpCISZCVJNAkRgAQQbKA3NqXW1oDk0uVQG/pCLEUgsi8w75DOSEfYBokkXafBdDMyewxgcTLb0amlWHx0hMJ/NTGBZkqAwYNm27PmchOEL7OrTnW6UNiCD4FPrXOBD1itcByNoB/xzh+Dq9Z3SHHhp9IJza+rews4UE1BDsNokN2wqXRfs6u9BJAIM46kWMUAu2fvHet0ZbZ134SYqmNFMyWv0tnvqzw8BWcut4Wrg+NkHgNkzVgclnov+HANCeKx3UxFkmp9QTkujlqq1U7VqykFpPntPTNLv7A6qtiUAxq6h4wZ+TJrEIdWlvCXv1dEy1PqtaSb5a6u5UfVefR2EpHpEkXQpl38gBcAbAgct2F+3jQZ07AOAOCrnH0MkY014zy5g2Z221C4t+neNo99Qz+yl6XzuVPjTzjOLcGbP0aAUU0c7XvAOj3bUvEJHA3RPTtuKtUhDm76Zj1VOL01pp7rWLEbli0IuW51TKwQTeaVXuPmln2+cpjhbaeybqWPGATPAI6gApvgQh9q9dZ3+EguaCySmnxIe1rTaRiypVD0IctZxFosnySNkC8JZw1YMHL1LCre+n1fTYqKOZgmJkOn8JRW/C4pLRyf6Yq3J5QE+dQroTlY25D6Vt2ZL5R24R2xZQbC2e+TUDpCoVkOH1TMgG0ekUSlOvt9TAGAVdnpuYR+gFXefoaWYRbcRQTGbpVK+rlJOpM791FgVtpTFJ9Y0It1s547cJuFCMzUTtLZROn+Z2PaxRia3iXAPkwDyApdarYlzu/EQfSaXSAUVvhMLHS8Z17WozG00zP9Hy4iTOLn/QOWBnmRQm1HVUg5yOcatUMQx7VnyWwo7W3TrRK6DQc3nUMYuVYkpnHI6wGzuAkbcArhJ5Hwk8xUKFkoZXBq3FgY4Fs2E5FWKnL8VyZ5LfWWyYZZMD5GniMvu2SXyEtkDRkST3DclCMHwMIs7X0LwMN84Pm4t05AWnoh4aeRZ8WoadHjK7AEVI93aTTGlxIMLQU8qIb4cqk0EAWpZWqjva+3pIRTbhno1prrB0Sn2o9TSRfKetIiMY++BkPvIcgNzqnN1Hr4xWGcXMFTcwz82wRH8CPQvHdJN+a+QhLidrWWRIeo8gmd7h/N9QySe/3D+MrxiJwiGE3Kswz8PxlFK2YD9kgwGRhU+xAHTutJZqzhq3Q3ZMVmuZIesx9klLIw/CXHVGN535jEyD42/UraXp7ecuoOhElE3HHrlB5hz1e33UEVlSc9TJolTW9mBgrPsLIf+g2BxT28wuBDF+v07SjZi8iyyVMuV1XeTR3k/009hwBALjOBOA+Ai6E+OXQtGXDAhLK5dLrGhIYsXSbR4OSTdwU6wKp/eTmj/nWJ7TczTDL2ymjyK788pbwFkCtEOWN4wrpdUZzSFPb53WDNxcRHRahwXmiYsszi8ysQxLM3CvwRJLschLLsZPAFKBxkaw649BzzVadFVnNPOWSDJ6eWDoOx+7uJqGRz/MiV4PhfpUFmozPwicJdg6egSDCBXLZVz5FB2o6zFHLxRcjcnPQbi1imvvCw5EzRJYEPFHrsK4bYKTppF9DlaJrxbZhbC7AeI4dC0HoDzLa8mo5miGZxTuX4Gd+QoH3Mva+ISrJ82hgC2dTThObJWJqo8Ke8dwRoCCcWQoeC7yzlxMdjThWesX7ERY+xpO+wrV7LlshBF+ap0kkclPiDz+oFvFWtdC2dnY+dMsEF3zkdxXXFBosgerQNWFRq6d+EwHB1axaGiY4rGKD8G2zjKZ+bgstLLSzpHNxEZx5a92HkaNx9cY8uyr8IHfogxgX1aBStt16qyQiOSWEamdKt06dcVgyDm12Fe/4d4KFQBE8N0UiXkNw7W4KXmUcsDqsvl2dK5C7xvv9HXQdsxzJcDsTF0mrdVh5LOrByJm41Rd2RF4MOb8XQGIXQO1TO6rZltgZkdWf3WK66xiNdZ5FffWGF0O6nXQ7pHy/sY8gOlnYd61htk5e/za7ItGyapeoDK+Ymhh/SRJh8LXBiLGAc2eS7wVhOt3kf0JknMzu+RHY8xyEwD9xkYzSkje1Qs6TTdh4s1u7vGW0JIfF2tH1qyWCtQY6q4lqpJcjvCbumOxtwR58BmtqFatutOprXA3QdZP9IcDWuTAHzbKrwSljsEaH83fulgQWR7yitmo40+Oim8GsPsACAkk7QeKL+UFJvtZMjAyoU38CBqrDvmVKfPbCNHrWPebAPRi7vDmRzkA9qr8Gdw6vXoQD15PJXOuYA1YlwPEk+5MXkfJundRkpfo8hy+XYJFB99WsYkWKVf1ftGKz+6wyBNor8aCd6ErlvylWs0qNgco9W9os8wWdjp/Y7YT4y6C3AdQ3dk7H67njZtwL/6sQPtpU6WKIOmlfPDUGi5XD0Cs/O2I+UWypD6zmIXOkr/Zs4lQqQE49jJ0PT9uJxxdHmdhJFD6MSS2zzrakrEZBfb7DRh8P/k3N1StxYGDopbCbu5PXKgcN9c1sM7dlDu9OMdnARVoJboeHrcIopV5LeT9Y7NLbFwhT0/HEBty78ScN9JEvqtDoNYhfoYhF0Oegh4fhyqtUOkFzHwPtHlw4ktmm09sorHdxvQ4IpMZfyba3egehE5b0Ub5QWPvRCFu/MNAA0gDSANIA0gDSAMI0f8FGAB2Oy0WzaD/twAAAABJRU5ErkJggg==" alt="Logo">
+                <h1>学校管理控制台</h1>
+            </div>
+            
+           
+            <div class="menu-section">
+                <h2>评价应用管理</h2>
+                <a href="#" class="menu-item active">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/layers.svg" alt="应用中心">
+                    <span>应用商店</span>
+                </a>
+               
+                <!-- <a href="#" class="menu-item">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/user-check.svg" alt="教师评价">
+                    <span>教师评价</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/school.svg" alt="课程评价">
+                    <span>课程评价</span>
+                </a> -->
+            </div>
+            
+
+            <div class="menu-section">
+                <h2>数据管理</h2>
+                <a href="school-AI_class.html" class="menu-item">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="AI课堂管理">
+                    <span>AI课堂管理</span>
+                </a>
+
+               
+                <a href="school-resource1.html" class="menu-item">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="校本资源成果库">
+                    <span>校本资源成果库</span>
+                </a>
+
+
+                </a>
+            </div>
+
+
+
+            <div class="menu-section">
+            
+                <div class="menu-section">
+                    <!-- <h2>API服务管理</h2>
+                    <a href="ORG-MAIN/org-add.html" class="menu-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/file-plus.svg" alt="机构入驻">
+    
+                        <span>机构入驻</span>
+                    </a>
+                    <a href="" class="menu-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/building.svg" alt="合作方管理">
+                        <span>机构审核</span>
+                    </a>
+
+                    <a href="ORG-MAIN/org-management.html" class="menu-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/settings.svg" alt="设置">
+                        <span>合作机构管理</span>
+                    </a>
+
+                    
+                    <a href="ORG-MAIN/org-integration.html" class="menu-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/link.svg" alt="API对接管理">
+                        <span>API对接管理</span>
+                    </a> -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Main content area 应用中心列表区域-->
+        <div class="main-content">
+            <!-- <div class="header">
+                <h1>评价应用列表</h1>
+            </div> -->
+            
+            <!-- 新增应用介绍区域 -->
+            <div class="search-section" style="background: linear-gradient(135deg, #0f1a33 0%, #1a2d56 50%, #0f1a33 100%); padding: 30px; border-radius: var(--border-radius); margin-bottom: 20px; position: relative; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+                <!-- Tech background elements -->
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; opacity: 0.15;">
+                    <div style="position: absolute; top: 10%; left: 5%; width: 50px; height: 50px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%;"></div>
+                    <div style="position: absolute; top: 60%; left: 25%; width: 80px; height: 80px; border: 1px solid rgba(83,109,254,0.5); border-radius: 50%;"></div>
+                    <div style="position: absolute; top: 30%; right: 10%; width: 120px; height: 60px; border: 1px solid rgba(255,255,255,0.2); border-radius: 30px;"></div>
+                    <div style="position: absolute; bottom: 20%; right: 20%; width: 40px; height: 40px; background: radial-gradient(circle, rgba(83,109,254,0.3) 0%, rgba(83,109,254,0) 70%);"></div>
+                    <div style="position: absolute; bottom: 10%; left: 40%; width: 200px; height: 8px; background: linear-gradient(90deg, rgba(83,109,254,0) 0%, rgba(83,109,254,0.5) 50%, rgba(83,109,254,0) 100%);"></div>
+                </div>
+                
+                <!-- <h2 style="color: white; margin-bottom: 15px; font-size: 1.4rem;">应用列表</h2> -->
+                <div class="app-intro-container" style="margin-bottom: 20px; position: relative; z-index: 2;">
+                    <!-- Tech icon -->
+                    <div style="position: absolute; right:50px; top: 100px; width: 50px; height: 100px; opacity: 0.2;">
+                        <img src="../images/logoCEWOO.png" alt="CEWOO Logo" width="80" height="55">
+                    </div>
+
+                    
+                    <div style="position: absolute; right: 40px; top: 0; width: 200px; height: 100px; opacity: 0.2;">
+                        <svg viewBox="0 0 24 24" width="60" height="60" stroke="rgba(211, 253, 23, 0.4" stroke-width="1" fill="none">
+                            <path d="M12 3v19M5 7l14 10M5 17l14-10"></path>
+                            <circle cx="12" cy="12" r="10" stroke-dasharray="30 30" stroke-dashoffset="25"></circle>
+                        </svg>
+                    </div>
+
+                       
+                    <div style="position: absolute; right: 40px; top: 40px; width: 300px; height: 100px; opacity: 0.2;">
+                        <svg viewBox="0 0 24 24" width="160" height="160" stroke="rgba(11, 253, 243, 0.2" stroke-width="1" fill="none">
+                            <path d="M12 9v8M1 7l14 1M1 17l14-2"></path>
+                            <circle cx="1" cy="2" r="10" stroke-dasharray="3 3" stroke-dashoffset="1"></circle>
+                        </svg>
+                    </div>
+                    
+                    <div style="display: inline-flex; align-items: center; margin-bottom: 15px;">
+                        <div style="width: 30px; height: 30px; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #536dfe 0%, #8e99f3 100%); border-radius: 8px; margin-right: 12px; box-shadow: 0 3px 8px rgba(83,109,254,0.3);">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="white" stroke-width="2" fill="none">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h1 style="color: white; font-size: 1.9rem; margin-bottom: 0; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.3); background: linear-gradient(90deg, #ffffff, #8e99f3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.5px;">智能评价应用，连接无限可能</h1>
+                    </div>
+                    
+                    <p style="color: rgba(255,255,255,0.9); font-size: 1.05rem; line-height: 1.6; max-width: 90%; margin-left: 42px; position: relative; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">
+                        <span style="position: absolute; left: -42px; top: 2px; width: 3px; height: 90%; background: linear-gradient(to bottom, #536dfe, transparent);"></span>
+                        体验下一代数字化评价应用，通过AI驱动的智能算法进行分析，为您提供最精准、高质量的画像分析报告和可视化图表统计。
+                    </p>
+                </div>
+                
+                <div class="filter-tabs" style="display: flex; gap: 10px; position: relative; z-index: 2;">
+                    <div class="filter-settings" style="display: flex; align-items: center;">
+                        <div style="background: rgba(255,255,255,0.1); border-radius: 50%; width: 36px; height: 36px; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(4px); transition: all 0.3s ease;">
+                            <img src="../images/layers.svg" alt="列表显示" style="width: 20px; height: 20px; filter: invert(1); cursor: pointer;">
+                        </div>
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        <!-- <img src="https://unpkg.com/lucide-static@latest/icons/settings.svg" alt="设置" style="width: 20px; height: 20px; filter: invert(1); cursor: pointer;"> -->
+                    
+                    </div> &nbsp;&nbsp;&nbsp;&nbsp;
+                    <div class="filter-tab active" style="background-color: var(--primary-color); color: white; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 0.9rem;">全部</div>
+                    <div class="filter-tab" style="background-color: rgba(255, 255, 255, 0.1); color: white; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 0.9rem;">教学应用</div>
+                    <div class="filter-tab" style="background-color: rgba(255, 255, 255, 0.1); color: white; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 0.9rem;">教师专业发展</div>
+                    <div class="filter-tab" style="background-color: rgba(255, 255, 255, 0.1); color: white; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 0.9rem;">学校管理</div>
+                    <div class="filter-tab" style="background-color: rgba(255, 255, 255, 0.1); color: white; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 0.9rem;">其它</div>
+    
+                </div>
+            </div>
+            
+            <div class="cards-container">
+                <!-- 数字素养评价 -->
+                <div class="app-card">
+                    <div class="app-card-thumbnail">
+                        <img src="https://img0.baidu.com/it/u=2128176420,1654206607&fm=253&fmt=auto&app=138&f=JPEG?w=875&h=500" alt="数字素养评价">
+                    </div>
+                    <div class="app-card-content">
+                        <a href="#" class="app-card-title" data-app="digital-literacy">数字素养评价</a>
+                        <p class="app-card-description">全面评估学生数字技术应用能力、信息筛选能力及网络安全意识，为数字时代人才培养提供精准指导。</p>
+                        
+                        <div class="app-card-stat">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/user-check.svg" alt="来源">
+                            <span>服务商：信沃科技集团有限公司</span>
+                        </div>
+
+                        <div class="app-card-meta">
+                            <div class="app-card-meta-item">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="创建时间">
+                                <span>上架时间：2026-05-26</span>
+                            </div>
+                        </div>
+                        
+                        <div class="app-card-actions">
+                            <div class="app-card-stats">
+                                <div class="app-card-stat">
+                                    <img src="../images/dianjishu1.svg" alt="引用数量">
+                                    <span>530</span>
+                                    <button class="dropdown-btn10" onclick="toggleDropdown(this)">
+                                    <span>已发布</span>    
+                                </button>
+                                </div>
+                                
+                            </div>
+
+
+                            <div class="dropdown" style="display: flex; gap: 1em;">
+                                <button class="dropdown-btn1" onclick="toggleDropdown(this)">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/shield-check.svg" alt="安装状态">
+                                    <span>已安装</span>    
+                                </button>
+                                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/layout-dashboard.svg" alt="更多操作">
+                                    <span>操作</span>
+                                </button>
+<!-- 
+                                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/layout-dashboard.svg" alt="更多操作">
+                                    <span>操作</span>
+                                </button> -->
+                                <div class="dropdown-content">
+                                    <a class="dropdown-item" onclick="openModal('edit-modal', '数字素养评价')">
+                                        <img src="../images/EditEdit.svg" alt="编辑">
+                                        <span>编辑</span>
+                                    </a>
+                                    </a>
+                                    <!-- <a class="dropdown-item" onclick="openModal('auth-modal', '数字素养评价')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="授权">
+                                        <span>授权</span>
+                                    </a> -->
+                                    <a class="dropdown-item" onclick="openModal('publish-modal', '数字素养评价')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="发布">
+                                        <span>发布</span>
+                                    </a>
+                                    <!-- <a class="dropdown-item" onclick="openModal('unpublish-modal', '数字素养评价')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="下架">
+                                        <span>下架</span>
+                                    </a> -->
+                                    
+                                    <a class="dropdown-item" onclick="openModal('unpublish1-modal', '数字素养评价')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="操作记录">
+                                        <span>操作记录</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('delete-modal', '数字素养评价')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/trash-2.svg" alt="删除">
+                                        <span>卸载</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI课堂观察 -->
+                <div class="app-card">
+                    <div class="app-card-thumbnail">
+                        <img src="https://img1.baidu.com/it/u=3435526128,3924876688&fm=253&fmt=auto&app=120&f=JPEG?w=833&h=500" alt="AI课堂观察">
+                    </div>
+                    <div class="app-card-content">
+                        <a href="#" class="app-card-title" data-app="ai-classroom">AI课堂观察</a>
+                        <p class="app-card-description">利用人工智能技术，实时分析课堂教学行为和学生参与度，自动生成课堂报告，提供教学改进建议。</p>
+                        <div class="app-card-stat">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/user-check.svg" alt="来源">
+                            <span>应用商：信沃科技集团有限公司</span>
+                        </div>
+
+                        <div class="app-card-meta">
+                            <div class="app-card-meta-item">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="创建时间">
+                                <span>上架时间：2026-05-26</span>
+                            </div>
+                        </div>
+                        
+                        <div class="app-card-actions">
+                            <div class="app-card-stats">
+                                <div class="app-card-stat">
+                                    <img src="../images/dianjishu1.svg" alt="引用数量">
+                                    <span>53</span>
+                                </div>
+                            </div>
+                                
+                                <div class="dropdown" style="display: flex; gap: 1em;">
+                                    <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/layout-dashboard.svg" alt="安装状态">
+                                        <span>安装应用</span>    
+                                    </button>
+                                    <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/layout-dashboard.svg" alt="更多操作">
+                                        <span>操作</span>
+                                    </button>
+                         
+                                <div class="dropdown-content">
+                                    <a class="dropdown-item" onclick="openModal('edit-modal', 'AI课堂观察')">
+                                        <img src="images/EditEdit.svg" alt="编辑">
+                                        <span>编辑</span>
+                                    </a>
+                                    
+                                    <a class="dropdown-item" onclick="openModal('publish-modal', 'AI课堂观察')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="发布">
+                                        <span>发布</span>
+                                    </a>
+                                    <!-- <a class="dropdown-item" onclick="openModal('unpublish-modal', 'AI课堂观察')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="下架">
+                                        <span>下架</span>
+                                    </a> -->
+                                    <a class="dropdown-item" onclick="openModal('unpublish1-modal', '数字素养评价')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="操作记录">
+                                        <span>操作记录</span>
+                                    <a class="dropdown-item" onclick="openModal('delete-modal', 'AI课堂观察')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/trash-2.svg" alt="删除">
+                                        <span>卸载</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学生发展能力指导 -->
+                <div class="app-card">
+                    <div class="app-card-thumbnail">
+                        <img src="https://img0.baidu.com/it/u=3697826240,823464009&fm=253&fmt=auto&app=138&f=JPEG?w=1241&h=500" alt="学生发展能力指导">
+                    </div>
+                    <div class="app-card-content">
+                        <a href="#" class="app-card-title" data-app="student-development">学生发展能力指导</a>
+                        <p class="app-card-description">基于学生学习数据分析，提供个性化的能力发展指导，帮助学生制定科学的学习计划，促进全面发展。</p>
+                        <div class="app-card-stat">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/user-check.svg" alt="来源">
+                            <span>应用商：信沃科技集团有限公司</span>
+                        </div>
+
+                        <div class="app-card-meta">
+                            <div class="app-card-meta-item">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="创建时间">
+                                <span>上架时间：2026-05-26</span>
+                            </div>
+                        </div>
+                        
+                        <div class="app-card-actions">
+                            <div class="app-card-stats">
+                                <div class="app-card-stat">
+                                    <img src="../images/dianjishu1.svg" alt="引用数量">
+                                    <span>53</span>
+                                </div>
+                            </div>
+
+
+                            <div class="dropdown">
+                                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/layout-dashboard.svg" alt="更多操作">
+                                    <span>操作</span>
+                                </button>
+                     
+                            <div class="dropdown-content">
+                                <a class="dropdown-item" onclick="openModal('edit-modal', '学生发展能力指导')">
+                                    <img src="images/EditEdit.svg" alt="编辑">
+                                    <span>编辑</span>
+                                </a>
+                                <a class="dropdown-item" onclick="openModal('auth-modal', '学生发展能力指导')">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="授权">
+                                    <span>授权</span>
+                                </a>
+                                <a class="dropdown-item" onclick="openModal('publish-modal', '学生发展能力指导')">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="发布">
+                                    <span>发布</span>
+                                </a>
+                                <a class="dropdown-item" onclick="openModal('unpublish-modal', '学生发展能力指导')">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="下架">
+                                    <span>下架</span>
+                                </a>
+                                <a class="dropdown-item" onclick="openModal('unpublish1-modal', '数字素养评价')">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="操作记录">
+                                    <span>操作记录</span>
+                                <a class="dropdown-item" onclick="openModal('delete-modal', '学生发展能力指导')">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/trash-2.svg" alt="删除">
+                                    <span>删除</span>
+                                </a>
+                            </div>
+
+
+                            <!-- <div class="dropdown">
+                                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/layout-dashboard.svg" alt="更多操作">
+                                    <span>操作</span>
+                                </button>
+                                <div class="dropdown-content">
+                                    <a class="dropdown-item" onclick="openModal('edit-modal', '学生发展能力指导')">
+                                        <img src="images/EditEdit.svg" alt="编辑">
+                                        <span>编辑</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('auth-modal', '学生发展能力指导')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="授权">
+                                        <span>授权</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('publish-modal', '学生发展能力指导')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="发布">
+                                        <span>发布</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('unpublish-modal', '学生发展能力指导')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="下架">
+                                        <span>下架</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('delete-modal', '学生发展能力指导')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/trash-2.svg" alt="删除">
+                                        <span>删除</span>
+                                    </a>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- 智慧作业 -->
+                <div class="app-card">
+                    <div class="app-card-thumbnail">
+                        <img src="https://img1.baidu.com/it/u=2234749745,1832330944&fm=253&fmt=auto&app=138&f=JPEG?w=890&h=500" alt="智慧作业">
+                    </div>
+                    <div class="app-card-content">
+                        <a href="#" class="app-card-title" data-app="smart-homework">智慧作业</a>
+                        <p class="app-card-description">智能推荐个性化作业内容，自动批改与分析，实时反馈学习效果，减轻教师工作负担，提高学习效率。</p>
+                        <div class="app-card-stat">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/user-check.svg" alt="来源">
+                            <span>应用商：信沃科技集团有限公司</span>
+                        </div>
+
+                        <div class="app-card-meta">
+                            <div class="app-card-meta-item">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="创建时间">
+                                <span>上架时间：2026-05-26</span>
+                            </div>
+                        </div>
+                        
+                        <div class="app-card-actions">
+                            <div class="app-card-stats">
+                                <div class="app-card-stat">
+                                    <img src="../images/dianjishu1.svg" alt="引用数量">
+                                    <span>53</span>
+                                </div>
+                            </div>
+
+                            
+                            <div class="dropdown">
+                                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/layout-dashboard.svg" alt="更多操作">
+                                    <span>操作</span>
+                                </button>
+                                <div class="dropdown-content">
+                                    <a class="dropdown-item" onclick="openModal('edit-modal', '智慧作业')">
+                                        <img src="images/EditEdit.svg" alt="编辑">
+                                        <span>编辑</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('auth-modal', '智慧作业')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="授权">
+                                        <span>授权</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('publish-modal', '智慧作业')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="发布">
+                                        <span>发布</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('unpublish-modal', '智慧作业')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="下架">
+                                        <span>下架</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('delete-modal', '智慧作业')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/trash-2.svg" alt="删除">
+                                        <span>删除</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教师专业发展规划 -->
+                <div class="app-card">
+                    <div class="app-card-thumbnail">
+                        <img src="https://img2.baidu.com/it/u=2921134077,3569180144&fm=253&fmt=auto&app=138&f=JPEG?w=380&h=499" alt="教师专业发展规划">
+                    </div>
+                    <div class="app-card-content">
+                        <a href="#" class="app-card-title" data-app="teacher-development">教师专业发展规划</a>
+                        <p class="app-card-description">针对教师教学特点和能力，提供个性化专业发展规划，推荐精准培训资源，促进教师专业素养提升。</p>
+                        <div class="app-card-stat">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/user-check.svg" alt="来源">
+                            <span>应用商：信沃科技集团有限公司</span>
+                        </div>
+
+                        <div class="app-card-meta">
+                            <div class="app-card-meta-item">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="创建时间">
+                                <span>上架时间：2026-05-26</span>
+                            </div>
+                        </div>
+                        
+                        <div class="app-card-actions">
+                            <div class="app-card-stats">
+                                <div class="app-card-stat">
+                                    <img src="../images/dianjishu1.svg" alt="引用数量">
+                                    <span>53</span>
+                                </div>
+                            </div>
+
+
+                            <div class="dropdown">
+                                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/layout-dashboard.svg" alt="更多操作">
+                                    <span>操作</span>
+                                </button>
+                                <div class="dropdown-content">
+                                    <a class="dropdown-item" onclick="openModal('edit-modal', '教师专业发展规划')">
+                                        <img src="images/EditEdit.svg" alt="编辑">
+                                        <span>编辑</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('auth-modal', '教师专业发展规划')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="授权">
+                                        <span>授权</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('publish-modal', '教师专业发展规划')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="发布">
+                                        <span>发布</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('unpublish-modal', '教师专业发展规划')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="下架">
+                                        <span>下架</span>
+                                    </a>
+                                    <a class="dropdown-item" onclick="openModal('delete-modal', '教师专业发展规划')">
+                                        <img src="https://unpkg.com/lucide-static@latest/icons/trash-2.svg" alt="删除">
+                                        <span>删除</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑模态窗口 -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2 class="modal-title">编辑应用</h2>
+                <button class="modal-close" onclick="closeModal('edit-modal')">&times;</button>
+            </div>
+            <form id="edit-form">
+                <input type="hidden" id="edit-app-name">
+                <div class="form-group">
+                    <label class="form-label" for="edit-title">应用名称</label>
+                    <input type="text" id="edit-title" class="form-input" placeholder="输入应用名称">
+                </div>
+
+                <div class="form-group"> <!-- 新增选择分类 -->
+                    <label class="form-label" for="auth-period">选择分类</label>
+                    <select id="auth-period" class="form-input">
+                        <option value="1">数字素养评价</option>
+
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="edit-description">应用描述</label>
+                    <textarea id="edit-description" class="form-input form-textarea" placeholder="输入应用描述"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit-thumbnail">缩略图</label>
+                    <input type="file" id="edit-thumbnail" class="form-input">
+                </div>
+                
+
+                <div class="form-group">
+                    <label class="form-label" for="edit-service-provider">服务商</label>
+                    信沃科技有限公司
+                    <!-- <input type="text" id="edit-service-provider" class="form-input" placeholder="显示服务商公司名称" readonly style="background-color: #e7e0e0c4;"> -->
+                </div>
+
+                
+                <div class="form-group">
+                    <label class="form-label" for="edit-author">发布人ID/开发者</label>
+                    Admin
+                    <!-- <input type="text" id="edit-author" class="form-input" placeholder="输入" readonly style="background-color: #e7e0e0c4;"> -->
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="edit-author">发布人姓名/开发者</label>
+                    赵海
+                    <!-- <input type="text" id="edit-author" class="form-input" placeholder="输入发布人的姓名"> -->
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">显示排序</label>
+                    <input type="number" id="edit-sort" class="form-input" placeholder="0" min="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">应用状态</label>
+                    <div style="margin-top: 10px;">
+                        <input type="radio" id="status-enabled" name="app-status" value="enabled" checked>
+                        <label for="status-enabled" style="display: inline-block; margin-right: 20px;">启用</label>
+                        
+                        <input type="radio" id="status-disabled" name="app-status" value="disabled">
+                        <label for="status-disabled" style="display: inline-block;">停用</label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('edit-modal')">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveEdit()">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/save.svg" alt="保存">
+                        保存
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 授权模态窗口 -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2 class="modal-title">授权应用</h2>
+                <button class="modal-close" onclick="closeModal('auth-modal')">&times;</button>
+            </div>
+            <form id="auth-form">
+                <input type="hidden" id="auth-app-name">
+                <div class="form-group">
+                    <label class="form-label">授权列表</label>
+                    <div style="margin-top: 10px;">
+                        <!-- <input type="checkbox" id="auth-teachers" checked> -->
+                        <label for="auth-teachers" style="display: inline-block; margin-right: 20px;">信沃好学校 &nbsp;&nbsp; 测试学校</label>
+                    <button type="button" class="btn btn-primary" style="background-color: #3f51b5; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-left: 10px;">
+                        选择学校
+                    </button>
+                        
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="auth-department">授权部门</label>
+                    <select id="auth-department" class="form-input">
+                        <option value="">全部</option>
+                        <option value="chinese">语文组</option>
+                        <option value="math">数学组</option>
+                        <option value="english">英语组</option>
+                        <option value="science">理科组</option>
+                        <option value="art">艺术组</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="auth-period">授权期限</label>
+                    <select id="auth-period" class="form-input">
+                        <option value="1">1个月</option>
+                        <option value="3">3个月</option>
+                        <option value="6">6个月</option>
+                        <option value="12" selected>1年</option>
+                        <option value="forever">永久</option>
+                    </select>
+                </div>
+                
+                
+                 <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('auth-modal')">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveAuth()">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="确认授权">
+                        确认授权
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 发布模态窗口 -->
+    <div id="publish-modal" class="modal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2 class="modal-title">发布应用</h2>
+                <button class="modal-close" onclick="closeModal('publish-modal')">&times;</button>
+            </div>
+            <form id="publish-form">
+                <input type="hidden" id="publish-app-name">
+                <div class="form-group">
+                    <label class="form-label" for="publish-version">版本号</label>
+                    <input type="text" id="publish-version" class="form-input" placeholder="例如: 1.0.0" value="1.0.0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="publish-notes">发布说明</label>
+                    <textarea id="publish-notes" class="form-input form-textarea" placeholder="输入此版本的更新内容或说明"></textarea>
+                </div>
+
+                <!-- <div class="form-group">
+                    <label class="form-label">发布范围</label>
+                    <div style="margin-top: 10px;">
+                        <input type="radio" name="publish-scope" id="publish-scope-all" value="all" checked>
+                        <label for="publish-scope-all" style="display: inline-block; margin-right: 20px;">全部学校</label>
+                        
+                        <input type="radio" name="publish-scope" id="publish-scope-all" value="all">
+                        <label for="publish-scope-all" style="display: inline-block; margin-right: 20px;">信沃好学校</label>
+                        <input type="radio" name="publish-scope" id="publish-scope-test" value="test">
+                        <label for="publish-scope-test" style="display: inline-block;">测试学校</label>
+                      
+                    </div>
+                </div> -->
+
+
+<!-- 
+                <div class="form-group"> 
+                    <label class="form-label" for="auth-period">授权期限</label>
+                    <select id="auth-period" class="form-input">
+                        <option value="1">1个月</option>
+                        <option value="3">3个月</option>
+                        <option value="6">6个月</option>
+                        <option value="12" selected>1年</option>
+                        <option value="forever">永久</option>
+                    </select>
+                </div>
+
+                <div class="form-group"> 
+                    <label class="form-label" for="auth-period">服务费用</label>
+                    <select id="auth-period" class="form-input">
+                        <option value="1">线上开通/开通之日起首年免费，到期线下续签</option>
+                        <option value="3">线上开通/首年免费/次年起每年XX元，线上支付</option>
+                        <option value="6">线上开通使用权限/由线下签署合同约定服务费用</option>
+                        <option value="forever">线上开通/永久使用</option>
+                    </select>
+                </div> -->
+
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('publish-modal')">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="showPublishProgress()">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/upload.svg" alt="确认发布">
+                        确认发布
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 发布进度模态窗口 -->
+    <div id="publish-progress-modal" class="modal">
+        <div class="modal-content glass-effect" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2 class="modal-title">发布进度</h2>
+                <button class="modal-close" onclick="closeModal('publish-progress-modal')" id="progress-close-btn" style="display: none;">&times;</button>
+            </div>
+            <div style="padding: 20px;">
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div id="status-badge" style="padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; background-color: #3f51b5; color: white; margin-right: 15px;">
+                        待发布
+                    </div>
+                    <h3 id="status-title" style="margin: 0; font-size: 1.2rem; font-weight: 500;">准备发布应用...</h3>
+                </div>
+                
+                <div id="status-description" style="margin-bottom: 25px; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">
+                    系统正在准备发布流程，请稍候...
+                </div>
+                
+                <!-- 进度条容器 -->
+                <div style="margin-bottom: 30px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span id="progress-status" style="font-size: 0.85rem; color: var(--text-secondary);">准备中...</span>
+                        <span id="progress-percentage" style="font-size: 0.85rem; font-weight: 500;">0%</span>
+                    </div>
+                    <div style="height: 8px; background-color: #f1f3f5; border-radius: 4px; overflow: hidden;">
+                        <div id="progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); border-radius: 4px; transition: width 0.5s ease-in-out;"></div>
+                    </div>
+                </div>
+                
+                <!-- 发布步骤 -->
+                <div id="publish-steps">
+                    <div class="publish-step" data-step="1">
+                        <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                            <div class="step-indicator" style="width: 24px; height: 24px; border-radius: 50%; background-color: #f1f3f5; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                <div class="step-dot" style="width: 8px; height: 8px; border-radius: 50%; background-color: #adb5bd;"></div>
+                                <div class="step-check" style="display: none;">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="完成" style="width: 14px; height: 14px; filter: brightness(0) invert(1);">
+                                </div>
+                            </div>
+                            <div class="step-title" style="font-weight: 500; color: #adb5bd;">验证应用信息</div>
+                        </div>
+                    </div>
+                    
+                    <div class="publish-step" data-step="2">
+                        <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                            <div class="step-indicator" style="width: 24px; height: 24px; border-radius: 50%; background-color: #f1f3f5; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                <div class="step-dot" style="width: 8px; height: 8px; border-radius: 50%; background-color: #adb5bd;"></div>
+                                <div class="step-check" style="display: none;">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="完成" style="width: 14px; height: 14px; filter: brightness(0) invert(1);">
+                                </div>
+                            </div>
+                            <div class="step-title" style="font-weight: 500; color: #adb5bd;">打包应用资源</div>
+                        </div>
+                    </div>
+                    
+                    <div class="publish-step" data-step="3">
+                        <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                            <div class="step-indicator" style="width: 24px; height: 24px; border-radius: 50%; background-color: #f1f3f5; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                <div class="step-dot" style="width: 8px; height: 8px; border-radius: 50%; background-color: #adb5bd;"></div>
+                                <div class="step-check" style="display: none;">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="完成" style="width: 14px; height: 14px; filter: brightness(0) invert(1);">
+                                </div>
+                            </div>
+                            <div class="step-title" style="font-weight: 500; color: #adb5bd;">发布到应用商店</div>
+                        </div>
+                    </div>
+                    
+                    <div class="publish-step" data-step="4">
+                        <div style="display: flex; align-items: center;">
+                            <div class="step-indicator" style="width: 24px; height: 24px; border-radius: 50%; background-color: #f1f3f5; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                <div class="step-dot" style="width: 8px; height: 8px; border-radius: 50%; background-color: #adb5bd;"></div>
+                                <div class="step-check" style="display: none;">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="完成" style="width: 14px; height: 14px; filter: brightness(0) invert(1);">
+                                </div>
+                            </div>
+                            <div class="step-title" style="font-weight: 500; color: #adb5bd;">完成授权配置</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 结果区域，开始是隐藏的 -->
+                <div id="publish-result" style="margin-top: 30px; text-align: center; display: none;">
+                    <div id="result-success" style="display: none;">
+                        <div style="width: 80px; height: 80px; margin: 0 auto 20px; background-color: #4caf50; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/check.svg" alt="成功" style="width: 40px; height: 40px; filter: brightness(0) invert(1);">
+                        </div>
+                        <h3 style="margin-bottom: 10px; color: #4caf50;">发布成功！</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 25px;">应用已成功发布到应用商店，用户可以立即使用。</p>
+                    </div>
+                    
+                    <div id="result-error" style="display: none;">
+                        <div style="width: 80px; height: 80px; margin: 0 auto 20px; background-color: #f44336; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/x.svg" alt="失败" style="width: 40px; height: 40px; filter: brightness(0) invert(1);">
+                        </div>
+                        <h3 style="margin-bottom: 10px; color: #f44336;">发布失败</h3>
+                        <p id="error-message" style="color: var(--text-secondary); margin-bottom: 25px;">发布过程中遇到错误，请稍后重试。</p>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="closeModal('publish-progress-modal')">
+                        <span id="result-btn-text">关闭</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 下架模态窗口 -->
+    <div id="unpublish-modal" class="modal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2 class="modal-title">下架应用</h2>
+                <button class="modal-close" onclick="closeModal('unpublish-modal')">&times;</button>
+            </div>
+            <form id="unpublish-form">
+                <input type="hidden" id="unpublish-app-name">
+                <p style="margin-bottom: 20px;">确定要下架该应用吗？下架后，用户将无法使用此应用。</p>
+                <div class="form-group">
+                    <label class="form-label" for="unpublish-reason">下架原因</label>
+                    <select id="unpublish-reason" class="form-input">
+                        <option value="update">更新维护</option>
+                        <option value="bug">存在错误</option>
+                        <option value="outdated">内容过时</option>
+                        <option value="other">其他原因</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="unpublish-notes">备注说明</label>
+                    <textarea id="unpublish-notes" class="form-input form-textarea" placeholder="输入下架说明或备注"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('unpublish-modal')">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveUnpublish()">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="确认下架">
+                        确认下架
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+
+     <!-- 操作记录模态窗口 -->
+     <div id="unpublish1-modal" class="modal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2 class="modal-title">操作记录</h2>
+                <button class="modal-close" onclick="closeModal('unpublish-modal')">&times;</button>
+            </div>
+            <form id="unpublish-form">
+                <!-- <input type="hidden" id="unpublish-app-name">
+                <p style="margin-bottom: 20px;">确定要下架该应用吗？下架后，用户将无法使用此应用。</p>
+                <div class="form-group">
+                    <label class="form-label" for="unpublish-reason">下架原因</label>
+                    <select id="unpublish-reason" class="form-input">
+                        <option value="update">更新维护</option>
+                        <option value="bug">存在错误</option>
+                        <option value="outdated">内容过时</option>
+                        <option value="other">其他原因</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="unpublish-notes">备注说明</label>
+                    <textarea id="unpublish-notes" class="form-input form-textarea" placeholder="输入下架说明或备注"></textarea>
+                </div> -->
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('unpublish1-modal-modal')">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveUnpublish()">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="确认">
+                        确认
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- 删除模态窗口 -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2 class="modal-title">删除应用</h2>
+                <button class="modal-close" onclick="closeModal('delete-modal')">&times;</button>
+            </div>
+            <form id="delete-form">
+                <input type="hidden" id="delete-app-name">
+                <div style="margin-bottom: 20px;">
+                    <p style="color: #e53935; margin-bottom: 10px; font-weight: 500;">警告：此操作不可逆！</p>
+                    <p>您确定要删除该应用吗？删除后，所有相关数据将被永久移除且无法恢复。</p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="delete-confirm">确认删除</label>
+                    <input type="text" id="delete-confirm" class="form-input" placeholder="请输入【DELETE-YES】，区分大小写，【】不用输入">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="delete-confirm">短信验证码</label>
+                    <input type="text" id="delete-confirm" class="form-input" placeholder="请输入短信验证码">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('delete-modal')">取消</button>
+                    <button type="button" class="btn btn-primary" style="background-color: #e53935;" onclick="confirmDelete()">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/trash-2.svg" alt="确认删除">
+                        确认删除
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 详情模态窗口 -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content glass-effect" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="detail-title">应用详情</h2>
+                <button class="modal-close" onclick="closeModal('detail-modal')">&times;</button>
+            </div>
+            <div id="detail-content" style="padding: 20px 0;">
+                <!-- 详情内容将由JavaScript动态填充 -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('detail-modal')">关闭</button>
+                <button type="button" class="btn btn-primary" id="detail-edit-btn">
+                    <img src="images/EditEdit.svgedit.svg" alt="编辑">
+                    编辑
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 消息通知 -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <img id="toast-icon" src="https://unpkg.com/lucide-static@latest/icons/check-circle.svg" alt="成功">
+            </div>
+            <div class="toast-message" id="toast-message">操作成功！</div>
+        </div>
+    </div>
+
+    <script>
+        // 处理下拉菜单功能模块
+        function toggleDropdown(btn) {
+            // 先关闭所有已打开的下拉菜单
+            document.querySelectorAll('.dropdown-content.show').forEach(dropdown => {
+                if (dropdown !== btn.nextElementSibling) {
+                    dropdown.classList.remove('show');
+                }
+            });
+            
+            // 切换当前下拉菜单
+            const dropdownContent = btn.nextElementSibling;
+            dropdownContent.classList.toggle('show');
+            
+            // 如果菜单已显示，设置更高的z-index
+            if (dropdownContent.classList.contains('show')) {
+                // 设置极高的z-index确保在最上层显示
+                dropdownContent.style.zIndex = '99999';
+                
+                // 确保下拉菜单完全可见
+                const rect = dropdownContent.getBoundingClientRect();
+                const viewHeight = Math.max(document.documentElement.clientHeight, window.innerHeight);
+                
+                // 如果下拉菜单底部超出视口，向上调整位置
+                if (rect.bottom > viewHeight) {
+                    dropdownContent.style.top = 'auto';
+                    dropdownContent.style.bottom = '100%';
+                }
+            }
+        }
+
+        // 点击外部关闭下拉菜单
+        window.addEventListener('click', function(event) {
+            if (!event.target.matches('.dropdown-btn') && !event.target.closest('.dropdown-btn')) {
+                document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+                    dropdown.classList.remove('show');
+                });
+            }
+        });
+
+        // 模态窗口操作
+        function openModal(modalId, appName) {
+            // 关闭任何打开的下拉菜单
+            document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+                dropdown.classList.remove('show');
+            });
+            
+            const modal = document.getElementById(modalId);
+            modal.classList.add('show');
+            
+            // 设置应用名称到对应的隐藏字段
+            if (appName) {
+                const appNameField = document.getElementById(`${modalId.split('-')[0]}-app-name`);
+                if (appNameField) {
+                    appNameField.value = appName;
+                }
+                
+                // 如果是详情模态窗口，填充内容
+                if (modalId === 'detail-modal') {
+                    fillDetailModal(appName);
+                }
+                
+                // 为编辑模态窗口预填充内容
+                if (modalId === 'edit-modal') {
+                    prefillEditModal(appName);
+                }
+            }
+            
+            // 阻止事件冒泡
+            event.stopPropagation();
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('show');
+        }
+
+        // 关闭点击模态窗口背景时的模态窗口
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(event) {
+                if (event.target === this) {
+                    this.classList.remove('show');
+                }
+            });
+        });
+
+        // 保存编辑
+        function saveEdit() {
+            const appName = document.getElementById('edit-app-name').value;
+            // 这里可以添加实际的保存逻辑
+            
+            closeModal('edit-modal');
+            showToast('应用已成功更新！');
+        }
+
+        // 保存授权
+        function saveAuth() {
+            const appName = document.getElementById('auth-app-name').value;
+            // 这里可以添加实际的授权逻辑
+            
+            closeModal('auth-modal');
+            showToast('授权设置已保存！');
+        }
+
+        // 保存发布
+        function savePublish() {
+            const appName = document.getElementById('publish-app-name').value;
+            // 这里可以添加实际的发布逻辑
+            
+            closeModal('publish-modal');
+            showToast('应用已成功发布！');
+        }
+
+        // 保存下架
+        function saveUnpublish() {
+            const appName = document.getElementById('unpublish-app-name').value;
+            // 这里可以添加实际的下架逻辑
+            
+            closeModal('unpublish-modal');
+            showToast('应用已成功下架！');
+        }
+
+        // 确认删除
+        function confirmDelete() {
+            const confirmText = document.getElementById('delete-confirm').value;
+            if (confirmText === 'DELETE') {
+                const appName = document.getElementById('delete-app-name').value;
+                // 这里可以添加实际的删除逻辑
+                
+                closeModal('delete-modal');
+                showToast('应用已成功删除！', 'warning');
+                
+                // 这里可以添加从页面移除卡片的逻辑
+                // 在实际应用中，您可能需要刷新页面或者动态移除元素
+            } else {
+                alert('请输入DELETE确认删除操作');
+            }
+        }
+
+        // 显示通知
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            
+            // 设置消息
+            toastMessage.textContent = message;
+            
+            // 设置图标
+            if (type === 'success') {
+                toastIcon.src = 'https://unpkg.com/lucide-static@latest/icons/check-circle.svg';
+                toast.style.backgroundColor = '#4caf50';
+            } else if (type === 'warning') {
+                toastIcon.src = 'https://unpkg.com/lucide-static@latest/icons/alert-triangle.svg';
+                toast.style.backgroundColor = '#ff9800';
+            } else if (type === 'error') {
+                toastIcon.src = 'https://unpkg.com/lucide-static@latest/icons/x-circle.svg';
+                toast.style.backgroundColor = '#f44336';
+            }
+            
+            // 显示通知
+            toast.classList.add('show');
+            
+            // 3秒后自动关闭
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 为编辑模态窗口预填充内容
+        function prefillEditModal(appName) {
+            // 在实际应用中，您可能需要从服务器获取数据
+            // 这里使用模拟数据作为示例
+            document.getElementById('edit-title').value = appName;
+            
+            // 根据应用名称设置不同的描述
+            let description = '';
+            switch (appName) {
+                case '数字素养评价':
+                    description = '全面评估学生数字技术应用能力、信息筛选能力及网络安全意识，为数字时代人才培养提供精准指导。';
+                    document.getElementById('edit-author').value = 'Admin';
+                    break;
+                case 'AI课堂观察':
+                    description = '利用人工智能技术，实时分析课堂教学行为和学生参与度，自动生成课堂报告，提供教学改进建议。';
+                    document.getElementById('edit-author').value = '李老师';
+                    break;
+                case '学生发展能力指导':
+                    description = '基于学生学习数据分析，提供个性化的能力发展指导，帮助学生制定科学的学习计划，促进全面发展。';
+                    document.getElementById('edit-author').value = '王老师';
+                    break;
+                case '智慧作业':
+                    description = '智能推荐个性化作业内容，自动批改与分析，实时反馈学习效果，减轻教师工作负担，提高学习效率。';
+                    document.getElementById('edit-author').value = '陈老师';
+                    break;
+                case '教师专业发展规划':
+                    description = '针对教师教学特点和能力，提供个性化专业发展规划，推荐精准培训资源，促进教师专业素养提升。';
+                    document.getElementById('edit-author').value = '刘老师';
+                    break;
+                default:
+                    description = '';
+                    document.getElementById('edit-author').value = '';
+            }
+            
+            document.getElementById('edit-description').value = description;
+        }
+
+        // 填充详情模态窗口
+        function fillDetailModal(appName) {
+            document.getElementById('detail-title').textContent = appName + ' - 详情';
+            const detailContent = document.getElementById('detail-content');
+            
+            // 根据应用名称设置不同的详情内容
+            let html = '';
+            let imageUrl = '';
+            let description = '';
+            let features = [];
+            let features1 = [];
+            let stats = {};
+            
+            switch (appName) {
+                case '数字素养评价':
+                    imageUrl = 'https://img0.baidu.com/it/u=2128176420,1654206607&fm=253&fmt=auto&app=138&f=JPEG?w=875&h=500';
+                    description = '全面评估学生数字技术应用能力、信息筛选能力及网络安全意识，为数字时代人才培养提供精准指导。';
+                    features = [
+                        '多维度数字素养评估模型',
+                        '个性化数字能力提升建议',
+                        '数字素养发展趋势分析',
+                        '校本数字素养标准定制'
+                    ];
+
+                     feiyongs = [
+                         '授权期限：1年',
+                         '服务费用：线上开通/开通之日起首年免费，到期线下续签',
+                     ];
+
+                    features1 = [ '服务商：信沃科技有限公司',
+                        '创建时间：2025-05-26 14:11',
+                        '上架时间：2025-05-29 09:59',
+                        '开发者：Admin'
+                    ];
+                    stats = {
+                        'version': '2.1.3',
+                        'lastUpdated': '2023-12-05',                      
+                        '浏览次数': '1,285',
+                        'classesObserved': '12,568'
+                    };
+                    break;
+                case 'AI课堂观察':
+                    imageUrl = 'https://img1.baidu.com/it/u=3435526128,3924876688&fm=253&fmt=auto&app=120&f=JPEG?w=833&h=500';
+                    description = '利用人工智能技术，实时分析课堂教学行为和学生参与度，自动生成课堂报告，提供教学改进建议。';
+                    features = [
+                        'AI视频分析课堂互动',
+                        '教师授课行为智能分析',
+                        '学生专注度实时监测',
+                        '课堂氛围与效果评估',
+                        '个性化教学改进建议'
+                    ];
+                    stats = {
+                        'version': '3.0.1',
+                        'lastUpdated': '2023-11-15',
+                        '浏览次数': '2,147',
+                        'classesObserved': '8,932'
+                    };
+                    break;
+                case '学生发展能力指导':
+                    imageUrl = 'https://img0.baidu.com/it/u=3697826240,823464009&fm=253&fmt=auto&app=138&f=JPEG?w=1241&h=500';
+                    description = '基于学生学习数据分析，提供个性化的能力发展指导，帮助学生制定科学的学习计划，促进全面发展。';
+                    features = [
+                        '学生能力画像生成',
+                        '个性化学习路径规划',
+                        '学科能力发展追踪',
+                        '多维度能力评估',
+                        '家校协同育人支持'
+                    ];
+                    stats = {
+                        'version': '1.8.5',
+                        'lastUpdated': '2023-10-28',
+                        '浏览次数': '1,859',
+                        'guidancePlans': '15,427'
+                    };
+                    break;
+                case '智慧作业':
+                    imageUrl = 'https://images.unsplash.com/photo-1581078426770-6d336e5de7bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                    description = '智能推荐个性化作业内容，自动批改与分析，实时反馈学习效果，减轻教师工作负担，提高学习效率。';
+                    features = [
+                        '智能题库推荐系统',
+                        '自动批改与错误分析',
+                        '学习薄弱点诊断',
+                        '个性化作业定制',
+                        '实时学习反馈'
+                    ];
+                    stats = {
+                        'version': '2.5.2',
+                        'lastUpdated': '2023-12-10',
+                        '浏览次数': '2,564',
+                        'homeworkAssigned': '45,892'
+                    };
+                    break;
+                case '教师专业发展规划':
+                    imageUrl = 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                    description = '针对教师教学特点和能力，提供个性化专业发展规划，推荐精准培训资源，促进教师专业素养提升。';
+                    features = [
+                        '教师专业能力评估',
+                        '个性化发展路径规划',
+                        '精准培训资源推荐',
+                        '专业成长追踪分析',
+                        '教师社群协作平台'
+                    ];
+                    stats = {
+                        'version': '1.4.7',
+                        'lastUpdated': '2023-11-30',
+                        '浏览次数': '1,378',
+                        'developmentPlans': '2,845'
+                    };
+                    break;
+                default:
+                    detailContent.innerHTML = '<p>未找到应用详情</p>';
+                    return;
+            }
+            
+            // 构建详情页面HTML
+            html = `
+                <div style="display: flex; margin-bottom: 20px;">
+                    <div style="width: 280px; margin-right: 20px;">
+                        <img src="${imageUrl}" alt="${appName}" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <h3 style="margin-bottom: 10px; font-size: 1.3rem;">${appName}</h3>
+                        <p style="margin-bottom: 15px; color: #666; line-height: 1.5;">${description}</p>
+                        <div style="display: flex; flex-wrap: wrap; margin-bottom: 15px;">
+                            <div style="margin-right: 20px; margin-bottom: 10px;">
+                                <div style="font-size: 0.8rem; color: #888; margin-bottom: 3px;">版本</div>
+                                <div>${stats.version}</div>
+                            </div>
+                            <div style="margin-right: 20px; margin-bottom: 10px;">
+                                <div style="font-size: 0.8rem; color: #888; margin-bottom: 3px;">最后更新</div>
+                                <div>${stats.lastUpdated}</div>
+                            </div>
+                            <div style="margin-right: 20px; margin-bottom: 10px;">
+                                <div style="font-size: 0.8rem; color: #888; margin-bottom: 3px;">发布人</div>
+                                <div>Admin</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">功能特点</h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        ${features.map(feature => `
+                            <li style="display: flex; align-items: center; margin-bottom: 12px;">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/shield.svg" alt="特点" style="width: 20px; height: 20px; margin-right: 10px; color: #4caf50;">
+                                <span>${feature}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+
+                 <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">服务说明</h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        ${feiyongs.map(feiyongs => `
+                            <li style="display: flex; align-items: center; margin-bottom: 12px;">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/credit-card.svg" alt="服务" style="width: 20px; height: 20px; margin-right: 10px; color: #4caf50;">
+                                <span>${feiyongs}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div> 
+
+
+                  <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">应用信息</h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        ${features1.map(feature1 => `
+                            <li style="display: flex; align-items: center; margin-bottom: 12px;">
+                                <img src="https://unpkg.com/lucide-static@latest/icons/user-check.svg" alt="特点" style="width: 20px; height: 20px; margin-right: 10px; color: #4caf50;">
+                                <span>${feature1}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+                
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">使用统计</h3>
+                    <div style="display: flex; flex-wrap: wrap;">
+                        ${Object.entries(stats).map(([key, value], index) => {
+                            // 跳过前两个已经在上面显示的统计
+                            if (index < 2) return '';
+                            
+                            let label = key;
+                            switch (key) {
+                                case 'evaluations': label = '被学校引用次数'; break;
+                                case 'classesObserved': label = '被学校引用次数'; break;
+                                case 'guidancePlans': label = '被学校引用次数'; break;
+                                case 'homeworkAssigned': label = '被学校引用次数'; break;
+                                case 'developmentPlans': label = '被学校引用次数'; break;
+                            }
+                            
+                            return `
+                                <div style="width: 33%; margin-bottom: 20px; padding-right: 15px;">
+                                    <div style="font-size: 0.9rem; color: #666; margin-bottom: 5px;">${label}</div>
+                                    <div style="font-size: 1.4rem; font-weight: 500; color: #3f51b5;">${value}</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            
+            detailContent.innerHTML = html;
+            
+            // 设置编辑按钮行为
+            document.getElementById('detail-edit-btn').onclick = function() {
+                closeModal('detail-modal');
+                openModal('edit-modal', appName);
+            };
+        }
+
+        // 点击卡片标题显示详情
+        document.querySelectorAll('.app-card-title').forEach(title => {
+            title.addEventListener('click', function(e) {
+                e.preventDefault();
+                const appName = this.textContent;
+                openModal('detail-modal', appName);
+            });
+        });
+
+        // 添加过滤标签切换功能
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => {
+                    t.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                });
+                this.style.backgroundColor = 'var(--primary-color)';
+            });
+        });
+
+        // 显示发布进度
+        function showPublishProgress() {
+            // 关闭发布模态窗口
+            closeModal('publish-modal');
+            
+            // 显示进度模态窗口
+            const modal = document.getElementById('publish-progress-modal');
+            modal.classList.add('show');
+            
+            // 获取应用名称
+            const appName = document.getElementById('publish-app-name').value || '当前应用';
+            
+            // 重置进度界面
+            resetPublishProgress();
+            
+            // 模拟发布流程
+            simulatePublishProcess(appName);
+        }
+        
+        // 重置发布进度界面
+        function resetPublishProgress() {
+            // 重置状态标签和标题
+            document.getElementById('status-badge').textContent = '待发布';
+            document.getElementById('status-badge').style.backgroundColor = '#3f51b5';
+            document.getElementById('status-title').textContent = '准备发布应用...';
+            document.getElementById('status-description').textContent = '系统正在准备发布流程，请稍候...';
+            
+            // 重置进度条
+            document.getElementById('progress-bar').style.width = '0%';
+            document.getElementById('progress-percentage').textContent = '0%';
+            document.getElementById('progress-status').textContent = '准备中...';
+            
+            // 重置步骤
+            const steps = document.querySelectorAll('.publish-step');
+            steps.forEach(step => {
+                const dot = step.querySelector('.step-dot');
+                const check = step.querySelector('.step-check');
+                const title = step.querySelector('.step-title');
+                
+                dot.style.display = 'block';
+                check.style.display = 'none';
+                title.style.color = '#adb5bd';
+                step.querySelector('.step-indicator').style.backgroundColor = '#f1f3f5';
+            });
+            
+            // 隐藏结果区域
+            document.getElementById('publish-result').style.display = 'none';
+            document.getElementById('result-success').style.display = 'none';
+            document.getElementById('result-error').style.display = 'none';
+            
+            // 隐藏关闭按钮
+            document.getElementById('progress-close-btn').style.display = 'none';
+        }
+        
+        // 模拟发布过程
+        function simulatePublishProcess(appName) {
+            const statusBadge = document.getElementById('status-badge');
+            const statusTitle = document.getElementById('status-title');
+            const statusDescription = document.getElementById('status-description');
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercentage = document.getElementById('progress-percentage');
+            const progressStatus = document.getElementById('progress-status');
+            
+            // 更新状态为"正在发布"
+            statusBadge.textContent = '正在发布';
+            statusBadge.style.backgroundColor = '#ff9800';
+            statusTitle.textContent = `正在发布 "${appName}"`;
+            statusDescription.textContent = '应用正在发布中，请勿关闭此窗口...';
+            
+            // 模拟步骤1：验证应用信息（0% - 25%）
+            updateStep(1, true);
+            progressStatus.textContent = '验证应用信息...';
+            
+            let progress = 0;
+            const step1Timer = setInterval(() => {
+                progress += 5;
+                progressBar.style.width = `${progress}%`;
+                progressPercentage.textContent = `${progress}%`;
+                
+                if (progress >= 25) {
+                    clearInterval(step1Timer);
+                    completeStep(1);
+                    
+                    // 模拟步骤2：打包应用资源（25% - 60%）
+                    updateStep(2, true);
+                    progressStatus.textContent = '打包应用资源...';
+                    
+                    const step2Timer = setInterval(() => {
+                        progress += 5;
+                        progressBar.style.width = `${progress}%`;
+                        progressPercentage.textContent = `${progress}%`;
+                        
+                        if (progress >= 60) {
+                            clearInterval(step2Timer);
+                            completeStep(2);
+                            
+                            // 模拟步骤3：发布到应用商店（60% - 90%）
+                            updateStep(3, true);
+                            progressStatus.textContent = '发布到应用商店...';
+                            
+                            const step3Timer = setInterval(() => {
+                                progress += 5;
+                                progressBar.style.width = `${progress}%`;
+                                progressPercentage.textContent = `${progress}%`;
+                                
+                                if (progress >= 90) {
+                                    clearInterval(step3Timer);
+                                    completeStep(3);
+                                    
+                                    // 模拟步骤4：完成授权配置（90% - 100%）
+                                    updateStep(4, true);
+                                    progressStatus.textContent = '完成授权配置...';
+                                    
+                                    const step4Timer = setInterval(() => {
+                                        progress += 2;
+                                        if (progress > 100) progress = 100;
+                                        progressBar.style.width = `${progress}%`;
+                                        progressPercentage.textContent = `${progress}%`;
+                                        
+                                        if (progress >= 100) {
+                                            clearInterval(step4Timer);
+                                            completeStep(4);
+                                            
+                                            // 随机决定是成功还是失败（95%概率成功）
+                                            const isSuccess = Math.random() < 0.95;
+                                            
+                                            if (isSuccess) {
+                                                // 显示成功结果
+                                                showPublishSuccess();
+                                            } else {
+                                                // 显示失败结果
+                                                showPublishError('服务器连接超时，请稍后重试。');
+                                            }
+                                            
+                                            // 显示关闭按钮
+                                            document.getElementById('progress-close-btn').style.display = 'block';
+                                        }
+                                    }, 200);
+                                }
+                            }, 200);
+                        }
+                    }, 200);
+                }
+            }, 200);
+        }
+        
+        // 更新步骤状态
+        function updateStep(stepNumber, isActive) {
+            const step = document.querySelector(`.publish-step[data-step="${stepNumber}"]`);
+            const title = step.querySelector('.step-title');
+            const indicator = step.querySelector('.step-indicator');
+            
+            if (isActive) {
+                title.style.color = 'var(--text-primary)';
+                indicator.style.backgroundColor = 'rgba(63, 81, 181, 0.1)';
+            } else {
+                title.style.color = '#adb5bd';
+                indicator.style.backgroundColor = '#f1f3f5';
+            }
+        }
+        
+        // 完成步骤
+        function completeStep(stepNumber) {
+            const step = document.querySelector(`.publish-step[data-step="${stepNumber}"]`);
+            const dot = step.querySelector('.step-dot');
+            const check = step.querySelector('.step-check');
+            const indicator = step.querySelector('.step-indicator');
+            
+            dot.style.display = 'none';
+            check.style.display = 'block';
+            indicator.style.backgroundColor = 'var(--primary-color)';
+        }
+        
+        // 显示发布成功
+        function showPublishSuccess() {
+            const statusBadge = document.getElementById('status-badge');
+            const statusTitle = document.getElementById('status-title');
+            const statusDescription = document.getElementById('status-description');
+            
+            statusBadge.textContent = '发布成功';
+            statusBadge.style.backgroundColor = '#4caf50';
+            statusTitle.textContent = '应用发布成功';
+            statusDescription.textContent = '应用已成功发布到应用商店，用户可以立即开始使用。';
+            
+            document.getElementById('progress-status').textContent = '已完成';
+            
+            // 显示结果区域
+            document.getElementById('publish-result').style.display = 'block';
+            document.getElementById('result-success').style.display = 'block';
+            document.getElementById('result-btn-text').textContent = '完成';
+        }
+        
+        // 显示发布错误
+        function showPublishError(errorMessage) {
+            const statusBadge = document.getElementById('status-badge');
+            const statusTitle = document.getElementById('status-title');
+            const statusDescription = document.getElementById('status-description');
+            
+            statusBadge.textContent = '发布失败';
+            statusBadge.style.backgroundColor = '#f44336';
+            statusTitle.textContent = '应用发布失败';
+            statusDescription.textContent = '发布过程中遇到错误，请查看详细信息。';
+            
+            document.getElementById('progress-status').textContent = '失败';
+            document.getElementById('error-message').textContent = errorMessage;
+            
+            // 显示结果区域
+            document.getElementById('publish-result').style.display = 'block';
+            document.getElementById('result-error').style.display = 'block';
+            document.getElementById('result-btn-text').textContent = '重试';
+        }
+    </script>
+</body>
+</html> 

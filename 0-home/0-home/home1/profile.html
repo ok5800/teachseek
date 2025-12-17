@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成长档案 - TeachSeek</title>
+    <link href="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" rel="icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e1e4e8;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1890ff;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+        nav ul li {
+            position: relative;
+        }
+        nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(24, 144, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        nav ul li a:hover {
+            color: #1890ff;
+            background-color: #f0f8ff;
+            transform: translateY(-1px);
+        }
+        nav ul li a:hover::before {
+            left: 100%;
+        }
+        nav ul li a.active {
+            color: #1890ff;
+            background-color: #d6f0ff;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+        }
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: #1890ff;
+            border-radius: 2px;
+        }
+        nav ul li a:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 3px rgba(24, 144, 255, 0.3);
+        }
+        .user-area {
+            display: flex;
+            align-items: center;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #eee;
+            margin-right: 10px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #eee;
+            margin-right: 20px;
+        }
+        .profile-info h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .profile-info p {
+            color: #666;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e1e4e8;
+            margin-bottom: 20px;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        .tab.active {
+            border-bottom-color: #1890ff;
+            color: #1890ff;
+            font-weight: 500;
+        }
+        .profile-section {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .profile-section h2 {
+            margin-bottom: 20px;
+            color: #1890ff;
+        }
+        .teacher-portrait {
+            display: flex;
+            gap: 20px;
+        }
+        .portrait-card {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .portrait-card h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .portrait-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .portrait-label {
+            font-size: 12px;
+            color: #999;
+        }
+        .growth-chart {
+            width: 100%;
+            height: 300px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        .report-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .report-card {
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 15px;
+            transition: all 0.3s;
+        }
+        .report-card:hover {
+            border-color: #1890ff;
+            box-shadow: 0 2px 10px rgba(24, 144, 255, 0.1);
+        }
+        .report-card h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .report-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .report-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+        }
+        .download-btn {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0f7ff;
+            color: #1890ff;
+            border-radius: 4px;
+            font-size: 12px;
+            text-decoration: none;
+        }
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid #e1e4e8;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">TeachSeek</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="assessment.html">测评中心</a></li>
+                    <li><a href="resources.html">资源中心</a></li>
+                    <li><a href="profile.html" class="active">成长档案</a></li>
+                </ul>
+            </nav>
+            <div class="user-area">
+                <div class="user-avatar"></div>
+                <span>教师姓名</span>
+            </div>
+        </header>
+
+        <div class="profile-header">
+            <div class="profile-avatar"></div>
+            <div class="profile-info">
+                <h1>张老师</h1>
+                <p>数学教师 | 教龄8年 | 北京市第一中学</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active">个人画像</div>
+            <div class="tab">成长轨迹</div>
+            <div class="tab">对比报告</div>
+            <div class="tab">个人资料</div>
+        </div>
+
+        <div class="profile-section">
+            <h2>教师专业能力画像</h2>
+            <div class="teacher-portrait">
+                <div class="portrait-card">
+                    <h3>专业发展指数</h3>
+                    <div class="portrait-value">86</div>
+                    <div class="portrait-label">超过82%的同行</div>
+                </div>
+                <div class="portrait-card">
+                    <h3>数字素养指数</h3>
+                    <div class="portrait-value">78</div>
+                    <div class="portrait-label">超过65%的同行</div>
+                </div>
+                <div class="portrait-card">
+                    <h3>教学效果指数</h3>
+                    <div class="portrait-value">92</div>
+                    <div class="portrait-label">超过90%的同行</div>
+                </div>
+                <div class="portrait-card">
+                    <h3>成长速度</h3>
+                    <div class="portrait-value">+12%</div>
+                    <div class="portrait-label">较上学期提升</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h2>专业能力成长轨迹</h2>
+            <div class="growth-chart">成长曲线图</div>
+        </div>
+
+        <div class="profile-section">
+            <h2>我的发展报告</h2>
+            <div class="report-list">
+                <div class="report-card">
+                    <h3>2025年上学期专业发展报告</h3>
+                    <p>全面分析您本学期的教学能力发展情况，包含5个维度的详细评估...</p>
+                    <div class="report-meta">
+                        <span>生成日期: 2025-07-10</span>
+                        <a href="#" class="download-btn">下载PDF</a>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <h3>数字素养提升专项报告</h3>
+                    <p>针对您数字教学能力的专项分析报告，包含改进建议...</p>
+                    <div class="report-meta">
+                        <span>生成日期: 2025-06-15</span>
+                        <a href="#" class="download-btn">下载PDF</a>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <h3>课堂教学行为分析报告</h3>
+                    <p>基于AI课堂观察的详细分析，包含师生互动、提问质量等8个指标...</p>
+                    <div class="report-meta">
+                        <span>生成日期: 2025-05-20</span>
+                        <a href="#" class="download-btn">下载PDF</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 TeachSeek数智化教育平台 - 助力教师专业成长</p>
+        </footer>
+    </div>
+</body>
+</html>

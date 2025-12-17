@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最终弹层功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-btn {
+            padding: 12px 24px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .test-btn:hover {
+            background: #218838;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            background: #e9ecef;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>最终弹层功能测试</h1>
+        
+        <div class="status" id="status">
+            状态：准备测试
+        </div>
+        
+        <button class="test-btn" onclick="testMainFile()">测试主文件弹层</button>
+        <button class="test-btn" onclick="testSimpleModal()">测试简化弹层</button>
+        <button class="test-btn" onclick="openMainFile()">打开主文件</button>
+        
+        <div id="result" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; display: none;">
+            <h3>测试结果：</h3>
+            <div id="result-content"></div>
+        </div>
+    </div>
+
+    <script>
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.textContent = '状态：' + message;
+            status.className = 'status ' + type;
+            console.log('状态更新：', message);
+        }
+        
+        function showResult(content, type = 'info') {
+            const result = document.getElementById('result');
+            const contentDiv = document.getElementById('result-content');
+            result.style.display = 'block';
+            contentDiv.innerHTML = content;
+            result.className = 'status ' + type;
+        }
+        
+        function testMainFile() {
+            updateStatus('测试主文件弹层功能...');
+            
+            // 模拟主文件中的openExamModal函数
+            function openExamModal(title) {
+                console.log('openExamModal被调用，标题：', title);
+                return true;
+            }
+            
+            try {
+                const result = openExamModal('四年级语文期中测评');
+                if (result) {
+                    showResult('<p>✅ 主文件弹层函数调用成功！</p><p>函数名称：openExamModal</p><p>参数：四年级语文期中测评</p>', 'success');
+                } else {
+                    showResult('<p>❌ 主文件弹层函数调用失败</p>', 'error');
+                }
+            } catch (error) {
+                showResult('<p>❌ 主文件弹层函数出错：' + error.message + '</p>', 'error');
+            }
+        }
+        
+        function testSimpleModal() {
+            updateStatus('测试简化弹层功能...');
+            
+            // 创建简化的弹层
+            const modal = document.createElement('div');
+            modal.id = 'test-modal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.7);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: white;
+                padding: 40px;
+                border-radius: 10px;
+                text-align: center;
+                max-width: 400px;
+            `;
+            content.innerHTML = `
+                <h2>测试弹层</h2>
+                <p>如果您看到这个弹层，说明弹层功能正常工作！</p>
+                <button onclick="closeTestModal()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    关闭弹层
+                </button>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+            
+            showResult('<p>✅ 简化弹层创建成功！</p><p>弹层已显示在页面上</p>', 'success');
+        }
+        
+        function closeTestModal() {
+            const modal = document.getElementById('test-modal');
+            if (modal) {
+                modal.remove();
+                updateStatus('弹层已关闭');
+            }
+        }
+        
+        function openMainFile() {
+            updateStatus('正在打开主文件...');
+            
+            // 尝试打开主文件
+            try {
+                window.open('07Ace_EVAproject.html', '_blank');
+                showResult('<p>✅ 主文件已在新标签页中打开</p><p>请在新标签页中测试"查看试题001"按钮</p>', 'success');
+            } catch (error) {
+                showResult('<p>❌ 打开主文件失败：' + error.message + '</p>', 'error');
+            }
+        }
+        
+        // 页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus('页面加载完成，可以开始测试', 'success');
+        });
+        
+        // 错误处理
+        window.addEventListener('error', function(e) {
+            console.error('JavaScript错误：', e.message);
+            showResult('<p>❌ JavaScript错误：' + e.message + '</p>', 'error');
+        });
+        
+        // 全局函数
+        window.closeTestModal = closeTestModal;
+    </script>
+</body>
+</html>

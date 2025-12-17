@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>能力评测中心 - TeachSeek</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- 添加页面特定样式 -->
+  <style>
+    .assessment-hero {
+      background: linear-gradient(135deg, #4a6cf7 0%, #3a57d7 100%);
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+    }
+    
+    .assessment-types {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 50px;
+    }
+    
+    .assessment-card {
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 30px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    
+    .assessment-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .assessment-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      background-color: rgba(74, 108, 247, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .assessment-icon img {
+      width: 35px;
+      height: 35px;
+    }
+    
+    .assessment-card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #2d3748;
+    }
+    
+    .assessment-card p {
+      color: #4a5568;
+      margin-bottom: 20px;
+    }
+    
+    .assessment-steps {
+      display: flex;
+      justify-content: space-between;
+      margin: 60px 0;
+      position: relative;
+    }
+    
+    .assessment-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #e2e8f0;
+      z-index: 1;
+    }
+    
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+    
+    .step-number {
+      width: 80px;
+      height: 80px;
+      background-color: white;
+      border: 2px solid var(--primary-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    
+    .step h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #2d3748;
+    }
+    
+    .step p {
+      color: #4a5568;
+      font-size: 14px;
+    }
+    
+    .reports-section {
+      background-color: #f8f9fa;
+      padding: 80px 0;
+    }
+    
+    .report-examples {
+      display: flex;
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .report-card {
+      flex: 1;
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+    }
+    
+    .report-image {
+      height: 200px;
+      overflow: hidden;
+    }
+    
+    .report-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .report-content {
+      padding: 20px;
+    }
+    
+    .report-content h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #2d3748;
+    }
+    
+    .report-content p {
+      color: #4a5568;
+      margin-bottom: 15px;
+    }
+    
+    .faq-section {
+      padding: 80px 0;
+    }
+    
+    .faq-item {
+      margin-bottom: 20px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      background-color: white;
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #2d3748;
+    }
+    
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    
+    .faq-item.active .faq-answer {
+      padding: 20px;
+      max-height: 500px;
+    }
+    
+    .faq-toggle {
+      transition: transform 0.3s ease;
+    }
+    
+    .faq-item.active .faq-toggle {
+      transform: rotate(180deg);
+    }
+    
+    @media (max-width: 1024px) {
+      .assessment-types {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .report-examples {
+        flex-direction: column;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .assessment-steps {
+        flex-direction: column;
+        gap: 30px;
+      }
+      
+      .assessment-steps::before {
+        display: none;
+      }
+      
+      .assessment-types {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 头部导航 -->
+  <header class="header">
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo">
+          <img src="https://source.unsplash.com/random/100x40?logo" alt="TeachSeek Logo">
+          <span class="logo-text">TeachSeek</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index_home3.html">首页</a></li>
+          <li><a href="assessment.html" class="active">能力评测</a></li>
+          <li><a href="learning.html">学习中心</a></li>
+          <li><a href="resources.html">资源库</a></li>
+          <li><a href="community.html">教师社区</a></li>
+          <li><a href="about.html">关于我们</a></li>
+        </ul>
+        <div class="auth-buttons">
+          <a href="login.html" class="btn btn-outline">登录</a>
+          <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+        <div class="mobile-toggle">
+          <img src="https://unpkg.com/lucide-static@latest/icons/menu.svg" alt="菜单">
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 评测中心英雄区域 -->
+  <section class="assessment-hero">
+    <div class="container">
+      <h1>教师专业能力评测中心</h1>
+      <p>全面评估您的专业能力，获取个性化发展建议</p>
+    </div>
+  </section>
+
+  <!-- 评测类型区域 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>多维度能力评测</h2>
+        <p>TeachSeek提供多种专业能力评测，全面了解您的教学能力</p>
+      </div>
+      <div class="assessment-types">
+        <div class="assessment-card">
+          <div class="assessment-icon">
+            <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="教学设计">
+          </div>
+          <h3>教学设计能力</h3>
+          <p>评估您在教学目标设定、内容组织、教学策略选择等方面的能力</p>
+          <a href="#" class="btn btn-primary">开始评测</a>
+        </div>
+        <div class="assessment-card">
+          <div class="assessment-icon">
+            <img src="https://unpkg.com/lucide-static@latest/icons/presentation.svg" alt="课堂教学">
+          </div>
+          <h3>课堂教学能力</h3>
+          <p>评估您在课堂组织、教学互动、教学表达等方面的能力</p>
+          <a href="#" class="btn btn-primary">开始评测</a>
+        </div>
+        <div class="assessment-card">
+          <div class="assessment-icon">
+            <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-check.svg" alt="教学评价">
+          </div>
+          <h3>教学评价能力</h3>
+          <p>评估您在学生评价、教学反思、评价工具运用等方面的能力</p>
+          <a href="#" class="btn btn-primary">开始评测</a>
+        </div>
+        <div class="assessment-card">
+          <div class="assessment-icon">
+            <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="班级管理">
+          </div>
+          <h3>班级管理能力</h3>
+          <p>评估您在班级文化建设、学生管理、冲突处理等方面的能力</p>
+          <a href="#" class="btn btn-primary">开始评测</a>
+        </div>
+        <div class="assessment-card">
+          <div class="assessment-icon">
+            <img src="https://unpkg.com/lucide-static@latest/icons/brain.svg" alt="学科专业">
+          </div>
+          <h3>学科专业能力</h3>
+          <p>评估您在学科知识掌握、学科思维培养、学科素养发展等方面的能力</p>
+          <a href="#" class="btn btn-primary">开始评测</a>
+        </div>
+        <div class="assessment-card">
+          <div class="assessment-icon">
+            <img src="https://unpkg.com/lucide-static@latest/icons/video.svg" alt="AI评测">
+          </div>
+          <h3>AI课堂教学分析</h3>
+          <p>上传课堂教学视频，获取AI智能分析报告和改进建议</p>
+          <a href="#" class="btn btn-primary">开始评测</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评测流程区域 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>评测流程</h2>
+        <p>简单四步，获取专业能力画像和发展建议</p>
+      </div>
+      <div class="assessment-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>选择评测类型</h4>
+          <p>根据您的需求选择合适的能力评测类型</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>完成评测任务</h4>
+          <p>回答问题或上传教学材料进行评测</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>获取评测报告</h4>
+          <p>系统生成个性化能力画像和分析报告</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h4>制定发展计划</h4>
+          <p>基于评测结果获取发展建议和学习资源</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 报告示例区域 -->
+  <section class="reports-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>评测报告示例</h2>
+        <p>直观了解您的专业能力状况和发展方向</p>
+      </div>
+      <div class="report-examples">
+        <div class="report-card">
+          <div class="report-image">
+            <img src="https://source.unsplash.com/random/400x300?chart" alt="能力画像">
+          </div>
+          <div class="report-content">
+            <h3>能力雷达图</h3>
+            <p>多维度展示您的专业能力水平，直观呈现优势和不足</p>
+            <a href="#" class="btn btn-outline">查看示例</a>
+          </div>
+        </div>
+        <div class="report-card">
+          <div class="report-image">
+            <img src="https://source.unsplash.com/random/400x300?analysis" alt="详细分析">
+          </div>
+          <div class="report-content">
+            <h3>详细能力分析</h3>
+            <p>针对每个能力维度提供详细分析和具体表现描述</p>
+            <a href="#" class="btn btn-outline">查看示例</a>
+          </div>
+        </div>
+        <div class="report-card">
+          <div class="report-image">
+            <img src="https://source.unsplash.com/random/400x300?recommendation" alt="发展建议">
+          </div>
+          <div class="report-content">
+            <h3>发展建议</h3>
+            <p>基于评测结果提供个性化发展建议和学习资源推荐</p>
+            <a href="#" class="btn btn-outline">查看示例</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题区域 -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>常见问题</h2>
+        <p>关于能力评测的常见疑问解答</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>评测需要多长时间？</span>
+            <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="展开" class="faq-toggle">
+          </div>
+          <div class="faq-answer">
+            <p>不同类型的评测所需时间不同。问卷类评测通常需要20-30分钟，教学设计评测需要30-45分钟，AI课堂教学分析取决于视频长度，通常在提交后24小时内完成。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>评测结果会影响我的工作评价吗？</span>
+            <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="展开" class="faq-toggle">
+          </div>
+          <div class="faq-answer">
+            <p>TeachSeek平台的评测结果仅用于帮助教师了解自身专业能力状况和制定发展计划，不会直接用于工作评价。您可以自主决定是否将评测结果分享给学校管理者。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>评测标准是如何制定的？</span>
+            <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="展开" class="faq-toggle">
+          </div>
+          <div class="faq-answer">
+            <p>TeachSeek平台的评测标准基于国家教师专业标准和国际先进教师评价体系，由教育专家团队研发，并经过大量实证研究验证，确保科学性和适用性。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>如何保证评测数据的安全性？</span>
+            <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="展开" class="faq-toggle">
+          </div>
+          <div class="faq-answer">
+            <p>TeachSeek平台严格遵守数据安全和隐私保护规定，所有评测数据均采用加密存储，未经您的授权不会向第三方分享。平台符合教育行业数据安全标准和等级保护要求。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>评测后如何获取学习资源？</span>
+            <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="展开" class="faq-toggle">
+          </div>
+          <div class="faq-answer">
+            <p>完成评测后，系统会根据您的评测结果自动推荐相关学习资源和发展路径。您可以在"学习中心"查看这些推荐，并开始您的学习之旅。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行动召唤区域 -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-content">
+        <h2>开始您的专业能力评测</h2>
+        <p>了解自己，才能更好地成长。立即开始评测，探索您的专业发展之路</p>
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-light">免费注册</a>
+          <a href="#" class="btn btn-outline-light">了解更多</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-about">
+          <h3>关于TeachSeek</h3>
+          <p>TeachSeek是一个面向中小学教师的专业发展评价与成长支持平台，通过数字化手段赋能教师专业成长。</p>
+          <div class="social-links">
+            <a href="#"><img src="https://unpkg.com/lucide-static@latest/icons/facebook.svg" alt="Facebook"></a>
+            <a href="#"><img src="https://unpkg.com/lucide-static@latest/icons/twitter.svg" alt="Twitter"></a>
+            <a href="#"><img src="https://unpkg.com/lucide-static@latest/icons/linkedin.svg" alt="LinkedIn"></a>
+            <a href="#"><img src="https://unpkg.com/lucide-static@latest/icons/instagram.svg" alt="Instagram"></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>快速链接</h4>
+          <ul>
+            <li><a href="index_home3.html">首页</a></li>
+            <li><a href="assessment.html">能力评测</a></li>
+            <li><a href="learning.html">学习中心</a></li>
+            <li><a href="resources.html">资源库</a></li>
+            <li><a href="community.html">教师社区</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>支持</h4>
+          <ul>
+            <li><a href="help.html">帮助中心</a></li>
+            <li><a href="faq.html">常见问题</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="feedback.html">意见反馈</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>法律</h4>
+          <ul>
+            <li><a href="terms.html">服务条款</a></li>
+            <li><a href="privacy.html">隐私政策</a></li>
+            <li><a href="security.html">数据安全</a></li>
+            <li><a href="compliance.html">合规说明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 TeachSeek. 保留所有权利。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- 页面特定脚本 -->
+  <script>
+    // FAQ切换功能
+    document.addEventListener('DOMContentLoaded', function() {
+      const faqItems = document.querySelectorAll('.faq-item');
+      
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        
+        question.addEventListener('click', function() {
+          item.classList.toggle('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

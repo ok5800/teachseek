@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名师专家智能体集群 - TeachSeek数智化教育平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #4843d6 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* 玻璃拟态效果 */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .navbar-brand:hover i {
+            color: white;
+        }
+        
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: white;
+        }
+
+        /* 英雄区域 */
+        .hero-section {
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* 英雄区副标题与展开按钮 */
+        .hero-topline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .toggle-features-btn {
+            background: transparent;
+            color: #fff;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all .2s ease;
+        }
+        .toggle-features-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        /* 英雄区 - 教学赋能图标专用色 */
+        .teaching-icon {
+            color: #06b6d4;
+        }
+
+        /* 英雄区 - 教研协作图标专用色 */
+        .research-icon {
+            color: #10b981;
+        }
+
+        /* 筛选区域 */
+        .filter-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .filter-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: end;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-item {
+            position: relative;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-item select,
+        .filter-item input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-item select:focus,
+        .filter-item input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .filter-item select option {
+            background: var(--dark-color);
+            color: white;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* 智能体分类标题 */
+        .category-section {
+            margin: 3rem 0 2rem 0;
+            position: relative;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .category-title::before,
+        .category-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .category-description {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 智能体卡片 */
+        .agent-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .agent-card:hover::before {
+            left: 100%;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+            border-color: var(--accent-color);
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .agent-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            margin-right: 1rem;
+        }
+
+        .agent-info h3 {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .agent-title {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .agent-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85rem;
+        }
+
+        .stat-item i {
+            margin-right: 0.5rem;
+            color: #2563eb;
+        }
+
+        .agent-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .agent-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.75);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .agent-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--glass-bg);
+            color: white;
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-item {
+                min-width: auto;
+            }
+            
+            .agent-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .agent-avatar {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .agent-actions {
+                flex-direction: column;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .category-title::before,
+            .category-title::after {
+                display: none;
+            }
+
+            .category-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .category-description {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .filter-section {
+                padding: 1rem;
+            }
+            
+            .search-btn {
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+            
+            .agent-card {
+                padding: 1rem;
+            }
+
+            .category-title {
+                font-size: 1.3rem;
+            }
+
+            .category-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .category-description {
+                font-size: 0.85rem;
+                margin-bottom: 1rem;
+            }
+
+            .category-section {
+                margin: 2rem 0 1.5rem 0;
+            }
+        }
+
+        /* 右侧快捷菜单 */
+        .sidebar-menu {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 15px 10px;
+            box-shadow: var(--shadow-heavy);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 15px;
+            margin: 8px 0;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
+        }
+
+        .menu-item:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .menu-item i {
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .back-to-top {
+            display: block;
+            padding: 12px 15px;
+            margin: 8px 0;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            min-width: 120px;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+        }
+
+        .back-to-top:hover {
+            transform: translateX(-5px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .back-to-top i {
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        /* 智能体分类锚点样式 */
+        .category-anchor {
+            scroll-margin-top: 100px;
+        }
+
+        /* 响应式设计 - 移动端隐藏侧边栏 */
+        @media (max-width: 768px) {
+            .sidebar-menu {
+                display: none;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景动画 -->
+    <div class="bg-animation"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-robot me-2"></i>
+                区域优师汇智能体
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="切换导航菜单">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home1/assessment.html">智能测评</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">精准培训</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">评价分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#agents">  使用智能体</a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 区域优师汇智能体-核心优势 -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <h1 class="hero-title fade-in">AI智能体领学领研</h1>
+            <div class="hero-topline fade-in">
+                <p class="hero-subtitle m-0">基于AI技术的教师专业发展平台，数智赋能教师精准研培新范式。</p>
+                <button id="toggleFeaturesBtn" class="toggle-features-btn" aria-controls="heroFeatures" aria-expanded="false" onclick="toggleFeatures()">
+                    展开介绍
+                </button>
+            </div>
+             <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div id="heroFeatures" class="glass p-4 fade-in" style="display: none;">
+                        <h3 class="text-white mb-3"></h3>
+                        <div class="row">
+                            <div class="col-md-4 text-center mb-3">
+                                <i class="fas fa-users fa-2x mb-2 research-icon"></i>
+                                <h5 class="text-white">名师引领</h5>
+                                <p class="text-white-50 small">专家聊理念，智能体给方法；专家谈趋势，智能体给方案；专家启发您，智能体陪伴您</p>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <i class="fas fa-chalkboard-teacher fa-2x mb-2 teaching-icon"></i>
+                                <h5 class="text-white">数字赋能</h5>
+                                <p class="text-white-50 small">从“听讲座”变为“随问随答”，从“记一句话”变成“带走一整套方法”，让每一位学员都拥有属于自己的“专家智库”。</p>
+                            </div>
+                            
+                            <div class="col-md-4 text-center mb-3">
+                                <i class="fas fa-graduation-cap fa-2x text-warning mb-2"></i>
+                                <h5 class="text-white">成长路径</h5>
+                                <p class="text-white-50 small">依托平台的各类智能工具支持，实现了从"发现问题"到"提供支持"再到"验证效果"的持续循环，最终旨在促进每一位教师的精准化、专业化成长</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </section>
+
+    <!-- 筛选区域 -->
+    <section class="filter-section" id="agents">
+        <div class="container">
+            <h2 class="filter-title text-center mb-4">发现专属智能体名师数字分身</h2>
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label for="regionFilter" class="form-label visually-hidden">选择地区</label>
+                    <select id="regionFilter" class="form-select" aria-label="选择地区">
+                        <option value="">选择地区</option>
+                        <option value="beijing">北京市</option>
+                        <option value="zhejiang">浙江省</option>
+                        <option value="shanghai">上海市</option>
+                        <option value="guangdong">广东省</option>
+                        <option value="jiangsu">江苏省</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="subjectFilter" class="form-label visually-hidden">选择学科</label>
+                    <select id="subjectFilter" class="form-select" aria-label="选择学科">
+                        <option value="">选择学科</option>
+                        <option value="chinese">语文</option>
+                        <option value="math">数学</option>
+                        <option value="english">英语</option>
+                        <option value="physics">物理</option>
+                        <option value="chemistry">化学</option>
+                        <option value="biology">生物</option>
+                        <option value="history">历史</option>
+                        <option value="geography">地理</option>
+                        <option value="art">艺术</option>
+                        <option value="music">音乐</option>
+                        <option value="physical">体育</option>
+                        <option value="technology">信息技术</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="themeFilter" class="form-label visually-hidden">选择主题</label>
+                    <select id="themeFilter" class="form-select" aria-label="选择主题">
+                        <option value="">选择主题</option>
+                        <option value="teaching">教学指导</option>
+                        <option value="research">教研协作</option>
+                        <option value="training">专业培训</option>
+                        <option value="classroom">课堂管理</option>
+                        <option value="evaluation">评价反馈</option>
+                        <option value="professional">专业发展</option>
+                        <option value="innovation">创新实践</option>
+                        <option value="parenting">家庭教育</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="themeFilter" class="form-label visually-hidden">智能体类型</label>
+                    <select id="themeFilter" class="form-select" aria-label="选择类型">
+                        <option value="">选择类型</option>
+                        <option value="teaching">名师领学类</option>
+                        <option value="research">教研赋能类</option>
+                        <option value="training">教师助手类</option>
+                        <option value="classroom">评价工具类</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="searchInput" class="form-label visually-hidden">搜索智能体</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="输入关键词搜索..." aria-label="搜索智能体">
+                </div>
+                <button class="search-btn" onclick="filterAgents()">
+                    <i class="fas fa-search me-2"></i>搜索智能体
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 智能体列表 -->
+    <section class="container my-5">
+        <div id="agentsList" class="row">
+            <!-- 智能体卡片将通过JavaScript动态加载 -->
+        </div>
+        <div id="loadingIndicator" class="loading" style="display: none;">
+            <div class="spinner"></div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="text-center py-4" style="color: rgba(255, 255, 255, 0.8);">
+        <div class="container">
+            <p>&copy; 2025 @ 全国中小学教师继续教育网提供解决方案与技术支持</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 智能体数据
+        const agentsData = [
+            {
+                id: 1,
+                name: "史宁中工作室",
+                title: "东北师范大学原校长，现任荣誉教授、博导，教育部义务教育数学课程标准研制组组长",
+                avatar: "https://bkimg.cdn.bcebos.com/pic/9a504fc2d5628535e5ddc436dbb761c6a7efce1bc5d6?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080",
+                region: "beijing",
+                subject: "math",
+                theme: "teaching",
+                description: "长期从事数学教育研究和教师培训工作。在数学课程标准制定、教材编写、教师专业发展等方面具有丰富经验和深厚造诣。多年来致力于推动数学教育改革和教学质量提升。",
+                tags: ["数学教育专家", "课程标准", "教师培训"],
+                stats: {
+                    students: 18000,
+                    courses: 52,
+                    rating: 5.0
+                }
+            },
+            {
+                id: 2,
+                name: "张晓明工作室",
+                title: "全国中小学教师继续教育网总编、黑龙江省教育学院原副院长、二级教授",
+                avatar: "https://puui.qpic.cn/vpic_cover/v0650tswrt3/v0650tswrt3_hz.jpg/1280",
+                region: "beijing",
+                subject: "chinese",
+                theme: "teaching",
+                description: "教育部基础教育课程教材专家工作委员会委员，教育部教师培训政策制定、标准研制、资源建设核心专家。拥有丰富的研培管理经验和丰硕的培训研究成果。",
+                tags: ["国培专家", "自主选学", "专业发展"],
+                stats: {
+                    students: 12500,
+                    courses: 45,
+                    rating: 4.9
+                }
+            },
+            {
+                id: 3,
+                name: "王高工作室",
+                title: "物理教学专家",
+                avatar: "https://bkimg.cdn.bcebos.com/pic/b8014a90f603738da977e9d7ae4aa751f819871846be?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080",
+                region: "jiangsu",
+                subject: "physics",
+                theme: "teaching",
+                description: "物理教学专家，擅长实验教学和物理思维培养，注重培养学生的科学素养。",
+                tags: ["物理教学", "实验教学", "科学思维"],
+                stats: {
+                    students: 1200,
+                    courses: 45,
+                    rating: 4.9
+                }
+            },
+            {
+                id: 4,
+                name: "魏光明工作室",
+                title: "正高级教师",
+                avatar: "http://mmbiz.qpic.cn/mmbiz_jpg/yZCW7bJNpeVXdQQFLhjGmvsWXiaIQAJDN9tvc45ONr3ScwsGrvMJSQmwfQiatzCt8sXMT8WJ2fxEEQppJfOfua7A/?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=6",
+                region: "jiangsu",
+                subject: "chemistry",
+                theme: "research",
+                description: "南京市金陵中学实验小学党支部书记，正高级教师，江苏省小学数学特级教师，江苏省中青年学术技术带头人南京晓庄学院客座教授",
+                tags: ["特级教师", "数学教育", "课例研究"],
+                stats: {
+                    students: 950,
+                    courses: 40,
+                    rating: 4.8
+                }
+            },
+            {
+                id: 5,
+                name: "李华数学工作室",
+                title: "数学教学专家",
+                avatar: "https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",
+                region: "zhejiang",
+                subject: "math",
+                theme: "research",
+                description: "数学思维培养专家，擅长问题解决教学和数学建模，培养创新思维。",
+                tags: ["数学思维", "问题解决", "数学建模"],
+                stats: {
+                    students: 980,
+                    courses: 38,
+                    rating: 4.8
+                }
+            },
+            {
+                id: 6,
+                name: "王丽英语工作室",
+                title: "英语教学专家",
+                avatar: "https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",
+                region: "shanghai",
+                subject: "english",
+                theme: "training",
+                description: "英语口语和听力教学专家，注重语言实际运用能力培养。",
+                tags: ["口语教学", "听力训练", "语言运用"],
+                stats: {
+                    students: 1100,
+                    courses: 42,
+                    rating: 4.7
+                }
+            },
+            {
+                id: 7,
+                name: "教研记录分析智能体",
+                title: "AI驱动的教研记录分析",
+                avatar: "https://img2.baidu.com/it/u=1369922566,1872918188&fm=253&fmt=auto&app=120&f=JPEG?w=614&h=500",
+                region: "全国中小学教师继续教育网",
+                subject: "physics",
+                theme: "evaluation",
+                description: "AI驱动的教研记录分析智能体，助力教研活动高效进行",
+                tags: ["教研记录分析", "教研活动", "教研报告"],
+                stats: {
+                    students: 850,
+                    courses: 35,
+                    rating: 4.9
+                }
+            },
+            {
+                id: 8,
+                name: "教师智能助理",
+                title: "擅长教育百科问答",
+                avatar: "https://smart.qky.com/assets/kwy-DDI2MSmI.gif",
+                region: "全国中小学教师继续教育网",
+                subject: "physics",
+                theme: "evaluation",
+                description: "提供教学活动和日常工作，擅长处理教师日常事务的智能小工具",
+                tags: ["教师AI助理", "教师助手", "智能工具"],
+                stats: {
+                    students: 620,
+                    courses: 15,
+                    rating: 4.9
+                }
+            },
+            {
+                id: 9,
+                name: "AI教案生成",
+                title: "智能教案设计专家",
+                avatar: "https://img1.baidu.com/it/u=3569348067,234048207&fm=253&fmt=auto&app=138&f=PNG?w=500&h=500",
+                region: "全国中小学教师继续教育网",
+                subject: "other",
+                theme: "teaching",
+                description: "AI智能教案生成工具，具备深厚的教育专业知识和丰富的教学经验",
+                tags: ["教学设计", "教学方案", "智能工具"],
+                stats: {
+                    students: 1200,
+                    courses: 28,
+                    rating: 4.8
+                }
+            },
+
+
+
+
+            // {
+            //     id: 5,
+            //     name: "刘芳化学工作室",
+            //     title: "化学教学专家",
+            //     avatar: "https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",
+            //     region: "jiangsu",
+            //     subject: "chemistry",
+            //     theme: "innovation",
+            //     description: "化学实验创新和绿色化学教育专家，注重环保意识培养。",
+            //     tags: ["实验创新", "绿色化学", "环保教育"],
+            //     stats: {
+            //         students: 720,
+            //         courses: 28,
+            //         rating: 4.6
+            //     }    
+            // },
+            // {
+            //     id: 6,
+            //     name: "赵明生物工作室",
+            //     title: "生物教学专家",
+            //     avatar: "https://img0.baidu.com/it/u=1297388353,3329728201&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",
+            //     region: "beijing",
+            //     subject: "biology",
+            //     theme: "teaching",
+            //     description: "生命科学教育和生物实验教学专家，培养科学素养。",
+            //     tags: ["生命科学", "生物实验", "科学素养"],
+            //     stats: {
+            //         students: 680,
+            //         courses: 32,
+            //         rating: 4.8
+            //     }
+            // }
+        ];
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAgents(agentsData);
+            addScrollAnimations();
+        });
+
+        // 加载智能体列表
+        function loadAgents(agents) {
+            const agentsList = document.getElementById('agentsList');
+            agentsList.innerHTML = '';
+
+            // 定义分类
+            const categories = {
+                'famous-teachers': {
+                    title: '首席专家智能体',
+                    description: '汇聚教育专家智慧，引领教师专业发展',
+                    icon: 'fas fa-chalkboard-teacher',
+                    agents: agents.filter(agent => agent.id >= 1 && agent.id <= 2)
+                },
+                'core-experts': {
+                    title: '核心专家智能体',
+                    description: '专业领域核心专家，提供深度专业指导',
+                    icon: 'fas fa-user-graduate',
+                    agents: agents.filter(agent => agent.id >= 3 && agent.id <= 6)
+                },
+                'teacher-assistants': {
+                    title: '教师智能助手类',
+                    description: 'AI驱动的教学工具，助力教师日常工作',
+                    icon: 'fas fa-robot',
+                    agents: agents.filter(agent => agent.id >= 7 && agent.id <= 9)
+                }
+            };
+
+            // 渲染每个分类
+            Object.keys(categories).forEach(categoryKey => {
+                const category = categories[categoryKey];
+                
+                if (category.agents.length > 0) {
+                    // 创建分类标题
+                    const categorySection = createCategorySection(category);
+                    agentsList.appendChild(categorySection);
+
+                    // 创建智能体卡片容器
+                    const agentsRow = document.createElement('div');
+                    agentsRow.className = 'row';
+                    agentsRow.id = `category-${categoryKey}`;
+
+                    // 添加智能体卡片
+                    category.agents.forEach((agent, index) => {
+                        const agentCard = createAgentCard(agent, index);
+                        agentsRow.appendChild(agentCard);
+                    });
+
+                    agentsList.appendChild(agentsRow);
+                }
+            });
+        }
+
+        // 创建分类标题区域
+        function createCategorySection(category) {
+            const section = document.createElement('div');
+            section.className = 'category-section fade-in';
+            
+            section.innerHTML = `
+                <div class="category-title">
+                    <div class="category-icon">
+                        <i class="${category.icon}"></i>
+                    </div>
+                    <span>${category.title}</span>
+                </div>
+                <p class="category-description">${category.description}</p>
+            `;
+            
+            return section;
+        }
+
+        // 创建智能体卡片
+        function createAgentCard(agent, index) {
+            const col = document.createElement('div');
+            col.className = 'col-lg-6 col-xl-4 mb-4';
+            col.style.animationDelay = `${index * 0.1}s`;
+
+            col.innerHTML = `
+                <div class="agent-card slide-in" onclick="openAgentDetail(${agent.id})">
+                    <div class="agent-header">
+                        <img src="${agent.avatar}" alt="${agent.name}" class="agent-avatar">
+                        <div class="agent-info">
+                            <h3>${agent.name}</h3>
+                            <p class="agent-title">${agent.title}</p>
+                        </div>
+                    </div>
+                    <div class="agent-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <span>${agent.stats.students}学员</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-book"></i>
+                            <span>${agent.stats.courses}课程</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <span>${agent.stats.rating}推荐分</span>
+                        </div>
+                    </div>
+                    <p class="agent-description">${agent.description}</p>
+                    <div class="agent-tags">
+                        ${agent.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="agent-actions">
+                        <a href="#" class="btn-primary" onclick="event.stopPropagation(); openAgentDetail(${agent.id})">
+                            <i class="fas fa-comments"></i>
+                            开始对话
+                        </a>
+                        <a href="#" class="btn-outline" onclick="event.stopPropagation(); followAgent(${agent.id})">
+                            <i class="fas fa-heart"></i>
+                            关注
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            return col;
+        }
+
+        // 筛选智能体
+        function filterAgents() {
+            const regionFilter = document.getElementById('regionFilter').value;
+            const subjectFilter = document.getElementById('subjectFilter').value;
+            const themeFilter = document.getElementById('themeFilter').value;
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+
+            const filteredAgents = agentsData.filter(agent => {
+                const matchesRegion = !regionFilter || agent.region === regionFilter;
+                const matchesSubject = !subjectFilter || agent.subject === subjectFilter;
+                const matchesTheme = !themeFilter || agent.theme === themeFilter;
+                const matchesSearch = !searchInput || 
+                    agent.name.toLowerCase().includes(searchInput) ||
+                    agent.description.toLowerCase().includes(searchInput) ||
+                    agent.tags.some(tag => tag.toLowerCase().includes(searchInput));
+
+                return matchesRegion && matchesSubject && matchesTheme && matchesSearch;
+            });
+
+            showLoading();
+            setTimeout(() => {
+                loadAgents(filteredAgents);
+                hideLoading();
+            }, 500);
+        }
+
+        // 显示加载动画
+        function showLoading() {
+            document.getElementById('loadingIndicator').style.display = 'flex';
+        }
+
+        // 隐藏加载动画
+        function hideLoading() {
+            document.getElementById('loadingIndicator').style.display = 'none';
+        }
+
+        // 打开智能体详情页面
+        function openAgentDetail(agentId) {
+            const agent = agentsData.find(a => a.id === agentId);
+            if (agent) {
+                // 史宁中工作室跳转到专用页面
+                if (agentId === 1) {
+                    window.location.href = 'Agent2_shiningzhong.html';
+                } else if (agentId === 2) {
+                    window.location.href = 'Agent2_zhangxiaoming.html';
+                } else if (agentId === 3) {
+                    window.location.href = 'Agent2_wanggao.html';
+                } else if (agentId === 4) {
+                    window.location.href = 'Agent2_weiguangming.html';
+                } else if (agentId === 5) {
+                    window.location.href = 'Agent2_lihua.html';
+                } else if (agentId === 6) {
+                    window.location.href = 'Agent2_wangli.html';
+                } else if (agentId === 7) {
+                    window.location.href = 'Agent2_jiaoyan.html';
+                } else if (agentId === 8) {
+                    window.location.href = 'Agent2_teacher.html';
+                } else if (agentId === 9) {
+                    window.location.href = 'Agent2_jiaoxuesheji.html';
+                } else {
+                    // 其他智能体跳转到详情页面
+                    const detailUrl = `Agent2_zhangxiaoming.html?id=${agentId}&name=${encodeURIComponent(agent.name)}`;
+                    window.location.href = detailUrl;
+                }
+            }
+        }
+
+        // 关注智能体
+        function followAgent(agentId) {
+            const agent = agentsData.find(a => a.id === agentId);
+            if (agent) {
+                // 这里可以添加关注逻辑
+                alert(`已关注 ${agent.name} 工作室！`);
+            }
+        }
+
+        // 添加滚动动画
+        function addScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.agent-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // 搜索功能
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            if (searchTerm.length > 0) {
+                filterAgents();
+            } else {
+                loadAgents(agentsData);
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 展开/收起核心优势
+        function toggleFeatures() {
+            const panel = document.getElementById('heroFeatures');
+            const btn = document.getElementById('toggleFeaturesBtn');
+            const isOpen = panel.style.display !== 'none';
+            if (isOpen) {
+                panel.style.display = 'none';
+                btn.setAttribute('aria-expanded', 'false');
+                btn.textContent = '展开介绍';
+            } else {
+                panel.style.display = 'block';
+                btn.setAttribute('aria-expanded', 'true');
+                btn.textContent = '收起介绍';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教师数字素养评价分析报告</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-bg: rgba(255,255,255,0.18);
+      --glass-border: rgba(255,255,255,0.28);
+      --glass-blur: 16px;
+      --main-radius: 24px;
+      --main-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+      --primary: #6A5ACD;
+      --secondary: #38bdf8;
+      --accent: #ec4899;
+      --text-dark: #22223b;
+      --text-light: #fff;
+      --divider: 1px dashed #bdbdbd;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'PingFang SC', Arial, sans-serif;
+      background: url('../images/bg.png') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+    }
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 16px 64px 16px;
+      display: flex;
+      flex-direction: row;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .mockup-section {
+      background: var(--glass-bg);
+      border: var(--divider);
+      border-radius: var(--main-radius);
+      box-shadow: var(--main-shadow);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      padding: 32px 24px 24px 24px;
+      min-width: 340px;
+      max-width: 420px;
+      flex: 1 1 340px;
+      margin-bottom: 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      transition: box-shadow 0.2s;
+    }
+    .mockup-section:hover {
+      box-shadow: 0 12px 40px 0 rgba(106,90,205,0.18);
+      border-color: var(--primary);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-header img.icon {
+      width: 32px;
+      height: 32px;
+      filter: drop-shadow(0 2px 8px rgba(106,90,205,0.12));
+    }
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    .section-content {
+      color: var(--text-dark);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .divider {
+      border-top: var(--divider);
+      margin: 18px 0;
+    }
+    .role-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .role-tab {
+      background: rgba(106,90,205,0.08);
+      color: var(--primary);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .role-tab.active, .role-tab:hover {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff;
+    }
+    .info-card {
+      background: rgba(255,255,255,0.85);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(106,90,205,0.08);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .info-card img.icon {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+    }
+    .info-card .info {
+      flex: 1;
+    }
+    .info-card .info-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .info-card .info-desc {
+      color: #444;
+      font-size: 0.98rem;
+    }
+    .action-btn {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 2px 8px rgba(106,90,205,0.12);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .action-btn:hover {
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      box-shadow: 0 4px 16px rgba(106,90,205,0.18);
+    }
+    .glass-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.32);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .glass-modal.active {
+      display: flex;
+    }
+    .glass-modal-content {
+      background: rgba(255,255,255,0.98);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+      padding: 36px 32px 28px 32px;
+      min-width: 320px;
+      max-width: 90vw;
+      text-align: center;
+      position: relative;
+    }
+    .glass-modal-content h3 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #888;
+      cursor: pointer;
+    }
+    /* 静态报告图片样式 */
+    .unsplash-img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      object-fit: cover;
+      min-height: 120px;
+      max-height: 400px;
+      box-shadow: 0 2px 8px rgba(106,90,205,0.10);
+    }
+    @media (max-width: 1100px) {
+      .main-container {
+        flex-direction: column;
+        gap: 0;
+        align-items: center;
+      }
+      .mockup-section {
+        max-width: 98vw;
+        min-width: 0;
+      }
+    }
+    @media (max-width: 700px) {
+      .main-container {
+        padding: 8px 2px 32px 2px;
+      }
+      .mockup-section {
+        padding: 18px 6px 16px 6px;
+        border-radius: 14px;
+      }
+      .section-header h2 {
+        font-size: 1.05rem;
+      }
+      .unsplash-img {
+        min-height: 80px;
+        max-height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- 角色切换区 -->
+    <div class="mockup-section" style="min-width:320px;max-width:340px;">
+      <div class="section-header">
+        <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/user-check.svg" alt="教师发展能力指导">
+        <h2>角色视角切换</h2>
+      </div>
+      <div class="role-tabs" id="roleTabs">
+        <button class="role-tab active" data-role="teacher">教师</button>
+        <button class="role-tab" data-role="grade">年级组长</button>
+        <button class="role-tab" data-role="subject">学科组长</button>
+        <!-- <button class="role-tab" data-role="admin">学校管理者</button> -->
+      </div>
+      <div class="section-content" id="roleDesc">
+        教师视角：<br>教师通过班级学情分析报告全面掌握班级整体表现与学生个体差异，精准定位学习优势与短板。基于数据洞察，针对性设计分层教学策略，为不同能力层级的学生定制教学辅导方案，优化课堂资源分配，动态跟踪成长轨迹，实现“以评促教、以评促学”的良性循环，推动教学质量持续提升。
+      </div>
+    </div>
+
+    <!-- 教师视角分析报告区 -->
+    <div class="mockup-section" id="teacherPanel">
+      <div class="section-header">
+        <img class="icon" src="../images/userport.svg" alt="分析报告">
+        <h2>评价分析报告</h2>
+      </div>
+      <div style="position: relative; width: 100%; min-height: 120px; max-height: 220px; overflow: hidden; border-radius: 16px;">
+        <img class="unsplash-img" src="../images/report02.png" alt="教师班级学情静态分析报告图样"
+             style="width: 100%; height: auto; filter: blur(0.1px) ; display: block;">
+        <div style="
+          position: absolute;
+          top: 0; left: 0; right: 0; height: 100%;
+          background: rgba(150, 175, 217, 0.515);
+          pointer-events: none;
+          border-radius: 10px 10px 10px 10px;
+        "></div>
+      </div>
+      <div class="section-content">
+        <!-- <div class="info-card">
+          <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/award.svg" alt="得分">
+          <div class="info">
+            <div class="info-title">综合得分：<span style="color:var(--primary);font-size:1.2em;">87</span>分</div>
+            <div class="info-desc">高于全校<span style="color:var(--accent);font-weight:600;"> 82% </span>教师，数字素养能力优秀。</div>
+          </div>
+        </div> -->
+        <div class="info-card" style="margin-top: 20px;">
+          <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/arrow-up-right.svg" alt="建议">
+          <div class="info">
+            <div class="info-title">提升建议</div>
+            <div class="info-desc">建议加强AI工具在课堂教学中的创新应用，参与校级数字化培训，持续优化数据分析能力。</div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: center;">
+          <a class="action-btn" href="report-pdf/班级报告4.0_XX学校_6年级数学_1班1_1.pdf" target="_blank" style="text-decoration:none;display:inline-block;">查看详细报告</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 年级组长视角分析区 -->
+    <div class="mockup-section" id="gradePanel" style="display:none;">
+      
+      <div class="section-header">
+        <img class="icon" src="../images/userport.svg" alt="分析报告">
+        <h2>评价分析报告</h2>
+      </div>
+      <div style="position: relative; width: 100%; min-height: 120px; max-height: 220px; overflow: hidden; border-radius: 16px;">
+        <img class="unsplash-img" src="../images/report03.png" alt="静态分析报告图样"
+             style="width: 100%; height: auto; filter: blur(0.1px) ; display: block;">
+        <div style="
+          position: absolute;
+          top: 0; left: 0; right: 0; height: 91%;
+          background: rgba(150, 175, 217, 0.515);
+          pointer-events: none;
+          border-radius: 10px 10px 10px 10px;
+        "></div>
+      </div>
+
+      <div class="section-content">
+        <!-- <div class="info-card">
+          <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="年级">
+          <div class="info">
+            <div class="info-title">年级均分：<span style="color:var(--primary);font-size:1.2em;">83</span>分</div>
+            <div class="info-desc">本年级数字素养整体良好，部分教师需加强数据安全与AI应用能力。</div>
+          </div>
+        </div> -->
+        <div class="info-card">
+          <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/arrow-up-right.svg" alt="建议">
+          <div class="info">
+            <div class="info-title">提升建议</div>
+            <div class="info-desc">组织年级内数字素养专题培训，推动经验交流，关注薄弱环节。</div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: center;">
+          <button class="action-btn" onclick="openModal('grade')">查看年级报告</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 学科组长视角分析区 -->
+    <div class="mockup-section" id="subjectPanel" style="display:none;">
+      <div class="section-header">
+        <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/layers.svg" alt="学科分析">
+        <h2>评价分析报告</h2>
+      </div>
+      <img class="unsplash-img" src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80" alt="学科分析">
+      
+      
+      <div class="section-content">
+        <!-- <div class="info-card">
+          <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/book.svg" alt="学科">
+          <div class="info">
+            <div class="info-title">学科均分：<span style="color:var(--primary);font-size:1.2em;">85</span>分</div>
+            <div class="info-desc">学科组数字素养能力突出，建议加强跨学科数字化协作。</div>
+          </div>
+        </div> -->
+        <div class="info-card">
+          <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/arrow-up-right.svg" alt="建议">
+          <div class="info">
+            <div class="info-title">提升建议</div>
+            <div class="info-desc">推动学科组内外数字化教学资源共建共享，提升整体创新能力。</div>
+          </div>
+        </div>
+        <button class="action-btn" onclick="openModal('subject')">查看学科报告</button>
+      </div>
+    </div>
+
+    <!-- 学校管理员视角分析区 -->
+    <div class="mockup-section" id="adminPanel" style="display:none;">
+      <div class="section-header">
+        <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/building-2.svg" alt="学校分析">
+        <h2>学校数字素养总览</h2>
+      </div>
+      <img class="unsplash-img" src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" alt="学校分析">
+      <div class="section-content">
+        <div class="info-card">
+          <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/bar-chart-2.svg" alt="学校">
+          <div class="info">
+            <div class="info-title">全校均分：<span style="color:var(--primary);font-size:1.2em;">84</span>分</div>
+            <div class="info-desc">学校整体数字素养水平较高，需关注个别年级和学科的均衡发展。</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <img class="icon" src="https://unpkg.com/lucide-static@latest/icons/arrow-up-right.svg" alt="建议">
+          <div class="info">
+            <div class="info-title">提升建议</div>
+            <div class="info-desc">制定全校数字素养提升计划，完善激励机制，推动数字化转型。</div>
+          </div>
+        </div>
+        <button class="action-btn" onclick="openModal('admin')">查看学校报告</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 详细报告弹窗 -->
+  <div class="glass-modal" id="detailModal">
+    <div class="glass-modal-content" id="modalContent">
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+      <h3 id="modalTitle">详细报告</h3>
+      <div id="modalBody">
+        <!-- 动态填充 -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 角色切换交互
+    const roleTabs = document.querySelectorAll('.role-tab');
+    const panels = {
+      teacher: document.getElementById('teacherPanel'),
+      grade: document.getElementById('gradePanel'),
+      subject: document.getElementById('subjectPanel'),
+      admin: document.getElementById('adminPanel')
+    };
+    const roleDesc = document.getElementById('roleDesc');
+    const descMap = {
+      teacher: '教师视角：师通过班级学情分析报告全面掌握班级整体表现与学生个体差异，精准定位学习优势与短板。基于数据洞察，针对性设计分层教学策略，为不同能力层级的学生定制个性化辅导方案，优化课堂资源分配，动态跟踪成长轨迹，实现“以评促教、以评促学”的良性循环，推动教学质量持续提升。',
+      grade: '年级组长视角：年级组长基于学情分析报告，纵览年级学业态势与班级差异，精准识别共性薄弱点与优势领域。依托数据洞察，统筹优化教学策略，科学调配师资与课程资源，制定分层辅导计划，构建年级协同发展机制，推动年级教学质量系统化提升，驱动教学质量系统性提升。',
+      subject: '学科组长视角：学科组长基于学情分析报告，统揽学科教学全局，精准诊断年级共性问题与教师教学差异，统筹制定学科发展规划与教研方案，优化课程实施路径，引领教师专业成长，驱动学科教学质量整体跃升。',
+      admin: '学校管理员视角：全校数字素养总览，制定提升策略，监控发展进度。'
+    };
+    roleTabs.forEach(tab => {
+      tab.onclick = function() {
+        roleTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const role = tab.getAttribute('data-role');
+        Object.keys(panels).forEach(key => {
+          panels[key].style.display = (key === role) ? '' : 'none';
+        });
+        roleDesc.textContent = descMap[role];
+      };
+    });
+
+    // 弹窗交互
+    function openModal(role) {
+      const modal = document.getElementById('detailModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      modal.classList.add('active');
+      let content = '';
+      if(role === 'teacher') {
+        modalTitle.textContent = '个人数字素养详细报告';
+        content = `
+          <p>您的数字素养能力在信息技术应用、数据分析、AI创新等方面表现突出。</p>
+          <ul style="text-align:left;margin:0 auto;max-width:340px;">
+            <li>• <b>信息技术应用：</b> 能熟练运用多种数字工具辅助教学。</li>
+            <li>• <b>数据分析能力：</b> 能独立分析学生学情数据，调整教学策略。</li>
+            <li>• <b>AI创新应用：</b> 积极尝试AI工具，提升课堂互动与效率。</li>
+            <li>• <b>发展建议：</b> 参与校级数字化培训，关注前沿教育技术。</li>
+          </ul>
+        `;
+      } else if(role === 'grade') {
+        modalTitle.textContent = '年级数字素养分析报告';
+        content = `
+          <p>本年级教师数字素养能力分布如下：</p>
+          <ul style="text-align:left;margin:0 auto;max-width:340px;">
+            <li>• <b>均分：</b> 83分，整体良好。</li>
+            <li>• <b>薄弱点：</b> 数据安全、AI创新应用。</li>
+            <li>• <b>建议：</b> 组织专题培训，经验交流，关注个别教师成长。</li>
+          </ul>
+        `;
+      } else if(role === 'subject') {
+        modalTitle.textContent = '学科数字素养分析报告';
+        content = `
+          <p>学科组数字素养能力表现：</p>
+          <ul style="text-align:left;margin:0 auto;max-width:340px;">
+            <li>• <b>均分：</b> 85分，表现突出。</li>
+            <li>• <b>优势：</b> 数字化教学资源丰富，协作氛围好。</li>
+            <li>• <b>建议：</b> 推动跨学科协作，创新数字化教学模式。</li>
+          </ul>
+        `;
+      } else if(role === 'admin') {
+        modalTitle.textContent = '学校数字素养总览报告';
+        content = `
+          <p>全校数字素养能力分析：</p>
+          <ul style="text-align:left;margin:0 auto;max-width:340px;">
+            <li>• <b>均分：</b> 84分，整体水平较高。</li>
+            <li>• <b>发展建议：</b> 制定全校提升计划，完善激励机制，关注均衡发展。</li>
+          </ul>
+        `;
+      }
+      modalBody.innerHTML = content;
+    }
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('active');
+    }
+    // 关闭弹窗点击遮罩
+    document.getElementById('detailModal').onclick = function(e) {
+      if(e.target === this) closeModal();
+    };
+  </script>
+</body>
+</html> 

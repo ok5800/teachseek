@@ -1,0 +1,41 @@
+flowchart TD
+    Start["用户进入TeachSeek首页"]
+    SelectModule["选择业务模块"]
+    DigitalLiteracy["教师数字素养测评"]
+    StudentDev["学生发展能力指导"]
+    AIClass["AI课堂诊断"]
+    AcademicTest["学业综合素养检测"]
+    
+    Start --> SelectModule
+    SelectModule --> DigitalLiteracy
+    SelectModule --> StudentDev
+    SelectModule --> AIClass
+    SelectModule --> AcademicTest
+    
+    %% 教师数字素养测评流程
+    DigitalLiteracy --> DL1["填写信息/答题"]
+    DL1 --> DL2["提交测评"]
+    DL2 --> DL3["系统根据测评模型及答题结果分析能力结构"]
+    DL3 --> DL4["生成评价分析报告"]
+    DL4 --> DL5["推荐培训与资源"]
+    DL5 --> DL6["成长档案/数据可视化"]
+    DL6 --> DL7["成果展示/数据中心"]
+    
+    %% 学生发展能力指导流程
+    StudentDev --> SD1["能力诊断入口"]
+    SD1 --> SD2["学生填写诊断问卷"]
+    SD2 --> SD3["根据学生测评结果生成教师分析报告"]
+    SD3 --> SD4["个性化培训/提升"]
+    SD4 --> SD5["实践应用/成果展示/数据中心"]
+    
+    %% AI课堂诊断流程
+    AIClass --> AI1["上传课堂视频/教学设计"]
+    AI1 --> AI2["AI分析课堂行为"]
+    AI2 --> AI3["生成课堂报告"]
+    AI3 --> AI4["推送教学改进建议/培训资源"]
+    AI4 --> AI5["成果展示/数据中心"]
+    
+    %% 学业综合素养检测（占位）
+    AcademicTest:::empty
+    
+    classDef empty fill:#f5f5f5,stroke:#bbb,stroke-dasharray: 5 5;

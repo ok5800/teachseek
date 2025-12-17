@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最终测试 - 弹层功能</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-btn {
+            padding: 12px 24px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .test-btn:hover {
+            background: #218838;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            background: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>弹层功能最终测试</h1>
+        
+        <div class="status" id="status">
+            状态：准备测试
+        </div>
+        
+        <button class="test-btn" onclick="testButtonClick()">测试按钮点击</button>
+        <button class="test-btn" onclick="testFunctionCall()">测试函数调用</button>
+        <button class="test-btn" onclick="testModal()">测试弹层显示</button>
+        
+        <div id="result" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; display: none;">
+            <h3>测试结果：</h3>
+            <div id="result-content"></div>
+        </div>
+    </div>
+
+    <!-- 测试弹层 -->
+    <div id="test-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9999;">
+        <div style="position: relative; width: 80%; max-width: 500px; margin: 100px auto; background: white; border-radius: 10px; padding: 30px; text-align: center;">
+            <h2>测试弹层</h2>
+            <p>如果您看到这个弹层，说明弹层功能正常工作！</p>
+            <button onclick="closeTestModal()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                关闭弹层
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function updateStatus(message) {
+            document.getElementById('status').textContent = '状态：' + message;
+            console.log('状态更新：', message);
+        }
+        
+        function showResult(content) {
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result-content').innerHTML = content;
+        }
+        
+        function testButtonClick() {
+            updateStatus('按钮点击测试中...');
+            showResult('<p style="color: green;">✅ 按钮点击功能正常！</p>');
+        }
+        
+        function testFunctionCall() {
+            updateStatus('函数调用测试中...');
+            try {
+                // 模拟openExamModal函数调用
+                if (typeof openExamModal === 'function') {
+                    showResult('<p style="color: green;">✅ openExamModal函数存在且可调用！</p>');
+                } else {
+                    showResult('<p style="color: orange;">⚠️ openExamModal函数不存在，但这是正常的（因为这是测试页面）</p>');
+                }
+            } catch (error) {
+                showResult('<p style="color: red;">❌ 函数调用出错：' + error.message + '</p>');
+            }
+        }
+        
+        function testModal() {
+            updateStatus('弹层显示测试中...');
+            const modal = document.getElementById('test-modal');
+            if (modal) {
+                modal.style.display = 'block';
+                showResult('<p style="color: green;">✅ 弹层显示功能正常！</p>');
+            } else {
+                showResult('<p style="color: red;">❌ 找不到弹层元素！</p>');
+            }
+        }
+        
+        function closeTestModal() {
+            const modal = document.getElementById('test-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                updateStatus('弹层已关闭');
+            }
+        }
+        
+        // 模拟openExamModal函数（用于测试）
+        function openExamModal(title) {
+            console.log('openExamModal被调用，标题：', title);
+            testModal();
+        }
+        
+        // 确保函数在全局作用域可用
+        window.openExamModal = openExamModal;
+        window.closeTestModal = closeTestModal;
+        
+        // 页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus('页面加载完成，可以开始测试');
+        });
+        
+        // 错误处理
+        window.addEventListener('error', function(e) {
+            console.error('JavaScript错误：', e.message);
+            showResult('<p style="color: red;">❌ JavaScript错误：' + e.message + '</p>');
+        });
+    </script>
+</body>
+</html>

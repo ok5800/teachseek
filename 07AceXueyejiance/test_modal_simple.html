@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>试题弹层测试</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .test-btn {
+            display: inline-block;
+            padding: 16px 32px;
+            margin: 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .chinese { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .math { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .english { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="font-size: 32px; font-weight: 800; color: #1e293b; margin-bottom: 40px;">
+            <i class="fas fa-graduation-cap" style="color: #3b82f6; margin-right: 12px;"></i>
+            试题弹层功能测试
+        </h1>
+        
+        <p style="font-size: 18px; color: #64748b; margin-bottom: 40px;">
+            点击下方按钮测试不同科目的试题弹层功能
+        </p>
+        
+        <div>
+            <button class="test-btn chinese" onclick="openExamModal('四年级语文期中测评')">
+                <i class="fas fa-book" style="margin-right: 8px;"></i>
+                四年级语文期中测评
+            </button>
+            
+            <button class="test-btn math" onclick="openExamModal('四年级数学期中测评')">
+                <i class="fas fa-calculator" style="margin-right: 8px;"></i>
+                四年级数学期中测评
+            </button>
+            
+            <button class="test-btn english" onclick="openExamModal('六年级英语期中测评')">
+                <i class="fas fa-language" style="margin-right: 8px;"></i>
+                六年级英语期中测评
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 简化的试题数据
+        const CHINESE_QUESTIONS = [
+            {
+                id: 1,
+                question: "下列词语中加点字的读音完全正确的一项是（  ）",
+                options: ["A. 憧憬（chōng jǐng）", "B. 憧憬（chōng jǐng）", "C. 憧憬（chōng jǐng）", "D. 憧憬（chōng jǐng）"],
+                correct: "A"
+            },
+            {
+                id: 2,
+                question: "下列词语中没有错别字的一项是（  ）",
+                options: ["A. 山清水秀 鸟语花香", "B. 山青水秀 鸟语花香", "C. 山清水秀 鸟语花乡", "D. 山青水秀 鸟语花乡"],
+                correct: "A"
+            }
+        ];
+
+        const MATH_QUESTIONS = CHINESE_QUESTIONS.map(q => ({
+            ...q,
+            question: q.question.replace('语文', '数学')
+        }));
+
+        const ENGLISH_QUESTIONS = CHINESE_QUESTIONS.map(q => ({
+            ...q,
+            question: q.question.replace('语文', '英语')
+        }));
+
+        let currentExamTitle = '';
+
+        function openExamModal(title) {
+            currentExamTitle = title;
+            alert(`打开${title}弹层功能\n\n功能包括：\n- 25道选择题\n- 答题卡功能\n- 实时进度显示\n- 提交评分\n- 重置答案\n\n请查看主文件中的完整实现。`);
+        }
+    </script>
+</body>
+</html>

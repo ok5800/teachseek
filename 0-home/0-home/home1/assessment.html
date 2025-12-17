@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测评中心 - TeachSeek</title>
+    <link href="https://unpkg.com/lucide-static@latest/icons/clipboard-list.svg" rel="icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e1e4e8;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1890ff;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+        nav ul li {
+            position: relative;
+        }
+        nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(24, 144, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        nav ul li a:hover {
+            color: #1890ff;
+            background-color: #f0f8ff;
+            transform: translateY(-1px);
+        }
+        nav ul li a:hover::before {
+            left: 100%;
+        }
+        nav ul li a.active {
+            color: #1890ff;
+            background-color: #d6f0ff;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+        }
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: #1890ff;
+            border-radius: 2px;
+        }
+        nav ul li a:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 3px rgba(24, 144, 255, 0.3);
+        }
+        .user-area {
+            display: flex;
+            align-items: center;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #eee;
+            margin-right: 10px;
+        }
+        .page-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e1e4e8;
+            margin-bottom: 20px;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        .tab.active {
+            border-bottom-color: #1890ff;
+            color: #1890ff;
+            font-weight: 500;
+        }
+        .assessment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .assessment-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .assessment-card h3 {
+            margin-bottom: 15px;
+            color: #1890ff;
+        }
+        .assessment-card p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .assessment-card .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 15px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #1890ff;
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #1890ff;
+            color: #1890ff;
+        }
+        .radar-chart {
+            width: 100%;
+            height: 200px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid #e1e4e8;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">TeachSeek</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="assessment.html" class="active">测评中心</a></li>
+                    <li><a href="resources.html">资源中心</a></li>
+                    <li><a href="profile.html">成长档案</a></li>
+                </ul>
+            </nav>
+            <div class="user-area">
+                <div class="user-avatar"></div>
+                <span>教师姓名</span>
+            </div>
+        </header>
+
+        <h1 class="page-title">测评中心</h1>
+        
+        <div class="tabs">
+            <div class="tab active">测评列表</div>
+            <div class="tab">测评报告样例</div>
+        </div>
+
+        <div class="assessment-grid">
+            <div class="assessment-card">
+                <h3>教师专业发展测评</h3>
+                <div class="meta">
+                    <span>预计用时: 20分钟</span>
+                    <span>截止日期: 2025-10-15</span>
+                </div>
+                <p>从教学设计、课堂实施、学生评价等维度全面评估您的教学能力</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">开始测评</a>
+                    <a href="#" class="btn btn-outline">查看样例</a>
+                </div>
+            </div>
+
+            <div class="assessment-card">
+                <h3>教师数字素养测评</h3>
+                <div class="meta">
+                    <span>预计用时: 15分钟</span>
+                    <span>截止日期: 2025-10-20</span>
+                </div>
+                <p>评估您在数字化教学环境下的技术应用与创新能力</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">开始测评</a>
+                    <a href="#" class="btn btn-outline">查看样例</a>
+                </div>
+            </div>
+
+            <div class="assessment-card">
+                <h3>学生发展规划（高中）</h3>
+                <div class="meta">
+                    <span>预计用时: 25分钟</span>
+                    <span>截止日期: 2025-10-25</span>
+                </div>
+                <p>评估您在学生生涯规划指导方面的专业能力和发展水平</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">开始测评</a>
+                    <a href="#" class="btn btn-outline">查看样例</a>
+                </div>
+            </div>
+
+            <div class="assessment-card">
+                <h3>AI课堂教学观察</h3>
+                <div class="meta">
+                    <span>预计用时: 30分钟</span>
+                    <span>截止日期: 2025-10-30</span>
+                </div>
+                <p>通过AI技术分析您的课堂教学行为，提供精准的改进建议</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">开始测评</a>
+                    <a href="#" class="btn btn-outline">查看样例</a>
+                </div>
+            </div>
+
+            <div class="assessment-card">
+                <h3>核心素养发展评价</h3>
+                <div class="meta">
+                    <span>预计用时: 18分钟</span>
+                    <span>截止日期: 2025-11-05</span>
+                </div>
+                <p>全面评估您的核心素养发展水平，包括批判性思维、创新能力等</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">开始测评</a>
+                    <a href="#" class="btn btn-outline">查看样例</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 TeachSeek数智化教育平台 - 助力教师专业成长</p>
+        </footer>
+    </div>
+</body>
+</html>

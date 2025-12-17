@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeachSeek数智化平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="top-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <h2></h2>
+                <img src="logo_teachseek3.png" alt="Logo" class="nav-logo-img">
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">首页</a>
+                <a href="home1/assessment.html" class="nav-link">智能测评</a>
+                <a href="train.html" class="nav-link">精准培训</a>
+                <a href="analyse.html" class="nav-link">数据中心</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-info" id="userInfo">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='8' r='5' fill='%23007bff'/><path d='M12 14c-6 0-8 4-8 6v2h16v-2c0-2-2-6-8-6z' fill='%23007bff'/></svg>" alt="用户头像" class="user-avatar">
+                    <span class="user-name">赵老师</span>
+                    <i class="fas fa-chevron-down user-arrow"></i>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <!-- <a href="#"><i class="fas fa-user"></i> 我的个人资料</a>
+                    <a href="#"><i class="fas fa-folder"></i> 我的成长档案</a>
+                    <a href="#"><i class="fas fa-chart-bar"></i> 我的报告</a> -->
+                    <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> 退出</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 顶部Hero区域 -->
+    <header class="hero-section">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="container">
+                <div class="hero-text">
+                    <h1 class="hero-title">"TeachSeek数智化平台"赋能的教师精准研修</h1>
+                    <p class="hero-subtitle">数字化赋能教育 教育点亮未来</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">关于我们</button>
+                        <button class="btn btn-primary">联系我们</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="service-role-btn">
+            <button class="btn btn-service">服务角色</button>
+        </div>
+    </header>
+
+    <!-- 主导航标签 -->
+    <!-- <nav class="main-nav">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="project-intro">项目简介</button>
+                <button class="nav-tab" data-tab="project-value">项目价值</button>
+                <button class="nav-tab" data-tab="why-choose-us">为什么选择我们</button>
+            </div>
+        </div>
+    </nav> -->
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 项目简介部分 -->
+        <section id="project-intro" class="content-section active">
+            <div class="container">
+                <!-- 主标题和描述 -->
+                <div class="project-intro-header">
+                    <h2 class="main-title">数智评价赋能教师精准培训新范式</h2>
+                    <p class="main-description">依据个性化诊断报告，动态优化学习路径与资源配置；结合数字资源共享库，精准匹配选学课程。</p>
+                </div>
+
+                <!-- 左侧导航和右侧内容区域 -->
+                <div class="project-intro-layout">
+                    <!-- 左侧切换页签 -->
+                    <div class="left-tabs">
+                        <button class="tab-item active" data-tab="assessment">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>智能测评</span>
+                        </button>
+                        <button class="tab-item" data-tab="training">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>精准培训</span>
+                        </button>
+                        <button class="tab-item" data-tab="evaluation">
+                            <i class="fas fa-chart-line"></i>
+                            <span>动态评价</span>
+                        </button>
+
+                         <button class="tab-item" data-tab="bot">
+                            <i class="fas fa-robot"></i>
+                            <span>AI智能体</span>
+                        </button>
+                    </div>
+
+                    <!-- 右侧内容展示区域 -->
+                    <div class="right-content">
+                        <!-- 测评内容 -->
+                        <div id="assessment" class="content-panel active">
+                            <div class="assessment-intro">
+                                <div class="intro-text">
+                                    <p>智能诊断（常模标准/动态指标/智能诊断/薄弱点分析）<br> 
+                                        精准培训（根据诊断结果/提供个性化发展策略/智能匹配培训内容） <br>
+                                        评价成长（学习路径优化/数据反哺优化/改进与复评/靶向依据） <br>
+                                        
+                                        通过数据驱动、学情建模支撑精准诊断、资源库智能匹配培训内容，形成“测（诊断评估）-培（规划与培训）-评（改进与复评）”的完整成长链, 推动标准化培训向个性化发展转型，为区域师资建设提供科学决策依据，通过优化传统培训链，实现从经验型培训向实证型培养的精准研培升级，赋能教师成长的可视化、个性化和可持续性。
+                                        </p>
+                                </div>
+                                <div class="intro-visual">
+                                    <div class="process-image-container">
+                                        <img src="images/cppall1.png" alt="精准测评、精准培训、动态评价流程图" class="process-image">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="assessment-features">
+                                <div class="feature-grid">
+                                    <div class="feature-card">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-brain"></i>
+                                        </div>
+                                        <h4>智能诊断</h4>
+                                        <p>基于大数据分析，精准识别教师专业发展需求，为个性化培训提供科学依据。</p>
+                                    </div>
+                                    <div class="feature-card">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-route"></i>
+                                        </div>
+                                        <h4>个性化路径</h4>
+                                        <p>根据诊断结果，为每位教师制定专属的成长路径和学习计划。</p>
+                                    </div>
+                                    <div class="feature-card">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </div>
+                                        <h4>闭环优化</h4>
+                                        <p>评价数据反哺系统，持续优化测评与培训设计，形成良性循环。</p>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                        </div>
+
+                        <!-- 培训内容 -->
+                        <div id="training" class="content-panel">
+                            <div class="training-intro">
+                                <h2>精准培训：个性化教师专业发展路径</h2>
+                                <p>基于智能测评结果，为每位教师量身定制专业发展方案，通过多元化培训模式和丰富的学习资源，实现教师能力的持续提升。</p>
+                            </div>
+                            
+                            <!-- 图片展示区域 -->
+                            <div class="training-images">
+                                <div class="image-card">
+                                    <div class="training-image-icon">
+                                        <i class="fas fa-layer-group"></i>
+                                    </div>
+                                    <div class="image-caption">
+                                        <h3>多元培训模式覆盖</h3>
+                                        <p>平台整合线上线下混合式、工作坊研讨、案例研习等多样化培训形式，覆盖教师全周期发展需求。</p>
+                                    </div>
+                                </div>
+                                <div class="image-card">
+                                    <div class="training-image-icon">
+                                        <i class="fas fa-brain"></i>
+                                    </div>
+                                    <div class="image-caption">
+                                        <h3>智能化学习生态</h3>
+                                        <p>打造基于大数据与AI的精准推荐环境，构建资源智能匹配、进度动态追踪的个性化学习闭环。</p>
+                                    </div>
+                                </div>
+                                <div class="image-card">
+                                    <div class="training-image-icon">
+                                        <i class="fas fa-hands-helping"></i>
+                                    </div>
+                                    <div class="image-caption">
+                                        <h3>全程陪伴学习支持</h3>
+                                        <p>提供从研修规划到成果产出的全程导师指引、同伴互助及技术答疑，确保学习过程不脱节。</p>
+                                    </div>
+                                </div>
+                                <div class="image-card">
+                                    <div class="training-image-icon">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                    </div>
+                                    <div class="image-caption">
+                                        <h3>一体化减负增效</h3>
+                                        <p>通过自动化数据采集、智能分析报告生成等功能，显著减少教师事务性负担，聚焦核心能力提升。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 案例研究 -->
+                            <div class="case-study">
+                                <div class="case-label">案例一</div>
+                                <h3>精准培训资源匹配</h3>
+                                <p>基于教师能力诊断结果，智能匹配最适合的培训资源。系统整合优质课程、专家讲座、实践案例等多种学习内容，为教师提供个性化的学习体验。支持线上线下混合式培训模式，满足不同学习偏好和时间安排。</p>
+                            </div>
+                            <div class="case-study">
+                                <div class="case-label">案例二</div>
+                                <h3>协作式数字化社区</h3>
+                                <p>构建教师专业发展共同体，促进经验分享和协作学习。通过智能体引领、教研团队、工作坊研修等形式，为教师提供持续的专业支持。系统支持同伴互助、专家指导、经验分享等多种学习方式，营造良好的学习氛围。</p>
+                            </div>
+                            <div class="case-study">
+                                <div class="case-label">案例三</div>
+                                <h3>个性化学习路径</h3>
+                                <p>根据教师专业发展需求和学习特点，为每位教师定制专属学习路径。系统基于AI算法动态匹配学习内容，确保培训效果最大化。通过智能推荐机制，持续为教师推送相关学习资源和成长机会。</p>
+                            </div>
+                        </div>
+
+                        <!-- 评价内容 -->
+                        <div id="evaluation" class="content-panel">
+                            <div class="case-study">
+                                <h3>多维度评价体系</h3>
+                                <p>建立科学的教师发展评价体系，涵盖教学能力、专业素养、创新能力等多个维度。通过定量和定性相结合的评价方式，全面反映教师的发展水平。评价结果与培训效果形成闭环，持续优化培训内容和方式。</p>
+                            </div>
+                            <div class="case-study">
+                                <h3>成长档案与成果展示</h3>
+                                <p>为每位教师建立完整的成长档案，记录学习历程、发展轨迹和成果收获。通过可视化的方式展示教师成长数据，激发学习动力。支持教师分享成功经验，形成正向激励循环，促进整体教师队伍素质提升。</p>
+                            </div>
+                        </div>
+
+                        <!-- AI智能体内容 -->
+                        <div id="bot" class="content-panel">
+                            <div class="ai-bot-intro">
+                                <h2>AI智能体领学领研</h2>
+                                <p>基于AI技术的教师专业发展平台，数智赋能教师精准研培新范式。</p>
+                            </div>
+                            
+                            <div class="ai-bot-features">
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                    </div>
+                                    <h3>名师引领</h3>
+                                    <p>专家聊理念，智能体给方法；专家谈趋势，智能体给方案；专家启发您，智能体陪伴您</p>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-globe"></i>
+                                    </div>
+                                    <h3>数字赋能</h3>
+                                    <p>从"听讲座"变为"随问随答"，从"记一句话"变成"带走一整套方法"，让每一位学员都拥有属于自己的"专家智库"。</p>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-route"></i>
+                                    </div>
+                                    <h3>成长路径</h3>
+                                    <p>依托平台的各类智能工具支持，实现了从"发现问题"到"提供支持"再到"验证效果"的持续循环，最终旨在促进每一位教师的精准化、专业化成长。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-bot-actions">
+                                <a href="../home4/Agent3/Agent2.html" target="_blank" class="btn btn-primary ai-bot-btn">
+                                    <i class="fas fa-robot"></i> 使用智能体
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目价值部分 -->
+        <section id="project-value" class="content-section">
+            <div class="container">
+                <!-- 子导航 -->
+                <div class="sub-nav sub-nav-value">
+                    <button class="sub-nav-tab active" data-sub-tab="comprehensive">项目全</button>
+                    <button class="sub-nav-tab" data-sub-tab="precise">精准学</button>
+                    <button class="sub-nav-tab" data-sub-tab="intelligent">智能伴</button>
+                    <button class="sub-nav-tab" data-sub-tab="efficient">高效用</button>
+                </div>
+
+                <!-- 项目全内容 -->
+                <div id="comprehensive" class="sub-content active">
+                    <div class="value-content">
+                        <h2>项目全:多元培训模式覆盖</h2>
+                        <p>平台支持区域和学校实施本土化培训，满足多样化教学场景和组织需求。</p>
+                        <ul class="value-features">
+                            <li>专业团队指导，提供权威的培训内容和方法</li>
+                            <li>线上线下融合，灵活的学习方式适应不同需求</li>
+                            <li>随时随地学习，打破时间和空间限制</li>
+                        </ul>
+                        <div class="feature-cards">
+                            <div class="feature-card">
+                                <i class="fas fa-user-tie"></i>
+                                <h3>专业团队指导</h3>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-calendar-alt"></i>
+                                <h3>线上线下融合</h3>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-clock"></i>
+                                <h3>随时随地学习</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 精准学内容 -->
+                <div id="precise" class="sub-content">
+                    <div class="value-content">
+                        <h2>精准学:智能化学习生态构建</h2>
+                        <p>平台为教师构建智能化学习生态，提供一站式培训服务，个性化学习路径，精准成长。</p>
+                        <div class="learning-ecosystem">
+                            <div class="center-node">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>精准学</span>
+                            </div>
+                            <div class="ecosystem-items">
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-book"></i>
+                                    <span>课程资源</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-route"></i>
+                                    <span>学习路径</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>学习报告</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-brain"></i>
+                                    <span>能力模型</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>智能推荐</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-folder-open"></i>
+                                    <span>成长档案</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 智能伴内容 -->
+                <div id="intelligent" class="sub-content">
+                    <div class="value-content">
+                        <h2>智能伴:全程陪伴式学习支持</h2>
+                        <p>平台提供个性化支持，覆盖不同学习场景，实现自主选择和精准指导。通过过程分析生成学习洞察，利用区域名师和学校智能体。</p>
+                        <div class="companion-ecosystem">
+                            <div class="center-node">
+                                <i class="fas fa-user"></i>
+                                <span>智能伴</span>
+                            </div>
+                            <div class="ecosystem-items">
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-robot"></i>
+                                    <span>智能体</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-stethoscope"></i>
+                                    <span>智能诊断</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>智能推荐</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>智能辅导</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>智能答疑</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-star"></i>
+                                    <span>智能评价</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 高效用内容 -->
+                <div id="efficient" class="sub-content">
+                    <div class="value-content">
+                        <h2>高效用:一体化平台减负增效</h2>
+                        <p>平台通过多渠道多形式智能学习优化培训资源，自动化进度跟踪，生成评价报告，提供智能提醒和通知，让培训管理更高效，学习更精彩。</p>
+                        <div class="efficiency-ecosystem">
+                            <div class="center-node">
+                                <i class="fas fa-bolt"></i>
+                                <span>高效用</span>
+                            </div>
+                            <div class="ecosystem-items">
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>资源优化</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>进度跟踪</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>报告生成</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-bell"></i>
+                                    <span>智能提醒</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>数据分析</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>管理驾驶舱</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 为什么选择我们部分 -->
+        <section id="why-choose-us" class="content-section">
+            <div class="container">
+                <!-- 子导航 -->
+                <div class="sub-nav">
+                    <button class="sub-nav-tab active" data-sub-tab="teacher">教师</button>
+                    <button class="sub-nav-tab" data-sub-tab="student">学生</button>
+                    <button class="sub-nav-tab" data-sub-tab="school">学校</button>
+                    <button class="sub-nav-tab" data-sub-tab="region">区域</button>
+                </div>
+
+                
+                <!-- 教师内容 -->
+                <div id="teacher" class="sub-content active">
+                    <div class="role-content">
+                        <h2>教师</h2>
+                        <h3>专业成长好伙伴</h3>
+                        <p>TeachSeek支持教师专业成长，通过智能诊断、精准培训、持续改进，帮助教师实现专业能力的全面提升。</p>
+                        <div class="role-ecosystem">
+                            <div class="center-node">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>教师</span>
+                            </div>
+                            <div class="ecosystem-items">
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    <span>专业测评</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>精准培训</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-folder-open"></i>
+                                    <span>成长档案</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>名师工作室</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学生内容 -->
+                <div id="student" class="sub-content">
+                    <div class="role-content">
+                        <h2>学生</h2>
+                        <h3>个性发展的精准导航</h3>
+                        <p>TeachSeek支持学生个性化发展，提升学业成绩，培养综合素质。通过智能化的学习诊断和个性化推荐，帮助学生找到最适合的学习路径。</p>
+                        <div class="role-ecosystem">
+                            <div class="center-node">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>学生</span>
+                            </div>
+                            <div class="ecosystem-items">
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    <span>学业测评</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-user-graduate"></i>
+                                    <span>个性化学习</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-star"></i>
+                                    <span>综合素质提升</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-route"></i>
+                                    <span>生涯规划</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- 学校内容 -->
+                <div id="school" class="sub-content">
+                    <div class="role-content">
+                        <h2>学校</h2>
+                        <h3>数智化管理新引擎</h3>
+                        <p>TeachSeek为学校提供数智化教育质量提升的综合解决方案，提供数据驱动的洞察和管理工具。</p>
+                        <div class="role-ecosystem">
+                            <div class="center-node">
+                                <i class="fas fa-school"></i>
+                                <span>学校</span>
+                            </div>
+                            <div class="ecosystem-items">
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>教师发展数据</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>培训管理</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>教学质量分析</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-book-open"></i>
+                                    <span>校本研修</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 区域内容 -->
+                <div id="region" class="sub-content">
+                    <div class="role-content">
+                        <h2>区域</h2>
+                        <h3>教育治理新范式</h3>
+                        <p>TeachSeek协助区域实现教育治理数字化转型，为政策制定和资源配置提供数据支持。</p>
+                        <div class="role-ecosystem">
+                            <div class="center-node">
+                                <i class="fas fa-globe"></i>
+                                <span>区域</span>
+                            </div>
+                            <div class="ecosystem-items">
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-database"></i>
+                                    <span>教育大数据</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>区域教师画像</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>教育决策支持</span>
+                                </div>
+                                <div class="ecosystem-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>区域教研</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer" style="background: #2d3748; padding: 48px 0; font-family: Inter, sans-serif; color: #e2e8f0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+            <div class="footer-content" style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+                <div class="footer-section" style="flex: 1; min-width: 200px;">
+                    <div class="footer-brand" style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                        <img src="images/icon-01-new02.png" alt="TeachSeek" style="width: 32px; height: 32px; filter: brightness(0) invert(1);">
+                        <span style="font-size: 1.25rem; font-weight: 600; color: #fff;">TeachSeek</span>
+                    </div>
+                    <p class="footer-description" style="color: #cbd5e1; margin-bottom: 16px; line-height: 1.5;">
+                        数智化教育平台，赋能教师专业发展，助力教师成长
+                    </p>
+                    <!-- <div class="footer-social" style="display: flex; gap: 16px;">
+                        <a href="#" class="social-link" style="color: #a0aec0; transition: color 0.3s;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="邮箱" style="width: 20px; height: 20px; filter: invert(100%);">
+                        </a>
+                        <a href="#" class="social-link" style="color: #a0aec0; transition: color 0.3s;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="电话" style="width: 20px; height: 20px; filter: invert(100%);">
+                        </a>
+                    </div> -->
+                </div>
+                
+                <div class="footer-section" style="flex: 1; min-width: 150px;">
+                    <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">功能模块</h4>
+                    <ul class="footer-links" style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 8px;"><a href="home1/assessment.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">测评工具</a></li>
+                        <li style="margin-bottom: 8px;"><a href="train.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">精准培训</a></li>
+                        <li style="margin-bottom: 8px;"><a href="analyse.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">数智评价</a></li>
+                        <li style="margin-bottom: 8px;"><a href="Agent3/Agent2.html" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">优师智能体</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" style="flex: 1; min-width: 150px;">
+                    <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">服务支持</h4>
+                    <ul class="footer-links" style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">使用指南</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">常见问题</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">技术支持</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: #63b3ed; text-decoration: none; transition: color 0.3s;">意见反馈</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" style="flex: 1; min-width: 200px;">
+                    <h4 class="footer-title" style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 16px;">联系我们</h4>
+                    <div class="contact-info" style="line-height: 1.5;">
+                        <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                            <span>support@teacher.com.cn</span>
+                        </div>
+                        <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                            <span>400-812-1228</span>
+                        </div>
+                        <div class="contact-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="" style="width: 20px; height: 20px; filter: invert(100%);">
+                            <span>工作时间：9:00-18:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom" style="text-align: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem;">
+                <div class="footer-divider"></div>
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 全国中小学教师继续教育网 TeachSeek数智化教育平台. 保留所有权利.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

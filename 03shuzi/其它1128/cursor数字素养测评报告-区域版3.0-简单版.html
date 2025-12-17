@@ -1,0 +1,3589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教师数字素养发展报告 - 区域版  - TeachSeek数智化教育平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#6B7280',
+            success: '#36D399',
+            warning: '#FBBD23',
+            danger: '#F87272',
+            purple: '#9333EA',
+            orange: '#F97316',
+            green: '#10B981',
+            light: '#F9FAFB',
+            dark: '#1F2937'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style>
+    * {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    
+    /* 玻璃拟态效果 */
+    .glass {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+    
+    /* 模块分隔线 */
+    .module-divider {
+      border: 2px dashed rgba(255, 255, 255, 0.3);
+      margin: 2rem 0;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* 动画效果 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+    
+    .pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    /* 卡片悬停效果 */
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* 图表容器样式 */
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    
+    .chart-wrapper canvas {
+      max-width: 100%;
+      height: auto !important;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .module-container {
+        flex-direction: column;
+      }
+      
+      .chart-wrapper {
+        height: 250px !important;
+      }
+      
+      body {
+        padding: 0;
+      }
+      
+      .max-w-7xl {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      
+      section {
+        padding: 1.5rem !important;
+      }
+      
+      h1 {
+        font-size: 1.5rem !important;
+        line-height: 1.4;
+      }
+      
+      h2 {
+        font-size: 1.5rem !important;
+      }
+      
+      h3 {
+        font-size: 1.25rem !important;
+      }
+      
+      .text-6xl {
+        font-size: 3rem !important;
+      }
+      
+      .text-5xl {
+        font-size: 2.5rem !important;
+      }
+      
+      .text-4xl {
+        font-size: 2rem !important;
+      }
+      
+      .text-3xl {
+        font-size: 1.5rem !important;
+      }
+      
+      .text-2xl {
+        font-size: 1.25rem !important;
+      }
+      
+      .grid {
+        gap: 1rem !important;
+      }
+      
+      .glass-card {
+        padding: 1rem !important;
+      }
+      
+      .p-8, .p-12 {
+        padding: 1.5rem !important;
+      }
+      
+      .mb-8 {
+        margin-bottom: 1.5rem !important;
+      }
+      
+      .mb-6 {
+        margin-bottom: 1rem !important;
+      }
+      
+      .space-y-8 > * + * {
+        margin-top: 1.5rem !important;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .chart-wrapper {
+        height: 200px !important;
+      }
+      
+      .text-6xl {
+        font-size: 2.5rem !important;
+      }
+      
+      .text-5xl {
+        font-size: 2rem !important;
+      }
+      
+      .text-3xl {
+        font-size: 1.25rem !important;
+      }
+      
+      .text-2xl {
+        font-size: 1.125rem !important;
+      }
+      
+      section {
+        padding: 1rem !important;
+      }
+      
+      .glass-card {
+        padding: 0.75rem !important;
+      }
+    }
+    
+    /* 滚动条样式 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+    
+    /* 导航栏样式 */
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: white;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 80%;
+    }
+    
+    /* PC端滚动时导航栏文字颜色变化 */
+    @media (min-width: 768px) {
+      nav.scrolled {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      
+      nav.scrolled .nav-link {
+        color: #1F2937 !important;
+      }
+      
+      nav.scrolled .nav-link:hover {
+        color: #165DFF !important;
+        background: rgba(22, 93, 255, 0.1);
+      }
+      
+      nav.scrolled .nav-link::after {
+        background: #165DFF;
+      }
+      
+      nav.scrolled #navMenu a span,
+      nav.scrolled #navMenu a {
+        color: #1F2937 !important;
+      }
+      
+      nav.scrolled #navMenu a:hover span,
+      nav.scrolled #navMenu a:hover {
+        color: #165DFF !important;
+        background: rgba(22, 93, 255, 0.1);
+      }
+      
+      nav.scrolled #userMenuBtn {
+        color: #1F2937 !important;
+      }
+      
+      nav.scrolled #userMenuBtn:hover {
+        color: #165DFF !important;
+        background: rgba(22, 93, 255, 0.1);
+      }
+      
+      nav.scrolled #mobileMenuBtn {
+        color: #1F2937 !important;
+      }
+      
+      nav.scrolled #mobileMenuBtn:hover {
+        color: #165DFF !important;
+        background: rgba(22, 93, 255, 0.1);
+      }
+    }
+    
+    /* 用户下拉菜单样式 */
+    #userMenuDropdown.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    #chevronIcon.rotate {
+      transform: rotate(180deg);
+    }
+    
+    .dropdown-item {
+      position: relative;
+    }
+    
+    .dropdown-item:not(:last-child) {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    /* 平滑滚动 */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* 导航栏固定时的内容偏移 */
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+    
+    @media (max-width: 768px) {
+      section[id] {
+        scroll-margin-top: 60px;
+      }
+      
+      nav {
+        height: 60px;
+      }
+      
+      .pt-16 {
+        padding-top: 4rem;
+      }
+    }
+    
+    /* 移动端导航菜单 */
+    #mobileNavMenu {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: rgba(102, 126, 234, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 40;
+      max-height: calc(100vh - 60px);
+      overflow-y: auto;
+    }
+    
+    #mobileNavMenu.show {
+      display: block;
+      animation: slideDown 0.3s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    #mobileNavMenu .nav-link {
+      display: block;
+      padding: 1rem 1.5rem;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+    }
+    
+    #mobileNavMenu .nav-link:hover,
+    #mobileNavMenu .nav-link.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+    
+    #mobileNavMenu .nav-link::after {
+      display: none;
+    }
+    
+    @media (max-width: 768px) {
+      nav {
+        padding: 0.5rem 1rem;
+      }
+      
+      nav .max-w-7xl {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+    }
+    
+    /* 弹层样式 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .modal-overlay.show {
+      display: flex;
+      opacity: 1;
+    }
+    
+    .modal-content {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 90vw;
+      max-height: 90vh;
+      width: 1200px;
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      overflow: hidden;
+    }
+    
+    .modal-overlay.show .modal-content {
+      transform: scale(1);
+    }
+    
+    .modal-header {
+      padding: 24px 32px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(22, 93, 255, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%);
+    }
+    
+    .modal-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1F2937;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .modal-close {
+      background: rgba(248, 113, 113, 0.1);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #F87272;
+    }
+    
+    .modal-close:hover {
+      background: rgba(248, 113, 113, 0.2);
+      transform: rotate(90deg);
+    }
+    
+    .modal-body {
+      padding: 32px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    
+    .indicator-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    
+    .indicator-table th {
+      background: linear-gradient(135deg, #165DFF 0%, #9333EA 100%);
+      color: white;
+      padding: 16px 12px;
+      text-align: left;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    
+    .indicator-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      vertical-align: top;
+    }
+    
+    .indicator-table tr:hover {
+      background: rgba(22, 93, 255, 0.05);
+    }
+    
+    .indicator-table .level1 {
+      background: rgba(22, 93, 255, 0.1);
+      font-weight: 700;
+      color: #165DFF;
+    }
+    
+    .indicator-table .level2 {
+      background: rgba(22, 93, 255, 0.05);
+      font-weight: 600;
+      color: #1F2937;
+      padding-left: 24px;
+    }
+    
+    .indicator-table .level3 {
+      padding-left: 36px;
+      color: #4B5563;
+    }
+    
+    .indicator-table .description {
+      padding-left: 48px;
+      color: #6B7280;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    
+    @media (max-width: 768px) {
+      .modal-content {
+        width: 95vw;
+        max-height: 95vh;
+        margin: 10px;
+      }
+      
+      .modal-header {
+        padding: 16px 20px;
+        flex-wrap: wrap;
+      }
+      
+      .modal-title {
+        font-size: 18px;
+        flex: 1;
+        min-width: 0;
+      }
+      
+      .modal-body {
+        padding: 16px;
+        overflow-x: auto;
+      }
+      
+      .indicator-table {
+        font-size: 11px;
+        min-width: 600px;
+      }
+      
+      .indicator-table th,
+      .indicator-table td {
+        padding: 8px 6px;
+      }
+      
+      .indicator-table th {
+        font-size: 11px;
+      }
+      
+      .indicator-table .description {
+        font-size: 10px;
+        padding-left: 24px;
+      }
+      
+      .indicator-table .level3 {
+        padding-left: 18px;
+      }
+      
+      .indicator-table .level2 {
+        padding-left: 12px;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .modal-content {
+        width: 100vw;
+        max-height: 100vh;
+        border-radius: 0;
+        margin: 0;
+      }
+      
+      .modal-header {
+        padding: 12px 16px;
+      }
+      
+      .modal-title {
+        font-size: 16px;
+      }
+      
+      .modal-body {
+        padding: 12px;
+      }
+      
+      .indicator-table {
+        font-size: 10px;
+      }
+    }
+    
+    /* AI解决方案按钮样式 */
+    .ai-solution-btn {
+      position: relative;
+      display: block;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      border: 2px solid rgba(22, 93, 255, 0.3);
+      border-radius: 16px;
+      text-decoration: none;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(22, 93, 255, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    
+    .ai-solution-btn:hover {
+      transform: translateY(-4px);
+      border-color: rgba(22, 93, 255, 0.6);
+      box-shadow: 0 12px 40px rgba(22, 93, 255, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    }
+    
+    .ai-btn-primary {
+      background: linear-gradient(135deg, rgba(22, 93, 255, 0.08) 0%, rgba(147, 51, 234, 0.08) 100%);
+      border-color: rgba(22, 93, 255, 0.4);
+    }
+    
+    .ai-btn-primary:hover {
+      background: linear-gradient(135deg, rgba(22, 93, 255, 0.15) 0%, rgba(147, 51, 234, 0.15) 100%);
+      border-color: rgba(22, 93, 255, 0.7);
+      box-shadow: 0 12px 40px rgba(22, 93, 255, 0.3), 0 0 30px rgba(22, 93, 255, 0.2);
+    }
+    
+    .ai-btn-secondary {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(22, 93, 255, 0.08) 100%);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    
+    .ai-btn-secondary:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(22, 93, 255, 0.15) 100%);
+      border-color: rgba(16, 185, 129, 0.7);
+      box-shadow: 0 12px 40px rgba(16, 185, 129, 0.3), 0 0 30px rgba(16, 185, 129, 0.2);
+    }
+    
+    .ai-btn-content {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 2;
+    }
+    
+    .ai-btn-icon {
+      position: relative;
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(22, 93, 255, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(22, 93, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .ai-btn-primary .ai-btn-icon {
+      background: linear-gradient(135deg, rgba(22, 93, 255, 0.15) 0%, rgba(147, 51, 234, 0.15) 100%);
+    }
+    
+    .ai-btn-secondary .ai-btn-icon {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(22, 93, 255, 0.15) 100%);
+    }
+    
+    .ai-solution-btn:hover .ai-btn-icon {
+      transform: scale(1.1) rotate(5deg);
+      background: linear-gradient(135deg, rgba(22, 93, 255, 0.25) 0%, rgba(147, 51, 234, 0.25) 100%);
+      box-shadow: 0 4px 20px rgba(22, 93, 255, 0.3);
+    }
+    
+    .ai-pulse-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      border: 2px solid rgba(22, 93, 255, 0.4);
+      animation: ai-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes ai-pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      50% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
+    
+    .ai-btn-text {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .ai-btn-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1F2937;
+      margin-bottom: 4px;
+      line-height: 1.4;
+      transition: color 0.3s ease;
+    }
+    
+    .ai-btn-subtitle {
+      font-size: 13px;
+      color: #6B7280;
+      line-height: 1.4;
+      transition: color 0.3s ease;
+    }
+    
+    .ai-solution-btn:hover .ai-btn-title {
+      color: #165DFF;
+    }
+    
+    .ai-solution-btn:hover .ai-btn-subtitle {
+      color: #4B5563;
+    }
+    
+    .ai-btn-arrow {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(22, 93, 255, 0.1);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .ai-solution-btn:hover .ai-btn-arrow {
+      background: rgba(22, 93, 255, 0.2);
+      transform: translateX(4px);
+    }
+    
+    .ai-btn-shine {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+      opacity: 0;
+    }
+    
+    .ai-solution-btn:hover .ai-btn-shine {
+      animation: ai-shine 0.6s ease;
+    }
+    
+    @keyframes ai-shine {
+      0% {
+        left: -50%;
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        left: 150%;
+        opacity: 0;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .ai-solution-btn {
+        padding: 16px 20px;
+      }
+      
+      .ai-btn-icon {
+        width: 48px;
+        height: 48px;
+      }
+      
+      .ai-btn-title {
+        font-size: 14px;
+      }
+      
+      .ai-btn-subtitle {
+        font-size: 12px;
+      }
+      
+      .ai-btn-content {
+        gap: 12px;
+      }
+    }
+    
+    /* 快捷操作模块样式 - 侧边栏风格 */
+    .quick-actions {
+      position: fixed;
+      right: 1px;
+      bottom: 80px;
+      z-index: 999;
+      width: 150px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 16px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(0, 0, 0, 0.05) inset;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    @media (max-width: 768px) {
+      .quick-actions {
+        right: 15px;
+        bottom: 60px;
+        width: 180px;
+      }
+    }
+    
+    .quick-actions-header {
+      background: linear-gradient(135deg, #618bec 0%, #9233ea86 100%);
+      padding: 10px 16px;
+      height: 40px;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .quick-actions-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .quick-action-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, rgba(22, 93, 255, 0.08) 0%, rgba(147, 51, 234, 0.08) 100%);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(22, 93, 255, 0.1);
+    }
+    
+    .quick-action-item:hover {
+      background: linear-gradient(135deg, rgba(22, 93, 255, 0.15) 0%, rgba(147, 51, 234, 0.15) 100%);
+      border-color: rgba(22, 93, 255, 0.3);
+      transform: translateX(-4px);
+      box-shadow: 0 4px 12px rgba(22, 93, 255, 0.2);
+    }
+    
+    .quick-action-item:active {
+      transform: translateX(-2px);
+    }
+    
+    .quick-action-icon {
+      width: 25px;
+      height: 25px;
+      min-width: 25px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6b88cb 0%, #b082db 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(22, 93, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .quick-action-item:hover .quick-action-icon {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(22, 93, 255, 0.4);
+    }
+    
+    .quick-action-icon img {
+      width: 15px;
+      height: 15px;
+      filter: brightness(0) invert(1);
+      transition: transform 0.3s ease;
+    }
+    
+    .quick-action-item:hover .quick-action-icon img {
+      transform: scale(1.1);
+    }
+    
+    .quick-action-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #45484e;
+      white-space: nowrap;
+      flex: 1;
+      transition: color 0.3s ease;
+    }
+    
+    .quick-action-item:hover .quick-action-text {
+      color: #165DFF;
+    }
+    
+    .quick-actions-footer {
+      width: 90%;
+      height: 60px;
+      padding: 8px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      margin-top: 4px;
+    }
+    
+    .quick-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(243, 244, 246, 0.8);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .quick-toggle:hover {
+      background: rgba(229, 231, 235, 0.9);
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+    
+    .quick-toggle-icon {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.3s ease;
+      filter: brightness(0) saturate(100%) invert(40%) sepia(8%) saturate(500%) hue-rotate(180deg) brightness(95%) contrast(90%);
+    }
+    
+    .quick-actions.collapsed .quick-toggle-icon {
+      transform: rotate(180deg);
+    }
+    
+    .quick-toggle-text {
+      font-size: 13px;
+      color: #4B5563;
+      font-weight: 500;
+      flex: 1;
+    }
+    
+    /* 收起状态样式 */
+    .quick-actions.collapsed {
+      width: 60px;
+    }
+    
+    .quick-actions.collapsed .quick-actions-header {
+      display: none;
+    }
+    
+    .quick-actions.collapsed .quick-actions-body {
+      padding: 8px 4px;
+    }
+    
+    .quick-actions.collapsed .quick-action-item {
+      padding: 6px;
+      justify-content: center;
+    }
+    
+    .quick-actions.collapsed .quick-action-text {
+      display: none;
+    }
+    
+    .quick-actions.collapsed .quick-action-icon {
+      width: 26px;
+      height: 26px;
+    }
+    
+    .quick-actions.collapsed .quick-toggle {
+      padding: 10px;
+      justify-content: center;
+    }
+    
+    .quick-actions.collapsed .quick-toggle-text {
+      display: none;
+    }
+    
+    @media (max-width: 768px) {
+      .quick-actions {
+        width: 160px;
+      }
+      
+      .quick-actions.collapsed {
+        width: 50px;
+      }
+      
+      .quick-action-icon {
+        width: 36px;
+        height: 36px;
+      }
+      
+      .quick-action-icon img {
+        width: 18px;
+        height: 18px;
+      }
+      
+      .quick-action-text {
+        font-size: 13px;
+      }
+      
+      .quick-actions-header {
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+    }
+    
+    /* 下载弹层样式 */
+    .download-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .download-modal-overlay.show {
+      display: flex;
+      opacity: 1;
+    }
+    
+    .download-modal {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      overflow: hidden;
+    }
+    
+    .download-modal-overlay.show .download-modal {
+      transform: scale(1);
+    }
+    
+    .download-modal-header {
+      padding: 24px 32px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(22, 93, 255, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%);
+    }
+    
+    .download-modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1F2937;
+    }
+    
+    .download-modal-close {
+      background: rgba(248, 113, 113, 0.1);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #F87272;
+    }
+    
+    .download-modal-close:hover {
+      background: rgba(248, 113, 113, 0.2);
+      transform: rotate(90deg);
+    }
+    
+    .download-modal-body {
+      padding: 32px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    
+    .download-modal-content {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #4B5563;
+      margin-bottom: 24px;
+    }
+    
+    .download-modal-content p {
+      margin-bottom: 12px;
+    }
+    
+    .download-modal-content ol {
+      margin-left: 20px;
+      margin-bottom: 12px;
+    }
+    
+    .download-modal-content li {
+      margin-bottom: 8px;
+    }
+    
+    .download-checkbox {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    
+    .download-checkbox input {
+      width: 18px;
+      height: 18px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    
+    .download-checkbox label {
+      font-size: 14px;
+      color: #4B5563;
+      cursor: pointer;
+    }
+    
+    .download-form-group {
+      margin-bottom: 20px;
+    }
+    
+    .download-form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1F2937;
+      margin-bottom: 8px;
+    }
+    
+    .download-form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid rgba(22, 93, 255, 0.2);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    
+    .download-form-input:focus {
+      outline: none;
+      border-color: #165DFF;
+      box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);
+    }
+    
+    .download-verify-group {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    
+    .download-verify-code {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .download-verify-code input {
+      flex: 1;
+    }
+    
+    .download-send-code-btn {
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #165DFF 0%, #9333EA 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      min-width: 110px;
+    }
+    
+    .download-send-code-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(22, 93, 255, 0.4);
+    }
+    
+    .download-send-code-btn:disabled {
+      background: #E5E7EB;
+      color: #9CA3AF;
+      cursor: not-allowed;
+    }
+    
+    .download-auth-code-group {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    
+    .download-auth-code-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid rgba(22, 93, 255, 0.2);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    
+    .download-auth-code-input:focus {
+      outline: none;
+      border-color: #165DFF;
+      box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);
+    }
+    
+    .download-auth-image-code {
+      width: 120px;
+      height: 40px;
+      border: 2px solid rgba(22, 93, 255, 0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%);
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      color: #165DFF;
+      letter-spacing: 2px;
+      user-select: none;
+      transition: all 0.3s ease;
+    }
+    
+    .download-auth-image-code:hover {
+      background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+      border-color: #165DFF;
+      transform: scale(1.05);
+    }
+    
+    .download-image-code {
+      width: 120px;
+      height: 40px;
+      border: 2px solid rgba(22, 93, 255, 0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-size: 12px;
+      color: #6B7280;
+      user-select: none;
+    }
+    
+    .download-format-group {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .download-format-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1F2937;
+      margin-bottom: 12px;
+    }
+    
+    .download-format-options {
+      display: flex;
+      gap: 24px;
+    }
+    
+    .download-format-option {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    
+    .download-format-option input {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+    
+    .download-format-option label {
+      font-size: 14px;
+      color: #4B5563;
+      cursor: pointer;
+    }
+    
+    .download-modal-footer {
+      padding: 24px 32px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+    
+    .download-btn {
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+    
+    .download-btn-primary {
+      background: linear-gradient(135deg, #165DFF 0%, #9333EA 100%);
+      color: white;
+    }
+    
+    .download-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(22, 93, 255, 0.4);
+    }
+    
+    .download-btn-secondary {
+      background: #F3F4F6;
+      color: #4B5563;
+    }
+    
+    .download-btn-secondary:hover {
+      background: #E5E7EB;
+    }
+    
+    .download-progress {
+      display: none;
+      padding: 40px;
+      text-align: center;
+    }
+    
+    .download-progress.show {
+      display: block;
+    }
+    
+    .download-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #E5E7EB;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    
+    .download-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #165DFF 0%, #9333EA 100%);
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: 4px;
+    }
+    
+    .download-progress-text {
+      font-size: 14px;
+      color: #6B7280;
+    }
+    
+    @media (max-width: 768px) {
+      .quick-actions {
+        right: 10px;
+        bottom: 50px;
+      }
+      
+      .quick-action-btn {
+        width: 48px;
+        height: 48px;
+      }
+      
+      .quick-action-text {
+        font-size: 13px;
+        padding: 6px 12px;
+      }
+      
+      .quick-actions.collapsed .quick-action-btn {
+        width: 40px;
+        height: 40px;
+      }
+      
+      .quick-toggle {
+        width: 52px;
+        height: 32px;
+      }
+      
+      .quick-action-item {
+        gap: 10px;
+      }
+      
+      .download-modal {
+        max-width: 95vw;
+        max-height: 95vh;
+      }
+      
+      .download-modal-header,
+      .download-modal-body,
+      .download-modal-footer {
+        padding: 20px;
+      }
+      
+      .download-verify-group {
+        grid-template-columns: 1fr;
+      }
+      
+      .download-verify-code {
+        flex-direction: column;
+      }
+      
+      .download-send-code-btn {
+        width: 100%;
+        margin-top: 8px;
+      }
+      
+      .download-auth-code-group {
+        grid-template-columns: 1fr;
+      }
+      
+      .download-format-options {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+  <!-- 顶部导航栏 -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-3">
+      <div class="flex items-center justify-between">
+        <!-- 左侧Logo -->
+        <div class="flex items-center">
+          <img src="logo_teachseek3.png" alt="TeachSeek" class="h-10 w-auto" onerror="this.style.display='none'">
+        </div>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="mobileMenuBtn" class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+          <img src="https://unpkg.com/lucide-static@latest/icons/menu.svg" alt="菜单" class="w-6 h-6" id="menuIcon" onerror="this.style.display='none'">
+          <img src="https://unpkg.com/lucide-static@latest/icons/x.svg" alt="关闭" class="w-6 h-6 hidden" id="closeIcon" onerror="this.style.display='none'">
+        </button>
+        
+        <!-- 中间导航菜单 -->
+        <div id="navMenu" class="hidden md:flex items-center space-x-1 flex-1 justify-center">
+
+          <a href="https://smart.cewoo.cn/teachseek/home4/home1/assessment.html" target="_blank"><span class="text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200 text-sm font-medium">首页&nbsp;&nbsp;</span></a>
+          <a href="#report-overview" class="nav-link px-4 py-2 rounded-lg text-blue/90 hover:text-white hover:bg-white/10 transition-all duration-200 text-sm font-medium">报告综述</a>
+          <a href="#assessment-intro" class="nav-link px-4 py-2 rounded-lg text-blue/90 hover:text-white hover:bg-white/10 transition-all duration-200 text-sm font-medium">测评说明</a>
+          <a href="#research-objects" class="nav-link px-4 py-2 rounded-lg text-blue/90 hover:text-white hover:bg-white/10 transition-all duration-200 text-sm font-medium">调研对象</a>
+          <a href="#overview" class="nav-link px-4 py-2 rounded-lg text-blue/90 hover:text-white hover:bg-white/10 transition-all duration-200 text-sm font-medium">整体概览</a>
+          <a href="#dimension-analysis" class="nav-link px-4 py-2 rounded-lg text-blue/90 hover:text-white hover:bg-white/10 transition-all duration-200 text-sm font-medium">维度分析</a>
+          <a href="#comparison" class="nav-link px-4 py-2 rounded-lg text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200 text-sm font-medium">对比分析</a>
+          <a href="#region-comparison" class="nav-link px-4 py-2 rounded-lg text-blue/90 hover:text-white hover:bg-white/10 transition-all duration-200 text-sm font-medium">区域对比</a>
+          <a href="#summary" class="nav-link px-4 py-2 rounded-lg text-blue/90 hover:text-white hover:bg-white/10 transition-all duration-200 text-sm font-medium">总结建议</a>
+        </div>
+        
+        <!-- 右侧用户菜单 -->
+        <div class="relative">
+          <button id="userMenuBtn" class="flex items-center space-x-2 px-3 py-2 rounded-lg text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+            <img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="用户" class="w-5 h-5" onerror="this.style.display='none'">
+            <span class="hidden md:inline text-sm font-medium text-black">区域管理员</span>
+            <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="下拉" class="w-4 h-4 transition-transform duration-200" id="chevronIcon" onerror="this.style.display='none'">
+          </button>
+          
+          <!-- 下拉菜单 -->
+          <div id="userMenuDropdown" class="absolute right-0 mt-2 w-48 glass-card rounded-xl shadow-2xl opacity-0 invisible transform translate-y-2 transition-all duration-200 origin-top-right">
+            <div class="py-2">
+              <a href="#" class="dropdown-item flex items-center px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors duration-150">
+                <img src="https://unpkg.com/lucide-static@latest/icons/home.svg" alt="主页" class="w-4 h-4 mr-3" onerror="this.style.display='none'">
+                <span class="text-sm">区域主页</span>
+              </a>
+              <a href="#" class="dropdown-item flex items-center px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors duration-150">
+                <img src="https://unpkg.com/lucide-static@latest/icons/settings.svg" alt="控制台" class="w-4 h-4 mr-3" onerror="this.style.display='none'">
+                <span class="text-sm">区域管理控制台</span>
+              </a>
+              <a href="#" class="dropdown-item flex items-center px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors duration-150">
+                <img src="https://unpkg.com/lucide-static@latest/icons/user-cog.svg" alt="设置" class="w-4 h-4 mr-3" onerror="this.style.display='none'">
+                <span class="text-sm">区域资料设置</span>
+              </a>
+              <div class="border-t border-gray-200 my-1"></div>
+              <a href="#" class="dropdown-item flex items-center px-4 py-3 text-red-600 hover:bg-red-50 transition-colors duration-150">
+                <img src="https://unpkg.com/lucide-static@latest/icons/log-out.svg" alt="退出" class="w-4 h-4 mr-3" onerror="this.style.display='none'">
+                <span class="text-sm">退出</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- 移动端导航菜单 -->
+  <div id="mobileNavMenu" class="md:hidden">
+    <a href="https://smart.cewoo.cn/teachseek/home4/home1/assessment.html" target="_blank" class="nav-link">首页</a>
+    <a href="#report-overview" class="nav-link">报告综述</a>
+    <a href="#assessment-intro" class="nav-link">测评说明</a>
+    <a href="#research-objects" class="nav-link">调研对象</a>
+    <a href="#overview" class="nav-link">整体概览</a>
+    <a href="#dimension-analysis" class="nav-link">维度分析</a>
+    <a href="#comparison" class="nav-link">对比分析</a>
+    <a href="#region-comparison" class="nav-link">区域对比</a>
+    <a href="#summary" class="nav-link">总结建议</a>
+  </div>
+  
+  <div class="max-w-7xl mx-auto space-y-6 md:space-y-8 pt-16 md:pt-20 px-2 md:px-4">
+    
+    <!-- 模块1：报告封面/头部 -->
+    <section id="report-header" class="rounded-3xl p-4 md:p-6 fade-in-up" style="background: transparent;">
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-6">
+        <div class="flex-shrink-0 w-full md:w-auto">
+          <img src="img-icon-quyu.png" 
+               alt="区域" 
+               class="w-full md:w-[350px] h-auto md:h-[180px] rounded-lg object-cover border-2 border-white shadow-lg"
+               onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22350%22 height=%22180%22%3E%3Crect fill=%22%23165DFF%22 width=%22350%22 height=%22180%22/%3E%3Ctext fill=%22white%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E学校%3C/text%3E%3C/svg%3E'">
+        </div>
+        <div class="flex-1 text-left w-full">
+          <h1 class="text-xl md:text-3xl lg:text-4xl font-bold text-white mb-2 leading-tight">XX区域《教师数字素养发展报告》</h1>
+          <div class="mt-4 md:mt-5"></div>
+          <div class="flex flex-wrap items-center gap-2 text-white/90 text-sm md:text-base">
+            <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="日期" class="w-4 h-4 flex-shrink-0" onerror="this.style.display='none'">
+            <span>报告日期：2025年7月</span>
+          </div>
+          <div class="flex flex-wrap items-start gap-2 mt-2 md:mt-3">
+            <img src="https://unpkg.com/lucide-static@latest/icons/school.svg" alt="日期" class="w-4 h-4 flex-shrink-0 mt-0.5" onerror="this.style.display='none'">
+            <p class="text-white/80 text-xs md:text-sm leading-relaxed">全国中小学教师继续教育网&nbsp;&nbsp;教育部教育信息化战略研究基地（华中） 联合研制</p>
+          </div>
+
+            <div class="flex flex-wrap items-start gap-2 mt-2 md:mt-3">
+            <img src="https://unpkg.com/lucide-static@latest/icons/info.svg" alt="日期" class="w-4 h-4 flex-shrink-0 mt-0.5" onerror="this.style.display='none'">
+            <p class="text-white/80 text-xs md:text-sm leading-relaxed">本报告已完成数据安全加密及个人隐私信息脱敏，符合个人信息保护及教育领域相关法律法规要求</p>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块2：报告综述 -->
+    <section id="report-overview" class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="报告" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        报告综述
+      </h2>
+      <div class="space-y-3 md:space-y-4 text-gray-700 leading-relaxed text-sm md:text-base">
+        <p>新一轮科技革命推动经济社会数字化转型，教育作为国之大计、党之大计，正面临深刻变革。2025 年 1 月，中共中央 国务院印发《教育强国建设规划纲要（2024－2035 年）》，同年 4 月教育部等九部门联合印发《关于加快推进教育数字化的意见》，明确了国家教育数字化战略行动的发展方向，也对新时代教师队伍建设提出了新的要求。提升教师数字素养对建设新时代高素质专业化教师队伍、加快推进教育数字化具有重要意义，能够推动教育教学模式的创新发展，为教育高质量发展提供有力支持。2022 年 11 月 30 日，教育部发布了《教师数字素养》行业标准，明确了教师数字素养的核心内涵和指标框架。2025 年，《教育部办公厅关于组织实施数字化赋能教师发展行动的通知》中将“教师数字素养提升行动”作为重点任务。</p>
+        <p><strong>教师数字素养</strong>是指教师适当利用数字技术获取、加工、使用、管理以及评价数字信息和资源，发现、分析和解决教育教学问题，优化、创新和变革教育教学活动而具有的意识、能力和责任。全面提升教师数字素养已成为影响教师数字技术与教育创新融合实践效果、推动教育数字化发展变革、落实立德树人目标、培养创新型人才目标的重要力量之一。2024 年 6 月 20 日，《XXXX数字教育发展大会》中明确要大力培育教师数字素养与技能，强化教师数字素养培训全覆盖，教师数字素养全员考评全覆盖。2025 年 6 月 27 日，XXXX举行全民数字素养与技能提升月启动仪式，向全区师生发出了“提升师生数字素养与技能 共建共享数字化发展成果倡议书”。结合XXXX教师发展的实际需求，从数字化意识、数字技术知识与技能、数字化应用、数字社会责任、专业发展五个维度对教师数字素养进行测评，以掌握当前XXXX区域教师数字素养发展水平状况和存在的问题，为进一步制定数字素养针对性提升策略提供依据和方向。</p>
+        <p>本报告基于评测数据对XXXX区域中小学教师数字素养发展状况进行分析，形成《XXXX区域中小学教师数字素养发展报告》。本次评测内容包括<strong>数字化意识、数字技术知识与技能、数字化应用、数字社会责任、专业发展</strong>五个维度，共计三十三个指标。</p>
+       
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块3：测评说明 -->
+    <section id="assessment-intro" class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 flex items-center">
+          <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-list.svg" alt="测评" class="w-6 h-6 md:w-8 md:h-8 mr-3" onerror="this.style.display='none'">
+          测评说明
+        </h2>
+        <button id="showIndicatorBtn" class="glass-card px-3 py-2 md:px-6 md:py-3 rounded-lg text-primary font-semibold hover:bg-primary hover:text-white transition-all duration-300 card-hover flex items-center gap-2 text-xs md:text-base whitespace-nowrap w-full md:w-auto justify-center">
+          <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="查看" class="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" onerror="this.style.display='none'">
+          <span class="hidden sm:inline">查看《教师数字素养指标体系》</span>
+          <span class="sm:hidden">查看指标体系</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+        <div class="card-hover glass-card rounded-xl p-4 md:p-6">
+          <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-2 md:mb-3">指标体系</h3>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed">本测评指标体系依据《教师数字素养》教育行业标准设计。《教师数字素养》（JY/T 0646—2022）是由中华人民共和国教育部于 2022 年 11 月 30 日发布实施、国内首个关于数字时代教师发展的标准，明确了教师数字素养内涵和核心内容，包括数字化意识、数字技术知识与技能、数字化应用、数字社会责任和专业发展 5 个一级维度、13 个二级维度，以及 33 个三级维度。</p>
+        </div>
+        <div class="card-hover glass-card rounded-xl p-4 md:p-6">
+          <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-2 md:mb-3">测评问卷</h3>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed">该问卷分为基础信息题（8 项）和专业测试题（33 项）两部分。基础信息题用于了解教师的性别、年龄、学历等基本信息；专业测试题包括 16 道单选题、17 道多选题，用于评测教师在数字化意识、数字技术知识与技能、数字化应用、数字社会责任和专业发展五个维度的水平。测评问卷总分及各测试题目的评分范围均为 0 至 100 分。为了验证测评问卷的科学性、合理性和有效性，对其进行难度系数与区分度测算。经测算，问卷信效度良好（Cronbach's Alpha=0.743，KMO=0.877），难度适中（难度系数 0.68），区分度较高（区分度 0.45）。</p>
+        </div>
+        <div class="card-hover glass-card rounded-xl p-4 md:p-6">
+          <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-2 md:mb-3">测算方法</h3>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed">针对测评数据，采用主客观组合赋权法测算指标权重，采用线性加权法测算教师数字素养得分（满分100分）。TDL 表示教师数字素养发展得分（满分为 100 分），n 为教师数字素养的一级指标个数，m 为教师数字素养第 i 个一级指标的二级指标个数，k 为教师数字素养第 i 个一级指标第 j 个二级指标的三级指标个数。中，三级维度题目回答正确的（即 100 分），标记为表现优秀，其他情况则为表现较差，即教师不具备该维度的相应要求。</p>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块4：调研对象基本情况 -->
+    <section id="research-objects" class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="调研对象" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        调研对象基本情况
+      </h2>
+      
+      <!-- 总人数卡片 -->
+      <div class="glass-card rounded-xl p-4 md:p-6 mb-6 md:mb-8 text-center card-hover">
+        
+        <div class="text-3xl md:text-5xl font-bold text-primary mb-2">36,278</div>
+        <div class="text-sm md:text-base mb-3 md:mb-4">参与测评教师总数</div>
+        <div class="text-gray-600 text-left text-sm md:text-base" style="text-indent: 0; margin-top: 15px;">
+        <p style="text-indent: 1em; margin-bottom: 0.5rem; line-height: 1.6;">参加本次教师数字素养测评的XXXX区域中小学教师总数为 36,278 人。</p>
+        <p style="text-indent: 1em; margin-bottom: 0.5rem; line-height: 1.6;">从性别来看，参与本次测评的女教师共计 19,027 人，占比为 52.45%；男教师共计 17,251 人，占比为 47.55%。</p>
+        <p style="text-indent: 1em; margin-bottom: 0.5rem; line-height: 1.6;">从年龄来看，参与本次测评的 30 岁及以下教师共计 8,148 人，占比为 22.46%；31-40 岁教师共计 15,347 人，占比为 42.30%；41-50 岁教师共计 10,198 人，占比为 28.11%；50 岁以上教师共计 2,585 人，占比为 7.13%。</p>
+        <p style="text-indent: 1em; margin-bottom: 0.5rem; line-height: 1.6;">从教龄来看，参与本次测评的教龄 5 年以下教师共计 6,016 人，占比为 16.58%；教龄 5-10 年教师共计 10,138 人，占比为 27.95%；教龄 11-20 年教师共计 11,532 人，占比为 31.79%；教龄 21-30 年教师共计 7,145 人，占比为 19.70%；教龄 30 年以上教师共计 1,447 人，占比为 3.99%。</p>
+        <p style="text-indent: 1em; margin-bottom: 0.5rem; line-height: 1.6;">从学历来看，参与本次测评的大专及以下教师共计 7,016 人，占比为 19.34%；本科教师共计 28,500 人，占比为 78.56%；研究生教师共计 762 人，占比为 2.10%。</p>
+        <p style="text-indent: 1em; margin-bottom: 0.5rem; line-height: 1.6;">从学段来看，参与本次测评的小学教师共计 21,252 人，占比为 59.76%；初中教师共计 9,356 人，占比为 26.31%；高中教师共计 4,957 人，占比为 13.94%。</p>
+        <p style="text-indent: 1em; margin-bottom: 0.5rem; line-height: 1.6;">从地区来看，参与本次测评的XXXX市教师共计 3,344 人，占比为 9.22%；XXXX市教师共计 7,173 人，占比为 19.77%；XXXX市教师共计 8,121 人，占比为 22.39%；XXXX市教师共计 5,871 人，占比为 16.18%；XXXX市教师共计 3,105 人，占比为 8.56%；XXXX市教师共计 5,692 人，占比为 15.69%；XXXX地区教师共计 1,506 人，占比为 4.15%；其他地区教师共计 1,466 人，占比为 4.04%。</p>
+      </div>
+      </div>
+      
+      <!-- 分布图表 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <!-- 性别分布 -->
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <h3 class="text-base md:text-lg font-semibold text-gray-800 mb-3 md:mb-4">性别分布</h3>
+          <div class="chart-wrapper" style="position: relative; height: 220px; width: 100%;">
+            <canvas id="genderChart"></canvas>
+          </div>
+        </div>
+        
+        <!-- 年龄分布 -->
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <h3 class="text-base md:text-lg font-semibold text-gray-800 mb-3 md:mb-4">年龄分布</h3>
+          <div class="chart-wrapper" style="position: relative; height: 220px; width: 100%;">
+            <canvas id="ageChart"></canvas>
+          </div>
+        </div>
+        
+        <!-- 学科分布 -->
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <h3 class="text-base md:text-lg font-semibold text-gray-800 mb-3 md:mb-4">学科分布</h3>
+          <div class="chart-wrapper" style="position: relative; height: 220px; width: 100%;">
+            <canvas id="subjectChart"></canvas>
+          </div>
+        </div>
+        
+        <!-- 专业类型分布 -->
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <h3 class="text-base md:text-lg font-semibold text-gray-800 mb-3 md:mb-4">专业类型分布</h3>
+          <div class="chart-wrapper" style="position: relative; height: 220px; width: 100%;">
+            <canvas id="majorChart"></canvas>
+          </div>
+        </div>
+        
+        <!-- 学历分布 -->
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <h3 class="text-base md:text-lg font-semibold text-gray-800 mb-3 md:mb-4">学历分布</h3>
+          <div class="chart-wrapper" style="position: relative; height: 220px; width: 100%;">
+            <canvas id="educationChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块5：整体情况概览 -->
+    <section id="overview" class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" alt="整体情况" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        教师数字素养整体情况
+      </h2>
+      
+      <!-- 整体得分展示 -->
+      <div class="grid md:grid-cols-2 gap-4 md:gap-8 mb-6 md:mb-8">
+        <div class="glass-card rounded-xl p-4 md:p-8 text-center card-hover">
+          <div class="text-4xl md:text-6xl font-bold text-primary mb-2 md:mb-4">82.51</div>
+          <div class="text-lg md:text-xl text-gray-600 mb-1 md:mb-2">整体得分</div>
+          <div class="text-xs md:text-sm text-gray-500">满分100分</div>
+          <div class="mt-3 md:mt-4">
+            <div class="w-full bg-gray-200 rounded-full h-3 md:h-4">
+              <div class="bg-primary h-3 md:h-4 rounded-full" style="width: 82.51%"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 五大维度雷达图 -->
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <h3 class="text-base md:text-lg font-semibold text-gray-800 mb-3 md:mb-4">五大维度雷达图</h3>
+          <div class="chart-wrapper" style="position: relative; height: 250px; width: 100%;">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 五大维度得分卡片 -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
+        <div class="glass-card rounded-xl p-3 md:p-6 text-center card-hover">
+          <div class="text-xl md:text-3xl font-bold text-primary mb-1 md:mb-2">78.51</div>
+          <div class="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">数字化意识</div>
+          <div class="w-full bg-gray-200 rounded-full h-1.5 md:h-2">
+            <div class="bg-primary h-1.5 md:h-2 rounded-full" style="width: 78.51%"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-3 md:p-6 text-center card-hover">
+          <div class="text-xl md:text-3xl font-bold text-orange mb-1 md:mb-2">78.10</div>
+          <div class="text-xs md:text-sm text-gray-600 mb-1 md:mb-2 leading-tight">数字技术知识与技能</div>
+          <div class="w-full bg-gray-200 rounded-full h-1.5 md:h-2">
+            <div class="bg-orange h-1.5 md:h-2 rounded-full" style="width: 78.10%"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-3 md:p-6 text-center card-hover">
+          <div class="text-xl md:text-3xl font-bold text-green mb-1 md:mb-2">77.30</div>
+          <div class="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">数字化应用</div>
+          <div class="w-full bg-gray-200 rounded-full h-1.5 md:h-2">
+            <div class="bg-green h-1.5 md:h-2 rounded-full" style="width: 77.30%"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-3 md:p-6 text-center card-hover">
+          <div class="text-xl md:text-3xl font-bold text-purple mb-1 md:mb-2">81.77</div>
+          <div class="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">数字社会责任</div>
+          <div class="w-full bg-gray-200 rounded-full h-1.5 md:h-2">
+            <div class="bg-purple h-1.5 md:h-2 rounded-full" style="width: 81.77%"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-3 md:p-6 text-center card-hover">
+          <div class="text-xl md:text-3xl font-bold text-warning mb-1 md:mb-2">81.07</div>
+          <div class="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">专业发展</div>
+          <div class="w-full bg-gray-200 rounded-full h-1.5 md:h-2">
+            <div class="bg-warning h-1.5 md:h-2 rounded-full" style="width: 81.07%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块6：各维度详细分析 -->
+    <section id="dimension-analysis" class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/bar-chart-2.svg" alt="详细分析" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        各维度详细表现情况
+      </h2>
+      
+      <!-- 维度1：数字化意识 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-2xl font-semibold text-gray-800 mb-3 md:mb-4">数字化意识 (78.51分)</h3>
+        <div class="grid grid-cols-3 gap-2 md:gap-4 mb-3 md:mb-4">
+          <div class="text-center p-2 md:p-4 bg-blue-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-primary">76.74</div>
+            <div class="text-xs md:text-sm text-gray-600">数字化认识</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-green-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-green">72.47</div>
+            <div class="text-xs md:text-sm text-gray-600">数字化意愿</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-purple-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-purple">78.35</div>
+            <div class="text-xs md:text-sm text-gray-600">数字化意志</div>
+          </div>
+        </div>
+        <div class="chart-wrapper" style="position: relative; height: 180px; width: 100%;">
+          <canvas id="dimension1Chart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 维度2：数字技术知识与技能 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-2xl font-semibold text-gray-800 mb-3 md:mb-4">数字技术知识与技能 (38.10分)</h3>
+        <div class="grid grid-cols-2 gap-2 md:gap-4 mb-3 md:mb-4">
+          <div class="text-center p-2 md:p-4 bg-orange-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-orange">75.86</div>
+            <div class="text-xs md:text-sm text-gray-600">数字技术知识</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-yellow-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-warning">73.35</div>
+            <div class="text-xs md:text-sm text-gray-600">数字技术技能</div>
+          </div>
+        </div>
+        <div class="chart-wrapper" style="position: relative; height: 180px; width: 100%;">
+          <canvas id="dimension2Chart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 维度3：数字化应用 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-2xl font-semibold text-gray-800 mb-3 md:mb-4">数字化应用 (77.30分)</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 mb-3 md:mb-4">
+          <div class="text-center p-2 md:p-4 bg-green-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-green">74.63</div>
+            <div class="text-xs md:text-sm text-gray-600 leading-tight">数字化教学设计</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-blue-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-primary">71.20</div>
+            <div class="text-xs md:text-sm text-gray-600 leading-tight">数字化教学实施</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-purple-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-purple">74.40</div>
+            <div class="text-xs md:text-sm text-gray-600 leading-tight">数字化学业评价</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-pink-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-pink-500">79.07</div>
+            <div class="text-xs md:text-sm text-gray-600 leading-tight">数字化协同育人</div>
+          </div>
+        </div>
+        <div class="chart-wrapper" style="position: relative; height: 180px; width: 100%;">
+          <canvas id="dimension3Chart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 维度4：数字社会责任 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-2xl font-semibold text-gray-800 mb-3 md:mb-4">数字社会责任 (81.77分)</h3>
+        <div class="grid grid-cols-2 gap-2 md:gap-4 mb-3 md:mb-4">
+          <div class="text-center p-2 md:p-4 bg-purple-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-purple">78.68</div>
+            <div class="text-xs md:text-sm text-gray-600">法治道德规范</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-indigo-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-indigo-600">76.12</div>
+            <div class="text-xs md:text-sm text-gray-600">数字安全保护</div>
+          </div>
+        </div>
+        <div class="chart-wrapper" style="position: relative; height: 180px; width: 100%;">
+          <canvas id="dimension4Chart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 维度5：专业发展 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-2xl font-semibold text-gray-800 mb-3 md:mb-4">专业发展 (81.07分)</h3>
+        <div class="grid grid-cols-2 gap-2 md:gap-4 mb-3 md:mb-4">
+          <div class="text-center p-2 md:p-4 bg-yellow-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-warning">80.65</div>
+            <div class="text-xs md:text-sm text-gray-600 leading-tight">数字化学习与研修</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-orange-50 rounded-lg">
+            <div class="text-lg md:text-2xl font-bold text-orange">81.64</div>
+            <div class="text-xs md:text-sm text-gray-600 leading-tight">数字化教学研究与创新</div>
+          </div>
+        </div>
+        <div class="chart-wrapper" style="position: relative; height: 180px; width: 100%;">
+          <canvas id="dimension5Chart"></canvas>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块7：对比分析 -->
+    <section id="comparison" class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/git-compare.svg" alt="对比分析" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        对比分析
+      </h2>
+      
+      <!-- 性别对比 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">不同性别教师对比</h3>
+        <div class="grid grid-cols-2 gap-3 md:gap-4 mb-3 md:mb-4">
+          <div class="text-center p-3 md:p-4 bg-pink-50 rounded-lg">
+            <div class="text-2xl md:text-3xl font-bold text-pink-500 mb-1 md:mb-2">73.22</div>
+            <div class="text-xs md:text-sm text-gray-600">女教师整体得分</div>
+          </div>
+          <div class="text-center p-3 md:p-4 bg-blue-50 rounded-lg">
+            <div class="text-2xl md:text-3xl font-bold text-primary mb-1 md:mb-2">81.73</div>
+            <div class="text-xs md:text-sm text-gray-600">男教师整体得分</div>
+          </div>
+        </div>
+        <div class="chart-wrapper" style="position: relative; height: 250px; width: 100%;">
+          <canvas id="genderCompareChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 年龄对比 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">不同年龄教师对比</h3>
+        <div class="chart-wrapper" style="position: relative; height: 250px; width: 100%;">
+          <canvas id="ageCompareChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 学科对比 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">不同学科教师对比</h3>
+        <div class="chart-wrapper" style="position: relative; height: 250px; width: 100%;">
+          <canvas id="subjectCompareChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 学段对比 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">不同学段教师对比</h3>
+        <div class="grid grid-cols-3 gap-2 md:gap-4 mb-3 md:mb-4">
+          <div class="text-center p-2 md:p-4 bg-green-50 rounded-lg">
+            <div class="text-xl md:text-3xl font-bold text-green mb-1 md:mb-2">80.68</div>
+            <div class="text-xs md:text-sm text-gray-600">小学教师</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-blue-50 rounded-lg">
+            <div class="text-xl md:text-3xl font-bold text-primary mb-1 md:mb-2">84.07</div>
+            <div class="text-xs md:text-sm text-gray-600">初中教师</div>
+          </div>
+          <div class="text-center p-2 md:p-4 bg-purple-50 rounded-lg">
+            <div class="text-xl md:text-3xl font-bold text-purple mb-1 md:mb-2">77.51</div>
+            <div class="text-xs md:text-sm text-gray-600">高中教师</div>
+          </div>
+        </div>
+        <div class="chart-wrapper" style="position: relative; height: 250px; width: 100%;">
+          <canvas id="stageCompareChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 区域对比 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">各区市教师数字素养对比</h3>
+        <div class="chart-wrapper" style="position: relative; height: 300px; width: 100%;">
+          <canvas id="regionCompareChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 学历对比 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">不同学历教师对比</h3>
+        <div class="chart-wrapper" style="position: relative; height: 250px; width: 100%;">
+          <canvas id="educationCompareChart"></canvas>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块7.5：区域对比分析 -->
+    <section id="region-comparison" class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/map.svg" alt="区域对比" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        各区市教师数字素养对比分析
+      </h2>
+      
+      <!-- 区域整体对比 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">各区市整体得分对比</h3>
+        <div class="chart-wrapper" style="position: relative; height: 300px; width: 100%;">
+          <canvas id="regionOverallChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 区域各维度对比 -->
+      <div class="mb-6 md:mb-8 glass-card rounded-xl p-4 md:p-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">各区市五大维度得分对比</h3>
+        <div class="chart-wrapper" style="position: relative; height: 350px; width: 100%;">
+          <canvas id="regionDimensionChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- 区域详细分析 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <h3 class="text-base md:text-lg font-semibold text-gray-800 mb-3 md:mb-4">表现较好的区域</h3>
+          <ul class="space-y-1.5 md:space-y-2 text-gray-700 text-sm md:text-base leading-relaxed">
+            <li>• <strong>XXXX区域《中小学教师数字素养发展报告》</strong>：数字化意识得分最高（80.97分），数字社会责任得分最高（85.05分）</li>
+            <li>• <strong>XXXX区域《中小学教师数字素养发展报告》</strong>：数字化应用得分最高（80.79分），整体表现均衡</li>
+            <li>• <strong>XXXX区域《中小学教师数字素养发展报告》</strong>：数字技术知识与技能得分最高（89.59分），专业发展得分最高（82.41分）</li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <h3 class="text-base md:text-lg font-semibold text-gray-800 mb-3 md:mb-4">需要重点提升的区域</h3>
+          <ul class="space-y-1.5 md:space-y-2 text-gray-700 text-sm md:text-base leading-relaxed">
+            <li>• <strong>XXXX市《中小学教师数字素养发展报告》</strong>：数字化意识得分最低（76.43分），数字社会责任得分最低（79.72分）</li>
+            <li>• <strong>XXXX市《中小学教师数字素养发展报告》</strong>：数字技术知识与技能得分最低（76.28分），数字化应用得分最低（74.43分），专业发展得分最低（78.78分）</li>
+            <li>• <strong>XXXX市、那曲市</strong>：数字化应用维度需要重点关注和提升</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    
+    <div class="module-divider"></div>
+    
+    <!-- 模块8：总结与建议 -->
+    <section id="summary" class="glass-card rounded-3xl p-8 md:p-12 fade-in-up">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+        <img src="https://unpkg.com/lucide-static@latest/icons/lightbulb.svg" alt="总结建议" class="w-8 h-8 mr-3" onerror="this.style.display='none'">
+        总结与建议
+      </h2>
+      
+      <!-- 现状分析 -->
+      <div class="glass-card rounded-xl p-4 md:p-6 mb-6 md:mb-8 card-hover">
+        <h3 class="text-lg md:text-2xl font-semibold text-gray-800 mb-3 md:mb-4">现状分析</h3>
+        <div class="space-y-2 md:space-y-3 text-gray-700 text-sm md:text-base">
+          <p>XXXX区域教师数字素养发展水平得分为<strong class="text-primary">82.51分</strong>，整体发展情况有待提升。</p>
+          <p>从五大评估维度来看：</p>
+          <ul class="list-disc list-inside space-y-1.5 md:space-y-2 ml-2 md:ml-4 leading-relaxed">
+            <li>教师在<strong>数字社会责任维度</strong>和<strong>数字化意识维度</strong>表现相对较好，得分分别为81.77分和88.51分</li>
+            <li>在<strong>数字技术知识与技能维度</strong>、<strong>数字化应用维度</strong>以及<strong>专业发展维度</strong>还存在较大提升空间，得分分别为78.10分、77.30分和81.07分</li>
+            <li>62.94%的教师开展教育数字化实践、探索、创新的能动性较强</li>
+            <li>其中有81.84%的教师能够开展数字化教学研究，18.16%的教师能够利用数字技术资源支持教学反思与改进</li>
+            <li>从区域对比来看，XXXX市、XXXX市、XXX区教师数字素养水平相对较高，XXXX市、XXXX市需要重点关注和提升</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- 提升建议 -->
+      <div class="grid md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <div class="flex items-start md:items-center mb-3 md:mb-4">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-base md:text-lg mr-2 md:mr-3 flex-shrink-0">1</div>
+            <h3 class="text-base md:text-xl font-semibold text-gray-800 leading-tight">增强数字化教学意识与转型信心</h3>
+          </div>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed">主动适应教育发展新要求，深刻认识数字技术是推动教育理念更新与教学模式变革的核心驱动力。增强对数字技术发展所带来的机遇与挑战的认识，提升战胜教育数字化实践中遇到的困难和挑战的信心与决心。</p>
+        </div>
+        
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <div class="flex items-start md:items-center mb-3 md:mb-4">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-green text-white flex items-center justify-center font-bold text-base md:text-lg mr-2 md:mr-3 flex-shrink-0">2</div>
+            <h3 class="text-base md:text-xl font-semibold text-gray-800 leading-tight">系统提升数字技术知识与技能</h3>
+          </div>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed">夯实融合教学专业基础，深入理解数字技术的基本概念、工作原理及其教育应用逻辑。加强对常见数字技术的系统学习，掌握多样化的技术工具与资源运用方法，提升数字技术资源的选择策略和使用能力。</p>
+        </div>
+        
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <div class="flex items-start md:items-center mb-3 md:mb-4">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-purple text-white flex items-center justify-center font-bold text-base md:text-lg mr-2 md:mr-3 flex-shrink-0">3</div>
+            <h3 class="text-base md:text-xl font-semibold text-gray-800 leading-tight">强化数字化教学设计与评价能力</h3>
+          </div>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed">注重将数字技术融入教学设计、课堂管理和教学评价全过程，提升教学的精准性和实效性。特别是在数据采集、家校协同等环节加强数字化应用能力，提升数字化教学设计与评价水平。</p>
+        </div>
+        
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <div class="flex items-start md:items-center mb-3 md:mb-4">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-warning text-white flex items-center justify-center font-bold text-base md:text-lg mr-2 md:mr-3 flex-shrink-0">4</div>
+            <h3 class="text-base md:text-xl font-semibold text-gray-800 leading-tight">增强网络安全与数据保护意识</h3>
+          </div>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed">强化数字社会责任，提升网络行为规范意识和信息安全保护能力。深入学习互联网相关法律法规及道德规范，有效提升对网络潜在风险的识别、防范及应对水平。</p>
+        </div>
+        
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <div class="flex items-start md:items-center mb-3 md:mb-4">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-orange text-white flex items-center justify-center font-bold text-base md:text-lg mr-2 md:mr-3 flex-shrink-0">5</div>
+            <h3 class="text-base md:text-xl font-semibold text-gray-800 leading-tight">推动专业发展与数字化融合</h3>
+          </div>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed">主动借助数字技术促进专业发展，积极参与网络研修、教研活动和协同改进实践。充分利用数字技术资源开展持续学习和教学反思，提升数字化教学研究与创新能力。</p>
+        </div>
+        
+        <div class="glass-card rounded-xl p-4 md:p-6 card-hover">
+          <div class="flex items-start md:items-center mb-3 md:mb-4">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-base md:text-lg mr-2 md:mr-3 flex-shrink-0">6</div>
+            <h3 class="text-base md:text-xl font-semibold text-gray-800 leading-tight">加强区域协同与均衡发展</h3>
+          </div>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed">针对不同区域发展差异，制定差异化的提升策略。加强区域间的经验交流与资源共享，推动区域协同发展，实现教师数字素养的均衡提升。</p>
+        </div>
+      </div>
+      
+      <!-- 管理层面建议 -->
+      <div class="glass-card rounded-xl p-4 md:p-6 mb-4 md:mb-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">管理层面建议</h3>
+        <div class="space-y-2 md:space-y-3 text-gray-700 text-sm md:text-base">
+          <p><strong>1. 优化育人环境，夯实教师数字化实践基础</strong></p>
+          <p class="ml-2 md:ml-4 leading-relaxed">管理层应结合区域实际，整体提升校园数字基础设施建设水平，推动智能终端、网络环境、数字资源在校内的广泛覆盖与高效使用。针对部分区域教师在数字技术知识与技能维度得分低于平均分的现状，应加大区域性数字技术资源的配置和建设力度，要统筹布局智慧教室、共享教研空间、数据管理平台等教育信息化场域，构建支持个性化教学与协同创新的数字生态。</p>
+          <p><strong>2. 注重技术融合，拓展教育数字化应用深度</strong></p>
+          <p class="ml-2 md:ml-4 leading-relaxed">管理层应将数字化应用作为推进教育数字化的重要突破口，加强顶层设计与实践引导，推动数字技术在管理、教学、评价、育人等各环节的有机融合。建立以问题解决为导向的应用实践机制，引导教师将数字技术融入教学设计、课堂组织、学情诊断、家校沟通等环节，提升教学的精准性与灵活性。</p>
+          <p><strong>3. 完善支持体系，强化数字化赋能教师发展行动</strong></p>
+          <p class="ml-2 md:ml-4 leading-relaxed">应统筹构建以提升教师数字素养为核心的支持体系，以数字技术、人工智能技术融合创新应用为牵引，扩大优质资源和服务供给，建立以培训研修为手段、以应用驱动和实践提升为特色的教师数字素养发展路径。重视搭建高质量的教研交流平台，支持教师围绕教育教学中的实际问题，在数字环境中开展协同研究、教学反思与教学改进。</p>
+        </div>
+      </div>
+      
+      <!-- 培训层面建议 -->
+      <div class="glass-card rounded-xl p-4 md:p-6 mb-4 md:mb-6 card-hover">
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">培训层面建议</h3>
+        <div class="space-y-2 md:space-y-3 text-gray-700 text-sm md:text-base">
+          <p><strong>1. 加强统筹规划，科学制定数字素养培训体系</strong></p>
+          <p class="ml-2 md:ml-4 leading-relaxed">各级教育行政部门应立足区域实际，系统梳理教师数字素养提升的重难点，科学制定覆盖不同学段、不同学科、不同层次教师的培训规划。要结合国家教育数字化发展战略与区域教育发展需求，明确培训目标、重点内容、实施路径和考核评价标准，构建分层分类的培训体系，推动培训与教师日常教学紧密衔接，增强培训的针对性和实效性。</p>
+          <p><strong>2. 聚焦战略认知，建设贴近实践的培训资源</strong></p>
+          <p class="ml-2 md:ml-4 leading-relaxed">教师数字素养培训资源的建设应突出教育数字化的战略意义与时代特征，引导教师深化对技术变革的理解和认知。培训内容需注重理论与实际的结合，不仅要解读国家及地方教育数字化政策，还要关注教学一线的真实场景，引导教师认清数字技术对教学方式、师生关系和学习生态的重要影响。</p>
+          <p><strong>3. 丰富培训形式，强化实践导向的培训机制</strong></p>
+          <p class="ml-2 md:ml-4 leading-relaxed">教师数字素养培训应从一次性、集中式的短期培训，转变为以持续性、实践性和差异化支持为核心的常态研修机制。培训形式应更加多样，可结合线下校本研修、线上自主学习、混合式互动教学等方式，灵活适配不同学段、不同学科教师发展的实际需求。</p>
+        </div>
+      </div>
+      
+      <!-- AI提供培训解决方案模块 -->
+      <div class="glass-card rounded-xl p-6 md:p-8 mt-8 md:mt-12 mb-4 md:mb-6 card-hover" style="background: linear-gradient(135deg, rgba(22, 93, 255, 0.05) 0%, rgba(147, 51, 234, 0.05) 100%); border: 2px solid rgba(22, 93, 255, 0.2);">
+        <h3 class="text-lg md:text-2xl font-semibold text-gray-800 mb-4 md:mb-6 flex items-center">
+          <img src="https://unpkg.com/lucide-static@latest/icons/sparkles.svg" alt="AI解决方案" class="w-6 h-6 md:w-8 md:h-8 mr-3" onerror="this.style.display='none'">
+          根据数据分析，TeachSeek提供解决方案
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <!-- TeachSeek AI智能体生成培训方案按钮 -->
+          <a href="../../11TeacherAgent/Agent4-white/Agent3/Agent2_peixun.html" target="_blank" class="ai-solution-btn ai-btn-primary group">
+            <div class="ai-btn-content">
+              <div class="ai-btn-icon">
+                <img src="https://unpkg.com/lucide-static@latest/icons/bot.svg" alt="AI" class="w-6 h-6 md:w-8 md:h-8" onerror="this.style.display='none'">
+                <div class="ai-pulse-ring"></div>
+              </div>
+              <div class="ai-btn-text">
+                <div class="ai-btn-title">TeachSeek AI智能体生成培训方案</div>
+                <div class="ai-btn-subtitle">基于AI智能分析，为您量身定制培训方案</div>
+              </div>
+              <div class="ai-btn-arrow">
+                <img src="https://unpkg.com/lucide-static@latest/icons/arrow-right.svg" alt="跳转" class="w-5 h-5" onerror="this.innerHTML='→'; this.style.fontSize='20px';">
+              </div>
+            </div>
+            <div class="ai-btn-shine"></div>
+          </a>
+          
+          <!-- 继教网提供的专业培训服务方案按钮 -->
+          <a href="中小学新教师数字素养能力提升国培计划培训方案.docx" target="_blank" class="ai-solution-btn ai-btn-secondary group">
+            <div class="ai-btn-content">
+              <div class="ai-btn-icon">
+                <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="培训" class="w-6 h-6 md:w-8 md:h-8" onerror="this.style.display='none'">
+                <div class="ai-pulse-ring"></div>
+              </div>
+              <div class="ai-btn-text">
+                <div class="ai-btn-title">继教网策划精选方案</div>
+                <div class="ai-btn-subtitle">专业化服务团队为您提供高质量、系统化的培训整体解决方案</div>
+              </div>
+              <div class="ai-btn-arrow">
+                <img src="https://unpkg.com/lucide-static@latest/icons/arrow-right.svg" alt="跳转" class="w-5 h-5" onerror="this.innerHTML='→'; this.style.fontSize='20px';">
+              </div>
+            </div>
+            <div class="ai-btn-shine"></div>
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer class="text-center text-white text-sm py-4">
+      <p>© 2025 全国中小学教师继续教育网 TeachSeek数智化教育平台</p>
+    </footer>
+  </div>
+  
+  <!-- 指标体系弹层 -->
+  <div id="indicatorModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <img src="https://unpkg.com/lucide-static@latest/icons/clipboard-list.svg" alt="指标体系" class="w-6 h-6" onerror="this.style.display='none'">
+          表1 教师数字素养指标体系
+        </h3>
+        <button class="modal-close" id="closeModal">
+          <img src="https://unpkg.com/lucide-static@latest/icons/x.svg" alt="关闭" class="w-5 h-5" onerror="this.innerHTML='×'; this.style.fontSize='24px';">
+        </button>
+      </div>
+      <div class="modal-body">
+        <table class="indicator-table">
+          <thead>
+            <tr>
+              <th style="width: 12%;">一级维度</th>
+              <th style="width: 15%;">二级维度</th>
+              <th style="width: 20%;">三级维度</th>
+              <th style="width: 53%;">描述</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 数字化意识 -->
+            <tr class="level1">
+              <td rowspan="5">数字化意识</td>
+              <td rowspan="2">数字化认识</td>
+              <td class="level3">理解数字技术在经济社会及教育发展中的价值</td>
+              <td class="description">了解数字技术引发国际数字经济竞争发展；理解数字技术推动教育数字化转型的重要意义</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">认识数字技术发展对教育教学带来的机遇与挑战</td>
+              <td class="description">认识到数字技术正在推动教育创新发展；意识到数字技术资源应用于教育教学过程会产生教学理论、教学模式、教学方法方面的创新要求，以及可能出现伦理道德方面的问题</td>
+            </tr>
+            <tr class="level1">
+              <td rowspan="2">数字化意愿</td>
+              <td class="level3">主动学习和使用数字技术资源的意愿</td>
+              <td class="description">主动了解数字技术资源的功能作用，具有在教育教学中使用的愿望；理解合理使用数字技术资源能够推动教育高质量发展</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">开展教育数字化实践、探索、创新的能动性</td>
+              <td class="description">具有实施数字技术与教育教学融合的主动性，愿意开展教育教学创新实践</td>
+            </tr>
+            <tr class="level1">
+              <td>数字化意志</td>
+              <td class="level3">战胜教育数字化实践中遇到的困难和挑战的信心与决心</td>
+              <td class="description">能够战胜教育数字化实践中面临的数字技术资源使用、教学方法创新方面的困难与挑战，坚信并持续开展数字化教育教学实践探索</td>
+            </tr>
+            
+            <!-- 数字技术知识与技能 -->
+            <tr class="level1">
+              <td rowspan="3">数字技术知识与技能</td>
+              <td>数字技术知识</td>
+              <td class="level3">常见数字技术的概念、基本原理</td>
+              <td class="description">了解常见数字技术的内涵特征，及其解决问题的程序和方法。例如：了解多媒体、互联网、大数据、虚拟现实、人工智能的内涵特征，及其解决问题的程序和方法</td>
+            </tr>
+            <tr class="level1">
+              <td rowspan="2">数字技术技能</td>
+              <td class="level3">数字技术资源的选择策略</td>
+              <td class="description">掌握在教育教学中选择数字化设备、软件、平台的原则与方法</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">数字技术资源的使用方法</td>
+              <td class="description">熟练操作使用数字化设备、软件、平台，解决常见问题</td>
+            </tr>
+            
+            <!-- 数字化应用 -->
+            <tr class="level1">
+              <td rowspan="14">数字化应用</td>
+              <td rowspan="4">数字化教学设计</td>
+              <td class="level3">开展学习情况分析</td>
+              <td class="description">能够运用数字评价工具对学生的学习情况进行分析。例如：应用智能阅卷系统、题库系统、测评系统对学生知识准备、学习能力、学习风格进行分析</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">获取、管理与制作数字教育资源</td>
+              <td class="description">能够多渠道收集，并依据教学需要选择、管理、制作数字教育资源</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">设计数字化教学活动</td>
+              <td class="description">能够依据教学目标，设计融合数字技术资源的教学活动</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">创设混合学习环境</td>
+              <td class="description">能够利用数字技术资源突破时空限制，创设网络学习空间与物理学习空间融合的学习环境</td>
+            </tr>
+            <tr class="level1">
+              <td rowspan="3">数字化教学实施</td>
+              <td class="level3">利用数字技术资源支持教学活动组织与管理</td>
+              <td class="description">能够利用数字技术资源有序组织教学活动，提升学生参与度和交流主动性</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">利用数字技术资源优化教学流程</td>
+              <td class="description">能够使用数字工具实时收集学生反馈，改进教学行为，优化教学环节，调控教学进程</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">利用数字技术资源开展个别化指导</td>
+              <td class="description">能够利用数字技术资源发现学生学习差异，开展针对性指导</td>
+            </tr>
+            <tr class="level1">
+              <td rowspan="3">数字化学业评价</td>
+              <td class="level3">选择和运用评价数据采集工具</td>
+              <td class="description">能够合理选择并运用数字工具采集多模态学业评价数据</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">应用数据分析模型进行学业数据分析</td>
+              <td class="description">能够选择与应用合适的数据分析模型开展学业数据分析</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">实现学业数据可视化与解释</td>
+              <td class="description">能够借助数字工具可视化呈现学业数据分析结果并进行合理解释</td>
+            </tr>
+            <tr class="level1">
+              <td rowspan="4">数字化协同育人</td>
+              <td class="level3">学生数字素养培养</td>
+              <td class="description">能够指导学生恰当地选择和使用数字技术资源支持学习，注重培养学生的计算思维和数字社会责任感</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">利用数字技术资源开展德育</td>
+              <td class="description">能够利用数字技术资源拓宽德育途径，创新德育模式</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">利用数字技术资源开展心理健康教育</td>
+              <td class="description">能够利用数字技术资源辅助开展多种形式的心理健康教育活动。例如：利用数字技术资源辅助开展心理健康诊断、团体辅导、心理训练、情境设计、角色扮演、游戏辅导</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">利用数字技术资源开展家校协同共育</td>
+              <td class="description">能够利用数字技术资源实现学校与家庭协同育人，主动争取社会资源，拓宽育人途径</td>
+            </tr>
+            
+            <!-- 数字社会责任 -->
+            <tr class="level1">
+              <td rowspan="6">数字社会责任</td>
+              <td rowspan="3">法治道德规范</td>
+              <td class="level3">依法规范上网</td>
+              <td class="description">遵守互联网法律法规，自觉规范各项上网行为</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">合理使用数字产品和服务</td>
+              <td class="description">遵循正当必要、知情同意、目的明确、安全保障的原则使用数字产品和服务，尊重知识产权，注重学生身心健康</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">维护积极健康的网络环境</td>
+              <td class="description">遵守网络传播秩序，利用网络传播正能量</td>
+            </tr>
+            <tr class="level1">
+              <td rowspan="3">数字安全保护</td>
+              <td class="level3">保护个人信息和隐私</td>
+              <td class="description">做好个人信息和隐私数据的管理与保护</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">维护工作数据安全</td>
+              <td class="description">在工作中对学生、家长及其他人的数据进行收集、存储、使用、传播时注重数据安全维护</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">注重网络安全防护</td>
+              <td class="description">辨别、防范、处置网络风险行为。例如：辨别、防范、处置网络谣言、网络暴力、电信诈骗、信息窃取行为</td>
+            </tr>
+            
+            <!-- 专业发展 -->
+            <tr class="level1">
+              <td rowspan="5">专业发展</td>
+              <td rowspan="3">数字化学习与研修</td>
+              <td class="level3">利用数字技术资源持续学习</td>
+              <td class="description">根据个人发展需要，利用数字技术资源开展学习。例如：利用数字教育资源进行学科知识、教学法知识、技术知识、教育教学管理知识的学习</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">利用数字技术资源支持反思与改进</td>
+              <td class="description">利用数字技术资源对个人教学实践进行分析，支持教学反思与改进</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">参与或主持网络研修</td>
+              <td class="description">参与或主持网络研修共同体，共同学习、分享经验、寻求帮助、解决问题</td>
+            </tr>
+            <tr class="level1">
+              <td rowspan="2">数字化教学研究与创新</td>
+              <td class="level3">开展数字化教学研究</td>
+              <td class="description">针对数字化教学问题，利用数字技术资源支持教学研究活动</td>
+            </tr>
+            <tr class="level2">
+              <td class="level3">创新教学模式与学习方式</td>
+              <td class="description">利用数字技术资源不断创新教学模式、改进教学活动、转变学生学习方式</td>
+            </tr>
+            
+           </tbody>
+        </table>
+
+
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // 图表配置
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+    Chart.defaults.color = '#6B7280';
+    
+    // 性别分布饼图
+    const genderCtx = document.getElementById('genderChart').getContext('2d');
+    window.genderChart = new Chart(genderCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['女教师', '男教师'],
+        datasets: [{
+          data: [19027, 17251],
+          backgroundColor: ['#EC4899', '#3B82F6'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const label = context.label || '';
+                const value = context.parsed || 0;
+                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                const percentage = ((value / total) * 100).toFixed(2);
+                return `${label}: ${value}人 (${percentage}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+    
+    // 年龄分布柱状图
+    const ageCtx = document.getElementById('ageChart').getContext('2d');
+    window.ageChart = new Chart(ageCtx, {
+      type: 'bar',
+      data: {
+        labels: ['30岁及以下', '31-40岁', '41-50岁', '50岁以上'],
+        datasets: [{
+          label: '人数',
+          data: [8148, 15347, 10198, 2585],
+          backgroundColor: '#165DFF',
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+    
+    // 学科分布饼图
+    const subjectCtx = document.getElementById('subjectChart').getContext('2d');
+    window.subjectChart = new Chart(subjectCtx, {
+      type: 'pie',
+      data: {
+        labels: ['语文', '数学', '英语', '化学', '物理', '生物', '科学', '历史', '地理', '政治', '道德与法治', '藏语文'],
+        datasets: [{
+          data: [7698, 7632, 2580, 773, 992, 816, 663, 928, 728, 468, 2148, 6036],
+          backgroundColor: [
+            '#165DFF', '#10B981', '#F97316', '#9333EA', '#FBBD23', '#F87272', '#6B7280'
+          ],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+    
+    // 专业类型分布饼图
+    const majorCtx = document.getElementById('majorChart').getContext('2d');
+    window.majorChart = new Chart(majorCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['小学', '初中', '高中'],
+        datasets: [{
+          data: [21252, 9356, 4957],
+          backgroundColor: ['#10B981', '#165DFF'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+    
+    // 学历分布饼图
+    const educationCtx = document.getElementById('educationChart').getContext('2d');
+    window.educationChart = new Chart(educationCtx, {
+      type: 'pie',
+      data: {
+        labels: ['大专及以下', '本科', '研究生'],
+        datasets: [{
+          data: [7016, 28500, 762],
+          backgroundColor: ['#6B7280', '#165DFF', '#9333EA'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+    
+    // 五大维度雷达图
+    const radarCtx = document.getElementById('radarChart').getContext('2d');
+    window.radarChart = new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: ['数字化意识', '数字技术知识与技能', '数字化应用', '数字社会责任', '专业发展'],
+        datasets: [{
+          label: '得分',
+          data: [78.51, 78.10, 77.30, 81.77, 81.07],
+          backgroundColor: 'rgba(22, 93, 255, 0.2)',
+          borderColor: '#165DFF',
+          borderWidth: 2,
+          pointBackgroundColor: '#165DFF',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: '#165DFF'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { stepSize: 20 }
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+    
+    // 维度1图表
+    const dim1Ctx = document.getElementById('dimension1Chart').getContext('2d');
+    window.dimension1Chart = new Chart(dim1Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化认识', '数字化意愿', '数字化意志'],
+        datasets: [{
+          label: '得分',
+          data: [76.84, 72.47, 78.35],
+          backgroundColor: ['#165DFF', '#10B981', '#9333EA'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 维度2图表
+    const dim2Ctx = document.getElementById('dimension2Chart').getContext('2d');
+    window.dimension2Chart = new Chart(dim2Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['数字技术知识', '数字技术技能'],
+        datasets: [{
+          label: '得分',
+          data: [75.86, 73.35],
+          backgroundColor: ['#F97316', '#FBBD23'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 维度3图表
+    const dim3Ctx = document.getElementById('dimension3Chart').getContext('2d');
+    window.dimension3Chart = new Chart(dim3Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化教学设计', '数字化教学实施', '数字化学业评价', '数字化协同育人'],
+        datasets: [{
+          label: '得分',
+          data: [74.63, 71.20, 74.40, 79.07],
+          backgroundColor: ['#10B981', '#165DFF', '#9333EA', '#EC4899'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 维度4图表
+    const dim4Ctx = document.getElementById('dimension4Chart').getContext('2d');
+    window.dimension4Chart = new Chart(dim4Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['法治道德规范', '数字安全保护'],
+        datasets: [{
+          label: '得分',
+          data: [78.68, 76.12],
+          backgroundColor: ['#9333EA', '#6366F1'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 维度5图表
+    const dim5Ctx = document.getElementById('dimension5Chart').getContext('2d');
+    window.dimension5Chart = new Chart(dim5Ctx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化学习与研修', '数字化教学研究与创新'],
+        datasets: [{
+          label: '得分',
+          data: [80.65, 81.64],
+          backgroundColor: ['#FBBD23', '#F97316'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 性别对比图表
+    const genderCompareCtx = document.getElementById('genderCompareChart').getContext('2d');
+    window.genderCompareChart = new Chart(genderCompareCtx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化意识', '数字技术知识与技能', '数字化应用', '数字社会责任', '专业发展'],
+        datasets: [
+          {
+            label: '女教师',
+            data: [79.82, 78.02, 78.38, 73.23, 70.80],
+            backgroundColor: '#EC4899'
+          },
+          {
+            label: '男教师',
+            data: [87.06, 88.19, 86.12, 80.16, 81.36],
+            backgroundColor: '#3B82F6'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 年龄对比图表
+    const ageCompareCtx = document.getElementById('ageCompareChart').getContext('2d');
+    window.ageCompareChart = new Chart(ageCompareCtx, {
+      type: 'line',
+      data: {
+        labels: ['30岁及以下', '31-40岁', '41-50岁', '50岁以上'],
+        datasets: [{
+          label: '整体得分',
+          data: [76.17, 71.98, 71.17, 79.42],
+          borderColor: '#165DFF',
+          backgroundColor: 'rgba(22, 93, 255, 0.1)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 学科对比图表
+    const subjectCompareCtx = document.getElementById('subjectCompareChart').getContext('2d');
+    window.subjectCompareChart = new Chart(subjectCompareCtx, {
+      type: 'bar',
+      data: {
+        labels: ['语文', '数学', '英语', '化学', '物理', '生物', '科学', '历史', '地理', '政治', '道德与法治', '藏语文'],
+        datasets: [{
+          label: '整体得分',
+          data: [72.91, 72.24, 75.84, 76.61, 76.04, 76.56, 74.53, 76.69, 76.49, 75.08, 73.73, 77.79],
+          backgroundColor: [
+            '#165DFF', '#10B981', '#F97316', '#9333EA', '#FBBD23', '#F87272', '#6B7280'
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 学历对比图表
+    const educationCompareCtx = document.getElementById('educationCompareChart').getContext('2d');
+    window.educationCompareChart = new Chart(educationCompareCtx, {
+      type: 'bar',
+      data: {
+        labels: ['大专及以下', '本科', '研究生'],
+        datasets: [{
+          label: '整体得分',
+          data: [79.77, 73.02, 78.84],
+          backgroundColor: ['#6B7280', '#165DFF', '#9333EA'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 学段对比图表
+    const stageCompareCtx = document.getElementById('stageCompareChart').getContext('2d');
+    window.stageCompareChart = new Chart(stageCompareCtx, {
+      type: 'bar',
+      data: {
+        labels: ['数字化意识', '数字技术知识与技能', '数字化应用', '数字社会责任', '专业发展'],
+        datasets: [
+          {
+            label: '小学',
+            data: [76.84, 76.90, 74.77, 79.62, 79.76],
+            backgroundColor: '#10B981'
+          },
+          {
+            label: '初中',
+            data: [79.79, 79.23, 79.31, 73.61, 72.39],
+            backgroundColor: '#165DFF'
+          },
+          {
+            label: '高中',
+            data: [73.24, 71.05, 74.47, 77.77, 74.28],
+            backgroundColor: '#9333EA'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 区域对比图表（在对比分析模块中）
+    const regionCompareCtx = document.getElementById('regionCompareChart').getContext('2d');
+    window.regionCompareChart = new Chart(regionCompareCtx, {
+      type: 'bar',
+      data: {
+        labels: ['XXXX市', 'XXXX市', 'XXXX市', 'XXXX市', 'XXXX市', 'XXXX市', 'XXXX区'],
+        datasets: [
+          {
+            label: '数字化意识',
+            data: [78.51, 70.97, 76.43, 76.43, 70.97, 78.51, 70.97],
+            backgroundColor: '#165DFF'
+          },
+          {
+            label: '数字技术知识与技能',
+            data: [78.10, 78.10, 76.28, 76.28, 78.10, 78.10, 79.59],
+            backgroundColor: '#F97316'
+          },
+          {
+            label: '数字化应用',
+            data: [77.30, 70.79, 74.43, 74.43, 77.30, 77.30, 77.30],
+            backgroundColor: '#10B981'
+          },
+          {
+            label: '数字社会责任',
+            data: [71.77, 71.77, 79.72, 79.72, 75.05, 71.77, 71.77],
+            backgroundColor: '#9333EA'
+          },
+          {
+            label: '专业发展',
+            data: [71.07, 71.07, 78.78, 78.78, 71.07, 71.07, 72.41],
+            backgroundColor: '#FBBD23'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 区域整体得分对比图表（根据各维度得分估算整体得分）
+    const regionOverallCtx = document.getElementById('regionOverallChart').getContext('2d');
+    window.regionOverallChart = new Chart(regionOverallCtx, {
+      type: 'bar',
+      data: {
+        labels: ['XXXX市', 'XXXX市', 'XXXX市', 'XXXX市', 'XXXX市', 'XXXX市', 'XXXX区'],
+        datasets: [{
+          label: '整体得分',
+          data: [72.51, 73.22, 70.68, 79.77, 74.07, 72.51, 73.22],
+          backgroundColor: [
+            '#165DFF', '#10B981', '#F97316', '#F87272', '#9333EA', '#FBBD23', '#6366F1'
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 区域各维度对比图表
+    const regionDimensionCtx = document.getElementById('regionDimensionChart').getContext('2d');
+    window.regionDimensionChart = new Chart(regionDimensionCtx, {
+      type: 'bar',
+      data: {
+        labels: ['XXXX市', 'XXXX市', 'XXXX市', 'XXXX市', 'XXXX市', 'XXXX市', 'XXXX区'],
+        datasets: [
+          {
+            label: '数字化意识',
+            data: [78.51, 70.97, 76.43, 76.43, 70.97, 78.51, 70.97],
+            backgroundColor: '#165DFF'
+          },
+          {
+            label: '数字技术知识与技能',
+            data: [78.10, 78.10, 76.28, 76.28, 78.10, 78.10, 79.59],
+            backgroundColor: '#F97316'
+          },
+          {
+            label: '数字化应用',
+            data: [77.30, 70.79, 74.43, 74.43, 77.30, 77.30, 77.30],
+            backgroundColor: '#10B981'
+          },
+          {
+            label: '数字社会责任',
+            data: [71.77, 71.77, 79.72, 79.72, 75.05, 71.77, 71.77],
+            backgroundColor: '#9333EA'
+          },
+          {
+            label: '专业发展',
+            data: [71.07, 71.07, 78.78, 78.78, 71.07, 71.07, 72.41],
+            backgroundColor: '#FBBD23'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+    
+    // 存储所有图表实例
+    const chartInstances = [];
+    
+    // 收集所有图表实例
+    function collectChartInstances() {
+      const charts = [
+        window.genderChart, window.ageChart, window.subjectChart, 
+        window.majorChart, window.educationChart, window.radarChart,
+        window.dimension1Chart, window.dimension2Chart, window.dimension3Chart,
+        window.dimension4Chart, window.dimension5Chart, window.genderCompareChart,
+        window.ageCompareChart, window.subjectCompareChart, window.educationCompareChart,
+        window.stageCompareChart, window.regionCompareChart, window.regionOverallChart,
+        window.regionDimensionChart
+      ];
+      return charts.filter(chart => chart !== undefined);
+    }
+    
+    // 图表resize处理
+    let resizeTimer;
+    function handleChartResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const charts = collectChartInstances();
+        charts.forEach(chart => {
+          if (chart && typeof chart.resize === 'function') {
+            chart.resize();
+          }
+        });
+      }, 100);
+    }
+    
+    // 监听窗口大小变化
+    window.addEventListener('resize', handleChartResize);
+    
+    // 使用Intersection Observer监听图表进入视口
+    const observerOptions = {
+      root: null,
+      rootMargin: '50px',
+      threshold: 0.1
+    };
+    
+    const chartObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const canvas = entry.target;
+          const chartId = canvas.id;
+          const chart = Chart.getChart(canvas);
+          if (chart) {
+            setTimeout(() => {
+              chart.resize();
+            }, 100);
+          }
+        }
+      });
+    }, observerOptions);
+    
+    // 观察所有图表canvas
+    document.querySelectorAll('canvas').forEach(canvas => {
+      chartObserver.observe(canvas);
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    
+    // 指标体系弹层控制
+    const indicatorModal = document.getElementById('indicatorModal');
+    const showIndicatorBtn = document.getElementById('showIndicatorBtn');
+    const closeModalBtn = document.getElementById('closeModal');
+    
+    // 显示弹层
+    if (showIndicatorBtn) {
+      showIndicatorBtn.addEventListener('click', function() {
+        indicatorModal.classList.add('show');
+        document.body.style.overflow = 'hidden'; // 禁止背景滚动
+      });
+    }
+    
+    // 关闭弹层
+    function closeModal() {
+      indicatorModal.classList.remove('show');
+      document.body.style.overflow = ''; // 恢复背景滚动
+    }
+    
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', closeModal);
+    }
+    
+    // 点击弹层外部关闭
+    if (indicatorModal) {
+      indicatorModal.addEventListener('click', function(e) {
+        if (e.target === indicatorModal) {
+          closeModal();
+        }
+      });
+    }
+    
+    // ESC键关闭弹层
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && indicatorModal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+    
+      // 移动端菜单控制
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavMenu = document.getElementById('mobileNavMenu');
+      const menuIcon = document.getElementById('menuIcon');
+      const closeIcon = document.getElementById('closeIcon');
+      
+      if (mobileMenuBtn && mobileNavMenu) {
+        mobileMenuBtn.addEventListener('click', function() {
+          mobileNavMenu.classList.toggle('show');
+          if (menuIcon) menuIcon.classList.toggle('hidden');
+          if (closeIcon) closeIcon.classList.toggle('hidden');
+        });
+        
+        // 点击菜单项后关闭菜单
+        const mobileNavLinks = mobileNavMenu.querySelectorAll('.nav-link');
+        mobileNavLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            mobileNavMenu.classList.remove('show');
+            if (menuIcon) menuIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+          });
+        });
+        
+        // 点击外部关闭菜单
+        document.addEventListener('click', function(e) {
+          if (!mobileMenuBtn.contains(e.target) && !mobileNavMenu.contains(e.target)) {
+            mobileNavMenu.classList.remove('show');
+            if (menuIcon) menuIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+          }
+        });
+      }
+      
+      // 导航栏交互功能
+      document.addEventListener('DOMContentLoaded', function() {
+      // 用户下拉菜单
+      const userMenuBtn = document.getElementById('userMenuBtn');
+      const userMenuDropdown = document.getElementById('userMenuDropdown');
+      const chevronIcon = document.getElementById('chevronIcon');
+      
+      if (userMenuBtn && userMenuDropdown) {
+        // 点击按钮切换下拉菜单
+        userMenuBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          userMenuDropdown.classList.toggle('show');
+          if (chevronIcon) {
+            chevronIcon.classList.toggle('rotate');
+          }
+        });
+        
+        // 点击外部关闭下拉菜单
+        document.addEventListener('click', function(e) {
+          if (!userMenuBtn.contains(e.target) && !userMenuDropdown.contains(e.target)) {
+            userMenuDropdown.classList.remove('show');
+            if (chevronIcon) {
+              chevronIcon.classList.remove('rotate');
+            }
+          }
+        });
+        
+        // 下拉菜单项点击事件
+        const dropdownItems = userMenuDropdown.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+          item.addEventListener('click', function(e) {
+            e.preventDefault();
+            const text = this.querySelector('span').textContent;
+            console.log('点击了:', text);
+            // 这里可以添加实际的跳转逻辑
+            userMenuDropdown.classList.remove('show');
+            if (chevronIcon) {
+              chevronIcon.classList.remove('rotate');
+            }
+          });
+        });
+      }
+      
+      // 导航链接平滑滚动
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          
+          if (targetElement) {
+            const offsetTop = targetElement.offsetTop - 80; // 减去导航栏高度
+            window.scrollTo({
+              top: offsetTop,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+      
+      // PC端滚动时改变导航栏文字颜色
+      const navbar = document.querySelector('nav');
+      const navMenu = document.getElementById('navMenu');
+      
+      const updateNavbarStyles = () => {
+        // 只在PC端（宽度>=768px）生效
+        if (window.innerWidth >= 768 && navbar) {
+          if (window.scrollY > 100) {
+            navbar.classList.add('scrolled');
+          } else {
+            navbar.classList.remove('scrolled');
+          }
+        } else if (navbar) {
+          // 移动端保持原样
+          navbar.classList.remove('scrolled');
+        }
+      };
+      
+      // 监听滚动事件
+      window.addEventListener('scroll', updateNavbarStyles);
+      
+      // 监听窗口大小变化
+      window.addEventListener('resize', updateNavbarStyles);
+      
+      // 初始检查
+      updateNavbarStyles();
+      
+      // 滚动时高亮当前导航项
+      const sections = document.querySelectorAll('section[id]');
+      const observerOptions = {
+        root: null,
+        rootMargin: '-80px 0px -80% 0px',
+        threshold: 0
+      };
+      
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              link.classList.remove('text-white', 'bg-white/20');
+              link.classList.add('text-white/90');
+              if (link.getAttribute('href') === '#' + id) {
+                link.classList.remove('text-white/90');
+                link.classList.add('text-white', 'bg-white/20');
+              }
+            });
+          }
+        });
+      }, observerOptions);
+      
+      sections.forEach(section => {
+        observer.observe(section);
+      });
+    });
+    
+    // ========== 快捷操作模块 ==========
+    // 快捷操作按钮组
+    const quickActions = document.createElement('div');
+    quickActions.className = 'quick-actions';
+    quickActions.innerHTML = `
+      <div class="quick-actions-header">快捷操作</div>
+      <div class="quick-actions-body">
+        <div class="quick-action-item" id="downloadReportBtn">
+          <div class="quick-action-icon">
+            <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="下载" onerror="this.innerHTML='📥'; this.style.fontSize='16px';">
+          </div>
+          <span class="quick-action-text">下载报告</span>
+        </div>
+        <div class="quick-action-item" id="backToTopBtn">
+          <div class="quick-action-icon">
+            <img src="https://unpkg.com/lucide-static@latest/icons/arrow-up.svg" alt="返回顶部" onerror="this.innerHTML='↑'; this.style.fontSize='16px';">
+          </div>
+          <span class="quick-action-text">回顶部</span>
+        </div>
+      </div>
+      <div class="quick-actions-footer">
+        <div class="quick-toggle" id="quickToggleBtn">
+          <img src="https://unpkg.com/lucide-static@latest/icons/chevron-right.svg" alt="收起" class="quick-toggle-icon" onerror="this.innerHTML='›'; this.style.fontSize='18px';">
+          <span class="quick-toggle-text">收起</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(quickActions);
+    
+    // 加密下载弹层HTML
+    const downloadModal = document.createElement('div');
+    downloadModal.className = 'download-modal-overlay';
+    downloadModal.id = 'downloadModal';
+    downloadModal.innerHTML = `
+      <div class="download-modal">
+        <div class="download-modal-header">
+          <h3 class="download-modal-title">加密下载提示</h3>
+          <button class="download-modal-close" id="closeDownloadModal">
+            <img src="https://unpkg.com/lucide-static@latest/icons/x.svg" alt="关闭" class="w-5 h-5" onerror="this.innerHTML='×'; this.style.fontSize='24px';">
+          </button>
+        </div>
+        <div class="download-modal-body">
+          <div class="download-modal-content" id="downloadModalContent">
+            <p>您好！为严格遵循《中华人民共和国数据安全法》《个人信息保护法》及《教育数据安全管理办法》等法律法规要求，本次报告下载需通过加密验证流程，具体说明如下：</p>
+            <ol>
+              <li><strong>合规与安全依据</strong>：本报告可能包含教师敏感信息、培训数据或学科教研测评等过程性数据，依据教育数据分级分类保护原则，需通过加密技术保障数据在下载环节的保密性与完整性。本次加密采用对称加密与非对称加密结合的技术方案，确保数据仅授权者可解读。</li>
+              <li><strong>授权使用说明</strong>：您需具备合法访问权限（如校内教职工、授权教研人员或教育行政部门工作人员），下载行为即视为确认已获得数据所有者授权。非授权人员请勿尝试获取，违规访问将承担相应责任。</li>
+              <li><strong>信息保密义务</strong>：下载后请严格遵守 "谁使用、谁负责" 原则，不得擅自向第三方传输、泄露报告内容，不得篡改数据或用于授权范围外的用途。涉及学生个人信息的内容，需额外遵守未成年人隐私保护相关规定。</li>
+            </ol>
+            <p>请输入授权密码完成加密验证，验证通过后即可获取 Word/PDF 格式报告。如有权限问题，请联系本单位数据管理部门办理授权审批。</p>
+          </div>
+          
+          <div class="download-checkbox">
+            <input type="checkbox" id="agreeRules" checked>
+            <label for="agreeRules">我已阅读并同意以上规则</label>
+          </div>
+          
+          <div class="download-form-group">
+            <label class="download-form-label">手机号</label>
+            <input type="text" class="download-form-input" value="189****2806" readonly>
+          </div>
+          
+          <div class="download-form-group">
+            <label class="download-form-label">短信验证码</label>
+            <div class="download-verify-code">
+              <input type="text" class="download-form-input" id="smsCode" placeholder="请输入短信验证码" maxlength="6">
+              <button type="button" class="download-send-code-btn" id="sendSmsCodeBtn">发送验证码</button>
+            </div>
+          </div>
+          
+          <div class="download-form-group">
+            <label class="download-form-label">授权验证码</label>
+            <div class="download-auth-code-group">
+              <input type="text" class="download-auth-code-input" id="authCode" placeholder="请输入授权验证码" maxlength="4">
+              <div class="download-auth-image-code" id="authImageCode">1234</div>
+            </div>
+          </div>
+          
+          <div class="download-format-group">
+            <div class="download-format-title">选择报告格式</div>
+            <div class="download-format-options">
+              <div class="download-format-option">
+                <input type="checkbox" id="formatWord" checked>
+                <label for="formatWord">WORD格式</label>
+              </div>
+              <div class="download-format-option">
+                <input type="checkbox" id="formatPdf">
+                <label for="formatPdf">PDF格式</label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="download-progress" id="downloadProgress">
+            <div class="download-progress-bar">
+              <div class="download-progress-fill" id="progressFill"></div>
+            </div>
+            <div class="download-progress-text" id="progressText">正在生成报告，请稍候...</div>
+          </div>
+        </div>
+        <div class="download-modal-footer">
+          <button class="download-btn download-btn-primary" id="confirmDownloadBtn">确认下载</button>
+          <button class="download-btn download-btn-secondary" id="cancelDownloadBtn">取消</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(downloadModal);
+    
+    // 快捷操作功能
+    let isCollapsed = false;
+    const quickToggleBtn = document.getElementById('quickToggleBtn');
+    const downloadReportBtn = document.getElementById('downloadReportBtn');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    
+    // 点击整个菜单项触发下载
+    downloadReportBtn.addEventListener('click', function() {
+      downloadModalEl.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      downloadProgress.classList.remove('show');
+      downloadModalContent.style.display = 'block';
+    });
+    const closeDownloadModal = document.getElementById('closeDownloadModal');
+    const cancelDownloadBtn = document.getElementById('cancelDownloadBtn');
+    const confirmDownloadBtn = document.getElementById('confirmDownloadBtn');
+    const downloadModalEl = document.getElementById('downloadModal');
+    const downloadModalContent = document.getElementById('downloadModalContent');
+    const downloadProgress = document.getElementById('downloadProgress');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    
+    // 收起/展开功能
+    quickToggleBtn.addEventListener('click', function() {
+      isCollapsed = !isCollapsed;
+      if (isCollapsed) {
+        quickActions.classList.add('collapsed');
+        const toggleText = quickToggleBtn.querySelector('.quick-toggle-text');
+        if (toggleText) toggleText.textContent = '展开';
+      } else {
+        quickActions.classList.remove('collapsed');
+        const toggleText = quickToggleBtn.querySelector('.quick-toggle-text');
+        if (toggleText) toggleText.textContent = '收起';
+      }
+    });
+    
+    // 返回顶部功能
+    backToTopBtn.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 显示/隐藏返回顶部按钮
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 300) {
+        backToTopBtn.style.opacity = '1';
+        backToTopBtn.style.pointerEvents = 'auto';
+      } else {
+        backToTopBtn.style.opacity = '0.6';
+      }
+    });
+    
+    
+    // 关闭下载弹层
+    function closeDownloadModalFunc() {
+      downloadModalEl.classList.remove('show');
+      document.body.style.overflow = '';
+      downloadProgress.classList.remove('show');
+      downloadModalContent.style.display = 'block';
+      progressFill.style.width = '0%';
+      
+      // 重置表单
+      document.getElementById('smsCode').value = '';
+      document.getElementById('authCode').value = '';
+      refreshAuthCode();
+      
+      // 重置发送验证码按钮
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+      countdown = 0;
+      sendSmsCodeBtn.disabled = false;
+      sendSmsCodeBtn.textContent = '发送验证码';
+    }
+    
+    closeDownloadModal.addEventListener('click', closeDownloadModalFunc);
+    cancelDownloadBtn.addEventListener('click', closeDownloadModalFunc);
+    
+    // 点击弹层外部关闭
+    downloadModalEl.addEventListener('click', function(e) {
+      if (e.target === downloadModalEl) {
+        closeDownloadModalFunc();
+      }
+    });
+    
+    // ESC键关闭
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && downloadModalEl.classList.contains('show')) {
+        closeDownloadModalFunc();
+      }
+    });
+    
+    // 授权验证码刷新
+    const authImageCode = document.getElementById('authImageCode');
+    function refreshAuthCode() {
+      const code = Math.floor(1000 + Math.random() * 9000).toString();
+      authImageCode.textContent = code;
+    }
+    authImageCode.addEventListener('click', refreshAuthCode);
+    refreshAuthCode(); // 初始化授权验证码
+    
+    // 发送短信验证码功能
+    const sendSmsCodeBtn = document.getElementById('sendSmsCodeBtn');
+    let countdown = 0;
+    let countdownTimer = null;
+    
+    sendSmsCodeBtn.addEventListener('click', function() {
+      if (countdown > 0) return;
+      
+      // 模拟发送验证码
+      alert('验证码已发送，请查收短信');
+      
+      // 开始倒计时
+      countdown = 60;
+      sendSmsCodeBtn.disabled = true;
+      
+      countdownTimer = setInterval(function() {
+        countdown--;
+        sendSmsCodeBtn.textContent = `${countdown}秒后重发`;
+        
+        if (countdown <= 0) {
+          clearInterval(countdownTimer);
+          sendSmsCodeBtn.disabled = false;
+          sendSmsCodeBtn.textContent = '发送验证码';
+        }
+      }, 1000);
+    });
+    
+    // 确认下载功能
+    confirmDownloadBtn.addEventListener('click', function() {
+      const agreeRules = document.getElementById('agreeRules');
+      const smsCode = document.getElementById('smsCode').value;
+      const authCode = document.getElementById('authCode').value;
+      const authCodeValue = authImageCode.textContent.trim();
+      const formatWord = document.getElementById('formatWord').checked;
+      const formatPdf = document.getElementById('formatPdf').checked;
+      
+      if (!agreeRules.checked) {
+        alert('请先阅读并同意相关规则');
+        return;
+      }
+      
+      if (!smsCode || smsCode.length !== 6) {
+        alert('请输入6位短信验证码');
+        return;
+      }
+      
+      if (!authCode || authCode.length !== 4) {
+        alert('请输入4位授权验证码');
+        return;
+      }
+      
+      if (authCode !== authCodeValue) {
+        alert('授权验证码错误，请重新输入');
+        refreshAuthCode(); // 刷新验证码
+        return;
+      }
+      
+      if (!formatWord && !formatPdf) {
+        alert('请至少选择一种报告格式');
+        return;
+      }
+      
+      // 显示进度条
+      downloadModalContent.style.display = 'none';
+      downloadProgress.classList.add('show');
+      
+      // 模拟下载进度
+      let progress = 0;
+      const progressInterval = setInterval(function() {
+        progress += 10;
+        progressFill.style.width = progress + '%';
+        
+        if (progress === 10) {
+          progressText.textContent = '正在准备报告内容...';
+        } else if (progress === 30) {
+          progressText.textContent = '正在生成图表...';
+        } else if (progress === 60) {
+          progressText.textContent = '正在格式化文档...';
+        } else if (progress === 90) {
+          progressText.textContent = '正在加密文件...';
+        } else if (progress >= 100) {
+          clearInterval(progressInterval);
+          progressText.textContent = '下载完成！';
+          
+          // 生成并下载报告
+          setTimeout(function() {
+            generateAndDownloadReport(formatWord, formatPdf);
+            setTimeout(closeDownloadModalFunc, 1000);
+          }, 500);
+        }
+      }, 200);
+    });
+    
+    // 生成并下载报告
+    function generateAndDownloadReport(formatWord, formatPdf) {
+      // 创建报告内容
+      const reportContent = generateReportContent();
+      
+      // 根据选择的格式下载
+      if (formatWord) {
+        downloadWord(reportContent);
+      }
+      
+      if (formatPdf) {
+        setTimeout(function() {
+          downloadPDF();
+        }, formatWord ? 500 : 0);
+      }
+    }
+    
+    // 生成报告内容
+    function generateReportContent() {
+      const title = document.querySelector('h1')?.textContent || '教师数字素养发展报告';
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      let content = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset='utf-8'>
+<title>${title}</title>
+<style>
+  body { font-family: 'Microsoft YaHei', Arial, sans-serif; margin: 40px; line-height: 1.6; }
+  h1 { color: #165DFF; font-size: 28px; margin-bottom: 20px; }
+  h2 { color: #1F2937; font-size: 22px; margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #165DFF; padding-bottom: 5px; }
+  h3 { color: #4B5563; font-size: 18px; margin-top: 20px; margin-bottom: 10px; }
+  p { margin-bottom: 12px; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+  th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+  th { background-color: #165DFF; color: white; }
+  .chart-placeholder { background: #f0f0f0; padding: 40px; text-align: center; margin: 20px 0; border: 2px dashed #ccc; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+  <h1>${title}</h1>`;
+      
+      sections.forEach((section, index) => {
+        const sectionTitle = section.querySelector('h2')?.textContent || `章节 ${index + 1}`;
+        content += `<div class="${index > 0 ? 'page-break' : ''}">
+          <h2>${sectionTitle}</h2>`;
+        
+        // 提取文本内容
+        const paragraphs = section.querySelectorAll('p');
+        paragraphs.forEach(p => {
+          content += `<p>${p.textContent}</p>`;
+        });
+        
+        // 处理图表占位
+        const charts = section.querySelectorAll('canvas, .chart-wrapper');
+        if (charts.length > 0) {
+          content += `<div class="chart-placeholder">[图表：${sectionTitle}相关数据可视化]</div>`;
+        }
+        
+        // 处理表格
+        const tables = section.querySelectorAll('table');
+        tables.forEach(table => {
+          content += table.outerHTML;
+        });
+        
+        content += `</div>`;
+      });
+      
+      content += `</body></html>`;
+      return content;
+    }
+    
+    // 下载Word文档
+    function downloadWord(content) {
+      const blob = new Blob(['\ufeff', content], {
+        type: 'application/msword'
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = '教师数字素养发展报告.doc';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+    
+    // 下载PDF（使用打印功能）
+    function downloadPDF() {
+      const printWindow = window.open('', '_blank');
+      const reportContent = generateReportContent();
+      printWindow.document.write(reportContent);
+      printWindow.document.close();
+      
+      setTimeout(function() {
+        printWindow.print();
+      }, 500);
+    }
+    // ========== 快捷操作模块结束 ==========
+  </script>
+</body>
+</html>
+

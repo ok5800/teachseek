@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>教师测评大厅 - TeachSeek</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+    <meta name="description" content="教师测评大厅，进入量表测评、查看进度与报名培训。">
+  </head>
+  <body>
+    <header class="header" role="banner">
+      <div class="header__inner container">
+        <div class="header__brand">
+          <div class="header__logo" aria-hidden="true"></div>
+          <span>TeachSeek</span>
+        </div>
+        <nav class="header__nav" aria-label="主导航">
+          <a class="header__link" href="login.html">登录</a>
+          <a class="header__link" href="teacher_assessment_hall.html" aria-current="page">测评大厅</a>
+          <a class="header__link" href="profile_report.html">画像报告</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" role="main">
+      <section class="section" aria-labelledby="hall-title">
+        <h1 id="hall-title" class="section__title">教师测评大厅</h1>
+        <p class="section__desc">选择量表开始测评，或进入培训提升能力。以下卡片为 mock 区块。</p>
+
+        <div class="grid grid--cards" role="list">
+          <article class="card card--mock" role="listitem">
+            <div class="card__body">
+              <h2 class="card__title">课堂管理能力测评</h2>
+              <p class="card__meta">预计 20 分钟 · 60 题 · 截止 2025-12-31</p>
+              <div style="display:flex; gap:.5rem; margin-top:.5rem;">
+                <a class="btn" href="#">开始测评</a>
+                <a class="btn btn--ghost" href="#">查看须知</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--mock" role="listitem">
+            <div class="card__body">
+              <h2 class="card__title">信息化素养测评</h2>
+              <p class="card__meta">预计 15 分钟 · 45 题 · 支持断点续答</p>
+              <div style="display:flex; gap:.5rem; margin-top:.5rem;">
+                <a class="btn" href="#">继续作答</a>
+                <a class="btn btn--ghost" href="#">重新开始</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--mock" role="listitem">
+            <div class="card__body">
+              <h2 class="card__title">学科教学能力测评</h2>
+              <p class="card__meta">预计 30 分钟 · 80 题 · 支持离线</p>
+              <div style="display:flex; gap:.5rem; margin-top:.5rem;">
+                <a class="btn" href="#">开始测评</a>
+                <a class="btn btn--ghost" href="#">查看报告</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="card__body">
+              <h2 class="card__title">培训推荐</h2>
+              <p class="card__meta">基于画像的个性化课程，支持移动端学习。</p>
+              <div style="display:flex; gap:.5rem; margin-top:.5rem;">
+                <a class="btn" href="#">报名课程</a>
+                <a class="btn btn--ghost" href="#">查看计划</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner container">
+        <span>© 2025 TeachSeek</span>
+        <span>兼容：麒麟/统信/360 浏览器；键盘可用；对比度≥4.5:1</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

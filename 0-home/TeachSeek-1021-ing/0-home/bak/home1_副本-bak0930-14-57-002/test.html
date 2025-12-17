@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+</head>
+<body>
+    <h1>测试页面</h1>
+    <button id="testBtn">测试按钮</button>
+    
+    <script>
+        console.log('开始测试...');
+        
+        function testNavigation() {
+            console.log('测试导航功能...');
+            const menuToggle = document.querySelector('.nav-mobile-toggle');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const menuClose = document.querySelector('.mobile-menu-close');
+            
+            console.log('menuToggle:', menuToggle);
+            console.log('mobileMenu:', mobileMenu);
+            console.log('menuClose:', menuClose);
+            
+            if (!menuToggle || !mobileMenu || !menuClose) {
+                console.warn('移动端菜单元素未找到');
+                return;
+            }
+            
+            console.log('所有元素找到，添加事件监听器...');
+            
+            menuToggle.addEventListener('click', function() {
+                console.log('菜单切换点击');
+                mobileMenu.classList.add('active');
+            });
+            
+            menuClose.addEventListener('click', function() {
+                console.log('菜单关闭点击');
+                mobileMenu.classList.remove('active');
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOMContentLoaded 事件触发');
+            testNavigation();
+        });
+    </script>
+</body>
+</html>

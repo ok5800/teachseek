@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资源中心 - TeachSeek 数智化教育平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="resources.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="../../images/logo_teachseek3.png" alt="TeachSeek" class="brand-icon" style="width:220px; height:50px; max-width:none; max-height:none;">
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index-z.html" class="nav-link">首页</a>
+                <a href="assessment.html" class="nav-link">智能测评</a>
+                <a href="resources.html" class="nav-link active">精准培训</a>
+                <a href="analysis.html" class="nav-link">评价分析</a>
+                <a href="portfolio.html" class="nav-link">成长档案</a>
+                <a href="admin.html" class="nav-link">管理后台</a>
+            </nav>
+            
+            <div class="nav-user">
+                <div class="user-info">
+                    <img src="../../images/avatar-default.png" alt="用户头像" class="user-avatar">
+                    <span class="user-name">张教师</span>
+                    <img src="https://unpkg.com/lucide-static@latest/icons/chevron-down.svg" alt="下拉" class="dropdown-icon">
+                </div>
+                <div class="user-dropdown">
+                    <a href="#" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="">
+                        我的个人资料
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/folder.svg" alt="">
+                        我的空间
+                    </a>
+                    <a href="portfolio.html" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/chart-line.svg" alt="">
+                        我的成长档案
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/log-out.svg" alt="">
+                        退出登录
+                    </a>
+                </div>
+            </div>
+            
+            <div class="nav-mobile-toggle">
+                <img src="https://unpkg.com/lucide-static@latest/icons/menu.svg" alt="菜单">
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 页面标题区域 -->
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <div class="page-title-section">
+                        <h1 class="page-title">精准培训</h1>
+                        <p class="page-description">海量教育资源，智能推送，助力教师专业成长</p>
+                    </div>
+                    <div class="page-actions">
+                        <div class="search-box">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/search.svg" alt="搜索" class="search-icon">
+                            <input type="text" placeholder="搜索课程、资源、工具..." id="resourceSearch">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 资源分类导航 -->
+        <section class="resource-categories">
+            <div class="container">
+                <div class="category-nav">
+                    <button class="category-btn active" data-category="all">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/grid.svg" alt="">
+                        全部
+                    </button>
+                    <a href="course-library.html" class="category-btn">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="">
+                        课程库
+                    </a>
+                    <button class="category-btn" data-category="teaching-tools">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/wrench.svg" alt="">
+                        教研工具
+                    </button>
+                    <button class="category-btn" data-category="training">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="">
+                        研修活动
+                    </button>
+                    <button class="category-btn" data-category="ai-tools">
+                        <img src="images/aitools.svg" alt="">
+                        AI智能体
+                    </button>
+                    <button class="category-btn" data-category="achievements">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/award.svg" alt="">
+                        成果展示
+                    </button>
+                    <button class="category-btn" data-category="bases">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/building.svg" alt="">
+                        研培基地
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI智能助手 -->
+        <section class="ai-assistant-section">
+            <div class="container">
+                <div class="ai-assistant-card">
+                    <div class="ai-assistant-header">
+                        <div class="ai-assistant-info">
+                            <img src="images/icon-great2.svg" alt="AI助手" class="ai-icon" loading="lazy" width="56" height="56">
+                            <div class="ai-assistant-text">
+                                <h3>AI智能助手</h3>
+                                <p>智能推荐，个性化服务</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary ai-btn-tech" id="aiAssistantSectionBtn" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6); transition: box-shadow 0.3s; border: none;" onmouseover="this.style.boxShadow='0 0 15px rgba(59, 130, 246, 0.5)';" onmouseout="this.style.boxShadow='none';">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/zap.svg" alt="" style="filter: brightness(0) invert(1);">
+                            开始对话
+                        </button>
+                    </div>
+                    <div class="ai-assistant-features">
+                        <div class="ai-feature">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/zap.svg" alt="">
+                            <span>智能推荐资源</span>
+                        </div>
+                        <div class="ai-feature">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="">
+                            <span>个性化学习路径</span>
+                        </div>
+                        <div class="ai-feature">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" alt="">
+                            <span>能力分析报告</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 资源内容区域 -->
+        <section class="resource-content">
+            <div class="container">
+                <div class="resource-grid" id="resourceGrid">
+                    <!-- 课程库资源 -->
+                    <div class="resource-card" data-category="courses">
+                        <div class="resource-image">
+                            <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=300&h=200&fit=crop" alt="教学设计课程">
+                            <div class="resource-badge">热门</div>
+                        </div>
+                        <div class="resource-content">
+                            <div class="resource-header">
+                                <h3 class="resource-title">现代教学设计理论与实践</h3>
+                                <div class="resource-rating">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="">
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                            <p class="resource-description">深入探讨现代教学设计的理论基础和实践应用，帮助教师提升课程设计能力</p>
+                            <div class="resource-meta">
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="">
+                                    <span>12课时</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="">
+                                    <span>2.3k学习</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="">
+                                    <span>2024-01</span>
+                                </div>
+                            </div>
+                            <div class="resource-tags">
+                                <span class="tag">教学设计</span>
+                                <span class="tag">理论</span>
+                                <span class="tag">实践</span>
+                            </div>
+                            <div class="resource-actions">
+                                <button class="btn btn-primary">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/play.svg" alt="">
+                                    开始学习
+                                </button>
+                                <button class="btn btn-outline">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/bookmark.svg" alt="">
+                                    收藏
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resource-card" data-category="courses">
+                        <div class="resource-image">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=300&h=200&fit=crop" alt="数字素养课程">
+                        </div>
+                        <div class="resource-content">
+                            <div class="resource-header">
+                                <h3 class="resource-title">教师数字素养提升路径</h3>
+                                <div class="resource-rating">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="">
+                                    <span>4.6</span>
+                                </div>
+                            </div>
+                            <p class="resource-description">全面提升教师的数字化教学能力，包括工具使用、资源整合、创新应用等方面</p>
+                            <div class="resource-meta">
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="">
+                                    <span>8课时</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="">
+                                    <span>1.8k学习</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="">
+                                    <span>2024-01</span>
+                                </div>
+                            </div>
+                            <div class="resource-tags">
+                                <span class="tag">数字素养</span>
+                                <span class="tag">技能提升</span>
+                                <span class="tag">实践</span>
+                            </div>
+                            <div class="resource-actions">
+                                <button class="btn btn-primary">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/play.svg" alt="">
+                                    开始学习
+                                </button>
+                                <button class="btn btn-outline">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/bookmark.svg" alt="">
+                                    收藏
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 教研工具 -->
+                    <div class="resource-card" data-category="teaching-tools">
+                        <div class="resource-image">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=300&h=200&fit=crop" alt="教研工具">
+                            <div class="resource-badge">工具</div>
+                        </div>
+                        <div class="resource-content">
+                            <div class="resource-header">
+                                <h3 class="resource-title">智能教学设计工具</h3>
+                                <div class="resource-rating">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="">
+                                    <span>4.9</span>
+                                </div>
+                            </div>
+                            <p class="resource-description">AI驱动的教学设计辅助工具，自动生成教学目标、活动设计和评价方案</p>
+                            <div class="resource-meta">
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/tool.svg" alt="">
+                                    <span>在线工具</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="">
+                                    <span>5.2k下载</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="">
+                                    <span>推荐</span>
+                                </div>
+                            </div>
+                            <div class="resource-tags">
+                                <span class="tag">AI工具</span>
+                                <span class="tag">教学设计</span>
+                                <span class="tag">智能</span>
+                            </div>
+                            <div class="resource-actions">
+                                <button class="btn btn-primary">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/external-link.svg" alt="">
+                                    使用工具
+                                </button>
+                                <button class="btn btn-outline">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="">
+                                    下载
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 研修活动 -->
+                    <div class="resource-card" data-category="training">
+                        <div class="resource-image">
+                            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=300&h=200&fit=crop" alt="研修活动">
+                            <div class="resource-badge">进行中</div>
+                        </div>
+                        <div class="resource-content">
+                            <div class="resource-header">
+                                <h3 class="resource-title">2025年春季教学能力提升研修营</h3>
+                                <div class="resource-rating">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="">
+                                    <span>4.7</span>
+                                </div>
+                            </div>
+                            <p class="resource-description">为期两周的线上研修活动，包含专家讲座、案例分析、实践操作等多个环节</p>
+                            <div class="resource-meta">
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="">
+                                    <span>2025-03-15 开始</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="">
+                                    <span>156人参与</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/map-pin.svg" alt="">
+                                    <span>线上</span>
+                                </div>
+                            </div>
+                            <div class="resource-tags">
+                                <span class="tag">研修活动</span>
+                                <span class="tag">春季</span>
+                                <span class="tag">线上</span>
+                            </div>
+                            <div class="resource-actions">
+                                <button class="btn btn-primary">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/user-plus.svg" alt="">
+                                    立即报名
+                                </button>
+                                <button class="btn btn-outline">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/info.svg" alt="">
+                                    了解详情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI智能体 -->
+                    <div class="resource-card" data-category="ai-tools">
+                        <div class="resource-image">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=200&fit=crop" alt="AI智能体">
+                            <div class="resource-badge">AI</div>
+                        </div>
+                        <div class="resource-content">
+                            <div class="resource-header">
+                                <h3 class="resource-title">数学教学AI智能体</h3>
+                                <div class="resource-rating">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="">
+                                    <span>4.5</span>
+                                </div>
+                            </div>
+                            <p class="resource-description">专为数学教师打造的AI智能助手，提供教学设计、题目生成、学情分析等服务</p>
+                            <div class="resource-meta">
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/zap.svg" alt="">
+                                    <span>智能对话</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="">
+                                    <span>数学专业</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/trending-up.svg" alt="">
+                                    <span>实时更新</span>
+                                </div>
+                            </div>
+                            <div class="resource-tags">
+                                <span class="tag">AI智能体</span>
+                                <span class="tag">数学</span>
+                                <span class="tag">专业</span>
+                            </div>
+                            <div class="resource-actions">
+                                <button class="btn btn-primary">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/message-circle.svg" alt="">
+                                    开始对话
+                                </button>
+                                <button class="btn btn-outline">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/eye.svg" alt="">
+                                    预览
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 成果展示 -->
+                    <div class="resource-card" data-category="achievements">
+                        <div class="resource-image">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=200&fit=crop" alt="教学成果">
+                            <div class="resource-badge">优秀</div>
+                        </div>
+                        <div class="resource-content">
+                            <div class="resource-header">
+                                <h3 class="resource-title">基于项目式学习的教学设计案例集</h3>
+                                <div class="resource-rating">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="">
+                                    <span>4.9</span>
+                                </div>
+                            </div>
+                            <p class="resource-description">汇集全国优秀教师的PBL教学案例，涵盖多个学科和年级的实践成果</p>
+                            <div class="resource-meta">
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/file-text.svg" alt="">
+                                    <span>25个案例</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/award.svg" alt="">
+                                    <span>获奖作品</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="">
+                                    <span>3.1k下载</span>
+                                </div>
+                            </div>
+                            <div class="resource-tags">
+                                <span class="tag">PBL</span>
+                                <span class="tag">案例集</span>
+                                <span class="tag">优秀</span>
+                            </div>
+                            <div class="resource-actions">
+                                <button class="btn btn-primary">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/download.svg" alt="">
+                                    下载案例
+                                </button>
+                                <button class="btn btn-outline">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/eye.svg" alt="">
+                                    预览
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 研培基地 -->
+                    <div class="resource-card" data-category="bases">
+                        <div class="resource-image">
+                            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=300&h=200&fit=crop" alt="研培基地">
+                        </div>
+                        <div class="resource-content">
+                            <div class="resource-header">
+                                <h3 class="resource-title">华东师范大学教师发展基地</h3>
+                                <div class="resource-rating">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/star.svg" alt="">
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                            <p class="resource-description">国家级教师发展基地，提供系统的教师培训和研修服务，拥有丰富的教育资源</p>
+                            <div class="resource-meta">
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/map-pin.svg" alt="">
+                                    <span>上海</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/building.svg" alt="">
+                                    <span>国家级</span>
+                                </div>
+                                <div class="meta-item">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="">
+                                    <span>5.6k访问</span>
+                                </div>
+                            </div>
+                            <div class="resource-tags">
+                                <span class="tag">研培基地</span>
+                                <span class="tag">国家级</span>
+                                <span class="tag">华东</span>
+                            </div>
+                            <div class="resource-actions">
+                                <button class="btn btn-primary">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/external-link.svg" alt="">
+                                    访问基地
+                                </button>
+                                <button class="btn btn-outline">
+                                    <img src="https://unpkg.com/lucide-static@latest/icons/info.svg" alt="">
+                                    了解详情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 加载更多 -->
+                <div class="load-more-section">
+                    <button class="btn btn-outline" id="loadMoreBtn">
+                        <img src="https://unpkg.com/lucide-static@latest/icons/refresh-cw.svg" alt="">
+                        加载更多资源
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个性化推荐 -->
+        <section class="personalized-recommendations">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">为您推荐</h2>
+                    <p class="section-description">基于您的学习记录和兴趣偏好，为您精选优质研培内容</p>
+                </div>
+                
+                <div class="recommendation-tabs">
+                    <button class="tab-btn active" data-tab="recent">自主选学</button>
+                    <button class="tab-btn" data-tab="interests">精准推荐</button>
+                    <button class="tab-btn" data-tab="popular">热门资源</button>
+                    <button class="tab-btn" data-tab="trending">最新上线</button>
+                </div>
+                
+                <div class="recommendation-content">
+                    <div class="tab-panel active" id="recent-tab">
+                        <div class="mini-resource-grid">
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>课堂互动技巧</h4>
+                                    <p>继续学习</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>数字素养基础</h4>
+                                    <p>学习中</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>教学评价方法</h4>
+                                    <p>未学习</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="interests-tab">
+                        <div class="mini-resource-grid">
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>AI教学设计</h4>
+                                    <p>基于您的兴趣</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>智能课堂分析</h4>
+                                    <p>AI工具推荐</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>创新教学案例</h4>
+                                    <p>同领域推荐</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="popular-tab">
+                        <div class="mini-resource-grid">
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>课堂管理艺术</h4>
+                                    <p>本周热门</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>教育技术应用</h4>
+                                    <p>热门下载</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>学生心理洞察</h4>
+                                    <p>高评分</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="trending-tab">
+                        <div class="mini-resource-grid">
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>生成式AI教学</h4>
+                                    <p>今日上新</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>虚拟现实教学</h4>
+                                    <p>前沿技术</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mini-resource-card">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=100&h=80&fit=crop" alt="">
+                                <div class="mini-resource-info">
+                                    <h4>跨学科整合</h4>
+                                    <p>创新方法</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 资源统计 -->
+        <section class="resource-stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/book.svg" alt="课程资源">
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number1" style="color: #0e4c75; text-shadow: 0 1px 6px rgba(0,0,0,0.10);">12842</h3>
+                            <p class="stat-label" style="color: #475569;">课程资源</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/calendar.svg" alt="测评工具">
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number1" style="color: #059669; text-shadow: 0 1px 6px rgba(0,0,0,0.10);">4</h3>
+                            <p class="stat-label" style="color: #475569;">评价工具</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="images/aitools.svg" alt="AI智能体">
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number1" style="color: #f59e42; text-shadow: 0 1px 6px rgba(0,0,0,0.10);">28</h3>
+                            <p class="stat-label" style="color: #475569;">AI智能体</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="">
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number1" style="color: #7064ac; text-shadow: 0 1px 6px rgba(0,0,0,0.10);">15.6k</h3>
+                            <p class="stat-label" style="color: #475569;">活跃教师</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI智能助手悬浮球 -->
+    <div class="ai-float-button" id="aiFloatButton">
+        <div class="ai-float-icon">
+            <img src="images/aitools.svg" alt="AI助手" style="width:48px; height:48px;">
+            <div class="ai-float-pulse"></div>
+            <div class="ai-float-pulse ai-float-pulse-2"></div>
+            <div class="ai-float-pulse ai-float-pulse-3"></div>
+            <span class="star" style="position: absolute; top: -5px; left: 10px; width: 4px; height: 4px; background: white; border-radius: 50%; animation: twinkle 2s infinite;"></span>
+            <span class="star" style="position: absolute; top: 5px; right: -5px; width: 3px; height: 3px; background: white; border-radius: 50%; animation: twinkle 1.5s infinite 0.5s;"></span>
+            <span class="star" style="position: absolute; bottom: -3px; left: 5px; width: 5px; height: 5px; background: white; border-radius: 50%; animation: twinkle 1.8s infinite 1s;"></span>
+            <span class="star" style="position: absolute; bottom: 10px; right: 0; width: 4px; height: 4px; background: white; border-radius: 50%; animation: twinkle 2.2s infinite 0.2s;"></span>
+            <span class="star" style="position: absolute; top: -10px; left: 20px; width: 2px; height: 2px; background: rgba(255,255,255,0.8); border-radius: 50%; animation: twinkle 1.2s infinite 0.3s;"></span>
+            <span class="star" style="position: absolute; bottom: -8px; right: 15px; width: 3px; height: 3px; background: rgba(255,255,255,0.9); border-radius: 50%; animation: twinkle 1.6s infinite 0.7s;"></span>
+            <span class="star" style="position: absolute; top: 15px; left: -5px; width: 4px; height: 4px; background: white; border-radius: 50%; animation: twinkle 2.5s infinite 1.2s;"></span>
+            <div class="glowing-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; animation: pulse-glow 2s infinite;"></div>
+        </div>
+        <div class="ai-float-tooltip">AI智能助手</div>
+        <div class="ai-float-label" style="text-align:center; margin-top:18px; font-size:0.8rem; color:#282626; text-shadow:0 1px 4px rgba(0,0,0,0.18);">AI学习助手</div>
+    </div>
+    <style>
+        @keyframes twinkle {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        @keyframes pulse-glow {
+            0% { opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { opacity: 0; }
+        }
+    </style>
+
+    <!-- AI智能助手对话框 -->
+    <div class="ai-chat-modal" id="aiChatModal">
+        <div class="ai-chat-container">
+            <div class="ai-chat-header">
+                <div class="ai-chat-info">
+                    <img src="images/icon-great2.svg" alt="AI助手">
+                    <div>
+                        <h4>AI智能助手</h4>
+                        <p>在线 • 随时为您服务</p>
+                    </div>
+                </div>
+                <button class="ai-chat-close" id="closeAiChat">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/x.svg" alt="关闭">
+                </button>
+            </div>
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="ai-message">
+                    <div class="ai-avatar">
+                        <img src="images/aitools.svg" alt="AI">
+                    </div>
+                    <div class="ai-message-content">
+                        <p>您好！我是您的AI智能小助手，有什么可以帮助您的吗？</p>
+                        <div class="ai-message-time">刚刚</div>
+                    </div>
+                </div>
+                <div class="ai-quick-actions">
+                    <button class="quick-action-btn" data-action="recommend">推荐研培资源</button>
+                    <button class="quick-action-btn" data-action="plan">制定提升计划</button>
+                    <button class="quick-action-btn" data-action="analyze">分析课堂数据</button>
+                    <button class="quick-action-btn" data-action="answer">解答教学问题</button>
+                    <button class="quick-action-btn" data-action="answer">查看成长档案</button>
+
+                </div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" placeholder="输入您的问题..." id="aiChatInput">
+                <button class="ai-send-btn" id="aiSendBtn">
+                    <img src="https://unpkg.com/lucide-static@latest/icons/send.svg" alt="发送">
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="images/icon-01-new02.png" alt="TeachSeek">
+                        <span>TeachSeek</span>
+                    </div>
+                    <p class="footer-description">
+                        数智化教育平台，赋能教师专业发展，助力教师成长
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="邮箱">
+                        </a>
+                        <a href="#" class="social-link">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="电话">
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">功能模块</h4>
+                    <ul class="footer-links">
+                        <li><a href="assessment.html">测评工具</a></li>
+                        <li><a href="resources.html#ai-teaching">精准培训</a></li>
+                        <li><a href="analysis.html">数智评价</a></li>
+                        <li><a href="portfolio.html">AI智能体</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">服务支持</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">使用指南</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">技术支持</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">联系我们</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/mail.svg" alt="" style="filter: invert(50%) sepia(0%) saturate(0%) hue-rotate(180deg) brightness(95%) contrast(90%);">
+                            <span>support@teachseek.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/phone.svg" alt="" style="filter: invert(50%) sepia(0%) saturate(0%) hue-rotate(180deg) brightness(95%) contrast(90%);">
+                            <span>400-123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <img src="https://unpkg.com/lucide-static@latest/icons/clock.svg" alt="" style="filter: invert(50%) sepia(0%) saturate(0%) hue-rotate(180deg) brightness(95%) contrast(90%);">
+                            <span>工作时间：9:00-18:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-divider"></div>
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 全国中小学教师继续教育网 TeachSeek数智化教育平台. 保留所有权利.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">隐私政策</a>
+                        <a href="#">服务条款</a>
+                        <a href="#">网站地图</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="resources.js"></script>
+</body>
+</html>

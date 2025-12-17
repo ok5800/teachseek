@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI诊断报告（示例）</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #0f172a; color: #e2e8f0; }
+        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
+        .badge-soft { background: rgba(59,130,246,.15); color: #93c5fd; }
+        .progress { height: 10px; background: rgba(255,255,255,0.1); }
+        .progress-bar { background: linear-gradient(135deg,#06b6d4,#2563eb); }
+    </style>
+    </head>
+<body class="py-4">
+    <div class="container">
+        <h1 class="h3 mb-4">AI诊断报告（示例）</h1>
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div class="card p-3 mb-3">
+                    <h5 class="mb-2">总体诊断</h5>
+                    <p class="mb-1">本次诊断基于您上传的数据（课堂记录、作业数据、测试成绩），生成面向教学改进的建议。</p>
+                    <div class="d-flex align-items-center gap-3 mt-2">
+                        <span class="badge badge-soft">范围：自动识别</span>
+                        <span class="badge badge-soft">方式：AI自动诊断</span>
+                    </div>
+                </div>
+                <div class="card p-3 mb-3">
+                    <h5 class="mb-3">关键指标</h5>
+                    <div class="mb-2">学习投入度<div class="progress"><div class="progress-bar" style="width:72%"></div></div></div>
+                    <div class="mb-2">作业完成质量<div class="progress"><div class="progress-bar" style="width:64%"></div></div></div>
+                    <div class="mb-2">课堂互动度<div class="progress"><div class="progress-bar" style="width:58%"></div></div></div>
+                </div>
+                <div class="card p-3">
+                    <h5 class="mb-3">改进建议</h5>
+                    <ul class="mb-0">
+                        <li>针对薄弱知识点，采用小步递进与分层作业设计。</li>
+                        <li>引入同伴互评以提升作业质量与反思深度。</li>
+                        <li>课堂上增加结构化提问与可视化反馈环节。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card p-3">
+                    <h6 class="mb-2">报告信息</h6>
+                    <div class="small text-secondary">生成时间：<span id="genTime"></span></div>
+                    <div class="small text-secondary">版本：v0.1 demo</div>
+                    <hr class="border-secondary">
+                    <a href="#" class="btn btn-primary w-100">下载PDF</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    document.getElementById('genTime').textContent = new Date().toLocaleString('zh-CN');
+    </script>
+</body>
+</html>
+

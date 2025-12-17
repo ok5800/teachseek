@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI 课堂观察 - TeachSeek</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="AI 课堂观察与量表打点，支持多端适配与可访问性。">
+  </head>
+  <body>
+    <header class="header" role="banner">
+      <div class="header__inner container">
+        <div class="header__brand">
+          <div class="header__logo" aria-hidden="true"></div>
+          <span>TeachSeek</span>
+        </div>
+        <nav class="header__nav" aria-label="主导航">
+          <a class="header__link" href="teacher_assessment_hall.html">测评大厅</a>
+          <a class="header__link" href="ai_classroom_observation.html" aria-current="page">课堂观察</a>
+          <a class="header__link" href="bureau_cockpit.html">局管驾驶舱</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" role="main">
+      <section class="section" aria-labelledby="class-title">
+        <h1 id="class-title" class="section__title">AI 课堂观察</h1>
+        <p class="section__desc">移动端优先设计：小屏仅显示音频+量表，桌面端显示多栏布局。</p>
+
+        <div class="grid grid--cards">
+          <article class="card card--mock" aria-label="课节与媒体">
+            <div class="card__body">
+              <h2 class="card__title">课节与媒体</h2>
+              <div class="alert">视频/音频占位（实际接入端上送或上传）</div>
+              <div style="margin-top:.5rem; display:flex; gap:.5rem;">
+                <button class="btn">开始观察</button>
+                <button class="btn btn--ghost">暂停</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" aria-label="量表打点面板">
+            <div class="card__body">
+              <h2 class="card__title">量表打点</h2>
+              <div class="form">
+                <div class="form__row">
+                  <label class="form__label" for="rubric">选择量表</label>
+                  <select class="form__input" id="rubric">
+                    <option>课堂互动</option>
+                    <option>学习动机</option>
+                    <option>课堂秩序</option>
+                  </select>
+                </div>
+                <div class="form__row">
+                  <button class="btn">记录打点</button>
+                  <button class="btn btn--ghost">导出 CSV</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--mock" aria-label="AI 摘要与时间轴">
+            <div class="card__body">
+              <h2 class="card__title">AI 摘要与时间轴</h2>
+              <div class="alert">摘要占位：课堂互动频次较高，需优化提问梯度。</div>
+              <div class="chart" role="img" aria-label="观察时间轴占位"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner container">
+        <span>© 2025 TeachSeek</span>
+        <span>隐私：课堂录音录像需授权；国产浏览器与移动端适配</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+
