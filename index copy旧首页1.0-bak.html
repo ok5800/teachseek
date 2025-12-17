@@ -343,11 +343,10 @@
     </div>
   </div>
   
-  <!-- 头部信息 -->
   <div class="glass-header">
     <!-- <img src="images/teachseek.logo2.png" class="logo" alt="TeachSeek Logo"> -->
     <a href="../TeachSeek_WEB/build/index.html">
-      <img src="images/logo_teachseek2.png" class="logo" id="siteLogo" alt="TeachSeek Logo">
+      <img src="images/logo_teachseek2.png" class="logo" alt="TeachSeek Logo">
     </a>
     <div class="subtitle">—— 小沃评测助手，赋能学校数智化专业发展</div>
   </div>
@@ -382,195 +381,17 @@
     width: 100%; /* 确保文字容器占满宽度 */
     text-align: center; /* 修改为居中对齐 */
   }
-  
-  /* 主题设置和显示类型切换样式 */
-  .theme-controls {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 24px;
-    margin: 16px 0 24px;
-    width: calc(100% - 40px);
-    max-width: 1200px;
-  }
-  
-  .control-group {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  
-  .control-label {
-    font-size: 14px;
-    font-weight: 500;
-    color: #dad5d5;
-  }
-  
-  .toggle-switch {
-    display: flex;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 3px;
-    cursor: pointer;
-    -webkit-user-select: none;
-    user-select: none;
-    transition: background 0.3s ease;
-  }
-  
-  .toggle-option {
-    padding: 4px 14px;
-    border-radius: 13px;
-    font-size: 13px;
-    font-weight: 500;
-    color: #dad5d5;
-    transition: all 0.3s ease;
-  }
-  
-  .toggle-option.active {
-    background: rgba(35, 111, 217, 0.794);
-    color: #fff;
-  }
-  
-  /* 浅色模式样式 */
-  body.light-mode {
-    background: linear-gradient(135deg, #e3f2fd 0%, #e2effa 10%, #cee4f6 30%);
-    color: #333;
-  }
-  
-  body.light-mode .glass-header {
-    background: linear-gradient(135deg, #e3f2fd 0%, #bfd6ea 30%, #acd0ed 80%);
-    border-color: rgba(0, 0, 0, 0.1);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  }
-  
-  body.light-mode .glass-header h1 {
-    color: #222;
-    text-shadow: none;
-  }
-  
-  body.light-mode .subtitle {
-    color: #666;
-    text-shadow: none;
-  }
-  
-  body.light-mode .entry-card {
-    background: linear-gradient(90deg, rgba(197, 155, 194, 0.12) 0%, rgba(158, 197, 221, 0.12) 100%);
-    border-color: rgba(0, 0, 0, 0.1);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  }
-  
-  /* 浅色模式下的主题和显示类型控制区域 */
-  body.light-mode .theme-controls {
-    background: linear-gradient(90deg, rgba(110, 193, 228, 0.35) 30%, rgba(191, 233, 255, 0.15) 100%);
-    padding: 15px 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-  }
-  
-  body.light-mode .control-label {
-    color: #666;
-  }
-  
-  body.light-mode .toggle-switch {
-    background: rgba(220, 220, 220, 0.5);
-  }
-  
-  body.light-mode .toggle-option {
-    color: #666;
-  }
-  
-  body.light-mode .entry-card:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  }
-  
-  body.light-mode .entry-title {
-    color: #222;
-  }
-  
-  body.light-mode .entry-desc {
-    color: #666;
-  }
-  
-  body.light-mode .control-label {
-    color: #666;
-  }
-  
-  body.light-mode .toggle-switch {
-    background: rgba(0, 0, 0, 0.1);
-  }
-  
-  body.light-mode .toggle-option {
-    color: #666;
-  }
-  
-
-  
-  /* 列表模式样式 */
-  .entry-row.list-mode {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-  
-  .entry-row.list-mode .entry-card {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 24px;
-    margin-bottom: 0;
-    min-width: auto;
-    flex: 1;
-  }
-  
-  .entry-row.list-mode .entry-card > div:first-child {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex: 1;
-  }
-  
-  .entry-row.list-mode .entry-icon {
-    margin-bottom: 0;
-  }
-  
-  .entry-row.list-mode .entry-title {
-    margin-bottom: 4px;
-  }
-  
-  .entry-row.list-mode .entry-desc {
-    margin-bottom: 0;
-    text-align: left;
-    font-size: 0.9rem;
-  }
-  
-  /* 响应式布局调整 */
-  @media (max-width: 768px) {
-    .theme-controls {
-      flex-direction: column;
-      gap: 16px;
-    }
-    
-    .entry-row.list-mode .entry-card {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    
-    .entry-row.list-mode .entry-card > div:first-child {
-      width: 100%;
-    }
-  }
   </style>
   
-  <!-- 应用列表入口 -->
+  
   <div class="entry-row">
   
 
       <!-- 数字素养评价 -->
       <div class="entry-card">
         <img class="entry-icon" src="images/Indicator.svg" alt="学生能力图标" />
-        <div class="entry-title">教师数字素养测评</div> 
-        <div class="entry-desc">赋能教师数字素养提升的专业引擎</div>
+        <div class="entry-title">教师数字素养</div> 
+        <div class="entry-desc">聚焦技术应用能力、数据驱动教学及伦理规范，促进数字化创新实践。</div>
         <div style="display: flex; justify-content: center; gap: 10px;">
           <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('03shuzi/index3-shuzisuyang_info.html', '_blank')">了解方案</button>
           <button class="entry-btn" onclick="window.open('03shuzi/index3-shuzisuyang.html', '_blank')">开始使用</button>
@@ -580,8 +401,8 @@
         <!-- 学生发展能力指导 -->
         <div class="entry-card">
           <img class="entry-icon" src="https://unpkg.com/lucide-static@latest/icons/book-open.svg" alt="学生发展能力指导图标" />
-          <div class="entry-title">学生发展规划（高中）</div> 
-          <div class="entry-desc">助力高中学生发展能力提升的数智系统</div>
+          <div class="entry-title">学生发展能力指导</div> 
+          <div class="entry-desc">关注学生核心素养，促进全面成长。</div>
           <div style="display: flex; justify-content: center; gap: 10px;">
             <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('05student/index1-student_info.html', '_blank')">了解方案</button>
             <button class="entry-btn" onclick="window.open('05student/index1-student.html', '_blank')">开始使用</button>
@@ -592,8 +413,8 @@
     <!-- AI课堂观察 -->
     <div class="entry-card">
       <img class="entry-icon" src="https://unpkg.com/lucide-static@latest/icons/sparkles.svg" alt="AI课堂图标" />
-      <div class="entry-title">AI课堂教学观察</div>
-      <div class="entry-desc">智能驱动教学质量提升的创新工具</div>
+      <div class="entry-title">AI课堂观察</div>
+      <div class="entry-desc">对教师教学设计、教学行为、课堂互动、学生参与度、高阶思维问题等进行精准分析，自动生成教师成长分析报告、学校整体分析数据。</div>
       <div style="display: flex; justify-content: center; gap: 10px;">
         <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('02teach/02teachAI_info.html', '_blank')">了解方案</button>
         <button class="entry-btn" onclick="window.open('02teach/02teachAI_index.html', '_blank')">开始使用</button>
@@ -610,8 +431,8 @@
           <img class="entry-icon" src="https://unpkg.com/lucide-static@latest/icons/graduation-cap.svg" alt="学生综合素养图标" style="height: 54px;">
           <!-- <img src="images/bar-chart-6.svg" alt="数据分析" style="position:absolute;right:4px;bottom:4px;width:13px;height:13px;z-index:2;background:rgba(246, 242, 242, 0.301);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,0.08);" /> -->
         </span>
-        <div class="entry-title"><br>核心素养发展评价</div>
-        <div class="entry-desc">数据驱动全面发展评估的智能中枢</div>
+        <div class="entry-title"><br>学生核心素养发展学情评价</div>
+        <div class="entry-desc">基于新课标核心素养，智能分析师生发展数据，自动生成个性化学情报告，助力精准教学与培优。</div>
         <div style="display: flex; justify-content: center; gap: 10px;">
           <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('07AceXueyejiance/07Ace_info.html', '_blank')">了解方案</button>
           <button class="entry-btn" onclick="window.open('07AceXueyejiance/07Ace_index.html', '_blank')">开始使用</button>
@@ -634,7 +455,7 @@
    
 
        <!-- 智慧作业 -->
-       <!-- <div class="entry-card">
+       <div class="entry-card">
         <img class="entry-icon" src="images/zuoye.svg" alt="智慧作业图标" />
         <div class="entry-title">智慧作业</div>
         <div class="entry-desc">数据驱动教学，数智化作业学情分析，构建完整智能学情画像，精准定位学生需求，优化教学方法和评估方式。</div>
@@ -643,8 +464,11 @@
           <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('05student/index1-student_info.html', '_blank')">了解方案</button>
           <button class="entry-btn" onclick="window.open('06zuoye/index6-zuoye.html', '_blank')">开始使用</button>
         </div>
-        </div>
-       -->
+        
+        
+        <!-- <button class="entry-btn" onclick="location.href='06zuoye/index6-zuoye.html'">进入</button> -->
+      </div>
+      
      
       
 
@@ -656,8 +480,8 @@
       <button class="entry-btn" onclick="location.href='index1-student.html'">进入</button>
     </div> -->
 
-    <!-- 小沃AI助手 -->
-    <!-- <div class="entry-card">
+    <!-- 优师AI工具 -->
+    <div class="entry-card">
       <img class="entry-icon" src="images/AI003.svg" alt="优师AI图标" />
       <div class="entry-title">小沃AI助手</div>
       <div class="entry-desc">小沃AI助手，自研大模型为教育赋能，为教师提供全方面的一站式AI数智化应用。</div>
@@ -665,14 +489,14 @@
         <button class="entry-btn" onclick="window.open('0327A-youshiAI/index.html', '_blank')">查看说明</button>
         <button class="entry-btn" onclick="window.open('index-AI.html', '_blank')">开始使用</button>
       </div>
-    </div> -->
+    </div>
     
 
 
     
 
       <!-- 专业发展规划 -->
-      <!-- <div class="entry-card">
+      <div class="entry-card">
         <img class="entry-icon" src="https://unpkg.com/lucide-static@latest/icons/compass.svg" alt="专业发展规划图标" />
         <div class="entry-title">教师专业发展规划</div>
         <div class="entry-desc">科学规划成长路径，助力教师专业发展。</div>
@@ -680,47 +504,17 @@
           <button class="entry-btn" style="background: linear-gradient(900deg, #c59bc294 0%, #9ec5dd 100%);" onclick="window.open('01planning/index1-planning_info.html', '_blank')">了解方案</button>
           <button class="entry-btn" onclick="window.open('01planning/index1-planning.html', '_blank')">开始使用</button>
         </div>
-      </div> -->
-
-
-  </div>
-  
-  <!-- 主题和显示类型控制 -->
-  <div class="theme-controls">
-    <div class="control-group">
-      <span class="control-label">主题设置：</span>
-      <div class="toggle-switch" id="themeToggle">
-        <div class="toggle-option active" data-theme="dark">深色模式</div>
-        <div class="toggle-option" data-theme="light">浅色模式</div>
       </div>
-    </div>
-    <div class="control-group">
-      <span class="control-label">显示类型：</span>
-      <div class="toggle-switch" id="displayToggle">
-        <div class="toggle-option active" data-display="card">卡片</div>
-        <div class="toggle-option" data-display="list">列表</div>
-      </div>
-    </div>
-  </div>
+
 
   <script>
-    // 登录功能和主题切换功能
+    // 登录功能
     document.addEventListener('DOMContentLoaded', function() {
       const loginBtn = document.getElementById('loginBtn');
       const userInfo = document.getElementById('userInfo');
       const dropdownIcon = document.getElementById('dropdownIcon');
       const dropdownMenu = document.getElementById('dropdownMenu');
       const logoutBtn = document.getElementById('logoutBtn');
-      
-      // 主题切换
-      const themeToggle = document.getElementById('themeToggle');
-      const themeOptions = themeToggle.querySelectorAll('.toggle-option');
-      const body = document.body;
-      
-      // 显示类型切换
-      const displayToggle = document.getElementById('displayToggle');
-      const displayOptions = displayToggle.querySelectorAll('.toggle-option');
-      const entryRow = document.querySelector('.entry-row');
       
       // 点击登录按钮
       loginBtn.addEventListener('click', function() {
@@ -749,52 +543,6 @@
           dropdownMenu.classList.remove('show');
           dropdownIcon.style.transform = 'rotate(0)';
         }
-      });
-      
-      // 主题切换功能
-      themeOptions.forEach(option => {
-        option.addEventListener('click', function() {
-          // 移除所有选项的active类
-          themeOptions.forEach(opt => opt.classList.remove('active'));
-          // 为当前选项添加active类
-          this.classList.add('active');
-          
-          // 切换主题
-          const theme = this.getAttribute('data-theme');
-          const siteLogo = document.getElementById('siteLogo');
-          
-          if (theme === 'light') {
-            body.classList.add('light-mode');
-            // 浅色模式下替换logo
-            if (siteLogo) {
-              siteLogo.src = 'images/logo_teachseek3.png';
-            }
-          } else {
-            body.classList.remove('light-mode');
-            // 深色模式下恢复logo
-            if (siteLogo) {
-              siteLogo.src = 'images/logo_teachseek2.png';
-            }
-          }
-        });
-      });
-      
-      // 显示类型切换功能
-      displayOptions.forEach(option => {
-        option.addEventListener('click', function() {
-          // 移除所有选项的active类
-          displayOptions.forEach(opt => opt.classList.remove('active'));
-          // 为当前选项添加active类
-          this.classList.add('active');
-          
-          // 切换显示类型
-          const displayType = this.getAttribute('data-display');
-          if (displayType === 'list') {
-            entryRow.classList.add('list-mode');
-          } else {
-            entryRow.classList.remove('list-mode');
-          }
-        });
       });
     });
   </script>
